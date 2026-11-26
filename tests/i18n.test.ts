@@ -15,28 +15,28 @@ test('STEP 1: i18n files exist in src/i18n/', () => {
   assert.ok(fs.existsSync(path.join(i18nDir, 'i18n.ts')), 'src/i18n/i18n.ts must exist');
 });
 
-test('STEP 2: Language metadata contains Tunisia flag 🇹🇳 and all 4 languages', () => {
+test('STEP 2: Language metadata contains emoji-free code badges AR/EN/ID/TH and all 4 languages', () => {
   const arabic = LANGUAGES.find((l) => l.lang === 'ar');
   assert.ok(arabic, 'Arabic metadata must exist');
-  assert.equal(arabic?.flag, '🇹🇳', 'Arabic flag must be 🇹🇳 (Tunisia)');
+  assert.equal(arabic?.flag, 'AR', 'Arabic badge code must be AR');
   assert.equal(arabic?.dir, 'rtl');
   assert.equal(arabic?.label, 'العربية');
 
   const english = LANGUAGES.find((l) => l.lang === 'en');
   assert.ok(english, 'English metadata must exist');
-  assert.equal(english?.flag, '🇬🇧');
+  assert.equal(english?.flag, 'EN');
   assert.equal(english?.dir, 'ltr');
   assert.equal(english?.label, 'English');
 
   const indonesian = LANGUAGES.find((l) => l.lang === 'id');
   assert.ok(indonesian, 'Indonesian metadata must exist');
-  assert.equal(indonesian?.flag, '🇮🇩');
+  assert.equal(indonesian?.flag, 'ID');
   assert.equal(indonesian?.dir, 'ltr');
   assert.equal(indonesian?.label, 'Bahasa Indonesia');
 
   const thai = LANGUAGES.find((l) => l.lang === 'th');
   assert.ok(thai, 'Thai metadata must exist');
-  assert.equal(thai?.flag, '🇹🇭');
+  assert.equal(thai?.flag, 'TH');
   assert.equal(thai?.dir, 'ltr');
   assert.equal(thai?.label, 'ไทย');
 });

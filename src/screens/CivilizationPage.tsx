@@ -27,6 +27,7 @@ import { Civilization, formatCivilizationNarrative } from '../data/civTypes';
 import { getEntryById } from '../data/seed';
 import { useTheme } from '../theme/ThemeContext';
 import { Card } from '../components/primitives/Card';
+import { EntityMedia } from '../components/primitives/EntityMedia';
 import { getCivImageUrl } from '../utils/assets';
 import { storage } from '../data/storage';
 import { MethodologyScreen } from './MethodologyScreen';
@@ -222,12 +223,12 @@ export const CivilizationPage: React.FC<CivilizationPageProps> = ({
             className="relative p-2 rounded-[22px] border shadow-sm overflow-hidden"
           >
             <div className="relative h-52 sm:h-64 w-full rounded-[16px] overflow-hidden">
-              <img
+              <EntityMedia
                 src={getCivImageUrl(civilization.id)}
                 alt={civilization.name}
+                entityType="place"
                 className="w-full h-full object-cover"
                 loading="lazy"
-                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-white text-xs">

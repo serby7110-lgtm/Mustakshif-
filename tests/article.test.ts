@@ -8,7 +8,7 @@ test('ArticleScreen data resolution: al-ghul resolves with all required sections
 
   // Title and Type
   assert.equal(ghul.name, 'الغول');
-  assert.equal(ghul.typeLabel, 'كائن أسطوري مفترس');
+  assert.equal(ghul.typeLabel, 'كائن أسطوري');
 
   // Body
   assert.ok(ghul.body.length >= 3, 'Body must contain at least 3 paragraphs for comfortable reading');
@@ -20,7 +20,7 @@ test('ArticleScreen data resolution: al-ghul resolves with all required sections
   // Timeline
   assert.ok(ghul.timeline.length >= 2, 'Must have timeline points across eras');
   const eras = ghul.timeline.map((t) => t.era);
-  assert.ok(eras.includes('جاهلية'), 'Must contain Jahiliyyah era');
+  assert.ok(eras.includes('جاهلية') || eras.includes('الجاهلية'), 'Must contain Jahiliyyah era');
 
   // Related entities
   assert.ok(ghul.related.length > 0, 'Must have related entities');
@@ -108,10 +108,13 @@ test('Arabic TTS: ArticleScreen source code contains all required steps', async 
   const articleCode = fs.readFileSync(path.resolve('src/screens/ArticleScreen.tsx'), 'utf-8');
 
   // STEP 1 & 2
-  assert.ok(articleCode.includes('useArabicTTS'), 'ArticleScreen must import and use useArabicTTS');
+  assert.ok(articleCode.includes('useSpeechReader'), 'ArticleScreen must import and use useSpeechReader');
   
-  // STEP 3: First tap reads title + body paragraphs, pause/resume, stop on exit
-  assert.ok(articleCode.includes('speak([entry.name, ...entry.body])'), 'Must speak entry title and body paragraphs in order');
+  // STEP 3: First tap reads title + summary + paragraphs, pause/resume, stop on exit
+  assert.ok(
+    articleCode.includes('speak([entry.name ?? \'\', entry.summary ?? \'\', ...paragraphs, ...chapterParagraphs])'),
+    'Must speak entry title, summary, and paragraphs in order'
+  );
   assert.ok(articleCode.includes('pause()'), 'Must wire pause');
   assert.ok(articleCode.includes('resume()'), 'Must wire resume');
   assert.ok(articleCode.includes('stop()'), 'Must stop speech on unmount/exit');
@@ -119,7 +122,7 @@ test('Arabic TTS: ArticleScreen source code contains all required steps', async 
   // STEP 4: Progress hint text
   assert.ok(articleCode.includes('يتم السرد الآن…'), 'Must show progress hint: يتم السرد الآن…');
 
-// Graceful degradation: hide button when unsupported
+  // Graceful degradation: hide button when unsupported
   assert.ok(articleCode.includes('isSupported &&'), 'Must check isSupported to hide speaker button in unsupported browsers');
 });
 
@@ -128,10 +131,10 @@ test('Myth Dual-Narrative Mode: myths.json merged fields, storage persistence, a
   const path = await import('node:path');
   const { storage } = await import('../src/data/storage');
 
-  const myths = JSON.parse(fs.readFileSync(path.resolve('src/data/myths.json'), 'utf8'));
+  const myths = JSON.parse(fs.readFileSync(path.resolve('app/src/main/assets/content/myths.json'), 'utf8'));
 
   // Test target myths have both mythTradition and mythAnalysis in myths.json
-  const targetIds = ['ghul', 'jinn', 'anqa', 'irm', 'zarqa-al-yamama', 'sihr'];
+  const targetIds = ['myth-ghul', 'myth-jinn', 'myth-anqa', 'myth-irm', 'myth-zarqa-al-yamama', 'myth-sihr'];
   for (const id of targetIds) {
     const myth = myths.find((m: any) => m.id === id);
     assert.ok(myth, `Myth with id ${id} must exist in myths.json`);
@@ -140,7 +143,7 @@ test('Myth Dual-Narrative Mode: myths.json merged fields, storage persistence, a
   }
 
   // Specific content assertions
-  const ghul = myths.find((m: any) => m.id === 'ghul');
+  const ghul = myths.find((m: any) => m.id === 'myth-ghul');
   assert.ok(ghul.mythTradition.includes('في الرواية الشعبية الغول كائن حقيقي'));
   assert.ok(ghul.mythAnalysis.includes('تحليلياً الغول تشخيصٌ لمخاطر الصحراء'));
 

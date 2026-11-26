@@ -21,15 +21,26 @@ import {
   MapPin,
 } from 'lucide-react';
 import { Card } from '../components/primitives/Card';
+import { EntityMedia } from '../components/primitives/EntityMedia';
+import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
+import { storage } from '../data/storage';
 import { CREATURES_CATALOG } from '../content/creaturesCatalog';
 import { CONTENT_CATALOG, getCultureLabel, getTypeLabel } from '../content/catalog';
+import {
+  getEntityById,
+  getEntityDisplayName,
+  getNavigationTargetForEntity,
+  getRelatedEntitiesAcrossCultures,
+  resolveEntityId,
+  type EntityRecord,
+  type EntityType,
+} from '../content/entityCatalog';
 import type { CreatureEntry, CreatureKind } from '../content/catalogTypes';
 import { filterCreatures, getStoriesForCreature } from '../utils/catalogFilters';
 import { getEntryById } from '../data/seed';
 import type { MythEntry } from '../data/types';
-import { resolveHeroImageUrl } from '../utils/assets';
 
 export interface CreaturesScreenProps {
   onBack: () => void;
@@ -67,14 +78,31 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
 
   const [kindFilter, setKindFilter] = useState<CreatureKind | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCreature, setSelectedCreature] = useState<CreatureEntry | null>(() => {
-    if (!initialCreatureId) return null;
-    return CREATURES_CATALOG.find((c) => c.id === initialCreatureId) ?? null;
-  });
+  const findCreatureByIdOrEntity = (candidateId?: string | null): CreatureEntry | null => {
+    if (!candidateId) return null;
+    const resolved = resolveEntityId(candidateId);
+    return (
+      CREATURES_CATALOG.find(
+        (c) =>
+          c.id === candidateId ||
+          c.entityId === candidateId ||
+          (resolved ? c.entityId === resolved : false)
+      ) ?? null
+    );
+  };
+
+  const [selectedCreature, setSelectedCreature] = useState<CreatureEntry | null>(() =>
+    findCreatureByIdOrEntity(initialCreatureId)
+  );
+  const [isPortraitHero, setIsPortraitHero] = useState(false);
+
+  useEffect(() => {
+    setIsPortraitHero(false);
+  }, [selectedCreature?.id]);
 
   useEffect(() => {
     if (initialCreatureId) {
-      const found = CREATURES_CATALOG.find((c) => c.id === initialCreatureId);
+      const found = findCreatureByIdOrEntity(initialCreatureId);
       if (found) {
         setSelectedCreature(found);
       }
@@ -98,6 +126,33 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
     if (!selectedCreature) return [];
     return getStoriesForCreature(selectedCreature, CONTENT_CATALOG);
   }, [selectedCreature]);
+
+  const relatedEntitiesAcrossCultures = useMemo(() => {
+    if (!selectedCreature) return [];
+    return getRelatedEntitiesAcrossCultures(selectedCreature.entityId ?? selectedCreature.id);
+  }, [selectedCreature]);
+
+  const mapKindToEntityType = (kind: CreatureKind): EntityType => {
+    if (kind === 'deity') return 'deity';
+    return 'creature';
+  };
+
+  const handleOpenRelatedEntity = (relEntity: EntityRecord) => {
+    const localCreature = findCreatureByIdOrEntity(relEntity.id);
+    if (localCreature) {
+      setSelectedCreature(localCreature);
+      return;
+    }
+    const target = getNavigationTargetForEntity(relEntity.id);
+    if (target?.kind === 'myth') {
+      const myth = getEntryById(target.targetId);
+      if (myth && onSelectEntry) {
+        onSelectEntry(myth);
+        return;
+      }
+      onSelectStoryById(target.targetId);
+    }
+  };
 
   const handleOpenStory = (storyId: string) => {
     const myth = getEntryById(storyId);
@@ -155,11 +210,20 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
       {selectedCreature ? (
         <div data-testid="creature-detail-card" className="space-y-4 animate-in fade-in duration-150">
           <Card variant="white" elevation="card" padded={false} className="rounded-[24px] overflow-hidden border">
-            <div className="relative h-52 w-full overflow-hidden" style={{ backgroundColor: tokens.surface }}>
-              <img
-                src={resolveHeroImageUrl(selectedCreature.image)}
+            <div
+              className={`relative w-full overflow-hidden ${isPortraitHero ? 'aspect-[3/4]' : 'h-52'}`}
+              style={{ backgroundColor: tokens.surface }}
+            >
+              <EntityMedia
+                src={selectedCreature.image}
                 alt={selectedCreature.name[lang] || selectedCreature.name.ar}
+                entityType={getEntityById(selectedCreature.entityId ?? selectedCreature.id)?.type ?? mapKindToEntityType(selectedCreature.kind)}
                 className="w-full h-full object-cover"
+                loading="lazy"
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  setIsPortraitHero(img.naturalHeight > img.naturalWidth);
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-3 inset-x-4 flex items-center justify-between gap-2 text-white">
@@ -229,7 +293,9 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
             </h3>
 
             <div className="space-y-2.5">
-              {selectedLinkedStories.map((story) => (
+              {selectedLinkedStories.map((story) => {
+                const isLocked = Boolean(story.isPremium) && !storage.hasPremiumMonthly();
+                return (
                 <button
                   key={story.id}
                   type="button"
@@ -241,17 +307,23 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                   }}
                   className="w-full p-3 rounded-2xl border shadow-xs flex items-center gap-3 text-start cursor-pointer hover:border-[#7FD1AE] transition-all min-h-[64px]"
                 >
-                  <img
-                    src={resolveHeroImageUrl(story.image)}
-                    alt={story.title[lang] || story.title.ar}
-                    className="w-14 h-14 rounded-xl object-cover shrink-0 border"
-                    style={{ borderColor: tokens.borderSubtle }}
-                  />
+                  <div
+                    style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                    className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border"
+                  >
+                    <LockedHeroImage
+                      src={story.image}
+                      alt={story.title[lang] || story.title.ar}
+                      isLocked={isLocked}
+                      compact
+                    />
+                  </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap mb-0.5">
                       <span style={{ color: tokens.textPrimary }} className="font-['Aref_Ruqaa',serif] text-base font-bold truncate">
                         {story.title[lang] || story.title.ar}
                       </span>
+                      {story.isPremium && <PremiumPill />}
                       <span
                         style={{
                           backgroundColor: tokens.coolBlueTint,
@@ -268,9 +340,83 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                   </div>
                   <ChevronLeft size={16} style={{ color: tokens.deepAccent }} className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'} />
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
+
+          {/* Related across cultures */}
+          {relatedEntitiesAcrossCultures.length > 0 && (
+            <section data-testid="related-across-cultures" className="space-y-2.5 pt-1">
+              <div className="flex items-center justify-between gap-2">
+                <h3
+                  style={{ color: tokens.textPrimary }}
+                  className="font-['Aref_Ruqaa',serif] text-lg font-bold flex items-center gap-2"
+                >
+                  <Sparkles size={18} style={{ color: tokens.deepAccent }} />
+                  <span>{t('creatures.relatedAcrossCultures') || 'Related across cultures'}</span>
+                </h3>
+                <span style={{ color: tokens.textSecondary }} className="text-[11px]">
+                  {t('creatures.relatedAcrossCulturesSub') || `${relatedEntitiesAcrossCultures.length}`}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {relatedEntitiesAcrossCultures.map((relEntity) => {
+                  const target = getNavigationTargetForEntity(relEntity.id);
+                  const canNavigate = Boolean(findCreatureByIdOrEntity(relEntity.id) || target?.kind === 'myth');
+                  const relCulture = relEntity.cultures?.[0]
+                    ? getCultureLabel(relEntity.cultures[0], lang)
+                    : '';
+                  return (
+                    <button
+                      key={relEntity.id}
+                      type="button"
+                      data-testid={`related-entity-${relEntity.id}`}
+                      disabled={!canNavigate}
+                      onClick={() => canNavigate && handleOpenRelatedEntity(relEntity)}
+                      style={{
+                        backgroundColor: tokens.card,
+                        borderColor: tokens.border,
+                      }}
+                      className="p-2.5 rounded-2xl border shadow-xs flex items-center gap-3 text-start cursor-pointer hover:border-[#7FD1AE] disabled:opacity-80 disabled:cursor-default transition-all min-h-[64px]"
+                    >
+                      <div
+                        style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                        className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
+                      >
+                        <EntityMedia
+                          src={relEntity.image}
+                          alt={getEntityDisplayName(relEntity, lang)}
+                          entityType={relEntity.type}
+                          compact
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <span
+                          style={{ color: tokens.textPrimary }}
+                          className="font-['Aref_Ruqaa',serif] text-sm font-bold block truncate"
+                        >
+                          {getEntityDisplayName(relEntity, lang)}
+                        </span>
+                        <span style={{ color: tokens.textSecondary }} className="text-[11px] block truncate">
+                          {relCulture}
+                        </span>
+                      </div>
+                      {canNavigate && (
+                        <ChevronLeft
+                          size={15}
+                          style={{ color: tokens.deepAccent }}
+                          className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
       ) : (
         <>
@@ -352,13 +498,19 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                     }}
                     className="p-3 rounded-[20px] border shadow-xs text-start flex items-center gap-3 cursor-pointer hover:border-[#7FD1AE] transition-all group min-h-[92px]"
                   >
-                    <img
-                      src={resolveHeroImageUrl(creature.image)}
-                      alt={creature.name[lang] || creature.name.ar}
-                      className="w-16 h-16 rounded-2xl object-cover shrink-0 border group-hover:scale-105 transition-transform"
-                      style={{ borderColor: tokens.borderSubtle }}
-                      loading="lazy"
-                    />
+                    <div
+                      className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 border"
+                      style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                    >
+                      <EntityMedia
+                        src={creature.image}
+                        alt={creature.name[lang] || creature.name.ar}
+                        entityType={getEntityById(creature.entityId ?? creature.id)?.type ?? mapKindToEntityType(creature.kind)}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        compact
+                        loading="lazy"
+                      />
+                    </div>
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
                         <span

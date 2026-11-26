@@ -63,18 +63,31 @@ const CONTENT_BY_LANG: Record<AppLang, LocalizedContentBundle> = {
   th: thContent as unknown as LocalizedContentBundle,
 };
 
+import { resolveCanonicalId } from '../data/types';
+
 const STORY_ID_ALIASES: Record<string, string> = {
-  'al-ghul': 'ghul',
-  'al-anqa': 'anqa',
-  'iram-dhat-al-imad': 'irm',
-  'al-si-la': 'saqlaba',
-  'al-hama': 'hama',
-  'wadi-abqar': 'wad_abqar',
-  'al-sulayk': 'sulayk',
-  'jadhima-al-abrash': 'jadhima',
-  'al-shiqq': 'shiqq-satih',
-  'kahana-arrafa': 'shiqq-satih',
-  'nasnas': 'nasanis',
+  'al-ghul': 'myth-ghul',
+  ghul: 'myth-ghul',
+  'al-anqa': 'myth-anqa',
+  anqa: 'myth-anqa',
+  'iram-dhat-al-imad': 'myth-irm',
+  irm: 'myth-irm',
+  'al-si-la': 'myth-saqlaba',
+  saqlaba: 'myth-saqlaba',
+  'al-hama': 'myth-hama',
+  hama: 'myth-hama',
+  'wadi-abqar': 'myth-wad_abqar',
+  wad_abqar: 'myth-wad_abqar',
+  'al-sulayk': 'myth-al-sulayk',
+  sulayk: 'myth-al-sulayk',
+  'jadhima-al-abrash': 'myth-jadhima',
+  jadhima: 'myth-jadhima',
+  'al-shiqq': 'myth-shiqq-satih',
+  'kahana-arrafa': 'myth-shiqq-satih',
+  nasnas: 'myth-nasanis',
+  nasanis: 'myth-nasanis',
+  'dhul-qarnayn': 'lf-dhul-qarnayn',
+  juha: 'myth-juha',
 };
 
 const TAG_MAP: Record<string, Record<AppLang, string>> = {
@@ -88,6 +101,10 @@ const TAG_MAP: Record<string, Record<AppLang, string>> = {
   sacred_light: { ar: 'النور والبروج', en: 'Celestial Light', id: 'Cahaya Langit', th: 'แสงแห่งดวงดาว' },
   wisdom_wit: { ar: 'الحكمة والطرافة', en: 'Wisdom & Wit', id: 'Hikmah & Kecerdikan', th: 'ปัญญาและคติสอนใจ' },
   night_journey: { ar: 'مسرى الليل', en: 'Night Journey', id: 'Pengembaraan Malam', th: 'การเดินทางยามราตรี' },
+  voyage: { ar: 'رحلة بحرية', en: 'Voyage', id: 'Pelayaran', th: 'การเดินเรือ' },
+  sea: { ar: 'البحر', en: 'Sea', id: 'Lautan', th: 'ท้องทะเล' },
+  adventure: { ar: 'مغامرة', en: 'Adventure', id: 'Petualangan', th: 'การผจญภัย' },
+  monsters: { ar: 'وحوش وعجائب', en: 'Monsters', id: 'Monster & Keajaiban', th: 'อสุรกายและความอัศจรรย์' },
 };
 
 const ERA_MAP: Record<string, Record<AppLang, string>> = {
@@ -236,11 +253,129 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
     };
   }
 
+  if (entry.id === 'sinbad') {
+    const titles: Record<AppLang, string> = {
+      ar: 'السندباد البحري',
+      en: 'Sinbad the Sailor',
+      id: 'Sindbad si Pelaut',
+      th: 'สินแบดนักเดินเรือ',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'البصرة وبغداد — الخليج العربي',
+      en: 'Basra & Baghdad',
+      id: 'Basra & Baghdad',
+      th: 'บัสราและแบกแดด',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'السندباد الحمّال يلتقي السندباد البحري في بغداد، وتبدأ الرحلة الأولى من البصرة نحو الجزيرة التي كانت حوتاً ومملكة مِهرجان.',
+      en: 'Sinbad the Porter meets Sinbad the Sailor in Baghdad, opening the first voyage from Basra to the whale-island and the Kingdom of Mihrajan.',
+      id: 'Sindbad si Pengangkut bertemu Sindbad si Pelaut di Baghdad, membuka pelayaran pertama dari Basra menuju pulau paus dan Kerajaan Mihrajan.',
+      th: 'สินแบดคนหาบของพบสินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
+    };
+    const storyTypeLabels: Record<AppLang, string> = {
+      ar: 'قصة',
+      en: 'Story',
+      id: 'Kisah',
+      th: 'นิทาน',
+    };
+    const sourceTitles: Record<AppLang, string> = {
+      ar: 'ألف ليلة وليلة — حكايات السندباد البحري',
+      en: 'One Thousand and One Nights — Voyages of Sinbad',
+      id: 'Seribu Satu Malam — Pelayaran Sindbad',
+      th: 'อาหรับราตรี — การเดินทางของสินแบด',
+    };
+    const sourceAuthors: Record<AppLang, string> = {
+      ar: 'التراث العربي الكلاسيكي',
+      en: 'Classical Arabic Heritage',
+      id: 'Warisan Arab Klasik',
+      th: 'มรดกวรรณกรรมอาหรับคลาสสิก',
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: storyTypeLabels[lang] || entry.typeLabel,
+      entryType: storyTypeLabels[lang] || entry.typeLabel,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: (entry.timeline ?? []).map((pt, idx) => ({
+        ...pt,
+        note: idx === 0 ? (summaries[lang] || pt.note) : pt.note,
+      })),
+      sources: [
+        {
+          title: sourceTitles[lang] || sourceTitles.ar,
+          author: sourceAuthors[lang] || sourceAuthors.ar,
+          year: '9th–10th CE',
+        },
+      ],
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'antarah') {
+    const titles: Record<AppLang, string> = {
+      ar: 'عنترة بن شدّاد',
+      en: 'Antarah ibn Shaddad',
+      id: 'Antarah bin Syaddad',
+      th: 'อันทาราห์ อิบน์ ชัดดาด',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'ديار بني عبس — نجد',
+      en: 'Lands of Banu Abs (Najd)',
+      id: 'Tanah Bani Abs (Najd)',
+      th: 'ดินแดนบนูอับส์ (นัจญด์)',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'سيرة الفارس والشاعر عنترة بن شدّاد العبسي: من العبودية ورعي الإبل في ديار بني عبس إلى الحرية والمجد وحب عبلة.',
+      en: 'The heroic saga of Antarah ibn Shaddad al-Absi: from bondage and tending camels in Banu Abs to freedom, chivalry, and Abla.',
+      id: 'Kisah kepahlawanan Antarah bin Syaddad al-Absi: dari perbudakan di tanah Bani Abs menuju kemerdekaan, kehormatan, dan Abla.',
+      th: 'มหากาพย์วีรบุรุษแห่งอันทาราห์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'سيرة بطولية',
+      en: 'Heroic Biography',
+      id: 'Biografi Kepahlawanan',
+      th: 'ชีวประวัติวีรบุรุษ',
+    };
+    const sourceTitles: Record<AppLang, string> = {
+      ar: 'سيرة عنترة بن شدّاد وديوانه',
+      en: 'Sirat Antarah & Diwan',
+      id: 'Sirat Antarah & Diwan',
+      th: 'ซีเราะฮ์อันทาราห์และดีวาน',
+    };
+    const sourceAuthors: Record<AppLang, string> = {
+      ar: 'شعر موثّق وسيرة شعبية',
+      en: 'Classical Arabic Heritage',
+      id: 'Warisan Arab Klasik',
+      th: 'มรดกวรรณกรรมอาหรับคลาสสิก',
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: (entry.timeline ?? []).map((pt, idx) => ({
+        ...pt,
+        note: idx === 0 ? (summaries[lang] || pt.note) : pt.note,
+      })),
+      sources: [
+        {
+          title: sourceTitles[lang] || sourceTitles.ar,
+          author: sourceAuthors[lang] || sourceAuthors.ar,
+          year: '6th CE',
+        },
+      ],
+      hasMissingTranslation: false,
+    };
+  }
+
   if (lang === 'ar') return entry;
 
-  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.ar;
-  const tr = bundle.myths?.[entry.id];
-  const arFallback = (CONTENT_BY_LANG.ar.myths?.[entry.id] ?? {}) as LocalizedMythTranslation;
+  const canonicalId = resolveCanonicalId(entry.id);
+  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.en;
+  const tr = bundle.myths?.[entry.id] ?? bundle.myths?.[canonicalId];
 
   if (!tr) {
     return {
@@ -258,20 +393,19 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
   const mergedSources: MythSource[] =
     Array.isArray(tr.sources) && tr.sources.length > 0
       ? tr.sources.map((trSrc, idx) => {
-          const fbSrc = arFallback.sources?.[idx] ?? rawSources[idx] ?? { title: '', author: '', year: '' };
+          const fbSrc = rawSources[idx] ?? { title: '', author: '', year: '' };
           return {
             title: nonEmptyStr(trSrc?.title, fbSrc?.title ?? '', markMissing),
             author: nonEmptyStr(trSrc?.author, fbSrc?.author ?? '', markMissing),
             year: nonEmptyStr(trSrc?.year, fbSrc?.year ?? '', markMissing),
           };
         })
-      : rawSources.map((src, idx) => {
+      : rawSources.map((src) => {
           if (rawSources.length > 0) markMissing();
-          const fbSrc = arFallback.sources?.[idx] ?? src;
           return {
-            title: fbSrc?.title ?? '',
-            author: fbSrc?.author ?? '',
-            year: fbSrc?.year ?? '',
+            title: src?.title ?? '',
+            author: src?.author ?? '',
+            year: src?.year ?? '',
           };
         });
 
@@ -279,18 +413,17 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
   const mergedTimeline: MythTimelinePoint[] =
     Array.isArray(tr.timeline) && tr.timeline.length > 0
       ? tr.timeline.map((trPt, idx) => {
-          const fbPt = arFallback.timeline?.[idx] ?? rawTimeline[idx] ?? { era: '', note: '' };
+          const fbPt = rawTimeline[idx] ?? { era: '', note: '' };
           return {
             era: nonEmptyStr(trPt?.era, localizeEra(fbPt?.era ?? '', lang)),
             note: nonEmptyStr(trPt?.note, fbPt?.note ?? '', markMissing),
           };
         })
-      : rawTimeline.map((pt, idx) => {
+      : rawTimeline.map((pt) => {
           if (rawTimeline.length > 0) markMissing();
-          const fbPt = arFallback.timeline?.[idx] ?? pt;
           return {
-            era: localizeEra(fbPt?.era ?? '', lang),
-            note: fbPt?.note ?? '',
+            era: localizeEra(pt?.era ?? '', lang),
+            note: pt?.note ?? '',
           };
         });
 
@@ -299,40 +432,35 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
         const trCh =
           (ch?.id ? tr.chapters?.find((c) => c?.id === ch.id) : undefined) ??
           tr.chapters?.[idx];
-        const fbCh = arFallback.chapters?.[idx];
         return {
           ...ch,
-          title: nonEmptyStr(trCh?.title, fbCh?.title ?? ch?.title ?? '', markMissing),
+          title: nonEmptyStr(trCh?.title, ch?.title ?? '', markMissing),
           evidenceLabel: nonEmptyStr(
             trCh?.evidenceLabel,
-            localizeEvidenceLabel(fbCh?.evidenceLabel ?? ch?.evidenceLabel ?? '', lang)
+            localizeEvidenceLabel(ch?.evidenceLabel ?? '', lang)
           ),
-          paragraphs: mergeStringArray(
-            trCh?.paragraphs,
-            fbCh?.paragraphs?.length ? fbCh.paragraphs : ch?.paragraphs,
-            markMissing
-          ),
+          paragraphs: mergeStringArray(trCh?.paragraphs, ch?.paragraphs, markMissing),
         };
       })
     : undefined;
 
   return {
     ...entry,
-    name: nonEmptyStr(tr.name, arFallback.name ?? entry.name, markMissing),
-    typeLabel: nonEmptyStr(tr.typeLabel, arFallback.typeLabel ?? entry.typeLabel, markMissing),
+    name: nonEmptyStr(tr.name, entry.name, markMissing),
+    typeLabel: nonEmptyStr(tr.typeLabel, entry.typeLabel, markMissing),
     entryType: entry.entryType
-      ? nonEmptyStr(tr.entryType ?? tr.typeLabel, arFallback.entryType ?? entry.entryType, markMissing)
+      ? nonEmptyStr(tr.entryType ?? tr.typeLabel, entry.entryType, markMissing)
       : undefined,
-    region: nonEmptyStr(tr.region, arFallback.region ?? entry.region, markMissing),
-    summary: nonEmptyStr(tr.summary, arFallback.summary ?? entry.summary, markMissing),
-    body: mergeStringArray(tr.body, arFallback.body ?? entry.body, markMissing),
+    region: nonEmptyStr(tr.region, entry.region, markMissing),
+    summary: nonEmptyStr(tr.summary, entry.summary, markMissing),
+    body: mergeStringArray(tr.body, entry.body, markMissing),
     sources: mergedSources,
     timeline: mergedTimeline,
     mythTradition: entry.mythTradition
-      ? nonEmptyStr(tr.mythTradition, arFallback.mythTradition ?? entry.mythTradition, markMissing)
+      ? nonEmptyStr(tr.mythTradition, entry.mythTradition, markMissing)
       : undefined,
     mythAnalysis: entry.mythAnalysis
-      ? nonEmptyStr(tr.mythAnalysis, arFallback.mythAnalysis ?? entry.mythAnalysis, markMissing)
+      ? nonEmptyStr(tr.mythAnalysis, entry.mythAnalysis, markMissing)
       : undefined,
     evidenceLabels: entry.evidenceLabels
       ? (tr.evidenceLabels && tr.evidenceLabels.length > 0
@@ -371,9 +499,8 @@ export function getLocalizedCivilization(
 ): LocalizedCivilization {
   if (!civ || lang === 'ar') return civ;
 
-  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.ar;
+  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.en;
   const tr = bundle.civilizations?.[civ.id];
-  const arFallback = (CONTENT_BY_LANG.ar.civilizations?.[civ.id] ?? {}) as LocalizedCivilizationTranslation;
 
   if (!tr) {
     return {
@@ -389,35 +516,34 @@ export function getLocalizedCivilization(
 
   const mergedChapters: CivilizationChapter[] = (Array.isArray(civ.chapters) ? civ.chapters : []).map((ch, idx) => {
     const trCh = tr.chapters?.[idx];
-    const fbCh = arFallback.chapters?.[idx] ?? ch;
     return {
-      title: nonEmptyStr(trCh?.title, fbCh?.title ?? '', markMissing),
-      text: nonEmptyStr(trCh?.text, fbCh?.text ?? '', markMissing),
+      title: nonEmptyStr(trCh?.title, ch?.title ?? '', markMissing),
+      text: nonEmptyStr(trCh?.text, ch?.text ?? '', markMissing),
     };
   });
 
   return {
     ...civ,
-    name: nonEmptyStr(tr.name, arFallback.name ?? civ.name, markMissing),
-    era: nonEmptyStr(tr.era, arFallback.era ?? civ.era, markMissing),
-    region: nonEmptyStr(tr.region, arFallback.region ?? civ.region, markMissing),
-    cities: mergeStringArray(tr.cities, arFallback.cities ?? civ.cities, markMissing),
-    economy: nonEmptyStr(tr.economy, arFallback.economy ?? civ.economy, markMissing),
-    society: nonEmptyStr(tr.society, arFallback.society ?? civ.society, markMissing),
-    religion: nonEmptyStr(tr.religion, arFallback.religion ?? civ.religion, markMissing),
-    prophet: nonEmptyStr(tr.prophet, arFallback.prophet ?? civ.prophet, markMissing),
-    quranRefs: mergeStringArray(tr.quranRefs, arFallback.quranRefs ?? civ.quranRefs, markMissing),
-    archaeology: mergeStringArray(tr.archaeology, arFallback.archaeology ?? civ.archaeology, markMissing),
+    name: nonEmptyStr(tr.name, civ.name, markMissing),
+    era: nonEmptyStr(tr.era, civ.era, markMissing),
+    region: nonEmptyStr(tr.region, civ.region, markMissing),
+    cities: mergeStringArray(tr.cities, civ.cities, markMissing),
+    economy: nonEmptyStr(tr.economy, civ.economy, markMissing),
+    society: nonEmptyStr(tr.society, civ.society, markMissing),
+    religion: nonEmptyStr(tr.religion, civ.religion, markMissing),
+    prophet: nonEmptyStr(tr.prophet, civ.prophet, markMissing),
+    quranRefs: mergeStringArray(tr.quranRefs, civ.quranRefs, markMissing),
+    archaeology: mergeStringArray(tr.archaeology, civ.archaeology, markMissing),
     historianNote: civ.historianNote
-      ? nonEmptyStr(tr.historianNote, arFallback.historianNote ?? civ.historianNote, markMissing)
+      ? nonEmptyStr(tr.historianNote, civ.historianNote, markMissing)
       : undefined,
     traditionView: civ.traditionView
-      ? nonEmptyStr(tr.traditionView, arFallback.traditionView ?? civ.traditionView, markMissing)
+      ? nonEmptyStr(tr.traditionView, civ.traditionView, markMissing)
       : undefined,
     archaeologyView: civ.archaeologyView
-      ? nonEmptyStr(tr.archaeologyView, arFallback.archaeologyView ?? civ.archaeologyView, markMissing)
+      ? nonEmptyStr(tr.archaeologyView, civ.archaeologyView, markMissing)
       : undefined,
-    legacy: nonEmptyStr(tr.legacy, arFallback.legacy ?? civ.legacy, markMissing),
+    legacy: nonEmptyStr(tr.legacy, civ.legacy, markMissing),
     chapters: mergedChapters,
     hasMissingTranslation: missing,
   };
@@ -425,16 +551,14 @@ export function getLocalizedCivilization(
 
 function resolveStoryKey(storiesMap: Record<string, DeepStory>, mythId: string): string | undefined {
   if (!mythId) return undefined;
+  if (storiesMap[mythId]) return mythId;
   if (STORY_ID_ALIASES[mythId] && storiesMap[STORY_ID_ALIASES[mythId]]) {
     return STORY_ID_ALIASES[mythId];
   }
-  if (storiesMap[mythId]) return mythId;
-  if (mythId.startsWith('al-') && storiesMap[mythId.slice(3)]) {
-    return mythId.slice(3);
-  }
-  if (!mythId.startsWith('al-') && storiesMap[`al-${mythId}`]) {
-    return `al-${mythId}`;
-  }
+  const canonicalMyth = resolveCanonicalId(mythId);
+  if (storiesMap[canonicalMyth]) return canonicalMyth;
+  const withLf = mythId.startsWith('lf-') ? mythId : `lf-${mythId}`;
+  if (storiesMap[withLf]) return withLf;
   return undefined;
 }
 
@@ -446,9 +570,8 @@ export function getLocalizedDeepStory(
   if (!baseStory) return undefined;
   if (lang === 'ar') return baseStory;
 
-  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.ar;
-  const arStories = CONTENT_BY_LANG.ar.stories ?? {};
-  const storyKey = resolveStoryKey(arStories, mythId) ?? resolveStoryKey(bundle.stories ?? {}, mythId);
+  const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.en;
+  const storyKey = resolveStoryKey(bundle.stories ?? {}, mythId);
   const tr = storyKey ? bundle.stories?.[storyKey] : undefined;
 
   if (!tr) {
@@ -503,6 +626,8 @@ export function getLocalizedDeepStory(
 
   return {
     ...baseStory,
+    title: baseStory.title ? nonEmptyStr(tr.title, baseStory.title, markMissing) : undefined,
+    summary: baseStory.summary ? nonEmptyStr(tr.summary, baseStory.summary, markMissing) : undefined,
     chapters,
     quotes,
     motifs: baseStory.motifs ? mergeStringArray(tr.motifs, baseStory.motifs, markMissing) : undefined,

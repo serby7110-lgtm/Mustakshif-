@@ -4,66 +4,45 @@ import android.content.Context
 import com.mustakshif.app.data.LongFormChapter
 import com.mustakshif.app.data.LongFormEntry
 import com.mustakshif.app.data.LongFormResumeState
-import kotlinx.coroutines.flow.MutableStateFlow
+import com.sink.mustakshif.data.repo.ProgressRepo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import org.json.JSONObject
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 /**
- * Offline-first per-chapter progress & resume store for Mustakshif long-form entries.
- * Tracks reading percent (0..100) for every chapterId and remembers the last active chapter
- * so the reader can resume seamlessly. Safe on Android API 21+.
+ * Compatibility facade over ProgressRepo (backed by Jetpack DataStore via LocalStore).
  */
 object LongFormProgressStore {
 
-    private const val PREFS_NAME = "mustakshif_long_form_progress"
-    private const val KEY_CHAPTER_PROGRESS_JSON = "chapter_progress_map"
-    private const val KEY_RESUME_MAP_JSON = "entry_resume_map"
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    private val _chapterProgress = MutableStateFlow<Map<String, Int>>(emptyMap())
-    val chapterProgress: StateFlow<Map<String, Int>> = _chapterProgress.asStateFlow()
+    val chapterProgress: StateFlow<Map<String, Int>>
+        get() = ProgressRepo.chapterProgress
 
-    private val _resumeStates = MutableStateFlow<Map<String, LongFormResumeState>>(emptyMap())
-    val resumeStates: StateFlow<Map<String, LongFormResumeState>> = _resumeStates.asStateFlow()
-
-    fun init(context: Context) {
-        try {
-            val prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            val progressRaw = prefs.getString(KEY_CHAPTER_PROGRESS_JSON, "{}") ?: "{}"
-            val resumeRaw = prefs.getString(KEY_RESUME_MAP_JSON, "{}") ?: "{}"
-
-            val parsedProgress = mutableMapOf<String, Int>()
-            val progressObj = JSONObject(progressRaw)
-            val progressKeys = progressObj.keys()
-            while (progressKeys.hasNext()) {
-                val key = progressKeys.next()
-                parsedProgress[key] = progressObj.optInt(key, 0).coerceIn(0, 100)
-            }
-            _chapterProgress.value = parsedProgress
-
-            val parsedResume = mutableMapOf<String, LongFormResumeState>()
-            val resumeObj = JSONObject(resumeRaw)
-            val resumeKeys = resumeObj.keys()
-            while (resumeKeys.hasNext()) {
-                val entryId = resumeKeys.next()
-                val item = resumeObj.optJSONObject(entryId) ?: continue
-                parsedResume[entryId] = LongFormResumeState(
-                    entryId = entryId,
-                    lastChapterIndex = item.optInt("lastChapterIndex", 0),
-                    lastChapterId = item.optString("lastChapterId", ""),
-                    lastChapterTitle = item.optString("lastChapterTitle", ""),
-                    chapterProgressPercent = item.optInt("chapterProgressPercent", 0).coerceIn(0, 100),
-                    updatedAtEpochMs = item.optLong("updatedAtEpochMs", 0L)
+    val resumeStates: StateFlow<Map<String, LongFormResumeState>> =
+        ProgressRepo.resumeStates.map { map ->
+            map.mapValues { (_, state) ->
+                LongFormResumeState(
+                    entryId = state.entryId,
+                    lastChapterIndex = state.lastChapterIndex,
+                    lastChapterId = state.lastChapterId,
+                    lastChapterTitle = state.lastChapterTitle,
+                    chapterProgressPercent = state.chapterProgressPercent,
+                    updatedAtEpochMs = state.updatedAtEpochMs
                 )
             }
-            _resumeStates.value = parsedResume
-        } catch (_: Throwable) {
-        }
+        }.stateIn(scope, SharingStarted.Eagerly, emptyMap())
+
+    fun init(context: Context) {
+        ProgressRepo.init(context)
     }
 
-    fun getChapterProgress(entryId: String, chapterId: String): Int {
-        return _chapterProgress.value[chapterKey(entryId, chapterId)] ?: 0
-    }
+    fun getChapterProgress(entryId: String, chapterId: String): Int =
+        ProgressRepo.getChapterProgress(entryId, chapterId)
 
     fun getOverallEntryProgress(entry: LongFormEntry): Int {
         if (entry.chapters.isEmpty()) return 0
@@ -72,7 +51,15 @@ object LongFormProgressStore {
     }
 
     fun getResumeState(entryId: String): LongFormResumeState? {
-        return _resumeStates.value[entryId]
+        val state = ProgressRepo.getResumeState(entryId) ?: return null
+        return LongFormResumeState(
+            entryId = state.entryId,
+            lastChapterIndex = state.lastChapterIndex,
+            lastChapterId = state.lastChapterId,
+            lastChapterTitle = state.lastChapterTitle,
+            chapterProgressPercent = state.chapterProgressPercent,
+            updatedAtEpochMs = state.updatedAtEpochMs
+        )
     }
 
     fun recordChapterProgress(
@@ -81,62 +68,13 @@ object LongFormProgressStore {
         chapter: LongFormChapter,
         progressPercent: Int
     ) {
-        val clamped = progressPercent.coerceIn(0, 100)
-        val key = chapterKey(entryId, chapter.id)
-
-        val updatedProgress = _chapterProgress.value.toMutableMap().apply {
-            val previous = this[key] ?: 0
-            this[key] = maxOf(previous, clamped)
-        }
-        _chapterProgress.value = updatedProgress
-
-        val resume = LongFormResumeState(
+        ProgressRepo.recordChapterProgress(
+            context = context,
             entryId = entryId,
-            lastChapterIndex = chapter.index,
-            lastChapterId = chapter.id,
-            lastChapterTitle = chapter.title,
-            chapterProgressPercent = clamped,
-            updatedAtEpochMs = System.currentTimeMillis()
+            chapterId = chapter.id,
+            chapterIndex = chapter.index,
+            chapterTitle = chapter.title,
+            progressPercent = progressPercent
         )
-        val updatedResume = _resumeStates.value.toMutableMap().apply {
-            this[entryId] = resume
-        }
-        _resumeStates.value = updatedResume
-
-        persistState(context.applicationContext, updatedProgress, updatedResume)
     }
-
-    private fun persistState(
-        context: Context,
-        progressMap: Map<String, Int>,
-        resumeMap: Map<String, LongFormResumeState>
-    ) {
-        try {
-            val progressObj = JSONObject()
-            for ((k, v) in progressMap) {
-                progressObj.put(k, v)
-            }
-
-            val resumeObj = JSONObject()
-            for ((entryId, state) in resumeMap) {
-                val itemObj = JSONObject().apply {
-                    put("lastChapterIndex", state.lastChapterIndex)
-                    put("lastChapterId", state.lastChapterId)
-                    put("lastChapterTitle", state.lastChapterTitle)
-                    put("chapterProgressPercent", state.chapterProgressPercent)
-                    put("updatedAtEpochMs", state.updatedAtEpochMs)
-                }
-                resumeObj.put(entryId, itemObj)
-            }
-
-            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-                .edit()
-                .putString(KEY_CHAPTER_PROGRESS_JSON, progressObj.toString())
-                .putString(KEY_RESUME_MAP_JSON, resumeObj.toString())
-                .apply()
-        } catch (_: Throwable) {
-        }
-    }
-
-    private fun chapterKey(entryId: String, chapterId: String): String = "$entryId:$chapterId"
 }

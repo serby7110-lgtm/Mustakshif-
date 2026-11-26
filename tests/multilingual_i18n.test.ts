@@ -93,7 +93,7 @@ test('all 4 locale JSON files have identical keys and non-empty translations', (
   }
 });
 
-test('all 4 content JSON files contain full encyclopedia parity for myths, civilizations, and stories', () => {
+test('all non-Arabic content JSON files contain full parity while ar.json is stripped to single source of truth', () => {
   const contentBundles = Object.fromEntries(
     SUPPORTED_LANGS.map((lang) => [
       lang,
@@ -105,29 +105,32 @@ test('all 4 content JSON files contain full encyclopedia parity for myths, civil
     ])
   );
 
-  const arMyths = Object.keys(contentBundles.ar.myths).sort();
-  const arCivs = Object.keys(contentBundles.ar.civilizations).sort();
-  const arStories = Object.keys(contentBundles.ar.stories).sort();
+  // PART A3: Arabic body text lives strictly in app/src/main/assets/content/*.json
+  assert.deepEqual(contentBundles.ar, { myths: {}, civilizations: {}, stories: {} });
 
-  assert.ok(arMyths.length >= MYTH_ENTRIES.length);
-  assert.ok(arCivs.length >= CIVILIZATIONS.length);
-  assert.ok(arStories.length > 0);
+  const enMyths = Object.keys(contentBundles.en.myths).sort();
+  const enCivs = Object.keys(contentBundles.en.civilizations).sort();
+  const enStories = Object.keys(contentBundles.en.stories).sort();
 
-  for (const lang of SUPPORTED_LANGS) {
+  assert.ok(enMyths.length >= MYTH_ENTRIES.length);
+  assert.ok(enCivs.length >= CIVILIZATIONS.length);
+  assert.ok(enStories.length >= 17);
+
+  for (const lang of ['en', 'id', 'th'] as const) {
     assert.deepEqual(
       Object.keys(contentBundles[lang].myths).sort(),
-      arMyths,
-      `${lang} content myths keys must match ar`
+      enMyths,
+      `${lang} content myths keys must match en`
     );
     assert.deepEqual(
       Object.keys(contentBundles[lang].civilizations).sort(),
-      arCivs,
-      `${lang} content civilizations keys must match ar`
+      enCivs,
+      `${lang} content civilizations keys must match en`
     );
     assert.deepEqual(
       Object.keys(contentBundles[lang].stories).sort(),
-      arStories,
-      `${lang} content stories keys must match ar`
+      enStories,
+      `${lang} content stories keys must match en`
     );
   }
 });

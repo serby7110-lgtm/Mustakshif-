@@ -19,40 +19,55 @@ function read(relPath: string): string {
 }
 
 describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
-  it('1. Category lists, Library, and Search return ALL entries including isPremium=true', () => {
+  it('1. Category lists, Library, and Search return AVAILABLE COMPLETE/PARTIAL entries while hiding STRUCTURE entries', () => {
     const personalities = getEntriesByCategory('personalities');
-    assert.equal(personalities.length, 8);
-    for (const id of ['dhul-qarnayn', 'sinbad', 'ibn-battuta']) {
-      const found = personalities.find((e) => e.id === id);
-      assert.ok(found, `${id} must be returned by getEntriesByCategory('personalities')`);
-      assert.equal(found.isPremium, true);
-    }
+    assert.equal(personalities.length, 7);
+
+    const dqFound = personalities.find((e) => e.id === 'lf-dhul-qarnayn');
+    assert.ok(dqFound, 'lf-dhul-qarnayn must be returned by getEntriesByCategory(\'personalities\')');
+    assert.equal(dqFound.isPremium, true);
+    assert.equal(dqFound.requiredSubscription, 'premium_monthly');
+
+    const juhaFound = personalities.find((e) => e.id === 'myth-juha');
+    assert.ok(juhaFound, 'myth-juha must be returned by getEntriesByCategory(\'personalities\')');
+    assert.equal(juhaFound.hasDeepStory, true);
+
+    assert.equal(personalities.some((e) => e.id === 'myth-pd-juha-moon-well'), false);
+    assert.equal(personalities.some((e) => e.id === 'lf-sinbad' && e.status === 'PARTIAL'), true);
+    assert.equal(personalities.some((e) => e.id === 'lf-ibn-battuta'), false);
 
     const allEntries = getAllEntries();
-    assert.ok(allEntries.some((e) => e.id === 'dhul-qarnayn' && e.isPremium));
-    assert.ok(allEntries.some((e) => e.id === 'sinbad' && e.isPremium));
-    assert.ok(allEntries.some((e) => e.id === 'ibn-battuta' && e.isPremium));
+    assert.ok(allEntries.some((e) => e.id === 'lf-dhul-qarnayn' && e.isPremium));
+    assert.ok(allEntries.some((e) => e.id === 'myth-juha' && e.hasDeepStory));
+    assert.equal(allEntries.some((e) => e.id === 'myth-pd-juha-moon-well'), false);
+    assert.equal(allEntries.some((e) => e.id === 'lf-sinbad'), true);
+    assert.equal(allEntries.some((e) => e.id === 'lf-ibn-battuta'), false);
 
-    const searchRes = searchEntries(allEntries, 'بطوطة');
+    // Search returns available entries and excludes STRUCTURE entries
+    const dqSearch = searchEntries(allEntries, 'القرنين');
     assert.ok(
-      searchRes.some((r) => r.entry.id === 'ibn-battuta' && r.entry.isPremium),
-      'Search must return premium entries with isPremium=true'
+      dqSearch.some((r) => r.entry.id === 'lf-dhul-qarnayn' && r.entry.isPremium),
+      'Search must return available premium entries with isPremium=true'
     );
+    const hiddenSearch = searchEntries(allEntries, 'بطوطة');
+    assert.equal(hiddenSearch.some((r) => r.entry.id === 'lf-ibn-battuta'), false);
   });
 
-  it('2. Characters data includes summary, sources[], tags[], and chapters[] for all 3 new entries', () => {
-    for (const id of ['dhul-qarnayn', 'sinbad', 'ibn-battuta']) {
-      const entry = getEntryById(id);
-      assert.ok(entry, `${id} must resolve via getEntryById`);
-      assert.equal(entry.category, 'personalities');
-      assert.equal(entry.isPremium, true);
-      assert.ok(entry.summary.trim().length > 10);
-      assert.ok(Array.isArray(entry.sources) && entry.sources.length > 0);
-      assert.ok(Array.isArray(entry.tags) && entry.tags.length > 0);
-      assert.ok(Array.isArray(entry.chapters) && entry.chapters.length >= 7);
-    }
-    const ibnBattuta = getEntryById('ibn-battuta');
-    assert.equal(ibnBattuta?.isHistorical, true);
+  it('2. Complete premium characters include summary, sources[], tags[], and full chapters/body', () => {
+    const dq = getEntryById('lf-dhul-qarnayn');
+    assert.ok(dq, 'lf-dhul-qarnayn must resolve via getEntryById');
+    assert.equal(dq.category, 'personalities');
+    assert.equal(dq.isPremium, true);
+    assert.ok(dq.summary.trim().length > 10);
+    assert.ok(Array.isArray(dq.sources) && dq.sources.length > 0);
+    assert.ok(Array.isArray(dq.tags) && dq.tags.length > 0);
+    assert.ok(Array.isArray(dq.chapters) && dq.chapters.length === 10);
+
+    const juha = getEntryById('myth-juha');
+    assert.ok(juha, 'myth-juha must resolve via getEntryById');
+    assert.equal(juha.category, 'personalities');
+    assert.equal(juha.hasDeepStory, true);
+    assert.equal(juha.body.length, 3);
   });
 
   it('3. Locked card state sets 0.55 opacity, 18px stroke 1.9 Lock top-start, and #4A90D9 white Premium pill', () => {
@@ -71,18 +86,24 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
     assert.match(androidComponents, /MythEntryCard/);
   });
 
-  it('4. Entry access opens detail screen cleanly; Chapter 1 readable, Chapter 2+ paywall card includes benefits, price, subscribe & restore', () => {
+  it('4. Entry access opens detail screen cleanly; Chapter 1 / Paragraph 1 readable, gated content shows benefits, price, subscribe & restore', () => {
     const readerTsx = read('src/components/longform/LongFormReaderSection.tsx');
     assert.match(readerTsx, /SUBSCRIPTION_BENEFITS/);
     assert.match(readerTsx, /اشترك الآن/);
     assert.match(readerTsx, /استعادة المشتريات/);
     assert.match(readerTsx, /paywall_view/);
 
+    const articleTsx = read('src/screens/ArticleScreen.tsx');
+    assert.match(articleTsx, /single-body-paywall-card/);
+    assert.match(articleTsx, /single-body-subscribe-btn/);
+    assert.match(articleTsx, /single-body-restore-btn/);
+
     const androidComponents = read('app/src/main/java/com/mustakshif/app/ui/LongFormReaderComponents.kt');
     assert.match(androidComponents, /subscription_benefit_stories/);
     assert.match(androidComponents, /subscription_benefit_ads/);
     assert.match(androidComponents, /long_form_unlock_cta/);
     assert.match(androidComponents, /long_form_restore_cta/);
+    assert.match(androidComponents, /SingleBodyPremiumPaywallCard/);
   });
 
   it('5. Reading time recomputed from body + chapters + quotes at 180 Arabic WPM rounded up (ceil)', () => {
@@ -92,7 +113,7 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
       latinName: 'Test',
       category: 'personalities',
       typeLabel: 'اختبار',
-      heroImage: 'images/dhul-qarnayn.jpg',
+      heroImage: 'images/entities/dhul-qarnayn.webp',
       summary: 'ملخص',
       body: [new Array(180).fill('كلمة').join(' ')],
       sources: [],
@@ -117,13 +138,16 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
     } as Parameters<typeof getEstimatedReadingTime>[0] & {
       quotes: Array<{ text: string; source: string }>;
     });
-    // 180 + 182 (title+paragraphs) + 91 (quote+source) = 453 words -> ceil(453 / 180) = 3 minutes
     assert.equal(mins, 3);
 
-    const repoKt = read('app/src/main/java/com/mustakshif/app/data/MythRepository.kt');
-    assert.match(repoKt, /180\.0/);
-    assert.match(repoKt, /ceil/);
-    assert.match(repoKt, /getDocumentedCount/);
+    const readingTimeKt = read('app/src/main/java/com/sink/mustakshif/domain/ReadingTime.kt');
+    assert.match(readingTimeKt, /180\.0/);
+    assert.match(readingTimeKt, /ceil/);
+
+    const repoFacadeKt = read('app/src/main/java/com/mustakshif/app/data/MythRepository.kt');
+    assert.match(repoFacadeKt, /getDocumentedCount/);
+    const contentRepoKt = read('app/src/main/java/com/sink/mustakshif/data/repo/ContentRepo.kt');
+    assert.match(contentRepoKt, /getDocumentedCount/);
   });
 
   it('6. Subscription screen ("الاشتراك") supports status, renewal, benefits, Play price/period, activate, restore, manage URL, and tips (tip_1, tip_3, tip_5)', () => {
@@ -147,6 +171,7 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
     assert.match(webSubScreen, /استعادة المشتريات/);
     assert.match(webSubScreen, /إدارة الاشتراك \/ الإلغاء/);
     assert.match(webSubService, /تم تفعيل Premium/);
+    assert.match(webSubService, /canPurchasePremium/);
 
     const androidSubScreen = read('app/src/main/java/com/mustakshif/app/ui/SubscriptionScreen.kt');
     assert.match(androidSubScreen, /0xFF3DDC97/);
@@ -180,16 +205,21 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
   });
 
   it('8. Entitlement uses Play Billing + Jetpack DataStore with 7-day offline grace and suppresses all ads when active', () => {
-    const entKt = read('app/src/main/java/com/mustakshif/app/data/EntitlementManager.kt');
-    assert.match(entKt, /preferencesDataStore/);
-    assert.match(entKt, /OFFLINE_GRACE_PERIOD_MS = 7L \* 24L \* 60L \* 60L \* 1000L/);
-    assert.match(entKt, /queryPurchasesAsync/);
-    assert.match(entKt, /consumeAsync/);
-    assert.match(entKt, /clearLoadedAds\(\)/);
-    assert.match(entKt, /خدمة الاشتراك غير متاحة على هذا الجهاز/);
+    const localStoreKt = read('app/src/main/java/com/sink/mustakshif/data/LocalStore.kt');
+    assert.match(localStoreKt, /preferencesDataStore/);
+    assert.match(localStoreKt, /OFFLINE_GRACE_PERIOD_MS = 7L \* 24L \* 60L \* 60L \* 1000L/);
 
-    const adManagerKt = read('app/src/main/java/com/mustakshif/app/ads/AdManager.kt');
-    assert.match(adManagerKt, /EntitlementManager\.hasPremiumMonthly\.value/);
+    const billingKt = read('app/src/main/java/com/sink/mustakshif/monetization/BillingManager.kt');
+    assert.match(billingKt, /queryPurchasesAsync/);
+    assert.match(billingKt, /consumeAsync/);
+    assert.match(billingKt, /clearLoadedAds\(\)/);
+    assert.match(billingKt, /خدمة الاشتراك غير متاحة على هذا الجهاز/);
+
+    const entRepoKt = read('app/src/main/java/com/sink/mustakshif/data/repo/EntitlementRepo.kt');
+    assert.match(entRepoKt, /canPurchaseEntry/);
+
+    const adManagerKt = read('app/src/main/java/com/sink/mustakshif/monetization/AdManager.kt');
+    assert.match(adManagerKt, /EntitlementRepo\.hasPremiumMonthly\.value/);
     assert.match(adManagerKt, /clearLoadedAds/);
   });
 
@@ -217,10 +247,12 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
     const arTs = read('src/i18n/ar.ts');
     assert.match(arTs, /'cat\.kings': 'ملوك وملكات'/);
 
+    const mythsJsonText = read('app/src/main/assets/content/myths.json');
+    assert.doesNotMatch(mythsJsonText, /جزر الوقواق|جزيرة واقواق|جزيرة الواقواق/);
+    assert.match(mythsJsonText, /جزر الواق الواق/);
+
     const seedTs = read('src/data/seed.ts');
-    const oldTypoRe = new RegExp('\\u062c\\u0632\\u0631 \\u0627\\u0644\\u0648\\u0642\\u0648\\u0627\\u0642');
-    assert.doesNotMatch(seedTs, oldTypoRe);
-    assert.match(seedTs, /جزر الواق الواق/);
+    assert.doesNotMatch(seedTs, /جزر الوقواق|جزيرة واقواق|جزيرة الواقواق/);
   });
 
   it('11. Android app/build.gradle.kts versionName = "1.4.0" and versionCode = 3', () => {

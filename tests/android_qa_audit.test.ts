@@ -58,9 +58,9 @@ test('QA Audit: ThemeManager applies DayNight and guards forceDark for API 29+',
   assert.ok(themeMgr.includes('Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q'), 'Guards forceDark with API 29+ check');
 });
 
-test('QA Audit: Offline data in assets/myths.json is intact and readable without network', () => {
-  assert.ok(fs.existsSync(path.resolve('app/src/main/assets/myths.json')), 'assets/myths.json must exist');
-  const jsonContent = fs.readFileSync(path.resolve('app/src/main/assets/myths.json'), 'utf8');
+test('QA Audit: Offline data in assets/content/myths.json is intact and readable without network', () => {
+  assert.ok(fs.existsSync(path.resolve('app/src/main/assets/content/myths.json')), 'assets/content/myths.json must exist');
+  const jsonContent = fs.readFileSync(path.resolve('app/src/main/assets/content/myths.json'), 'utf8');
   const data = JSON.parse(jsonContent);
   assert.ok(Array.isArray(data), 'Data is array');
   assert.ok(data.length >= 50, 'Contains 50+ myth entries for offline reading');

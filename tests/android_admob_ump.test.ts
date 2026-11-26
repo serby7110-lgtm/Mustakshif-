@@ -51,26 +51,27 @@ test('3. MustakshifApplication: initializes MobileAds (T rating, non-child) and 
 });
 
 test('4. ConsentManager: UMP requestConsentInfoUpdate + loadAndShowConsentFormIfRequired before ads', () => {
-  const consentKt = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/ConsentManager.kt'), 'utf8');
+  const consentKt = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/monetization/ConsentManager.kt'), 'utf8');
   assert.ok(consentKt.includes('requestConsentInfoUpdate'), 'Calls requestConsentInfoUpdate');
   assert.ok(consentKt.includes('loadAndShowConsentFormIfRequired'), 'Calls loadAndShowConsentFormIfRequired');
   assert.ok(consentKt.includes('canRequestAds()'), 'Checks canRequestAds()');
   assert.ok(consentKt.includes('setTagForUnderAgeOfConsent(false)'), 'Sets under age of consent to false');
-  assert.ok(consentKt.includes('catch (_: Throwable)'), 'Fails silently without crashing');
+  assert.ok(consentKt.includes('catch (_: Throwable)') || consentKt.includes('catch (t: Throwable)'), 'Fails silently without crashing');
 });
 
 test('5. AdManager & Placements: Strictly Banner, Interstitial (90s + 60s post-AppOpen), App Open (5s timeout, branded overlay)', () => {
   const configKt = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/AdConfig.kt'), 'utf8');
+  const routesKt = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/ui/navigation/Routes.kt'), 'utf8');
   const rcDefaults = fs.readFileSync(path.resolve('app/src/main/res/xml/remote_config_defaults.xml'), 'utf8');
   assert.ok(configKt.includes('interstitialCooldownMs') && rcDefaults.includes('<value>90</value>'), '90-second interstitial frequency cap');
   assert.ok(configKt.includes('APP_OPEN_BACKGROUND_THRESHOLD_MS = 30_000L'), '30-second App Open background threshold');
   assert.ok(configKt.includes('APP_OPEN_TIMEOUT_MS = 5_000L'), '5-second App Open loading timeout');
   assert.ok(configKt.includes('INTERSTITIAL_AFTER_APP_OPEN_COOLDOWN_MS = 60_000L'), '60-second interstitial cooldown after App Open');
-  assert.ok(configKt.includes('AppScreen.HOME') && configKt.includes('AppScreen.LIBRARY') && configKt.includes('AppScreen.STUDIO'), 'Banner allowed on Home, Library, Studio');
-  assert.ok(!configKt.includes('BANNER_ALLOWED_SCREENS = setOf(\n        AppScreen.ARTICLE'), 'Article must never be in banner allowed screens');
+  assert.ok(routesKt.includes('HOME') && routesKt.includes('LIBRARY') && !routesKt.includes('STUDIO'), 'Banner allowed on Home and Library; STUDIO removed');
+  assert.ok(routesKt.includes('ARTICLE') && !routesKt.match(/ARTICLE[\s\S]{0,120}bannerAllowed = true/), 'Article must never allow banner');
   assert.ok(!configKt.includes('nativeUnitId') && !configKt.includes('rewardedUnitId'), 'No Native or Rewarded in AdConfig');
 
-  const managerKt = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/AdManager.kt'), 'utf8');
+  const managerKt = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/monetization/AdManager.kt'), 'utf8');
   assert.ok(managerKt.includes('canShowBanner'), 'Enforces banner screen gating');
   assert.ok(managerKt.includes('onArticleReadingProgress'), 'Enforces interstitial completion/90s rules');
   assert.ok(managerKt.includes('INTERSTITIAL_AFTER_APP_OPEN_COOLDOWN_MS'), 'Enforces 60s cooldown after App Open');

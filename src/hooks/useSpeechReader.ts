@@ -21,10 +21,13 @@ const LANG_TO_BCP47: Record<AppLang, string> = {
 };
 
 export interface UseSpeechReaderResult {
-  speak: (text: string | string[]) => void;
+  speak: (text: string | string[], startIndex?: number, langOverride?: AppLang) => void;
   pause: () => void;
   resume: () => void;
   stop: () => void;
+  skipNext: () => void;
+  skipPrev: () => void;
+  skipTo: (index: number) => void;
   state: SpeechReaderState;
   speed: SpeechSpeed;
   setSpeed: (speed: SpeechSpeed) => void;
@@ -39,15 +42,21 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
   const [speed, setSpeedState] = useState<SpeechSpeed>(1);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [totalItems, setTotalItems] = useState<number>(0);
+  const [playbackLangOverride, setPlaybackLangOverride] = useState<AppLang | null>(null);
 
   const queueRef = useRef<string[]>([]);
   const activeIndexRef = useRef<number>(0);
   const isPausedRef = useRef<boolean>(false);
   const isStoppedRef = useRef<boolean>(false);
   const speedRef = useRef<SpeechSpeed>(1);
+  const playbackLangRef = useRef<AppLang>(lang);
   const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const speechLang = LANG_TO_BCP47[lang] ?? 'ar-SA';
+  useEffect(() => {
+    playbackLangRef.current = playbackLangOverride ?? lang;
+  }, [lang, playbackLangOverride]);
+
+  const speechLang = LANG_TO_BCP47[playbackLangOverride ?? lang] ?? 'ar-SA';
   const isSupported =
     typeof window !== 'undefined' &&
     'speechSynthesis' in window &&
@@ -90,6 +99,7 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
       }
     }
 
+    setPlaybackLangOverride(null);
     setState('idle');
     setCurrentIndex(0);
     setTotalItems(0);
@@ -118,12 +128,13 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
       }
 
       const textToSpeak = queue[index];
+      const activeBcp47 = LANG_TO_BCP47[playbackLangRef.current] ?? speechLang;
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = speechLang;
+      utterance.lang = activeBcp47;
       utterance.rate = speedRef.current;
       utterance.pitch = 1;
 
-      const voice = getVoiceForLang(speechLang);
+      const voice = getVoiceForLang(activeBcp47);
       if (voice) {
         utterance.voice = voice;
       }
@@ -176,7 +187,7 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
   );
 
   const speak = useCallback(
-    (text: string | string[]) => {
+    (text: string | string[], startIndex: number = 0, langOverride?: AppLang) => {
       if (!isSupported || text == null) return;
       const rawItems = Array.isArray(text) ? text : [text];
       const items = rawItems
@@ -195,16 +206,58 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
         // noop
       }
 
+      const resolvedLang = langOverride ?? lang;
+      playbackLangRef.current = resolvedLang;
+      setPlaybackLangOverride(langOverride ?? null);
+
+      const clampedStart = Math.max(0, Math.min(items.length - 1, Math.round(startIndex)));
       isStoppedRef.current = false;
       isPausedRef.current = false;
       queueRef.current = items;
-      activeIndexRef.current = 0;
+      activeIndexRef.current = clampedStart;
       setTotalItems(items.length);
       setState('playing');
-      speakIndex(0);
+      speakIndex(clampedStart);
+    },
+    [isSupported, lang, speakIndex]
+  );
+
+  const skipTo = useCallback(
+    (index: number) => {
+      if (!isSupported || queueRef.current.length === 0) return;
+      const clamped = Math.max(0, Math.min(queueRef.current.length - 1, Math.round(index)));
+      if (fallbackTimerRef.current) {
+        clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = null;
+      }
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // noop
+      }
+      isStoppedRef.current = false;
+      isPausedRef.current = false;
+      setState('playing');
+      speakIndex(clamped);
     },
     [isSupported, speakIndex]
   );
+
+  const skipNext = useCallback(() => {
+    if (queueRef.current.length === 0) return;
+    const nextIdx = activeIndexRef.current + 1;
+    if (nextIdx < queueRef.current.length) {
+      skipTo(nextIdx);
+    } else {
+      stop();
+    }
+  }, [skipTo, stop]);
+
+  const skipPrev = useCallback(() => {
+    if (queueRef.current.length === 0) return;
+    const prevIdx = Math.max(0, activeIndexRef.current - 1);
+    skipTo(prevIdx);
+  }, [skipTo]);
 
   const pause = useCallback(() => {
     if (!isSupported) return;
@@ -264,6 +317,9 @@ export function useSpeechReader(lang: AppLang): UseSpeechReaderResult {
     pause,
     resume,
     stop,
+    skipNext,
+    skipPrev,
+    skipTo,
     state,
     speed,
     setSpeed,

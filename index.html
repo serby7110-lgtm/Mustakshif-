@@ -25,16 +25,5 @@
   <body class="bg-theme-surface text-theme-text-primary antialiased selection:bg-[#7FD1AE]/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-
-    <script>
-      if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && !window.__mustakshifSwRegistered) {
-        window.__mustakshifSwRegistered = true;
-        window.addEventListener('load', function () {
-          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (err) {
-            console.warn('[PWA] Service worker registration skipped:', err);
-          });
-        }, { once: true });
-      }
-    </script>
   </body>
 </html>

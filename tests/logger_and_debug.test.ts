@@ -201,4 +201,15 @@ test('locales and hidden debug UI contract exist across ar, en, id, th', () => {
   assert.ok(appCode.includes('DebugScreen'));
   assert.ok(appCode.includes("'/debug'") || appCode.includes('"/debug"'));
   assert.ok(appCode.includes('>= 5'));
+
+  const ebCode = fs.readFileSync('src/components/common/ErrorBoundary.tsx', 'utf8');
+  assert.ok(ebCode.includes("reading 'useState'"));
+  assert.ok(ebCode.includes('Probably duplicate React copies'));
+
+  const debugCode = fs.readFileSync('src/screens/DebugScreen.tsx', 'utf8');
+  assert.ok(debugCode.includes("reading 'useState'"));
+  assert.ok(debugCode.includes('Probably duplicate React copies'));
+
+  const mainCode = fs.readFileSync('src/main.tsx', 'utf8');
+  assert.ok(mainCode.includes('React.version'));
 });

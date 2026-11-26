@@ -10,9 +10,9 @@
  *   2. "حارس المعبد" (read all gods)
  *   3. "رحّالة الخرائط" (open 10 map sheets)
  *   4. "جامع الحكايات" (10 bookmarks)
- *   5. "صائد الأفكار" (star 10 hooks)
+ *   5. "حافظ الشواهد" (read 10 documented chapters)
  *   6. "قارئ الليل" (read 30 min in dark mode)
- * - Themed settings list including "الوضع الليلي" toggle switch
+ * - Themed settings list including "الوضع الليلي" & "تنبيه أسطورة اليوم (٩:٠٠ صباحاً)" toggle switches
  */
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -38,11 +38,12 @@ import {
   Clock,
   Shield,
   Map,
-  Wand2,
   Quote,
   Download,
   Smartphone,
   Crown,
+  Bell,
+  BellOff,
 } from 'lucide-react';
 
 import { Card } from '../components/primitives/Card';
@@ -64,6 +65,10 @@ import {
 import { MethodologyScreen } from './MethodologyScreen';
 import { ContactScreen } from './ContactScreen';
 import { LANGUAGES, Language, useI18n } from '../i18n/i18n';
+import {
+  buildDailyMythNotificationPayload,
+  dailyMythScheduler,
+} from '../utils/dailyMythScheduler';
 
 export interface ProfileScreenProps {
   themeMode?: ThemeMode;
@@ -103,6 +108,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [englishFont, setEnglishFont] = useState<EnglishFontId>(() => storage.getEnglishFont());
   const [isMethodologyOpen, setIsMethodologyOpen] = useState(false);
   const [isLangSheetOpen, setIsLangSheetOpen] = useState(false);
+  const [dailyMythNotifEnabled, setDailyMythNotifEnabled] = useState<boolean>(() =>
+    storage.getDailyMythNotificationEnabled()
+  );
+  const [notifPermission, setNotifPermission] = useState<NotificationPermission | 'unsupported'>(() =>
+    dailyMythScheduler.getBrowserPermission()
+  );
 
   useEffect(() => {
     const syncFonts = () => {
@@ -148,7 +159,6 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   );
   const [readChapters, setReadChapters] = useState<string[]>(() => storage.getReadChapters() ?? []);
   const [bookmarks, setBookmarks] = useState<string[]>(() => storage.getBookmarks() ?? []);
-  const [starredHooks, setStarredHooks] = useState<string[]>(() => storage.getFavoriteHooks() ?? []);
   const [mapSheetsCount, setMapSheetsCount] = useState<number>(() => storage.getMapSheetsCount() ?? 0);
   const [darkMinutes, setDarkMinutes] = useState<number>(() => storage.getDarkReadingMinutes() ?? 0);
   const [favoriteQuotes, setFavoriteQuotes] = useState<string[]>(
@@ -160,10 +170,11 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       setProgressMap(storage.getAllMythProgress() ?? {});
       setReadChapters(storage.getReadChapters() ?? []);
       setBookmarks(storage.getBookmarks() ?? []);
-      setStarredHooks(storage.getFavoriteHooks() ?? []);
       setMapSheetsCount(storage.getMapSheetsCount() ?? 0);
       setDarkMinutes(storage.getDarkReadingMinutes() ?? 0);
       setFavoriteQuotes(storage.getFavoriteQuotes() ?? []);
+      setDailyMythNotifEnabled(storage.getDailyMythNotificationEnabled());
+      setNotifPermission(dailyMythScheduler.getBrowserPermission());
     };
     syncStorageStats();
     window.addEventListener('focus', syncStorageStats);
@@ -187,12 +198,35 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         allMyths,
         progressMap,
         bookmarks,
-        starredHooks,
+        readChapters,
         mapSheetsCount,
         darkMinutes
       ),
-    [allMyths, progressMap, bookmarks, starredHooks, mapSheetsCount, darkMinutes]
+    [allMyths, progressMap, bookmarks, readChapters, mapSheetsCount, darkMinutes]
   );
+
+  const todaysFeaturedMyth = useMemo(
+    () => buildDailyMythNotificationPayload(lang, { isPreview: true }),
+    [lang]
+  );
+
+  const handleToggleDailyMythNotification = async () => {
+    const next = !dailyMythNotifEnabled;
+    setDailyMythNotifEnabled(next);
+    const result = await dailyMythScheduler.setEnabled(next, lang);
+    setNotifPermission(result.permission);
+    setToastMessage(
+      next
+        ? t('notifications.dailyMythEnabledToast')
+        : t('notifications.dailyMythDisabledToast')
+    );
+  };
+
+  const handlePreviewDailyMythNotification = async () => {
+    const perm = await dailyMythScheduler.requestBrowserPermissionIfNeeded();
+    setNotifPermission(perm);
+    await dailyMythScheduler.triggerNow(lang);
+  };
 
   // Toast Notification state
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -312,7 +346,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       case 'stories':
         return <Bookmark size={size} />;
       case 'ideas':
-        return <Wand2 size={size} />;
+        return <Quote size={size} />;
       case 'night':
         return <Moon size={size} />;
       default:
@@ -610,7 +644,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
               style={{ color: tokens.textSecondary }}
               className="text-xs font-bold leading-tight block"
             >
-              {t('studio.quotesTab')}
+              {t('profile.savedQuotes')}
             </span>
           </div>
         </div>
@@ -916,6 +950,102 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 className="pointer-events-none absolute h-6 w-6 rounded-full shadow-md transition-all duration-200 ease-in-out"
               />
             </button>
+          </div>
+
+          {/* Row 1.75: Daily 9:00 AM Myth of the Day Notification Scheduler */}
+          <div
+            style={{ borderColor: tokens.borderSubtle }}
+            className="p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between gap-3 min-h-[48px]">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  style={{
+                    backgroundColor: dailyMythNotifEnabled
+                      ? (isDark ? 'rgba(127, 209, 174, 0.25)' : 'rgba(14, 92, 70, 0.12)')
+                      : tokens.coolBlueTint,
+                    color: dailyMythNotifEnabled ? tokens.deepAccent : tokens.coolBlueAccent,
+                  }}
+                  className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
+                >
+                  {dailyMythNotifEnabled ? <Bell size={20} /> : <BellOff size={20} />}
+                </div>
+                <div className="min-w-0">
+                  <h4
+                    style={{ color: tokens.textPrimary }}
+                    className="font-bold text-sm font-['Cairo',sans-serif]"
+                  >
+                    {t('notifications.dailyMythLabel')}
+                  </h4>
+                  <p
+                    style={{ color: tokens.textSecondary }}
+                    className="text-xs mt-0.5 leading-snug"
+                  >
+                    {t('notifications.dailyMythSub')}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                data-testid="daily-myth-notification-toggle"
+                aria-checked={dailyMythNotifEnabled}
+                aria-label={t('notifications.dailyMythLabel')}
+                onClick={handleToggleDailyMythNotification}
+                style={{
+                  backgroundColor: dailyMythNotifEnabled ? tokens.primaryMint : tokens.coolBlueTint,
+                  borderColor: tokens.border,
+                }}
+                className="relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border-2 transition-colors duration-200 ease-in-out focus:outline-none min-h-[44px] min-w-[44px] items-center"
+              >
+                <span
+                  style={{
+                    backgroundColor: dailyMythNotifEnabled ? (isDark ? tokens.background : '#0E5C4D') : '#FFFFFF',
+                    insetInlineStart: dailyMythNotifEnabled ? '24px' : '3px',
+                  }}
+                  className="pointer-events-none absolute h-6 w-6 rounded-full shadow-md transition-all duration-200 ease-in-out"
+                />
+              </button>
+            </div>
+
+            <div
+              style={{
+                backgroundColor: tokens.surface,
+                borderColor: tokens.borderSubtle,
+              }}
+              className="rounded-2xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="space-y-1 min-w-0 flex-1">
+                <p style={{ color: tokens.deepAccent }} className="text-[11px] font-bold">
+                  {t('notifications.dailyMythScheduleHint')}
+                </p>
+                {todaysFeaturedMyth && (
+                  <p style={{ color: tokens.textSecondary }} className="text-xs leading-snug">
+                    {t('notifications.dailyMythToday')}{' '}
+                    <strong style={{ color: tokens.textPrimary }}>{todaysFeaturedMyth.mythTitle}</strong>
+                  </p>
+                )}
+                {notifPermission === 'denied' && (
+                  <p style={{ color: tokens.coolBlueAccent }} className="text-[11px] leading-snug">
+                    {t('notifications.dailyMythPermissionDenied')}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                data-testid="daily-myth-test-btn"
+                onClick={handlePreviewDailyMythNotification}
+                style={{
+                  backgroundColor: tokens.deepAccent,
+                  color: isDark ? tokens.background : '#FFFFFF',
+                }}
+                className="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 self-start sm:self-center cursor-pointer hover:opacity-90 min-h-[40px]"
+              >
+                {t('notifications.dailyMythPreviewBtn')}
+              </button>
+            </div>
           </div>
 
           {/* Row 2: Font Size */}

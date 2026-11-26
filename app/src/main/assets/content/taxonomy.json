@@ -1,0 +1,177 @@
+{
+  "version": "1.4.0",
+  "collections": {
+    "myths": {
+      "label": "الأساطير",
+      "categories": {
+        "creatures": { "label": "كائنات أسطورية", "hex": "#4A90D9" },
+        "gods": { "label": "أرباب قديمة", "hex": "#147F6E" },
+        "places": { "label": "أماكن وممالك", "hex": "#2FD8E8" },
+        "heroes": { "label": "أبطال وملحم", "hex": "#8E7BE8" },
+        "characters": { "label": "الشخصيات", "hex": "#4A90D9" },
+        "rituals": { "label": "مقتنيات وطقوس", "hex": "#147F6E" }
+      }
+    },
+    "azama": {
+      "label": "الطبقات والأكوان",
+      "categories": {
+        "tabaqat": { "label": "الطبقات والعوالم", "hex": "#2FD8E8" },
+        "mawadd": { "label": "بحارٌ وأراضٍ ومواد", "hex": "#8E7BE8" },
+        "malaika": { "label": "ملائكة وخلائق", "hex": "#C6F24E" },
+        "nar": { "label": "النار وأوديتها", "hex": "#E0446B" },
+        "janna": { "label": "الجنة ودرجاتها", "hex": "#3DDC97" },
+        "bad": { "label": "بدء الخلق", "hex": "#4A90D9" },
+        "ashrat": { "label": "الأشراط والملحم", "hex": "#4A90D9" },
+        "hashr": { "label": "الحشر والموقف", "hex": "#8E7BE8" },
+        "makh": { "label": "المخطوط والسند", "hex": "#5C7B75" }
+      }
+    }
+  },
+  "mythCategories": [
+    {
+      "key": "creatures",
+      "label": "كائنات أسطورية",
+      "shortLabel": "كائنات",
+      "androidTitle": "الكائنات والعجائب",
+      "subLabel": "الغول والسعلاة والنسناس",
+      "countSuffix": "كائناً",
+      "icon": "sparkles",
+      "tileTint": "#E8F1FB",
+      "accentHex": "#4A90D9",
+      "order": 1
+    },
+    {
+      "key": "gods",
+      "label": "أرباب قديمة",
+      "shortLabel": "آلهة",
+      "androidTitle": "الأصنام والمعبودات",
+      "subLabel": "اللات والعزى وهبل",
+      "countSuffix": "أرباب",
+      "icon": "crown",
+      "tileTint": "#F2FBF7",
+      "accentHex": "#147F6E",
+      "order": 2
+    },
+    {
+      "key": "rituals",
+      "label": "مقتنيات وطقوس",
+      "shortLabel": "طقوس",
+      "androidTitle": "طقوس ومعتقدات غابرة",
+      "subLabel": "الاستسقاء والكهانة",
+      "countSuffix": "طقوس",
+      "icon": "flame",
+      "tileTint": "#E8F1FB",
+      "accentHex": "#147F6E",
+      "order": 3
+    },
+    {
+      "key": "places",
+      "label": "أماكن وممالك",
+      "shortLabel": "أماكن",
+      "androidTitle": "الأماكن والممالك",
+      "subLabel": "إرم ووبار ومأرب",
+      "countSuffix": "مواقع",
+      "icon": "landmark",
+      "tileTint": "#F2FBF7",
+      "accentHex": "#2FD8E8",
+      "order": 4
+    },
+    {
+      "key": "personalities",
+      "label": "الشخصيات",
+      "shortLabel": "شخصيات",
+      "androidTitle": "الشخصيات",
+      "subLabel": "سيف بن ذي يزن",
+      "countSuffix": "شخصيات",
+      "icon": "users",
+      "tileTint": "#E8F1FB",
+      "accentHex": "#4A90D9",
+      "order": 5
+    },
+    {
+      "key": "heroes",
+      "label": "أبطال وملحم",
+      "shortLabel": "أبطال",
+      "androidTitle": "الفرسان والأبطال",
+      "subLabel": "عنترة والزير سالم",
+      "countSuffix": "أبطال",
+      "icon": "sword",
+      "tileTint": "#ECE7F8",
+      "accentHex": "#8E7BE8",
+      "order": 6
+    },
+    {
+      "key": "sa3aleek",
+      "label": "الصعاليك",
+      "shortLabel": "صعاليك",
+      "androidTitle": "الصعاليك",
+      "subLabel": "تأبط شراً والشنفرى وعروة",
+      "countSuffix": "صعاليك",
+      "icon": "runner",
+      "tileTint": "#F2FBF7",
+      "accentHex": "#147F6E",
+      "order": 7
+    },
+    {
+      "key": "kings",
+      "label": "ملوك وملكات",
+      "shortLabel": "ملوك",
+      "androidTitle": "ملوك وملكات",
+      "subLabel": "الزباء والسموأل وجذيمة",
+      "countSuffix": "ملوك",
+      "icon": "crown",
+      "tileTint": "#E8F1FB",
+      "accentHex": "#4A90D9",
+      "order": 8
+    },
+    {
+      "key": "seers",
+      "label": "عرافون وكهان",
+      "shortLabel": "عرافون",
+      "androidTitle": "الكهانة والنبوءات",
+      "subLabel": "زرقاء اليمامة وسطيح وشق",
+      "countSuffix": "عرافين",
+      "icon": "crystal-ball",
+      "tileTint": "#ECE7F8",
+      "accentHex": "#8E7BE8",
+      "order": 9
+    }
+  ],
+  "azamaCategories": [
+    { "id": "tabaqat", "label": "الطبقات والعوالم", "color": "#2FD8E8" },
+    { "id": "mawadd", "label": "بحارٌ وأراضٍ ومواد", "color": "#8E7BE8" },
+    { "id": "malaika", "label": "ملائكة وخلائق", "color": "#C6F24E" },
+    { "id": "nar", "label": "النار وأوديتها", "color": "#E0446B" },
+    { "id": "janna", "label": "الجنة ودرجاتها", "color": "#3DDC97" },
+    { "id": "bad", "label": "بدء الخلق", "color": "#4A90D9" },
+    { "id": "ashrat", "label": "الأشراط والملحم", "color": "#4A90D9" },
+    { "id": "makh", "label": "المخطوط والسند", "color": "#5C7B75" },
+    { "id": "hashr", "label": "الحشر والموقف", "color": "#8E7BE8" }
+  ],
+  "mythTags": [
+    { "id": "رعب", "label": "رعب", "color": "#E0446B" },
+    { "id": "تاريخ", "label": "تاريخ", "color": "#0E5C4D" },
+    { "id": "خرافي", "label": "خرافي", "color": "#4A90D9" }
+  ],
+  "azamaTags": [
+    { "id": "مروي", "label": "مروي", "color": "#3DDC97" },
+    { "id": "متخيَّل", "label": "متخيَّل", "color": "#8E7BE8" },
+    { "id": "مخطوط", "label": "مخطوط", "color": "#5C7B75" }
+  ],
+  "badges": {
+    "longForm": { "label": "طويلة", "bg": "#9FE8CC", "fg": "#0E5C4D" },
+    "premium": { "label": "Premium", "bg": "#4A90D9", "fg": "#FFFFFF" },
+    "freeChapter": { "label": "فصل أول مجاني", "bg": "#F2FBF7", "fg": "#0E5C4D" },
+    "lockedChapter": { "label": "مقفل — Premium", "bg": "#4A90D9", "fg": "#FFFFFF" },
+    "partial": { "label": "قيد الإكمال", "bg": "#ECE7F8", "fg": "#583696" }
+  },
+  "subscription": {
+    "productId": "premium_monthly",
+    "manageUrl": "https://play.google.com/store/account/subscriptions?package=com.sink.mustakshif",
+    "benefits": [
+      "فتح كل القصص الطويلة",
+      "إزالة كل الإعلانات"
+    ],
+    "tips": ["tip_1", "tip_3", "tip_5"]
+  }
+}

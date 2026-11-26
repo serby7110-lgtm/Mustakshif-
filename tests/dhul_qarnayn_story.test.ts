@@ -116,7 +116,8 @@ describe('Dhul-Qarnayn complete entry in stories.json', () => {
     }
 
     const bodyWords = entry.body.reduce((acc, p) => acc + countWords(p), 0);
-    assert.equal(story.totalWords, bodyWords + chaptersWordSum);
+    assert.equal(story.totalWords, chaptersWordSum);
+    assert.equal(entry.metadata?.totalWords, bodyWords + chaptersWordSum);
     assert.equal(
       story.estimatedReadingMinutes,
       Math.max(1, Math.ceil(story.totalWords! / 180))
@@ -161,9 +162,11 @@ describe('Dhul-Qarnayn complete entry in stories.json', () => {
     assert.equal(isDocumentedEvidenceLabel('نص قرآني + أقوال المفسرين'), true);
     assert.equal(isDocumentedEvidenceLabel('تراث شعبي'), false);
 
-    // MapScreen keeps barrier location explicitly uncertain
+    // MapScreen keeps barrier location explicitly uncertain via locale pinRegions['lf-dhul-qarnayn']
     const mapCode = fs.readFileSync(path.resolve(ROOT, 'src/screens/MapScreen.tsx'), 'utf-8');
-    assert.match(mapCode, /موضع السد غير محدد \(؟\)/);
+    assert.match(mapCode, /map\.pinRegions\./);
+    const arLocale = JSON.parse(fs.readFileSync(path.resolve(ROOT, 'src/locales/ar.json'), 'utf-8'));
+    assert.equal(arLocale.map.pinRegions['lf-dhul-qarnayn'], 'موضع السد غير محدد (؟)');
 
     // ArticleScreen renders per-chapter evidenceLabel pill, [إعادة تخيل أدبي], and gates Ch 2+
     const articleCode = fs.readFileSync(path.resolve(ROOT, 'src/screens/ArticleScreen.tsx'), 'utf-8');
@@ -173,11 +176,11 @@ describe('Dhul-Qarnayn complete entry in stories.json', () => {
     assert.match(articleCode, /!\(deepStory\?\.chapters && deepStory\.chapters\.length > 0\)/);
   });
 
-  it('includes chapters 5-8, appendices A & B, and populated metadata in src/data/seed.ts', () => {
-    const rawSeed = MYTH_ENTRIES.find((m) => m.id === 'dhul-qarnayn');
+  it('includes chapters 5-8, appendices A & B, and populated metadata in longform/ContentRepo', () => {
+    const rawSeed = MYTH_ENTRIES.find((m) => m.id === 'lf-dhul-qarnayn');
     const resolved = getEntryById('dhul-qarnayn');
-    assert.ok(rawSeed, 'dhul-qarnayn must exist in MYTH_ENTRIES');
-    assert.ok(resolved, 'dhul-qarnayn must resolve via getEntryById');
+    assert.ok(rawSeed, 'lf-dhul-qarnayn must exist in MYTH_ENTRIES');
+    assert.ok(resolved, 'dhul-qarnayn alias must resolve via getEntryById');
 
     for (const entry of [rawSeed, resolved]) {
       assert.equal(entry.chapters?.length, 10);

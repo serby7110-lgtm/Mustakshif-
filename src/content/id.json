@@ -1,105 +1,86 @@
 {
   "myths": {
-    "al-ghul": {
+    "myth-ghul": {
       "name": "Al-Ghul (Ghul)",
-      "typeLabel": "Makhluk Mitologi Pemangsa",
-      "region": "Gurun Najd, Tihamah, dan Pedalaman Jazirah Arab",
-      "summary": "Makhluk gurun pemangsa yang berubah wujud untuk menyesatkan pengembara di padang pasir.",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Jazirah Arab dan Gurun Besar",
+      "summary": "Makhluk gurun menakutkan yang meniru rupa manusia untuk menyesatkan musafir.",
       "body": [
-        "Dalam leksikon bahasa Arab klasik dan cerita rakyat gurun, Ghul termasuk golongan jin dan setan pengubah wujud yang dipercaya masyarakat Arab Jahiliyah menampakkan diri kepada musafir di padang tandus.",
-        "Al-Jahiz dalam Kitab al-Hayawan mencatat bahwa Ghul digambarkan berwajah buruk dan berkaki kuku keledai; satu tebasan pedang langsung membunuhnya, sedangkan tebasan kedua justru menghidupkannya kembali—melahirkan peribahasa Arab: 'Pukulan Ghul hanya sekali.'",
-        "Dalam sastra pra-Islam, Ghul erat dikaitkan dengan penyair petualang (Sha'alik) seperti Ta'abbata Syarran yang dikisahkan bergulat melawan Ghul pada malam gelap gulita di Tihamah.",
-        "Kisahnya bertahan dalam Seribu Satu Malam hingga kata 'Ghoul' masuk ke berbagai bahasa dunia."
+        "Makhluk legenda padang pasir yang hidup di reruntuhan dan jalan sunyi serta konon hanya mati dengan satu pukulan."
       ],
       "sources": [
         {
+          "title": "Kitab al-Ashnam",
+          "author": "Hisyam bin al-Kalbi",
+          "year": "Abad ke-2 H"
+        },
+        {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
-        },
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibnu Mandzur",
-          "year": "711 H / 1311 M"
-        },
-        {
-          "title": "Kitab al-Aghani",
-          "author": "Abu al-Faraj al-Isfahani",
-          "year": "356 H / 967 M"
+          "year": "Abad ke-3 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Menjadi simbol ketakutan utama bagi kafilah di padang pasir."
+          "note": "Makhluk malam yang ditakuti di padang pasir."
         },
         {
           "era": "Awal Islam",
-          "note": "Riwayat hadis mengarahkan musafir mengumandangkan azan dan menolak takhayul."
+          "note": "Metafora kebohongan dan penyesatan."
         },
         {
           "era": "Era Abbasiyah",
-          "note": "Al-Jahiz membukukan kisahnya dengan tinjauan rasional."
+          "note": "Masuk dalam kisah Seribu Satu Malam."
         }
       ],
-      "mythTradition": "Dalam kisah rakyat, Ghul nyata: mampu menyamar, menyesatkan kafilah, dan hanya mati oleh satu pukulan.",
-      "mythAnalysis": "Secara analitis, Ghul melambangkan bahaya gurun seperti fatamorgana, tersesat malam hari, dan binatang buas seperti hyena."
+      "mythTradition": "Berubah wujud untuk menyesatkan kafilah dan tewas oleh satu hantaman.",
+      "mythAnalysis": "Personifikasi bahaya gurun seperti fatamorgana dan tersesat."
     },
-    "al-anqa": {
-      "name": "Al-Anqa (Burung Feniks Arab)",
-      "typeLabel": "Burung Mitologi Abadi",
-      "region": "Gunung Qaf dan Kepulauan Samudra Hindia",
-      "summary": "Burung raksasa berleher panjang yang menjadi peribahasa kemustahilan dan konon menghilang ke ujung cakrawala.",
+    "myth-anqa": {
+      "name": "Al-Anqa",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Pegunungan Jauh dan Belantara",
+      "summary": "Burung raksasa misterius, simbol abadi bagi sesuatu yang mustahil dijangkau.",
       "body": [
-        "Al-Anqa atau Anqa Mughrib adalah salah satu burung legenda teragung dalam imajinasi Arab, dinamai karena lehernya yang panjang dan kalung putihnya.",
-        "Dalam tradisi Arab, ia termasuk tiga kemustahilan klasik: 'Ghul, Anqa, dan sahabat sejati yang sempurna.'",
-        "Al-Mas'udi dan Ibnu al-Kalbi menyebutnya berdiam di Gunung Qaf atau pulau jauh di timur dengan sayap yang mampu menaungi matahari.",
-        "Pada masa Abbasiyah akhir, penyair sufi seperti As-Suhrawardi dan Ibnu Arabi menjadikannya simbol Akal Semesta dan pendakian ruhani."
+        "Terkenal dalam syair Arab kuno sebagai lambang hal langka yang hanya terdengar beritanya."
       ],
       "sources": [
         {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
+          "year": "Abad ke-3 H"
         },
         {
           "title": "Muruj adz-Dzahab",
           "author": "Al-Mas'udi",
-          "year": "346 H / 957 M"
-        },
-        {
-          "title": "Tsamar al-Qulub",
-          "author": "Ats-Tsa'alibi",
-          "year": "429 H / 1038 M"
+          "year": "Abad ke-4 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Peribahasa hal mustahil yang tak terjangkau."
+          "note": "Peribahasa kemustahilan."
         },
         {
           "era": "Awal Islam",
-          "note": "Hadir dalam kiasan sastra tanpa pemujaan."
+          "note": "Hadir dalam perumpamaan sastra."
         },
         {
           "era": "Era Abbasiyah",
-          "note": "Diangkat menjadi simbol tasawuf dan filsafat."
+          "note": "Berpadu dengan filsafat dan kisah Rukh."
         }
       ],
-      "mythTradition": "Kisah rakyat menggambarkan burung raksasa yang terlihat sekali dalam satu generasi di puncak Gunung Qaf.",
-      "mythAnalysis": "Al-Anqa terutama berfungsi sebagai simbol bahasa tentang kelangkaan, serumpun dengan Feniks dan Simurgh."
+      "mythTradition": "Burung agung di Gunung Qaf yang tampak sekali seumur generasi.",
+      "mythAnalysis": "Simbol bahasa bagi kelangkaan mutlak."
     },
-    "iram-dhat-al-imad": {
+    "myth-irm": {
       "name": "Kota Iram yang Bertiang Tinggi",
-      "typeLabel": "Kota Mitologi yang Hilang",
-      "region": "Gurun Al-Ahqaf antara Hadhramaut, Dhofar, dan Rub' al-Khali",
-      "summary": "Ibu kota legendaris kaum 'Ad dengan tiang-tiang megah dan istana emas yang terkubur di bawah pasir Al-Ahqaf.",
+      "typeLabel": "Tempat Mitologi",
+      "region": "Al-Ahqaf / Hadhramaut",
+      "summary": "Kota megah kaum 'Ad yang tiada bandingannya sebelum ditelan pasir Al-Ahqaf.",
       "body": [
-        "Iram Dhat al-'Imad adalah kota hilang yang diabadikan Al-Quran sebagai kota 'yang belum pernah dibangun kota sepertinya di negeri-negeri itu', ibu kota kaum 'Ad.",
-        "Kitab tarikh karya Ath-Thabari dan Al-Mas'udi mengisahkan Syaddad bin 'Ad mendirikan Iram dengan istana emas dan pilar zamrud demi menandingi surga.",
-        "Saat Syaddad berangkat memasuki kota itu dengan iring-iringan kerajaan, angin topan dingin berhembus tujuh malam delapan hari hingga menguburnya di bawah bukit pasir.",
-        "Sering dijuluki 'Atlantis Padang Pasir', penemuannya kembali memicu riset citra satelit dan ekskavasi di situs Ubar/Syisr, Oman."
+        "Sering disebut Atlantis Padang Pasir dan dikaitkan oleh peneliti modern dengan situs Ubar."
       ],
       "sources": [
         {
@@ -108,142 +89,96 @@
           "year": "Abad ke-7 M"
         },
         {
-          "title": "Tarikh ar-Rusul wa al-Muluk",
-          "author": "Ath-Thabari",
-          "year": "310 H / 923 M"
-        },
-        {
           "title": "Mu'jam al-Buldan",
           "author": "Yaqut al-Hamawi",
-          "year": "626 H / 1229 M"
+          "year": "Abad ke-7 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Gema keagungan arsitektur 'Ad tersimpan dalam syair Yaman."
+          "note": "Ibu kota awal kaum 'Ad."
         },
         {
           "era": "Awal Islam",
-          "note": "Diabadikan dalam Surah Al-Fajr sebagai pelajaran sejarah."
+          "note": "Ibrah dalam Al-Quran."
         },
         {
           "era": "Era Abbasiyah",
-          "note": "Muncul kisah Abdullah bin Qilabah menemukan jejaknya."
+          "note": "Legenda perburuan harta karun gurun."
         }
       ],
-      "mythTradition": "Kota emas yang dibangun dengan kesombongan lalu tenggelam di balik bukit pasir.",
-      "mythAnalysis": "Nama Al-Quran yang dikaji sejajar dengan simpul kafilah kuno seperti Ubar/Syisr."
+      "mythTradition": "Kota emas Syaddad yang timbul tenggelam di balik bukit pasir.",
+      "mythAnalysis": "Pertemuan memori teks suci dan arkeologi jalur kafilah Ubar."
     },
-    "al-lat": {
+    "myth-allat": {
       "name": "Al-Lat",
-      "typeLabel": "Dewi Kesuburan & Kedaulatan",
-      "region": "Thaif, Hijaz, dan Gurun Syam",
-      "summary": "Salah satu berhala utama bangsa Arab di Thaif berupa batu putih persegi yang dijaga Bani Tsaqif.",
+      "typeLabel": "Sesembahan Kuno",
+      "region": "Thaif / Hijaz",
+      "summary": "Dewi besar Thaif dan salah satu dari tiga berhala utama Hijaz pra-Islam.",
       "body": [
-        "Al-Lat termasuk dewi utama yang disembah di Hijaz dan Arabia utara pada masa Jahiliyah, menjadi sesembahan pokok Bani Tsaqif di Thaif bersama Al-Uzza dan Manat.",
-        "Kuilnya menaungi batu putih persegi berhiaskan tirai dan tanah haram suci. Prasasti Nabatea dan Safaitik menyebutnya pelindung kafilah.",
-        "Penyembahannya berakhir pada tahun 9 H (630 M) ketika penduduk Thaif memeluk Islam dan tempat pemujaannya diruntuhkan."
+        "Berhala batu putih yang diruntuhkan setelah Thaif masuk Islam tahun 9 H."
       ],
       "sources": [
         {
           "title": "Kitab al-Ashnam",
           "author": "Hisyam bin al-Kalbi",
-          "year": "204 H / 819 M"
-        },
-        {
-          "title": "As-Sirah an-Nabawiyyah",
-          "author": "Ibnu Hisyam",
-          "year": "218 H / 833 M"
-        },
-        {
-          "title": "Al-Mufasshal fi Tarikh al-Arab",
-          "author": "Dr. Jawad Ali",
-          "year": "1971 M"
+          "year": "Abad ke-2 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Memiliki kuil dan tanah haram megah di Thaif."
+          "note": "Kuil utama Thaif."
         },
         {
           "era": "Awal Islam",
-          "note": "Diruntuhkan pada 9 H setelah Thaif memeluk Islam."
+          "note": "Diruntuhkan tahun 9 H."
         },
         {
           "era": "Era Abbasiyah",
-          "note": "Dicatat detailnya oleh Ibnu al-Kalbi."
+          "note": "Dicatat dalam literatur sejarah."
         }
       ]
     },
-    "al-jinn": {
+    "myth-jinn": {
       "name": "Jin",
-      "typeLabel": "Makhluk Halus dari Api",
-      "region": "Lembah Abqar dan Belantara Jazirah Arab",
-      "summary": "Alam tersembunyi makhluk dari nyala api yang menghuni lembah, gurun, dan reruntuhan bersama manusia.",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Semua Negeri, Khususnya Reruntuhan",
+      "summary": "Makhluk gaib dari api yang hidup berdampingan secara tak kasatmata dengan manusia.",
       "body": [
-        "Dalam keyakinan Arab kuno, jin adalah makhluk tak kasatmata dari api panas yang mendiami bumi sebelum manusia, memiliki suku dan kerajaan.",
-        "Masyarakat pra-Islam meyakini penyair ulung mendapat ilham dari pendamping jin di Lembah Abqar. Al-Jahiz mengklasifikasikan tingkatannya: Jinni, 'Amir, Syaitan, Marid, dan 'Ifrit.",
-        "Al-Quran menegaskan jin sebagai makhluk mukalaf yang dibebani syariat, sementara sastra rakyat menghidupkannya dalam Seribu Satu Malam."
+        "Dalam tradisi Arab memiliki suku, pasar, serta golongan beriman maupun ingkar."
       ],
       "sources": [
-        {
-          "title": "Al-Quran al-Karim (Surah Al-Jinn & Ar-Rahman)",
-          "author": "Teks Primer",
-          "year": "Abad ke-7 M"
-        },
         {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
+          "year": "Abad ke-3 H"
         },
         {
-          "title": "Akam al-Marjan",
-          "author": "Asy-Syibli ad-Dimasyqi",
-          "year": "769 H / 1367 M"
+          "title": "Al-Haba'ik",
+          "author": "As-Suyuthi",
+          "year": "Abad ke-9 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Musafir meminta perlindungan penguasa lembah jin."
+          "note": "Ditakuti di lembah sepi."
         },
         {
           "era": "Awal Islam",
-          "note": "Ditegaskan sebagai makhluk mukalaf; dilarang menyembahnya."
+          "note": "Ditegaskan sebagai makhluk mukalaf."
         },
         {
           "era": "Era Abbasiyah",
-          "note": "Disusun kitab ensiklopedis tentang alam jin."
+          "note": "Pembukuan ensiklopedis."
         }
       ],
-      "mythTradition": "Cerita rakyat menggambarkan masyarakat jin sejajar dengan raja, pasar, dan etika ruang.",
-      "mythAnalysis": "Penjelasan pra-Islam terhadap penyakit dan gema malam sebelum diluruskan dalam teologi Islam."
+      "mythTradition": "Dunia paralel dengan raja, pasar, dan adab bertetangga.",
+      "mythAnalysis": "Penjelasan pra-Islam terhadap peristiwa malam misterius."
     },
-    "al-uzza": {
-      "name": "Al-Uzza",
-      "typeLabel": "Dewi Kekuatan & Kemuliaan",
-      "region": "Lembah Nakhlah dekat Makkah",
-      "summary": "Berhala tertinggi Quraisy di Lembah Nakhlah yang dipuja sebagai lambang kekuatan dan kemenangan.",
-      "body": [
-        "Al-Uzza dimuliakan Quraisy dan Bani Kinanah di sekitar tiga pohon samur suci di Lembah Nakhlah."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Ashnam",
-          "author": "Hisyam bin al-Kalbi",
-          "year": "204 H / 819 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dipuja Quraisy untuk memohon kemenangan."
-        }
-      ]
-    },
-    "manat": {
+    "myth-manat": {
       "name": "Manat",
       "typeLabel": "Dewi Takdir & Kematian",
       "region": "Al-Musyallal / Pantai Laut Merah",
@@ -278,7 +213,7 @@
         }
       ]
     },
-    "hubal": {
+    "myth-hubal": {
       "name": "Hubal",
       "typeLabel": "Berhala Utama Makkah",
       "region": "Makkah / Ka'bah",
@@ -313,7 +248,7 @@
         }
       ]
     },
-    "wadd": {
+    "myth-wadd": {
       "name": "Wadd",
       "typeLabel": "Dewa Kasih Sayang",
       "region": "Dumat al-Jandal / Utara Jazirah",
@@ -348,7 +283,7 @@
         }
       ]
     },
-    "suwa": {
+    "myth-suwa": {
       "name": "Suwa'",
       "typeLabel": "Sesembahan Bani Hudzail",
       "region": "Ruhat / Nakhlah di Hijaz",
@@ -378,7 +313,7 @@
         }
       ]
     },
-    "yaghuth": {
+    "myth-yaghuth": {
       "name": "Yaghuts",
       "typeLabel": "Dewa Pertolongan",
       "region": "Yaman / Jurasy",
@@ -413,7 +348,7 @@
         }
       ]
     },
-    "yauq": {
+    "myth-yauq": {
       "name": "Ya'uq",
       "typeLabel": "Sesembahan Khaiwan",
       "region": "Yaman / Khaiwan",
@@ -448,7 +383,7 @@
         }
       ]
     },
-    "nasr": {
+    "myth-nasr": {
       "name": "Nasr",
       "typeLabel": "Sesembahan Agung Himyar",
       "region": "Yaman / Balkha",
@@ -483,7 +418,7 @@
         }
       ]
     },
-    "dhu-al-khalasa": {
+    "myth-dhu-al-khalasa": {
       "name": "Dzu al-Khalashah",
       "typeLabel": "Ka'bah Yamaniyah",
       "region": "Tabalah di Asir dan Hijaz Selatan",
@@ -505,29 +440,37 @@
         }
       ]
     },
-    "al-si-la": {
+    "myth-saqlaba": {
       "name": "As-Si'lah",
-      "typeLabel": "Penyihir Belantara",
-      "region": "Belukar Tihamah dan Lembah Najd",
-      "summary": "Jin betina liar yang menyamar menjadi wanita cantik dan meniru suara keluarga untuk menjerat musafir.",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Gurun dan Reruntuhan",
+      "summary": "Ghul betina yang meniru suara lembut orang terdekat demi memikat korban.",
       "body": [
-        "Dianggap lebih licik daripada Ghul, menari di bawah cahaya bulan untuk memikat korbannya."
+        "Bersembunyi di reruntuhan senja dan hanya terbongkar wujud aslinya lewat pantulan air."
       ],
       "sources": [
         {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
+          "year": "Abad ke-3 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Penyair padang pasir memperingatkan bahayanya."
+          "note": "Hantu malam padang pasir."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Kiasan tipu daya."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Tokoh kisah keajaiban."
         }
       ]
     },
-    "al-rukh": {
+    "myth-al-rukh": {
       "name": "Burung Rukh (Roc)",
       "typeLabel": "Burung Raksasa Kosmik",
       "region": "Lautan Timur Jauh dan Samudra Hindia",
@@ -549,73 +492,91 @@
         }
       ]
     },
-    "al-shiqq": {
-      "name": "Asy-Syiqq",
-      "typeLabel": "Makhluk Separuh Tubuh",
-      "region": "Gurun Najd dan Perbatasan Syam",
-      "summary": "Makhluk separuh kepala, satu tangan, dan satu kaki yang melompat secepat angin.",
+    "myth-shiqq-satih": {
+      "name": "Syiqq dan Sathih",
+      "typeLabel": "Peramal Legendaris Pra-Islam",
+      "region": "Perbatasan Syam dan Yaman",
+      "summary": "Dua peramal berprosa sajak yang menafsirkan mimpi Raja Rabi'ah bin Nashr tentang kelahiran Nabi akhir zaman.",
       "body": [
-        "Konon mencegat musafir seorang diri di padang tandus."
+        "Meramalkan berakhirnya kekuasaan Himyar dan datangnya cahaya kenabian di Jazirah Arab."
       ],
       "sources": [
         {
-          "title": "Aja'ib al-Makhluqat",
-          "author": "Al-Qazwini",
-          "year": "682 H / 1283 M"
+          "title": "As-Sirah an-Nabawiyyah",
+          "author": "Ibnu Hisyam",
+          "year": "213 H / 828 M"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Hadir dalam kisah kengerian padang pasir."
+          "note": "Dimintai nasihat oleh raja-raja Yaman dan Quraisy."
         }
-      ]
+      ],
+      "mythTradition": "Menafsirkan mimpi besar kerajaan dan meramalkan terbitnya Islam.",
+      "mythAnalysis": "Sajak kahanah berfungsi sebagai lembaga interpretasi lisan pra-Islam."
     },
-    "al-marid": {
+    "myth-marid": {
       "name": "Al-Marid",
-      "typeLabel": "Raksasa Jin Pemberontak",
-      "region": "Dasar Laut dan Reruntuhan Kuno",
-      "summary": "Golongan jin terkuat dan paling membangkang yang konon disegel dalam guci tembaga oleh Nabi Sulaiman.",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Lautan, Gunung, dan Reruntuhan",
+      "summary": "Raksasa jin pemberontak berkuasa besar atas badai.",
       "body": [
-        "Melambangkan kekuatan besar jin dalam legenda Baghdad dan Kairo."
+        "Menggambarkan kekuatan raksasa pembangun maupun pembangkang dalam kisah klasik."
       ],
       "sources": [
         {
-          "title": "Akam al-Marjan",
-          "author": "Asy-Syibli",
-          "year": "769 H / 1367 M"
+          "title": "Ishlah al-Ghalat",
+          "author": "Ibnu Qutaibah",
+          "year": "Abad ke-3 H"
         }
       ],
       "timeline": [
         {
-          "era": "Era Abbasiyah",
-          "note": "Tokoh utama dongeng klasik."
-        }
-      ]
-    },
-    "al-ifrit": {
-      "name": "Al-'Ifrit",
-      "typeLabel": "Jin Cerdik Perkasa",
-      "region": "Gua dan Istana Terbengkalai Yaman",
-      "summary": "Jin paling licik dan cepat, terkenal sebagai penjaga harta karun dan pengangkut singgasana.",
-      "body": [
-        "Menggabungkan kecepatan luar biasa dengan kelicikan tajam dalam kisah klasik."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "346 H / 957 M"
-        }
-      ],
-      "timeline": [
+          "era": "Era Pra-Islam",
+          "note": "Jin raksasa pembangun."
+        },
         {
           "era": "Awal Islam",
-          "note": "Disebut dalam Al-Quran menawarkan pemindahan singgasana Bilqis."
+          "note": "Ditundukkan dengan izin Allah."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Lambang kekuatan dahsyat."
         }
       ]
     },
-    "qutrub": {
+    "myth-ifrit": {
+      "name": "Al-'Ifrit",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Alam Gaib Jin",
+      "summary": "Golongan jin perkasa lagi licik, penjaga harta terpendam dan penghuni guci bersegel.",
+      "body": [
+        "Disebut dalam Surah An-Naml dan kisah Nelayan dengan Jin dalam Seribu Satu Malam."
+      ],
+      "sources": [
+        {
+          "title": "Al-Quran al-Karim (Surah An-Naml)",
+          "author": "Teks Primer",
+          "year": "Abad ke-7 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kekuatan jin gurun."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Termaktub dalam kisah Nabi Sulaiman."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Tokoh klasik Seribu Satu Malam."
+        }
+      ]
+    },
+    "myth-qutrub": {
       "name": "Al-Qutrub",
       "typeLabel": "Makhluk Mitologi",
       "region": "Pemakaman dan Jalan Malam",
@@ -650,51 +611,67 @@
         }
       ]
     },
-    "al-hama": {
+    "myth-hama": {
       "name": "Al-Hamah",
-      "typeLabel": "Burung Penuntut Bela",
-      "region": "Najd dan Hijaz",
-      "summary": "Burung arwah korban pembunuhan yang konon berseru di atas makam hingga dendamnya terbalas.",
+      "typeLabel": "Makhluk Mitologi",
+      "region": "Pemakaman dan Padang Belantara",
+      "summary": "Burung bayangan arwah korban pembunuhan yang menuntut bela di atas kubur.",
       "body": [
-        "Kepercayaan Jahiliyah yang dibatalkan hadis Nabi untuk memutus rantai dendam kesumat."
+        "Takhayul lama yang dihapus oleh ajaran Islam."
       ],
       "sources": [
         {
-          "title": "Bulugh al-Arab",
-          "author": "Al-Alusi",
-          "year": "1342 H / 1924 M"
+          "title": "Lisan al-Arab",
+          "author": "Ibnu Mandzur",
+          "year": "Abad ke-8 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Memicu perang balas dendam antar-suku."
+          "note": "Burung roh pembalasan."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Dibatalkan dalam hadis."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Bertahan sebagai metafora puisi."
         }
       ]
     },
-    "al-sada": {
-      "name": "Ash-Shada",
-      "typeLabel": "Roh Burung Kuburan",
-      "region": "Gurun Jazirah Arab",
-      "summary": "Roh pendamping jenazah dalam kepercayaan Jahiliyah yang terbang di malam gelap.",
+    "myth-sad": {
+      "name": "Kaum 'Ad",
+      "typeLabel": "Bangsa Kuno",
+      "region": "Al-Ahqaf / Hadhramaut",
+      "summary": "Pembangun perkasa kota Iram yang binasa diterjang angin topan tujuh malam delapan hari.",
       "body": [
-        "Keyakinan lama ini ditolak tegas oleh hadis Nabi."
+        "Diseru Nabi Hud AS, namun kesombongan mereka berujung kehancuran oleh angin kencang."
       ],
       "sources": [
         {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
+          "title": "Al-Quran al-Karim (Surah Hud / Al-Fajr)",
+          "author": "Teks Primer",
+          "year": "Abad ke-7 M"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Dibatalkan dalam ajaran Islam."
+          "note": "Bangsa raksasa Al-Ahqaf."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Ibrah atas kesombongan."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pencarian harta karun Iram."
         }
       ]
     },
-    "dabbat-al-ard": {
+    "myth-dabbat-al-ard": {
       "name": "Dabbat al-Ardh",
       "typeLabel": "Makhluk Akhir Zaman",
       "region": "Ajyad Makkah dan Tihamah",
@@ -716,7 +693,7 @@
         }
       ]
     },
-    "faluk-snake": {
+    "myth-faluk-snake": {
       "name": "Ular Faluk",
       "typeLabel": "Ular Kosmik Legendaris",
       "region": "Dasar Samudra Bawah Bumi",
@@ -738,51 +715,67 @@
         }
       ]
     },
-    "waq-waq": {
-      "name": "Kepulauan Waq Waq",
-      "typeLabel": "Kepulauan Ajaib di Timur",
-      "region": "Ujung Laut Cina dan Samudra Hindia",
-      "summary": "Kepulauan misterius berpohon buah mirip manusia yang berseru 'Waq Waq!' saat jatuh.",
+    "myth-val_waqwaq": {
+      "name": "Pulau Waqwaq",
+      "typeLabel": "Tempat Mitologi",
+      "region": "Samudra Hindia / Laut Cina",
+      "summary": "Pulau terpencil dengan pepohonan berbuah menyerupai wajah yang berseru 'Waqwaq!' tertiup angin.",
       "body": [
-        "Ikon mitologi bahari Arab di batas timur dunia dalam peta Al-Idrisi dan kisah pelaut."
+        "Batas terjauh keajaiban timur dalam catatan geografi Arab abad pertengahan."
       ],
       "sources": [
         {
-          "title": "Aja'ib al-Hind",
-          "author": "Buzurg bin Syahriyar",
-          "year": "342 H / 953 M"
+          "title": "Muruj adz-Dzahab",
+          "author": "Al-Mas'udi",
+          "year": "Abad ke-4 H"
         }
       ],
       "timeline": [
         {
+          "era": "Era Pra-Islam",
+          "note": "Pulau terjauh dalam legenda."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Laporan pelayaran samudra."
+        },
+        {
           "era": "Era Abbasiyah",
-          "note": "Dituturkan pelaut Siraf dan Basrah."
+          "note": "Peta keajaiban timur."
         }
       ]
     },
-    "jabal-qaf": {
+    "myth-qaf": {
       "name": "Gunung Qaf",
-      "typeLabel": "Pegunungan Zamrud Pengeliling Bumi",
-      "region": "Tepian Bumi Mengelilingi Tujuh Laut",
-      "summary": "Barisan gunung zamrud hijau yang melingkari bumi dan menopang kubah langit.",
+      "typeLabel": "Tempat Mitologi",
+      "region": "Tepi Dunia",
+      "summary": "Gunung zamrud hijau yang melingkari bumi dan menjadi sarang Al-Anqa.",
       "body": [
-        "Ahli kosmografi kuno menganggap biru langit adalah pantulan zamrud Gunung Qaf."
+        "Batas kosmografi klasik antara alam nyata dan wilayah gaib."
       ],
       "sources": [
         {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "626 H / 1229 M"
+          "title": "Muruj adz-Dzahab",
+          "author": "Al-Mas'udi",
+          "year": "Abad ke-4 H"
         }
       ],
       "timeline": [
         {
+          "era": "Era Pra-Islam",
+          "note": "Batas dunia dikenal."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Cakrawala kosmografi."
+        },
+        {
           "era": "Era Abbasiyah",
-          "note": "Simbol batas semesta dalam sastra hikmah."
+          "note": "Simbol ujung semesta."
         }
       ]
     },
-    "well-of-barhout": {
+    "myth-well-of-barhout": {
       "name": "Sumur Barhut",
       "typeLabel": "Lubang Angker Hadhramaut",
       "region": "Al-Mahrah dan Hadhramaut, Yaman",
@@ -804,29 +797,37 @@
         }
       ]
     },
-    "wadi-abqar": {
+    "myth-wad_abqar": {
       "name": "Lembah Abqar",
-      "typeLabel": "Tanah Ilham Puitis",
-      "region": "Najd dan Hijaz",
-      "summary": "Lembah legendaris tempat tinggal jin penyair yang melahirkan istilah Arab 'Abqari' (jenius).",
+      "typeLabel": "Tempat Mitologi",
+      "region": "Najd / Tihamah",
+      "summary": "Lembah rahasia para jin sumber ilham puitis yang melahirkan kata 'Abqari' (jenius).",
       "body": [
-        "Penyair konon bermalam di sana mencari ilham hingga kata 'Abqari' menjadi sinonim kecerdasan."
+        "Akar kata kejeniusan bahasa Arab dalam tradisi kesusastraan."
       ],
       "sources": [
         {
-          "title": "Lisan al-Arab",
-          "author": "Ibnu Mandzur",
-          "year": "711 H / 1311 M"
+          "title": "Kitab al-Hayawan",
+          "author": "Al-Jahiz",
+          "year": "Abad ke-3 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Akar kata kecemerlangan bahasa Arab."
+          "note": "Sumber ilham penyair."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Asal istilah Abqari."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Lambang kreativitas sastra."
         }
       ]
     },
-    "marib-dam": {
+    "myth-marib-dam": {
       "name": "Bendungan Agung Ma'rib",
       "typeLabel": "Keajaiban Teknik Saba'",
       "region": "Ma'rib, Yaman",
@@ -848,29 +849,7 @@
         }
       ]
     },
-    "city-of-brass": {
-      "name": "Kota Tembaga",
-      "typeLabel": "Kota Terkunci Nabi Sulaiman",
-      "region": "Gurun Maghreb dan Andalusia",
-      "summary": "Kota bercahaya dari tembaga kuning di tengah gurun yang dijaga pintu tertutup penuh hikmah.",
-      "body": [
-        "Diceritakan dalam Seribu Satu Malam melalui ekspedisi Musa bin Nushair di masa Dinasti Umayyah."
-      ],
-      "sources": [
-        {
-          "title": "Seribu Satu Malam",
-          "author": "Tradisi Rakyat Arab",
-          "year": "Era Abbasiyah"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Abbasiyah",
-          "note": "Mengilhami renungan tentang kefanaan."
-        }
-      ]
-    },
-    "ghumdan-palace": {
+    "myth-ghumdan-palace": {
       "name": "Istana Ghumdan",
       "typeLabel": "Pencakar Langit Kuno Yaman",
       "region": "Sana'a Lama, Yaman",
@@ -892,7 +871,7 @@
         }
       ]
     },
-    "jabal-al-dukhan": {
+    "myth-jabal-al-dukhan": {
       "name": "Gunung Asap",
       "typeLabel": "Puncak Vulkanik Legendaris",
       "region": "Medan Lava Hijaz",
@@ -914,7 +893,7 @@
         }
       ]
     },
-    "rub-al-khali": {
+    "myth-rub-al-khali": {
       "name": "Gurun Rub' al-Khali",
       "typeLabel": "Lautan Pasir Legendaris",
       "region": "Selatan Jazirah Arab",
@@ -936,7 +915,7 @@
         }
       ]
     },
-    "zarqa-al-yamama": {
+    "myth-zarqa-al-yamama": {
       "name": "Zarqa al-Yamamah",
       "typeLabel": "Peramal Bermata Tajam",
       "region": "Al-Yamamah, Najd",
@@ -960,7 +939,7 @@
       "mythTradition": "Melihat pasukan musuh dari jarak tiga hari namun tak dipercaya hingga terlambat.",
       "mythAnalysis": "Tokoh memori budaya yang merangkum kejatuhan Thasm dan Jadis."
     },
-    "antarah": {
+    "myth-antarah": {
       "name": "Antarah bin Syaddad",
       "typeLabel": "Pahlawan & Penyair Legendaris",
       "region": "Najd / Bani Abs",
@@ -995,7 +974,7 @@
         }
       ]
     },
-    "luqman-eagles": {
+    "myth-luqman-eagles": {
       "name": "Luqman dan Tujuh Elang",
       "typeLabel": "Bijak Bestari Berumur Panjang",
       "region": "Al-Ahqaf dan Hijaz",
@@ -1017,51 +996,67 @@
         }
       ]
     },
-    "sayf-dhi-yazan": {
+    "myth-sayf": {
       "name": "Saif bin Dzi Yazan",
-      "typeLabel": "Raja Himyar & Pahlawan Epos",
+      "typeLabel": "Pahlawan Epos",
       "region": "Yaman / Himyar",
-      "summary": "Raja pembebas Yaman yang perjuangan historisnya berkembang menjadi kisah kepahlawanan besar.",
+      "summary": "Raja pembebas Yaman yang epos rakyatnya memadukan sejarah dengan petualangan magis.",
       "body": [
-        "Menggabungkan sejarah pembebasan Yaman dengan kisah fantasi melawan penyihir dalam hikayat rakyat."
+        "Simbol kemerdekaan bangsa Arab dalam hikayat tutur rakyat."
       ],
       "sources": [
         {
-          "title": "As-Sirah an-Nabawiyyah",
-          "author": "Ibnu Hisyam",
-          "year": "213 H / 828 M"
+          "title": "Sirat Saif bin Dzi Yazan",
+          "author": "Anonim",
+          "year": "Sekitar Abad ke-10 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Menerima delegasi Arab termasuk Abdul Muththalib."
+          "note": "Raja pembebas Yaman."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Berubah menjadi tokoh legenda."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Epos rakyat panjang."
         }
       ]
     },
-    "al-zeer-salem": {
-      "name": "Az-Zir Salim (Abu Laila al-Muhalhil)",
-      "typeLabel": "Kesatria Perang Basus",
-      "region": "Najd dan Jazirah",
-      "summary": "Penyair-ksatria Bani Taghlib yang memimpin perang empat puluh tahun menuntut bela saudaranya Kulaib.",
+    "myth-zir_salem": {
+      "name": "Az-Zir Salim",
+      "typeLabel": "Pahlawan Epos",
+      "region": "Najd / Taghlib",
+      "summary": "Ksatria Bani Taghlib dalam epos tragis Perang Basus selama empat puluh tahun.",
       "body": [
-        "Perintis kehalusan qashidah Arab yang tragedinya dituturkan turun-temurun."
+        "Mengabadikan nilai kehormatan, kesetiaan, dan syair ratapan."
       ],
       "sources": [
         {
-          "title": "Kitab al-Aghani",
-          "author": "Al-Isfahani",
-          "year": "356 H / 967 M"
+          "title": "Sirat Az-Zir Salim",
+          "author": "Anonim",
+          "year": "Abad Pertengahan"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Memimpin pertempuran panjang Bani Taghlib."
+          "note": "Pemicu sejarah Perang Basus."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Peribahasa penuntutan bela."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Epos lisan panggung rakyat."
         }
       ]
     },
-    "kulayb": {
+    "myth-kulayb": {
       "name": "Kulaib bin Rabi'ah",
       "typeLabel": "Pemimpin Bani Rabi'ah",
       "region": "Najd dan Wadi al-Khazaz",
@@ -1085,7 +1080,7 @@
       "mythTradition": "Raja kabilah terkuat yang kematiannya menyulut perang saudara terpanjang.",
       "mythAnalysis": "Mencerminkan persaingan konfederasi kabilah atas padang rumput Najd."
     },
-    "taabbata-sharran": {
+    "myth-taabbata-sharran": {
       "name": "Ta'abbata Syarran",
       "typeLabel": "Penyair Sha'luk Ulung",
       "region": "Tihamah dan Pegunungan Fahm",
@@ -1109,7 +1104,7 @@
       "mythTradition": "Pelari gesit yang bersahabat dengan serigala dan menaklukkan Ghul.",
       "mythAnalysis": "Protes sosial penyair Sha'alik terhadap ketimpangan kabilah."
     },
-    "al-shanfara": {
+    "myth-al-shanfara": {
       "name": "Asy-Syanfara al-Azdi",
       "typeLabel": "Penyair Gurun Pengembara",
       "region": "Tihamah dan Pegunungan Sarat",
@@ -1133,7 +1128,7 @@
       "mythTradition": "Sumpahnya membalas seratus orang Bani Salaman tergenapi dalam legenda.",
       "mythAnalysis": "Dokumen sastra klasik terbaik tentang kehidupan padang pasir."
     },
-    "urwa-ibn-al-ward": {
+    "myth-urwa-ibn-al-ward": {
       "name": "Urwah bin al-Ward",
       "typeLabel": "Pemimpin Kaum Sha'alik",
       "region": "Najd / Ghathafan",
@@ -1157,7 +1152,7 @@
       "mythTradition": "Pemimpin dermawan yang berbagi seluruh rampasan kepada orang miskin.",
       "mythAnalysis": "Model solidaritas sosial di kalangan pengembara padang pasir."
     },
-    "al-sulayk": {
+    "myth-al-sulayk": {
       "name": "As-Sulaik bin as-Sulakah",
       "typeLabel": "Penunjuk Jalan Tercepat",
       "region": "Najd dan Gurun Dahna",
@@ -1181,7 +1176,7 @@
       "mythTradition": "Penunjuk jalan tak tertandingi yang melampaui kecepatan kuda.",
       "mythAnalysis": "Mencerminkan pengetahuan navigasi gurun masyarakat Badui."
     },
-    "al-harith-zalim": {
+    "myth-al-harith-zalim": {
       "name": "Al-Harits bin Dhalim al-Murri",
       "typeLabel": "Kesatria Pemberani Legendaris",
       "region": "Wilayah Bani Murrah, Najd",
@@ -1203,7 +1198,7 @@
         }
       ]
     },
-    "jadhima": {
+    "myth-jadhima": {
       "name": "Jadzimah al-Abrasy",
       "typeLabel": "Raja Al-Hirah Legendaris",
       "region": "Al-Hirah, Al-Anbar, dan Irak",
@@ -1227,7 +1222,7 @@
       "mythTradition": "Raja Al-Hirah yang teperdaya undangan pernikahan Ratu Az-Zabba.",
       "mythAnalysis": "Dikuatkan prasasti abad ke-3 M tentang kehadiran suku Tanukh."
     },
-    "al-zabba": {
+    "myth-al-zabba": {
       "name": "Az-Zabba (Ratu Zenobia dari Palmyra)",
       "typeLabel": "Ratu Prajurit Palmyra",
       "region": "Palmyra, Gurun Syam, dan Efrat",
@@ -1251,7 +1246,7 @@
       "mythTradition": "Ratu bijak yang memilih akhir terhormat saat bentengnya dikepung.",
       "mythAnalysis": "Memori sastra Arab atas tokoh sejarah Ratu Zenobia dari Palmyra."
     },
-    "al-samawal": {
+    "myth-al-samawal": {
       "name": "As-Samau'al bin Adiya",
       "typeLabel": "Simbol Kesetiaan Arab",
       "region": "Tayma dan Hijaz Utara",
@@ -1275,7 +1270,7 @@
       "mythTradition": "Menjaga amanah harta titipan hingga mempertaruhkan segalanya.",
       "mythAnalysis": "Mewujudkan kesucian sumpah perlindungan (dzimmah) dalam etika Arab kuno."
     },
-    "qasir-ibn-saad": {
+    "myth-qasir-ibn-saad": {
       "name": "Qashir bin Sa'd",
       "typeLabel": "Ahli Siasat Pembalasan",
       "region": "Al-Hirah dan Palmyra",
@@ -1299,7 +1294,7 @@
       "mythTradition": "Menyamar masuk ke istana musuh lalu menaklukkan kota dari dalam.",
       "mythAnalysis": "Sejajar dengan motif strategi kuda kayu dalam epik klasik."
     },
-    "amr-ibn-muzayqiya": {
+    "myth-amr-ibn-muzayqiya": {
       "name": "Amr bin Amir (Muzaiqiya)",
       "typeLabel": "Raja Saba' Pemimpin Migrasi",
       "region": "Ma'rib, Yaman, dan Hijaz",
@@ -1323,31 +1318,7 @@
       "mythTradition": "Menangkap tanda tikus perusak bendungan dan menyelamatkan kaumnya.",
       "mythAnalysis": "Merekam sejarah migrasi suku Arab Selatan pasca-surutnya Bendungan Ma'rib."
     },
-    "shiqq-satih": {
-      "name": "Syiqq dan Sathih",
-      "typeLabel": "Peramal Legendaris Pra-Islam",
-      "region": "Perbatasan Syam dan Yaman",
-      "summary": "Dua peramal berprosa sajak yang menafsirkan mimpi Raja Rabi'ah bin Nashr tentang kelahiran Nabi akhir zaman.",
-      "body": [
-        "Meramalkan berakhirnya kekuasaan Himyar dan datangnya cahaya kenabian di Jazirah Arab."
-      ],
-      "sources": [
-        {
-          "title": "As-Sirah an-Nabawiyyah",
-          "author": "Ibnu Hisyam",
-          "year": "213 H / 828 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dimintai nasihat oleh raja-raja Yaman dan Quraisy."
-        }
-      ],
-      "mythTradition": "Menafsirkan mimpi besar kerajaan dan meramalkan terbitnya Islam.",
-      "mythAnalysis": "Sajak kahanah berfungsi sebagai lembaga interpretasi lisan pra-Islam."
-    },
-    "nar-sal": {
+    "myth-nar-sal": {
       "name": "Api Pemanggil Hujan Sila'",
       "typeLabel": "Ritual Memohon Hujan Kuno",
       "region": "Pegunungan Hijaz dan Najd",
@@ -1369,7 +1340,7 @@
         }
       ]
     },
-    "atirah-rajab": {
+    "myth-atirah-rajab": {
       "name": "Atirah Bulan Rajab",
       "typeLabel": "Ritual Kurban Nazar",
       "region": "Hijaz dan Al-Yamamah",
@@ -1391,7 +1362,7 @@
         }
       ]
     },
-    "baheera-saaiba": {
+    "myth-baheera-saaiba": {
       "name": "Bahirah, Sa'ibah, dan Washilah",
       "typeLabel": "Pantangan Ternak Sesembahan",
       "region": "Makkah dan Wilayah Khuza'ah",
@@ -1413,51 +1384,37 @@
         }
       ]
     },
-    "al-iyafa-wa-al-zajar": {
-      "name": "Iyafah dan Ramalan Burung",
-      "typeLabel": "Ramalan Gerak Burung",
-      "region": "Seluruh Jazirah Arab",
-      "summary": "Meramal nasib perjalanan dengan menerbangkan burung ke kanan (pertanda baik) atau ke kiri (buruk).",
+    "myth-kahana": {
+      "name": "Kahanah (Peramalan)",
+      "typeLabel": "Ritual Kuno",
+      "region": "Jazirah Arab / Irak",
+      "summary": "Praktik peramalan kuno memakai prosa berima oleh para kahin.",
       "body": [
-        "Para musafir menafsirkan arah terbang gagak dan elang sebelum kafilah berangkat."
+        "Dilarang tegas dalam Islam yang membawa wahyu terang."
       ],
       "sources": [
         {
-          "title": "Bulugh al-Arab",
-          "author": "Al-Alusi",
-          "year": "1342 H / 1924 M"
+          "title": "Lisan al-Arab",
+          "author": "Ibnu Mandzur",
+          "year": "Abad ke-8 H"
         }
       ],
       "timeline": [
         {
           "era": "Era Pra-Islam",
-          "note": "Memengaruhi jadwal kafilah dan ekspedisi."
+          "note": "Otoritas peramal kabilah."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Larangan keras mendatangi peramal."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Tersingkir dari ilmu resmi."
         }
       ]
     },
-    "kahana-arrafa": {
-      "name": "Kahanah dan Sajak Peramal",
-      "typeLabel": "Peramalan Klasik",
-      "region": "Najran, Makkah, dan Syam",
-      "summary": "Tuturan bersajak rahasia oleh peramal kuno dalam sengketa barang hilang dan pertikaian suku.",
-      "body": [
-        "Para kahin memakai prosa berirama untuk menyampaikan ramalan sebelum tradisi ini ditinggalkan."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "346 H / 957 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Otoritas spiritual masyarakat kabilah."
-        }
-      ]
-    },
-    "istisam-al-azlam": {
+    "myth-istisam-al-azlam": {
       "name": "Undian Anak Panah (Azlam)",
       "typeLabel": "Undian di Hadapan Hubal",
       "region": "Ka'bah, Makkah",
@@ -1479,7 +1436,7 @@
         }
       ]
     },
-    "qasam-al-khalf": {
+    "myth-qasam-al-khalf": {
       "name": "Hilf al-Fudhul & Sumpah Kabilah",
       "typeLabel": "Sumpah Pembelaan & Kesucian",
       "region": "Rumah Ibnu Jud'an, Makkah",
@@ -1501,7 +1458,7 @@
         }
       ]
     },
-    "dhul-qarnayn": {
+    "lf-dhul-qarnayn": {
       "name": "Zulkarnain",
       "typeLabel": "Tokoh Al-Quran",
       "entryType": "Tokoh Al-Quran",
@@ -1645,7 +1602,7 @@
         }
       ]
     },
-    "sinbad": {
+    "lf-sinbad": {
       "name": "Sindbad sang Pelaut",
       "typeLabel": "Pahlawan Fiksi Sastra",
       "entryType": "Pahlawan Fiksi Sastra",
@@ -1734,7 +1691,7 @@
         }
       ]
     },
-    "ibn-battuta": {
+    "lf-ibn-battuta": {
       "name": "Ibnu Battutah",
       "typeLabel": "Penjelajah Sejarah",
       "entryType": "Penjelajah Sejarah",
@@ -1866,185 +1823,7 @@
         }
       ]
     },
-    "ghul": {
-      "name": "Al-Ghul (Ghul)",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Jazirah Arab dan Gurun Besar",
-      "summary": "Makhluk gurun menakutkan yang meniru rupa manusia untuk menyesatkan musafir.",
-      "body": [
-        "Makhluk legenda padang pasir yang hidup di reruntuhan dan jalan sunyi serta konon hanya mati dengan satu pukulan."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Ashnam",
-          "author": "Hisyam bin al-Kalbi",
-          "year": "Abad ke-2 H"
-        },
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "Abad ke-3 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Makhluk malam yang ditakuti di padang pasir."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Metafora kebohongan dan penyesatan."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Masuk dalam kisah Seribu Satu Malam."
-        }
-      ],
-      "mythTradition": "Berubah wujud untuk menyesatkan kafilah dan tewas oleh satu hantaman.",
-      "mythAnalysis": "Personifikasi bahaya gurun seperti fatamorgana dan tersesat."
-    },
-    "anqa": {
-      "name": "Al-Anqa",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Pegunungan Jauh dan Belantara",
-      "summary": "Burung raksasa misterius, simbol abadi bagi sesuatu yang mustahil dijangkau.",
-      "body": [
-        "Terkenal dalam syair Arab kuno sebagai lambang hal langka yang hanya terdengar beritanya."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "Abad ke-3 H"
-        },
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "Abad ke-4 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Peribahasa kemustahilan."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Hadir dalam perumpamaan sastra."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Berpadu dengan filsafat dan kisah Rukh."
-        }
-      ],
-      "mythTradition": "Burung agung di Gunung Qaf yang tampak sekali seumur generasi.",
-      "mythAnalysis": "Simbol bahasa bagi kelangkaan mutlak."
-    },
-    "irm": {
-      "name": "Kota Iram yang Bertiang Tinggi",
-      "typeLabel": "Tempat Mitologi",
-      "region": "Al-Ahqaf / Hadhramaut",
-      "summary": "Kota megah kaum 'Ad yang tiada bandingannya sebelum ditelan pasir Al-Ahqaf.",
-      "body": [
-        "Sering disebut Atlantis Padang Pasir dan dikaitkan oleh peneliti modern dengan situs Ubar."
-      ],
-      "sources": [
-        {
-          "title": "Al-Quran al-Karim (Surah Al-Fajr)",
-          "author": "Teks Primer",
-          "year": "Abad ke-7 M"
-        },
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "Abad ke-7 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Ibu kota awal kaum 'Ad."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Ibrah dalam Al-Quran."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Legenda perburuan harta karun gurun."
-        }
-      ],
-      "mythTradition": "Kota emas Syaddad yang timbul tenggelam di balik bukit pasir.",
-      "mythAnalysis": "Pertemuan memori teks suci dan arkeologi jalur kafilah Ubar."
-    },
-    "allat": {
-      "name": "Al-Lat",
-      "typeLabel": "Sesembahan Kuno",
-      "region": "Thaif / Hijaz",
-      "summary": "Dewi besar Thaif dan salah satu dari tiga berhala utama Hijaz pra-Islam.",
-      "body": [
-        "Berhala batu putih yang diruntuhkan setelah Thaif masuk Islam tahun 9 H."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Ashnam",
-          "author": "Hisyam bin al-Kalbi",
-          "year": "Abad ke-2 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Kuil utama Thaif."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Diruntuhkan tahun 9 H."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Dicatat dalam literatur sejarah."
-        }
-      ]
-    },
-    "jinn": {
-      "name": "Jin",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Semua Negeri, Khususnya Reruntuhan",
-      "summary": "Makhluk gaib dari api yang hidup berdampingan secara tak kasatmata dengan manusia.",
-      "body": [
-        "Dalam tradisi Arab memiliki suku, pasar, serta golongan beriman maupun ingkar."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "Abad ke-3 H"
-        },
-        {
-          "title": "Al-Haba'ik",
-          "author": "As-Suyuthi",
-          "year": "Abad ke-9 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Ditakuti di lembah sepi."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Ditegaskan sebagai makhluk mukalaf."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Pembukuan ensiklopedis."
-        }
-      ],
-      "mythTradition": "Dunia paralel dengan raja, pasar, dan adab bertetangga.",
-      "mythAnalysis": "Penjelasan pra-Islam terhadap peristiwa malam misterius."
-    },
-    "aluzza": {
+    "myth-aluzza": {
       "name": "Al-Uzza",
       "typeLabel": "Sesembahan Kuno",
       "region": "Lembah Nakhlah",
@@ -2074,37 +1853,7 @@
         }
       ]
     },
-    "saqlaba": {
-      "name": "As-Si'lah",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Gurun dan Reruntuhan",
-      "summary": "Ghul betina yang meniru suara lembut orang terdekat demi memikat korban.",
-      "body": [
-        "Bersembunyi di reruntuhan senja dan hanya terbongkar wujud aslinya lewat pantulan air."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "Abad ke-3 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Hantu malam padang pasir."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Kiasan tipu daya."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Tokoh kisah keajaiban."
-        }
-      ]
-    },
-    "umm_duwais": {
+    "myth-umm_duwais": {
       "name": "Ummu ad-Duwais",
       "typeLabel": "Makhluk Mitologi",
       "region": "Teluk Arab dan Rub' al-Khali",
@@ -2134,7 +1883,7 @@
         }
       ]
     },
-    "nasanis": {
+    "myth-nasanis": {
       "name": "An-Nasnas",
       "typeLabel": "Makhluk Mitologi",
       "region": "Pulau Terpencil dan Hutan Lebat",
@@ -2164,157 +1913,7 @@
         }
       ]
     },
-    "hama": {
-      "name": "Al-Hamah",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Pemakaman dan Padang Belantara",
-      "summary": "Burung bayangan arwah korban pembunuhan yang menuntut bela di atas kubur.",
-      "body": [
-        "Takhayul lama yang dihapus oleh ajaran Islam."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibnu Mandzur",
-          "year": "Abad ke-8 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Burung roh pembalasan."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Dibatalkan dalam hadis."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Bertahan sebagai metafora puisi."
-        }
-      ]
-    },
-    "ifrit": {
-      "name": "Al-'Ifrit",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Alam Gaib Jin",
-      "summary": "Golongan jin perkasa lagi licik, penjaga harta terpendam dan penghuni guci bersegel.",
-      "body": [
-        "Disebut dalam Surah An-Naml dan kisah Nelayan dengan Jin dalam Seribu Satu Malam."
-      ],
-      "sources": [
-        {
-          "title": "Al-Quran al-Karim (Surah An-Naml)",
-          "author": "Teks Primer",
-          "year": "Abad ke-7 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Kekuatan jin gurun."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Termaktub dalam kisah Nabi Sulaiman."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Tokoh klasik Seribu Satu Malam."
-        }
-      ]
-    },
-    "marid": {
-      "name": "Al-Marid",
-      "typeLabel": "Makhluk Mitologi",
-      "region": "Lautan, Gunung, dan Reruntuhan",
-      "summary": "Raksasa jin pemberontak berkuasa besar atas badai.",
-      "body": [
-        "Menggambarkan kekuatan raksasa pembangun maupun pembangkang dalam kisah klasik."
-      ],
-      "sources": [
-        {
-          "title": "Ishlah al-Ghalat",
-          "author": "Ibnu Qutaibah",
-          "year": "Abad ke-3 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Jin raksasa pembangun."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Ditundukkan dengan izin Allah."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Lambang kekuatan dahsyat."
-        }
-      ]
-    },
-    "wad_abqar": {
-      "name": "Lembah Abqar",
-      "typeLabel": "Tempat Mitologi",
-      "region": "Najd / Tihamah",
-      "summary": "Lembah rahasia para jin sumber ilham puitis yang melahirkan kata 'Abqari' (jenius).",
-      "body": [
-        "Akar kata kejeniusan bahasa Arab dalam tradisi kesusastraan."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "Abad ke-3 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Sumber ilham penyair."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Asal istilah Abqari."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Lambang kreativitas sastra."
-        }
-      ]
-    },
-    "qaf": {
-      "name": "Gunung Qaf",
-      "typeLabel": "Tempat Mitologi",
-      "region": "Tepi Dunia",
-      "summary": "Gunung zamrud hijau yang melingkari bumi dan menjadi sarang Al-Anqa.",
-      "body": [
-        "Batas kosmografi klasik antara alam nyata dan wilayah gaib."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "Abad ke-4 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Batas dunia dikenal."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Cakrawala kosmografi."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Simbol ujung semesta."
-        }
-      ]
-    },
-    "city_copper": {
+    "myth-city_copper": {
       "name": "Kota Tembaga",
       "typeLabel": "Tempat Mitologi",
       "region": "Rub' al-Khali / Gurun Sahara",
@@ -2344,7 +1943,7 @@
         }
       ]
     },
-    "bahr_rih": {
+    "myth-bahr_rih": {
       "name": "Laut Angin",
       "typeLabel": "Tempat Mitologi",
       "region": "Samudra Hindia / Atlantik",
@@ -2374,37 +1973,7 @@
         }
       ]
     },
-    "val_waqwaq": {
-      "name": "Pulau Waqwaq",
-      "typeLabel": "Tempat Mitologi",
-      "region": "Samudra Hindia / Laut Cina",
-      "summary": "Pulau terpencil dengan pepohonan berbuah menyerupai wajah yang berseru 'Waqwaq!' tertiup angin.",
-      "body": [
-        "Batas terjauh keajaiban timur dalam catatan geografi Arab abad pertengahan."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "Abad ke-4 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Pulau terjauh dalam legenda."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Laporan pelayaran samudra."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Peta keajaiban timur."
-        }
-      ]
-    },
-    "balqis": {
+    "myth-balqis": {
       "name": "Bilqis (Ratu Saba')",
       "typeLabel": "Ratu Legendaris",
       "region": "Saba' / Ma'rib, Yaman",
@@ -2434,7 +2003,7 @@
         }
       ]
     },
-    "suleiman": {
+    "myth-suleiman": {
       "name": "Nabi Sulaiman AS",
       "typeLabel": "Raja dan Nabi Bijaksana",
       "region": "Yerusalem dan Khazanah Klasik",
@@ -2464,67 +2033,7 @@
         }
       ]
     },
-    "sayf": {
-      "name": "Saif bin Dzi Yazan",
-      "typeLabel": "Pahlawan Epos",
-      "region": "Yaman / Himyar",
-      "summary": "Raja pembebas Yaman yang epos rakyatnya memadukan sejarah dengan petualangan magis.",
-      "body": [
-        "Simbol kemerdekaan bangsa Arab dalam hikayat tutur rakyat."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Saif bin Dzi Yazan",
-          "author": "Anonim",
-          "year": "Sekitar Abad ke-10 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Raja pembebas Yaman."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Berubah menjadi tokoh legenda."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Epos rakyat panjang."
-        }
-      ]
-    },
-    "zir_salem": {
-      "name": "Az-Zir Salim",
-      "typeLabel": "Pahlawan Epos",
-      "region": "Najd / Taghlib",
-      "summary": "Ksatria Bani Taghlib dalam epos tragis Perang Basus selama empat puluh tahun.",
-      "body": [
-        "Mengabadikan nilai kehormatan, kesetiaan, dan syair ratapan."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Az-Zir Salim",
-          "author": "Anonim",
-          "year": "Abad Pertengahan"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Pemicu sejarah Perang Basus."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Peribahasa penuntutan bela."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Epos lisan panggung rakyat."
-        }
-      ]
-    },
-    "juha": {
+    "myth-juha": {
       "name": "Juha (Abu Nawas / Nasruddin)",
       "typeLabel": "Tokoh Folklor",
       "region": "Seluruh Dunia Islam",
@@ -2554,7 +2063,7 @@
         }
       ]
     },
-    "abuzayd": {
+    "myth-abuzayd": {
       "name": "Abu Zaid al-Hilali",
       "typeLabel": "Pahlawan Epos",
       "region": "Najd / Mesir / Maghreb",
@@ -2584,7 +2093,7 @@
         }
       ]
     },
-    "harut_marut": {
+    "myth-harut_marut": {
       "name": "Harut dan Marut",
       "typeLabel": "Tokoh Kisah",
       "region": "Babilonia / Irak",
@@ -2614,7 +2123,7 @@
         }
       ]
     },
-    "khidr": {
+    "myth-khidr": {
       "name": "Nabi Khidir",
       "typeLabel": "Tokoh Bijaksana",
       "region": "Pertemuan Dua Lautan",
@@ -2644,7 +2153,7 @@
         }
       ]
     },
-    "malik": {
+    "myth-malik": {
       "name": "Malaikat Malik",
       "typeLabel": "Tokoh Eskatologi",
       "region": "Khazanah Islam",
@@ -2670,7 +2179,7 @@
         }
       ]
     },
-    "tatayyur": {
+    "myth-tatayyur": {
       "name": "Tathayyur (Firasat Burung)",
       "typeLabel": "Kepercayaan Kuno",
       "region": "Jazirah Arab",
@@ -2700,7 +2209,7 @@
         }
       ]
     },
-    "iyafa": {
+    "myth-iyafa": {
       "name": "Iyafah (Ilmu Terbang Burung)",
       "typeLabel": "Ritual Kuno",
       "region": "Jazirah Arab",
@@ -2730,37 +2239,7 @@
         }
       ]
     },
-    "kahana": {
-      "name": "Kahanah (Peramalan)",
-      "typeLabel": "Ritual Kuno",
-      "region": "Jazirah Arab / Irak",
-      "summary": "Praktik peramalan kuno memakai prosa berima oleh para kahin.",
-      "body": [
-        "Dilarang tegas dalam Islam yang membawa wahyu terang."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibnu Mandzur",
-          "year": "Abad ke-8 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Otoritas peramal kabilah."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Larangan keras mendatangi peramal."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Tersingkir dari ilmu resmi."
-        }
-      ]
-    },
-    "istisqa": {
+    "myth-istisqa": {
       "name": "Ritual Memohon Hujan Kuno",
       "typeLabel": "Ritual Kuno",
       "region": "Jazirah Arab",
@@ -2790,7 +2269,7 @@
         }
       ]
     },
-    "anwaa": {
+    "myth-anwaa": {
       "name": "Al-Anwa' (Ilmu Bintang Musim)",
       "typeLabel": "Tradisi Astronomi",
       "region": "Jazirah Arab",
@@ -2820,7 +2299,7 @@
         }
       ]
     },
-    "zuhal": {
+    "myth-zuhal": {
       "name": "Zuhal (Planet Saturnus)",
       "typeLabel": "Mitos Astronomi",
       "region": "Khazanah Langit Arab",
@@ -2850,7 +2329,7 @@
         }
       ]
     },
-    "suhayl": {
+    "myth-suhayl": {
       "name": "Bintang Suhail (Canopus)",
       "typeLabel": "Mitos Astronomi",
       "region": "Yaman / Arabia Selatan",
@@ -2880,7 +2359,7 @@
         }
       ]
     },
-    "thurayya": {
+    "myth-thurayya": {
       "name": "Ats-Tsurayya (Pleiades)",
       "typeLabel": "Mitos Astronomi",
       "region": "Jazirah Arab",
@@ -2910,7 +2389,7 @@
         }
       ]
     },
-    "qamar_saba": {
+    "myth-qamar_saba": {
       "name": "Bulan Sabit Saba'",
       "typeLabel": "Mitos Astronomi",
       "region": "Yaman / Ma'rib",
@@ -2940,7 +2419,7 @@
         }
       ]
     },
-    "ain_zumurrud": {
+    "myth-ain_zumurrud": {
       "name": "Mata Air Zamrud",
       "typeLabel": "Tempat Mitologi",
       "region": "Rub' al-Khali / Gurun Besar",
@@ -2970,7 +2449,7 @@
         }
       ]
     },
-    "samud": {
+    "myth-samud": {
       "name": "Kaum Tsamud",
       "typeLabel": "Bangsa Kuno",
       "region": "Al-Hijr (Mada'in Shalih) / Al-Ula",
@@ -3000,37 +2479,7 @@
         }
       ]
     },
-    "sad": {
-      "name": "Kaum 'Ad",
-      "typeLabel": "Bangsa Kuno",
-      "region": "Al-Ahqaf / Hadhramaut",
-      "summary": "Pembangun perkasa kota Iram yang binasa diterjang angin topan tujuh malam delapan hari.",
-      "body": [
-        "Diseru Nabi Hud AS, namun kesombongan mereka berujung kehancuran oleh angin kencang."
-      ],
-      "sources": [
-        {
-          "title": "Al-Quran al-Karim (Surah Hud / Al-Fajr)",
-          "author": "Teks Primer",
-          "year": "Abad ke-7 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Bangsa raksasa Al-Ahqaf."
-        },
-        {
-          "era": "Awal Islam",
-          "note": "Ibrah atas kesombongan."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Pencarian harta karun Iram."
-        }
-      ]
-    },
-    "tuba": {
+    "myth-tuba": {
       "name": "Tubba'",
       "typeLabel": "Raja Legendaris",
       "region": "Himyar / Yaman",
@@ -3060,7 +2509,7 @@
         }
       ]
     },
-    "sihr": {
+    "myth-sihr": {
       "name": "Sihir (Al-Sihr)",
       "typeLabel": "Seni Terlarang",
       "region": "Babilonia dan Jazirah Arab",
@@ -3092,7 +2541,7 @@
       "mythTradition": "Dongeng klasik menceritakan ikatan mantra, jin pelayan, dan guci bersegel.",
       "mythAnalysis": "Teknik pengaruh psikologis dan warisan cerita Mesopotamia serta Mesir."
     },
-    "bahr_zulumat": {
+    "myth-bahr_zulumat": {
       "name": "Lautan Kegelapan",
       "typeLabel": "Tempat Mitologi",
       "region": "Samudra Atlantik / Maghreb",
@@ -3562,7 +3011,7 @@
     }
   },
   "stories": {
-    "ghul": {
+    "myth-ghul": {
       "chapters": [
         {
           "title": "Malam Kafilah Terakhir",
@@ -3655,7 +3104,7 @@
       ],
       "decision": "Apakah Anda mempertaruhkan satu serangan penentu terhadap Ghul, atau menghindar demi menjaga kafilah?"
     },
-    "irm": {
+    "myth-irm": {
       "chapters": [
         {
           "title": "Kota Penantang Langit",
@@ -3747,7 +3196,7 @@
       ],
       "decision": "Menerjang ruang harta Iram sebelum ditelan badai pasir, atau menyelamatkan diri dengan cepat?"
     },
-    "anqa": {
+    "myth-anqa": {
       "chapters": [
         {
           "title": "Terdengar Namun Tak Pernah Terlihat",
@@ -3843,7 +3292,7 @@
       ],
       "decision": "Mendaki puncak terlarang Gunung Qaf demi bulu keabadian, atau kembali selamat tanpa hasil?"
     },
-    "jinn": {
+    "myth-jinn": {
       "chapters": [
         {
           "title": "Bangsa dari Nyala Api",
@@ -3940,7 +3389,7 @@
       ],
       "decision": "Menerima perjanjian bangsa jin demi kekuatan luar biasa, atau mengandalkan tenaga manusiawi sendiri?"
     },
-    "saqlaba": {
+    "myth-saqlaba": {
       "chapters": [
         {
           "title": "Penunggu Reruntuhan Senja",
@@ -4031,7 +3480,7 @@
       ],
       "decision": "Mengikuti suara orang tercinta ke dalam gua, atau menutup telinga demi selamat dari jebakan?"
     },
-    "ifrit": {
+    "myth-ifrit": {
       "chapters": [
         {
           "title": "Puncak Hierarki Jin",
@@ -4127,7 +3576,7 @@
       ],
       "decision": "Memanfaatkan kekuatan Ifrit demi misi mustahil, atau menyegelnya kembali demi keselamatan?"
     },
-    "hama": {
+    "myth-hama": {
       "traits": [
         "Balas Dendam",
         "Duka"
@@ -4139,7 +3588,7 @@
         "Penanda Misi Balas Dendam"
       ]
     },
-    "nasanis": {
+    "myth-nasanis": {
       "traits": [
         "Keanehan",
         "Kecepatan"
@@ -4151,7 +3600,7 @@
         "Monster Kecil"
       ]
     },
-    "wad_abqar": {
+    "myth-wad_abqar": {
       "traits": [
         "Misteri",
         "Ilham"
@@ -4164,7 +3613,7 @@
         "Zona Misteri"
       ]
     },
-    "sulayk": {
+    "myth-al-sulayk": {
       "traits": [
         "Kecepatan",
         "Taktik"
@@ -4177,7 +3626,7 @@
         "Pencuri Ulung"
       ]
     },
-    "jadhima": {
+    "myth-jadhima": {
       "traits": [
         "Wibawa",
         "Keangkuhan"
@@ -4190,7 +3639,7 @@
         "Raja Tragis"
       ]
     },
-    "qasir-ibn-saad": {
+    "myth-qasir-ibn-saad": {
       "traits": [
         "Pengorbanan",
         "Kecerdikan",
@@ -4205,7 +3654,7 @@
         "Ahli Strategi"
       ]
     },
-    "kulayb": {
+    "myth-kulayb": {
       "traits": [
         "Kehormatan",
         "Kekuasaan"
@@ -4218,7 +3667,7 @@
         "Pemimpin yang Gugur"
       ]
     },
-    "amr-ibn-muzayqiya": {
+    "myth-amr-ibn-muzayqiya": {
       "traits": [
         "Firasat",
         "Kepemimpinan"
@@ -4231,7 +3680,7 @@
         "Pemimpin Eksodus"
       ]
     },
-    "shiqq-satih": {
+    "myth-shiqq-satih": {
       "traits": [
         "Ramalan",
         "Keunikan"
@@ -4244,7 +3693,7 @@
         "Pemberi Misi"
       ]
     },
-    "dhul-qarnayn": {
+    "lf-dhul-qarnayn": {
       "chaptersCount": 10,
       "totalWords": 6284,
       "estimatedReadingMinutes": 35,
@@ -4413,7 +3862,7 @@
       ],
       "decision": "Apakah Anda menerima upeti emas penduduk dan menyewa tembok sementara, atau mengajak mereka bergotong-royong menempa benteng kokoh meski kelak harus runtuh juga?"
     },
-    "sinbad": {
+    "lf-sinbad": {
       "source": "Seribu Satu Malam — Kisah Sindbad sang Pelaut",
       "chaptersCount": 2,
       "totalWords": 658,
@@ -4449,6 +3898,77 @@
         "Sang Raja",
         "Nakhoda Kapal",
         "Kuda Laut"
+      ]
+    },
+    "myth-juha": {
+      "title": "Juha dan Bulan yang Jatuh ke Dalam Sumur",
+      "summary": "Kisah rakyat jenaka ketika Juha melihat pantulan bulan sabit di dasar sumurnya dan berusaha menyelamatkannya dengan timba.",
+      "source": "Kisah Hikmah Klasik Juha (Saduran Domain Publik) — Sastra Rakyat Arab & Timur Dekat",
+      "chaptersCount": 3,
+      "totalWords": 101,
+      "estimatedReadingMinutes": 1,
+      "chapters": [
+        {
+          "title": "Malam Berbulan di Tepi Sumur",
+          "evidenceLabel": "Warisan Rakyat",
+          "isAppendix": false,
+          "text": "Pada suatu malam yang hening, Juha melangkah ke pelataran rumah untuk menimba air dari sumur batu. Saat menatap permukaan air yang tenang, ia melihat bulan sabit perak berkilau di dasar sumur dan mengira bulan telah jatuh dari langit."
+        },
+        {
+          "title": "Tali dan Timba dalam Kegelapan Biru",
+          "evidenceLabel": "Warisan Rakyat",
+          "isAppendix": false,
+          "text": "Demi menyelamatkan penerang bagi para musafir malam, ia mengikatkan tali kuat pada timba kayu lalu menurunkannya perlahan ke air biru. Ketika ditarik ke atas, bibir timba tersangkut pada batu sumur yang menonjol."
+        },
+        {
+          "title": "Kembalinya Bulan ke Langit",
+          "evidenceLabel": "Warisan Rakyat",
+          "isAppendix": false,
+          "text": "Dengan segenap tenaga ia menarik tali hingga tiba-tiba pegangan terlepas dan Juha terjatuh telentang di ubin halaman. Begitu menengadah, dilihatnya bulan sabit bersinar tenang di atas pohon kurma, lalu ia bergumam lega: \"Melelahkan sekali, tetapi syukurlah bulan berhasil kukembalikan ke tempatnya!\""
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Celaka! Bulan telah jatuh ke dalam sumur kita dan langit para musafir pun padam.",
+          "source": "Juha dan Bulan yang Jatuh ke Dalam Sumur — Kisah Rakyat Klasik",
+          "type": "Gaya Sumber Klasik"
+        },
+        {
+          "text": "Melelahkan sekali, tetapi syukurlah bulan berhasil kukembalikan ke tempatnya!",
+          "source": "Juha dan Bulan yang Jatuh ke Dalam Sumur — Sastra Rakyat Arab",
+          "type": "Warisan Rakyat"
+        },
+        {
+          "text": "Siapa yang mengira bayangan di air sebagai kenyataan akan kehilangan langit di atas kepalanya, namun tawa tulus menyelamatkan dari kesombongan.",
+          "source": "Khazanah Hikmah Rakyat Arab",
+          "type": "Warisan Rakyat"
+        }
+      ],
+      "motifs": [
+        "Pantulan bulan sabit di air sumur",
+        "Ilusi optik dan keyakinan polos",
+        "Timba yang tersangkut di batu sumur",
+        "Kebijaksanaan di balik keluguan"
+      ],
+      "themes": [
+        "Perbedaan antara penampakan dan hakikat",
+        "Ketenangan dan rasa syukur meski terjatuh",
+        "Kritik jenaka atas kepahlawanan semu"
+      ],
+      "cast": [
+        "Juha (Tokoh Cerita Rakyat)",
+        "Warga Pelataran",
+        "Sumur Batu Tua"
+      ],
+      "gameHooks": [
+        "Teka-teki Pantulan: Cahaya bulan di permukaan sumur menyingkap simbol tersembunyi di dasarnya",
+        "Mekanik Tali & Timba: Menarik tergesa membuat timba tersangkut batu, kesabaran menjaga keseimbangan",
+        "Hadiah Humor: Mengakui kekeliruan membuka dialog jenaka dan petunjuk dari warga kampung"
+      ],
+      "writingHooks": [
+        "Ironi Narator Polos: Pahlawan yang yakin telah menyelamatkan semesta padahal hanya mengubah sudut pandang",
+        "Sumur sebagai Cermin: Mencari di bawah air apa yang sebenarnya bersinar di langit",
+        "Adegan Pembuka Hangat: Pelataran Baghdad pada malam berbulan di bawah pohon kurma"
       ]
     }
   }

@@ -23,7 +23,7 @@ test('The 5 core entries are fully articulated with 3-4 body paragraphs', () => 
 test('All entries strictly adhere to the MythEntry schema', () => {
   const validCategories = new Set(['gods', 'creatures', 'places', 'heroes', 'rituals', 'personalities', 'sa3aleek', 'kings', 'seers']);
   const validTags = new Set(['رعب', 'تاريخ', 'خرافي']);
-  const validEras = new Set(['جاهلية', 'صدر الإسلام', 'العصر العباسي']);
+  const validEras = new Set(['جاهلية', 'الجاهلية', 'صدر الإسلام', 'العصر العباسي', 'التراث العباسي والمملوكي']);
 
   const seenIds = new Set<string>();
 

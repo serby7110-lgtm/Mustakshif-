@@ -6,7 +6,7 @@
  * Accessible via `/debug`, `#/debug`, or 5 taps on the app logo.
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bug,
@@ -18,11 +18,13 @@ import {
   Clock,
   Trash2,
   AlertCircle,
+  ShieldCheck,
 } from 'lucide-react';
 import { Card } from '../components/primitives/Card';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
 import { copyTextSafely } from '../utils/clipboard';
+import { validateEntitiesAndContent } from '../content/entityValidation';
 import {
   clearErrorLogs,
   ERROR_LOG_EVENT,
@@ -42,6 +44,7 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
   const [logs, setLogs] = useState<ErrorLogEntry[]>(() => getErrorLogs());
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+  const validationReport = useMemo(() => validateEntitiesAndContent(), []);
 
   const refreshLogs = useCallback(() => {
     setLogs(getErrorLogs());
@@ -230,6 +233,165 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
             </div>
           )}
 
+          {/* Entity & Content Validation Summary */}
+          <Card
+            variant="white"
+            elevation="card"
+            className="p-4 rounded-2xl border space-y-3"
+            data-testid="debug-entity-validation"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <ShieldCheck size={17} style={{ color: tokens.deepAccent }} className="shrink-0" />
+                <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                  {t('debug.entityValidationTitle') || 'Entity & Asset Validation'}
+                </h2>
+              </div>
+              <span
+                data-testid="debug-validation-status"
+                style={{
+                  backgroundColor: validationReport.hasErrors
+                    ? isDark
+                      ? 'rgba(239, 68, 68, 0.2)'
+                      : '#FEE2E2'
+                    : isDark
+                    ? 'rgba(127, 209, 174, 0.18)'
+                    : '#D6F4E7',
+                  color: validationReport.hasErrors
+                    ? isDark
+                      ? '#FCA5A5'
+                      : '#991B1B'
+                    : tokens.deepAccent,
+                }}
+                className="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0"
+              >
+                {validationReport.hasErrors
+                  ? t('debug.validationIssuesFound') || 'Issues Detected'
+                  : t('debug.validationPass') || 'All Checks Passed'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              {[
+                {
+                  testId: 'check-duplicate-ids',
+                  label: t('debug.checkDuplicateIds') || 'Duplicate IDs',
+                  count: validationReport.summary.duplicateEntityIdsCount,
+                  isWarnOnly: false,
+                },
+                {
+                  testId: 'check-duplicate-images',
+                  label: t('debug.checkDuplicateImages') || 'Duplicate Images / Hashes',
+                  count: validationReport.summary.duplicateImagesCount,
+                  isWarnOnly: false,
+                },
+                {
+                  testId: 'check-missing-story-entities',
+                  label: t('debug.checkMissingStoryEntities') || 'Missing Story entityIds',
+                  count: validationReport.summary.missingStoryEntityIdsCount,
+                  isWarnOnly: false,
+                },
+                {
+                  testId: 'check-missing-translations',
+                  label: t('debug.checkMissingTranslations') || 'Missing Translations',
+                  count: validationReport.summary.missingTranslationKeysCount,
+                  isWarnOnly: false,
+                },
+                {
+                  testId: 'check-entities-without-image',
+                  label: t('debug.checkEntitiesWithoutImage') || 'Entities Without Image',
+                  count: validationReport.summary.entitiesWithoutImageCount,
+                  isWarnOnly: true,
+                },
+                {
+                  testId: 'check-entities-total',
+                  label: t('debug.checkEntitiesTotal') || 'Total Entities',
+                  count: validationReport.summary.totalEntities,
+                  isWarnOnly: true,
+                },
+              ].map((row) => (
+                <div
+                  key={row.testId}
+                  data-testid={row.testId}
+                  style={{
+                    backgroundColor: tokens.surface,
+                    borderColor: tokens.borderSubtle,
+                  }}
+                  className="p-2.5 rounded-xl border flex items-center justify-between gap-2"
+                >
+                  <span style={{ color: tokens.textSecondary }} className="font-semibold truncate">
+                    {row.label}
+                  </span>
+                  <span
+                    style={{
+                      color:
+                        !row.isWarnOnly && row.count > 0
+                          ? '#DC2626'
+                          : tokens.deepAccent,
+                    }}
+                    className="font-mono font-bold shrink-0"
+                  >
+                    {row.count}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {validationReport.entitiesWithoutImage.length > 0 && (
+              <div
+                data-testid="debug-imageless-entities"
+                style={{
+                  backgroundColor: tokens.surface,
+                  borderColor: tokens.borderSubtle,
+                }}
+                className="p-2.5 rounded-xl border space-y-1 text-[11px]"
+              >
+                <div style={{ color: tokens.deepAccent }} className="font-bold">
+                  {t('debug.imagelessNote') || 'Entities rendered with neutral placeholder:'}
+                </div>
+                <div style={{ color: tokens.textSecondary }} className="font-mono break-words" dir="ltr">
+                  {validationReport.entitiesWithoutImage.map((item) => item.id).join(', ')}
+                </div>
+              </div>
+            )}
+
+            {validationReport.duplicateEntityIds.length > 0 && (
+              <div className="text-[11px] text-red-600 dark:text-red-400 font-mono" dir="ltr">
+                duplicateEntityIds: {validationReport.duplicateEntityIds.join(', ')}
+              </div>
+            )}
+
+            {validationReport.duplicateImages.length > 0 && (
+              <div className="text-[11px] text-red-600 dark:text-red-400 font-mono space-y-1" dir="ltr">
+                {validationReport.duplicateImages.map((dup, i) => (
+                  <div key={i}>
+                    [{dup.kind}] {dup.key}: {dup.entityIds.join(', ')}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {validationReport.missingStoryEntityIds.length > 0 && (
+              <div className="text-[11px] text-red-600 dark:text-red-400 font-mono space-y-1" dir="ltr">
+                {validationReport.missingStoryEntityIds.map((m, i) => (
+                  <div key={i}>
+                    [{m.source}] {m.storyId} → {m.entityId}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {validationReport.missingTranslationKeys.length > 0 && (
+              <div className="text-[11px] text-red-600 dark:text-red-400 font-mono space-y-1" dir="ltr">
+                {validationReport.missingTranslationKeys.slice(0, 12).map((mt, i) => (
+                  <div key={i}>
+                    [{mt.lang}] {mt.source}:{mt.id} ({mt.missingFields.join(', ')})
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+
           {/* Error List / Empty State */}
           {logs.length === 0 ? (
             <Card
@@ -290,6 +452,21 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
                   >
                     {entry.message}
                   </p>
+
+                  {entry.message.includes("reading 'useState'") && (
+                    <p
+                      data-testid="debug-duplicate-react-hint"
+                      dir="ltr"
+                      style={{
+                        backgroundColor: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FFFBEB',
+                        borderColor: isDark ? 'rgba(245, 158, 11, 0.35)' : '#FDE68A',
+                        color: isDark ? '#FCD34D' : '#92400E',
+                      }}
+                      className="px-2.5 py-1.5 rounded-xl border text-[11px] font-mono font-bold"
+                    >
+                      Probably duplicate React copies
+                    </p>
+                  )}
 
                   <div
                     style={{ color: tokens.textSecondary, borderColor: tokens.borderSubtle }}

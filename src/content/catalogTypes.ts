@@ -38,13 +38,18 @@ export interface ContentItem {
   text: LocalizedParagraphs;
   source: ContentSource;
   image: string;
+  entityIds?: string[];
   creatureIds?: string[];
   legacyCategory?: 'creatures' | 'gods' | 'rituals' | 'places' | 'personalities' | 'heroes' | 'sa3aleek' | 'kings' | 'seers';
   isPublicDomain?: boolean;
+  isPremium?: boolean;
+  requiredSubscription?: string;
+  isAvailable?: boolean;
 }
 
 export interface CreatureEntry {
   id: string;
+  entityId?: string;
   kind: CreatureKind;
   culture: string;
   name: LocalizedText;

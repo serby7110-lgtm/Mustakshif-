@@ -7,7 +7,7 @@
  * - Sort menu: الأحدث / الأكثر قراءة / أبجدي
  * - View toggle: grid / list (persisted in local storage)
  * - Reading-status filter chips: لم أقرأ / أقرأ الآن / انتهيت
- * - Unified all-entries list with "حكاية كاملة" badges & search
+ * - Unified all-entries list with "حكاية عميقة" badges & search
  */
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -23,13 +23,11 @@ import {
   CheckCircle2,
   Clock,
   BookMarked,
-  Wand2,
   Bookmark,
 } from 'lucide-react';
 
 import { Card } from '../components/primitives/Card';
-import { StudioScreen } from './StudioScreen';
-import { MythEntry } from '../data/types';
+import { MythEntry, resolveCanonicalId } from '../data/types';
 import { getAllEntries } from '../data/seed';
 import { LONG_FORM_ENTRIES, toLibraryMythEntry } from '../data/longForm';
 import { CONTENT_CATALOG } from '../content/catalog';
@@ -48,7 +46,7 @@ import {
   getReadingStatus,
 } from '../utils/libraryAndProfile';
 import { SurpriseMeButton } from '../components/primitives/SurpriseMeButton';
-import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
+import { LockedHeroImage, PartialPill, PremiumPill } from '../components/primitives/LockedMediaBadges';
 import { useDebounce } from '../hooks/useDebounce';
 import { useI18n } from '../i18n/i18n';
 import { getLocalizedEntry } from '../content';
@@ -71,9 +69,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   const { t, lang, dir } = useI18n();
   const { tokens, isDark } = useTheme();
   const effectivePremium = isPremiumActive ?? storage.hasPremiumMonthly();
-
-  // Segmented control: 'myths' | 'studio'
-  const [activeSegment, setActiveSegment] = useState<'myths' | 'studio'>('myths');
 
   // Search query (raw input for instant responsive UI + 300ms debounced for filtering)
   const [searchQuery, setSearchQuery] = useState('');
@@ -284,52 +279,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
         </div>
       </div>
 
-      {/* Segment Selector: الأساطير | أدوات المبدع */}
-      <div
-        style={{
-          backgroundColor: isDark ? 'rgba(18, 51, 45, 0.6)' : '#E8F1FB',
-          borderColor: tokens.border,
-        }}
-        className="p-1 rounded-2xl flex items-center gap-1 border shadow-xs"
-      >
-        <button
-          type="button"
-          onClick={() => setActiveSegment('myths')}
-          style={{
-            backgroundColor: activeSegment === 'myths' ? tokens.deepAccent : 'transparent',
-            color: activeSegment === 'myths'
-              ? (isDark ? '#0B2420' : '#FFFFFF')
-              : tokens.textSecondary,
-          }}
-          className="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-        >
-          <BookOpen size={15} />
-          <span>{t('library.myths')}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveSegment('studio')}
-          style={{
-            backgroundColor: activeSegment === 'studio' ? tokens.deepAccent : 'transparent',
-            color: activeSegment === 'studio'
-              ? (isDark ? '#0B2420' : '#FFFFFF')
-              : tokens.textSecondary,
-          }}
-          className="flex-1 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-center flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-        >
-          <Wand2 size={15} />
-          <span>{t('library.creatorTools')}</span>
-        </button>
-      </div>
-
-      {activeSegment === 'studio' ? (
-        <div className="pt-1">
-          <StudioScreen onSelectEntry={onSelectEntry} />
-        </div>
-      ) : (
-        <>
-          {/* 2. Search Bar at top */}
-          <div className="relative">
+      {/* 2. Search Bar at top */}
+      <div className="relative">
             <div
               style={{
                 backgroundColor: tokens.card,
@@ -603,9 +554,10 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             if (!entry) return null;
             const rawEntry = rawById.get(entry.id) ?? entry;
             const status = getReadingStatus(entry.id, progressMap);
-            const rawProgress = progressMap?.[entry.id] ?? progressMap?.[`al-${entry.id}`] ?? 0;
+            const rawProgress = progressMap?.[entry.id] ?? progressMap?.[resolveCanonicalId(entry.id)] ?? 0;
             const progressVal = Number.isFinite(rawProgress) ? rawProgress : 0;
             const isLocked = Boolean(entry.isPremium) && !effectivePremium;
+            const isPartial = rawEntry?.status === 'PARTIAL';
 
             return (
               <Card
@@ -628,13 +580,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                       src={entry.heroImage}
                       alt={entry.name ?? ''}
                       isLocked={isLocked}
+                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      onError={(e) => {
-                        const img = e.target as HTMLImageElement;
-                        if (img.dataset.fallbackApplied === '1') return;
-                        img.dataset.fallbackApplied = '1';
-                        img.src = '/icons/icon.svg';
-                      }}
                     />
 
                     {/* Bottom Start: Type Label */}
@@ -651,9 +598,9 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                       </span>
                     )}
 
-                    {/* Top Start: long / Premium / full story badges */}
-                    {entry.isLongForm || entry.isPremium ? (
-                      <div className="absolute top-2 start-2 flex items-center gap-1">
+                    {/* Top Start: long / deep story / Premium / partial badges */}
+                    {(entry.isLongForm || entry.isPremium || isPartial || (!entry.isLongForm && (rawEntry?.hasDeepStory || hasDeepStory(entry.id)))) && (
+                      <div className="absolute top-2 start-2 flex items-center gap-1 flex-wrap max-w-[75%]">
                         {entry.isLongForm && (
                           <span
                             style={{
@@ -667,22 +614,23 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                             <span>{t('library.longBadge')}</span>
                           </span>
                         )}
+                        {!entry.isLongForm && (rawEntry?.hasDeepStory || hasDeepStory(entry.id)) && (
+                          <span
+                            data-testid={`library-deep-badge-${entry.id}`}
+                            style={{
+                              backgroundColor: tokens.primaryMint,
+                              color: '#0E5C4D',
+                              borderColor: 'rgba(14, 92, 77, 0.25)',
+                            }}
+                            className="px-2.5 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold border shadow-xs flex items-center gap-1"
+                          >
+                            <Sparkles size={10} style={{ color: '#0E5C4D' }} />
+                            <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                          </span>
+                        )}
                         {entry.isPremium && <PremiumPill />}
+                        {isPartial && <PartialPill />}
                       </div>
-                    ) : (
-                      hasDeepStory(entry.id) && (
-                        <span
-                          style={{
-                            backgroundColor: tokens.primaryMint,
-                            color: '#0E5C4D',
-                            borderColor: 'rgba(14, 92, 77, 0.25)',
-                          }}
-                          className="absolute top-2 start-2 px-2.5 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold border shadow-xs flex items-center gap-1"
-                        >
-                          <Sparkles size={10} style={{ color: '#0E5C4D' }} />
-                          <span>{t('library.fullStory')}</span>
-                        </span>
-                      )
                     )}
 
                     {/* Top End: Reading status pill */}
@@ -776,9 +724,10 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             if (!entry) return null;
             const rawEntry = rawById.get(entry.id) ?? entry;
             const status = getReadingStatus(entry.id, progressMap);
-            const rawProgress = progressMap?.[entry.id] ?? progressMap?.[`al-${entry.id}`] ?? 0;
+            const rawProgress = progressMap?.[entry.id] ?? progressMap?.[resolveCanonicalId(entry.id)] ?? 0;
             const progressVal = Number.isFinite(rawProgress) ? rawProgress : 0;
             const isLocked = Boolean(entry.isPremium) && !effectivePremium;
+            const isPartial = rawEntry?.status === 'PARTIAL';
 
             return (
               <Card
@@ -804,12 +753,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     compact
                     loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => {
-                      const img = e.target as HTMLImageElement;
-                      if (img.dataset.fallbackApplied === '1') return;
-                      img.dataset.fallbackApplied = '1';
-                      img.src = '/icons/icon.svg';
-                    }}
                   />
                   {/* Status indicator overlay on thumbnail */}
                   {status === 'completed' && (
@@ -845,7 +788,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     >
                       {entry.name ?? ''}
                     </h3>
-                    {(entry.isLongForm || entry.isPremium) && (
+                    {(entry.isLongForm || entry.isPremium || isPartial) && (
                       <>
                         {entry.isLongForm && (
                           <span
@@ -860,18 +803,20 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                           </span>
                         )}
                         {entry.isPremium && <PremiumPill />}
+                        {isPartial && <PartialPill />}
                       </>
                     )}
-                    {!entry.isLongForm && hasDeepStory(entry.id) && (
+                    {!entry.isLongForm && (rawEntry?.hasDeepStory || hasDeepStory(entry.id)) && (
                       <span
+                        data-testid={`library-row-deep-badge-${entry.id}`}
                         style={{
                           backgroundColor: tokens.primaryMint,
                           color: '#0E5C4D',
                         }}
-                        className="px-2 py-0.2 rounded-full text-[10px] font-bold flex items-center gap-0.5"
+                        className="px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-0.5"
                       >
                         <Sparkles size={9} />
-                        <span>{t('library.fullStory')}</span>
+                        <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
                       </span>
                     )}
                     {entry.typeLabel && (
@@ -963,8 +908,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
             </span>
           )}
         </div>
-      )}
-        </>
       )}
 
       {/* Floating Action Button: فاجئني */}

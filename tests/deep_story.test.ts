@@ -5,8 +5,8 @@ import path from 'node:path';
 import { getDeepStory, hasDeepStory, DeepStory } from '../src/data/storyTypes';
 
 test('Deep Story: stories.json exists and is valid JSON', () => {
-  const storiesPath = path.resolve('src/data/stories.json');
-  assert.ok(fs.existsSync(storiesPath), 'src/data/stories.json must exist');
+  const storiesPath = path.resolve('app/src/main/assets/content/stories.json');
+  assert.ok(fs.existsSync(storiesPath), 'app/src/main/assets/content/stories.json must exist');
   const raw = fs.readFileSync(storiesPath, 'utf-8');
   const parsed = JSON.parse(raw);
   assert.equal(typeof parsed, 'object', 'stories.json must parse into an object');
@@ -66,17 +66,33 @@ test('Deep Story: ArticleScreen source code contains all required sections and t
   assert.ok(articleCode.includes('Amiri'), 'Must style quotes in serif Arabic (Amiri)');
   assert.ok(articleCode.includes('نص حرفي'), 'Must handle quote type pills');
 
-  // Section "عدّة المبدع"
-  assert.ok(articleCode.includes('عدّة المبدع'), 'Must render section title عدّة المبدع');
-  assert.ok(articleCode.includes('لصنّاع الألعاب'), 'Must render card title لصنّاع الألعاب');
-  assert.ok(articleCode.includes('لكتّاب القصص'), 'Must render card title لكتّاب القصص');
-  assert.ok(articleCode.includes('العناصر الدرامية'), 'Must render chip row label العناصر الدرامية');
-  assert.ok(articleCode.includes('الثيمات'), 'Must render chip row label الثيمات');
-  assert.ok(articleCode.includes('شخصيات الحكاية'), 'Must render chip row label شخصيات الحكاية');
+  // "عدّة المبدع" Creator Kit UI must be removed
+  assert.equal(articleCode.includes('article.creatorKit'), false, 'Creator Kit heading must be removed from ArticleScreen');
+  assert.equal(articleCode.includes('العناصر الدرامية'), false, 'Creator Kit drama chips must be removed from ArticleScreen');
 });
 
-test('Deep Story: LibraryScreen displays mint badge "حكاية كاملة" when available', () => {
+test('Deep Story: LibraryScreen displays mint badge "حكاية عميقة" when available', () => {
   const libraryCode = fs.readFileSync(path.resolve('src/screens/LibraryScreen.tsx'), 'utf-8');
   assert.ok(libraryCode.includes('hasDeepStory'), 'Must import and use hasDeepStory in LibraryScreen');
-  assert.ok(libraryCode.includes('حكاية كاملة'), 'Must show mint badge with text "حكاية كاملة"');
+  assert.ok(libraryCode.includes('حكاية عميقة') || libraryCode.includes("t('library.fullStory')"), 'Must show mint badge with deep story label');
+
+  const arLocale = JSON.parse(fs.readFileSync(path.resolve('src/locales/ar.json'), 'utf-8'));
+  assert.equal(arLocale.library.fullStory, 'حكاية عميقة');
+});
+
+test('Deep Story: myth-juha carries Juha moon-well story with premium Ch 1 teaser', () => {
+  const juhaStory = getDeepStory('myth-juha');
+  assert.ok(juhaStory, 'myth-juha deep story must exist');
+  assert.equal(juhaStory.title, 'جحا والقمر الساقط في البئر');
+  assert.equal(juhaStory.isPremium, true);
+  assert.equal(juhaStory.requiredSubscription, 'premium_monthly');
+  assert.equal(juhaStory.chapters?.length, 3);
+  assert.equal(juhaStory.chapters?.[0].isFree, true);
+  assert.equal(juhaStory.chapters?.[1].isFree, false);
+  assert.equal(juhaStory.chapters?.[2].isFree, false);
+  assert.equal(juhaStory.chapters?.[0].wordCount, 36);
+  assert.equal(juhaStory.chapters?.[1].wordCount, 33);
+  assert.equal(juhaStory.chapters?.[2].wordCount, 32);
+  assert.equal(juhaStory.totalWords, 101);
+  assert.equal(juhaStory.chapters?.every((c) => c.evidenceLabel === 'تراث شعبي'), true);
 });

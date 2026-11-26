@@ -147,37 +147,37 @@ test('Civilizations: assets image mapping for civ-nabataean and civ-tasm-jadis',
   const assetsCode = fs.readFileSync(path.resolve('src/utils/assets.ts'), 'utf8');
   assert.ok(assetsCode.includes('civ-nabataean'), 'civ-nabataean is mapped');
   assert.ok(assetsCode.includes('civ-tasm-jadis'), 'civ-tasm-jadis is mapped');
-  assert.ok(assetsCode.includes('civNabataeanImg'), 'civNabataeanImg import exists');
-  assert.ok(assetsCode.includes('civTasmJadisImg'), 'civTasmJadisImg import exists');
+  assert.ok(assetsCode.includes('/images/entities/civ-nabataean.webp'), 'civ-nabataean webp path exists');
+  assert.ok(assetsCode.includes('/images/entities/civ-tasm-jadis.webp'), 'civ-tasm-jadis webp path exists');
 
-  // Verify public images exist on disk
-  assert.ok(fs.existsSync(path.resolve('public/images/civ-nabataean.jpg')), 'public civ-nabataean.jpg exists');
-  assert.ok(fs.existsSync(path.resolve('public/images/civ-tasm-jadis.jpg')), 'public civ-tasm-jadis.jpg exists');
-  assert.ok(fs.existsSync(path.resolve('public/images/civ-lakhm.jpg')), 'public civ-lakhm.jpg exists');
-  assert.ok(fs.existsSync(path.resolve('public/images/civ-ghassan.jpg')), 'public civ-ghassan.jpg exists');
-  assert.ok(fs.existsSync(path.resolve('public/images/civ-mecca.jpg')), 'public civ-mecca.jpg exists');
+  // Verify public entity WebP images exist on disk
+  assert.ok(fs.existsSync(path.resolve('public/images/entities/civ-nabataean.webp')), 'public civ-nabataean.webp exists');
+  assert.ok(fs.existsSync(path.resolve('public/images/entities/civ-tasm-jadis.webp')), 'public civ-tasm-jadis.webp exists');
+  assert.ok(fs.existsSync(path.resolve('public/images/entities/civ-lakhm.webp')), 'public civ-lakhm.webp exists');
+  assert.ok(fs.existsSync(path.resolve('public/images/entities/civ-ghassan.webp')), 'public civ-ghassan.webp exists');
+  assert.ok(fs.existsSync(path.resolve('public/images/entities/civ-mecca.webp')), 'public civ-mecca.webp exists');
   assert.ok(assetsCode.includes('civ-mecca'), 'civ-mecca is mapped');
-  assert.ok(assetsCode.includes('civMeccaImg'), 'civMeccaImg import exists');
+  assert.ok(assetsCode.includes('/images/entities/civ-mecca.webp'), 'civ-mecca webp path exists');
 });
 
 test('Civilizations: chronological data for myths and timeline myth stars lane', () => {
-  const myths = JSON.parse(fs.readFileSync(path.resolve('src/data/myths.json'), 'utf8'));
+  const myths = JSON.parse(fs.readFileSync(path.resolve('app/src/main/assets/content/myths.json'), 'utf8'));
   
   // Verify approxYear exists and matches specification
-  const ghul = myths.find((m: any) => m.id === 'ghul');
-  assert.equal(ghul?.approxYear, -700, 'ghul approxYear is -700');
+  const ghul = myths.find((m: any) => m.id === 'myth-ghul');
+  assert.equal(ghul?.approxYear, -700, 'myth-ghul approxYear is -700');
 
-  const irm = myths.find((m: any) => m.id === 'irm');
-  assert.equal(irm?.approxYear, -2400, 'irm approxYear is -2400');
+  const irm = myths.find((m: any) => m.id === 'myth-irm');
+  assert.equal(irm?.approxYear, -2400, 'myth-irm approxYear is -2400');
 
-  const jinn = myths.find((m: any) => m.id === 'jinn');
-  assert.equal(jinn?.approxYear, -1200, 'jinn approxYear is -1200');
+  const jinn = myths.find((m: any) => m.id === 'myth-jinn');
+  assert.equal(jinn?.approxYear, -1200, 'myth-jinn approxYear is -1200');
 
-  const suleiman = myths.find((m: any) => m.id === 'suleiman');
-  assert.equal(suleiman?.approxYear, -950, 'suleiman approxYear is -950');
+  const suleiman = myths.find((m: any) => m.id === 'myth-suleiman');
+  assert.equal(suleiman?.approxYear, -950, 'myth-suleiman approxYear is -950');
 
-  const abuzayd = myths.find((m: any) => m.id === 'abuzayd');
-  assert.equal(abuzayd?.approxYear, 1050, 'abuzayd approxYear is 1050');
+  const abuzayd = myths.find((m: any) => m.id === 'myth-abuzayd');
+  assert.equal(abuzayd?.approxYear, 1050, 'myth-abuzayd approxYear is 1050');
 
   // Verify CivilizationsScreen contains TOP lane, toggle chip, and legend line
   const civScreenCode = fs.readFileSync(path.resolve('src/screens/CivilizationsScreen.tsx'), 'utf8');

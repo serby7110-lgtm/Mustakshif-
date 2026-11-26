@@ -29,12 +29,12 @@ test('STEP 1: ProfileScreen row "لغة التطبيق" is tappable with chevron
     'Profile row must have chevron icon supporting RTL and LTR'
   );
 
-  // Verify current language badge mapping includes all 3 languages (🇹🇳 عربي / 🇮🇩 Indonesia / 🇹🇭 ไทย)
-  assert.ok(code.includes("'🇹🇳'"), 'Badge must support Tunisia flag');
+  // Verify current language badge mapping includes emoji-free code badges (AR / ID / TH)
+  assert.ok(code.includes("'AR'"), 'Badge must support AR code');
   assert.ok(code.includes("'عربي'"), 'Arabic label must be عربي');
-  assert.ok(code.includes("'🇮🇩'"), 'Badge must support Indonesia flag');
+  assert.ok(code.includes("'ID'"), 'Badge must support ID code');
   assert.ok(code.includes("'Indonesia'"), 'Indonesian label must be Indonesia');
-  assert.ok(code.includes("'🇹🇭'"), 'Badge must support Thailand flag');
+  assert.ok(code.includes("'TH'"), 'Badge must support TH code');
   assert.ok(code.includes("'ไทย'"), 'Thai label must be ไทย');
 });
 

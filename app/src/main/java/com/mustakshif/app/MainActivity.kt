@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -29,67 +30,64 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.mustakshif.app.ads.AdManager
 import com.mustakshif.app.ads.AppOpenLoadingOverlay
 import com.mustakshif.app.ads.AppScreen
 import com.mustakshif.app.ads.BannerAdSlot
-import com.mustakshif.app.ads.ConsentManager
+import com.mustakshif.app.data.MythRepository
 import com.mustakshif.app.firebase.AnalyticsManager
 import com.mustakshif.app.firebase.PlayServicesGuard
 import com.mustakshif.app.firebase.RemoteConfigManager
+import com.mustakshif.app.notifications.DailyMythScheduler
 import com.mustakshif.app.notifications.NotificationHelper
 import com.mustakshif.app.theme.MustakshifTheme
 import com.mustakshif.app.theme.ThemeManager
 import com.mustakshif.app.tts.ArabicTtsManager
+import com.sink.mustakshif.data.repo.EntitlementRepo
+import com.sink.mustakshif.data.repo.ProgressRepo
+import com.sink.mustakshif.monetization.AdManager
+import com.sink.mustakshif.monetization.BillingManager
+import com.sink.mustakshif.monetization.ConsentManager
+import com.sink.mustakshif.ui.navigation.Routes
 
 /**
  * MainActivity for Mustakshif Native Android App.
+ * - Single route table via com.sink.mustakshif.ui.navigation.Routes.
+ * - Single-read cached content via ContentLoader / DefaultContentRepo (MythRepository facade).
  * - Zero crashes across API 21 through 35+ (graceful offline mode if Play Services unavailable).
- * - Integrates UMP consent + Firebase Analytics Consent Mode + Remote Config + FCM deep links.
- * - Renders branded AppOpenLoadingOverlay during cold-start / >30s return App Open preparation.
  */
 class MainActivity : ComponentActivity() {
 
     private var ttsManager: ArabicTtsManager? = null
-    private var currentScreen by mutableStateOf(AppScreen.HOME)
+    private var currentRoute by mutableStateOf(Routes.HOME)
+    private var previousRoute by mutableStateOf(Routes.HOME)
     private var activeMythId by mutableStateOf<String?>(null)
+    private var activeAzamaId by mutableStateOf<String?>(null)
     private var showNotificationRationale by mutableStateOf(false)
 
-    // Register runtime permission launcher for Android 13+ (API 33)
     private val requestNotificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { isGranted: Boolean ->
         if (isGranted) {
             NotificationHelper.createNotificationChannels(this)
+            DailyMythScheduler.rescheduleIfEnabled(this)
         }
-        // If denied, never block app usage
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Initialize Theme safely on API 21+
         ThemeManager.applyTheme(ThemeManager.MODE_SYSTEM)
-
-        // Initialize Notification channels (guarded inside NotificationHelper for API 26+)
         NotificationHelper.createNotificationChannels(this)
-
-        // Handle deep-link from FCM / notification tap (if present)
         handleDeepLinkIntent(intent)
 
-        // Request POST_NOTIFICATIONS permission only when push is enabled on API 33+
         if (RemoteConfigManager.current.pushEnabled) {
             checkAndRequestNotificationPermission()
         }
 
-        // Initialize offline-first Long-Form Progress & Premium Entitlement state
-        com.mustakshif.app.data.EntitlementManager.init(this)
-        com.mustakshif.app.storage.LongFormProgressStore.init(this)
-
-        // Initialize Native Arabic TTS
+        BillingManager.init(this)
+        ProgressRepo.init(this)
         ttsManager = ArabicTtsManager(this)
 
-        // Gather UMP consent BEFORE any ad request or analytics collection
         if (PlayServicesGuard.isGooglePlayServicesAvailable(this)) {
             ConsentManager.gatherConsent(this) { canRequestAds ->
                 if (canRequestAds && !isFinishing && !isDestroyed) {
@@ -106,7 +104,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val remoteConfig by RemoteConfigManager.values.collectAsState()
             val showAppOpenOverlay by AdManager.isShowingAppOpenOverlay.collectAsState()
-            val hasPremiumMonthly by com.mustakshif.app.data.EntitlementManager.hasPremiumMonthly.collectAsState()
+            val hasPremiumMonthly by EntitlementRepo.hasPremiumMonthly.collectAsState()
 
             LaunchedEffect(hasPremiumMonthly) {
                 if (hasPremiumMonthly) {
@@ -134,6 +132,31 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    val repository = remember { MythRepository(this@MainActivity) }
+                    val openArticle: (String) -> Unit = { id ->
+                        if (repository.isEntryAvailable(id)) {
+                            activeMythId = id
+                            previousRoute = if (
+                                currentRoute != Routes.ARTICLE &&
+                                currentRoute != Routes.SUBSCRIPTION
+                            ) {
+                                currentRoute
+                            } else {
+                                Routes.HOME
+                            }
+                            onRouteChanged(Routes.ARTICLE)
+                            AnalyticsManager.logArticleOpen(mythId = id, category = "encyclopedia")
+                        }
+                    }
+
+                    val openAzamaDetail: (String) -> Unit = { azamaId ->
+                        if (repository.getAzamaById(azamaId) != null) {
+                            activeAzamaId = azamaId
+                            previousRoute = if (currentRoute != Routes.AZAMA_DETAIL) currentRoute else Routes.AZAMA
+                            onRouteChanged(Routes.AZAMA_DETAIL)
+                        }
+                    }
+
                     Box(modifier = Modifier.fillMaxSize()) {
                         Column(modifier = Modifier.fillMaxSize()) {
                             Box(
@@ -141,16 +164,75 @@ class MainActivity : ComponentActivity() {
                                     .weight(1f)
                                     .fillMaxWidth()
                             ) {
-                                if (currentScreen == AppScreen.SUBSCRIPTION) {
-                                    com.mustakshif.app.ui.SubscriptionScreen(
-                                        onBack = { onScreenChanged(AppScreen.HOME) }
+                                when (currentRoute) {
+                                    Routes.HOME -> com.mustakshif.app.ui.MustakshifHomeScreen(
+                                        repository = repository,
+                                        onOpenArticle = openArticle,
+                                        onOpenAzama = {
+                                            previousRoute = Routes.HOME
+                                            onRouteChanged(Routes.AZAMA)
+                                        },
+                                        onOpenSubscription = {
+                                            previousRoute = Routes.HOME
+                                            onRouteChanged(Routes.SUBSCRIPTION)
+                                        }
+                                    )
+                                    Routes.ARTICLE -> com.mustakshif.app.ui.MustakshifArticleScreen(
+                                        mythId = activeMythId,
+                                        repository = repository,
+                                        ttsManager = ttsManager,
+                                        onBack = { onRouteChanged(previousRoute) },
+                                        onOpenSubscription = {
+                                            previousRoute = Routes.ARTICLE
+                                            onRouteChanged(Routes.SUBSCRIPTION)
+                                        },
+                                        onArticleProgressReached = { progress, isBack, articleId ->
+                                            onArticleProgressReached(progress, isBack, articleId)
+                                        }
+                                    )
+                                    Routes.MAP -> com.mustakshif.app.ui.MustakshifMapScreen(
+                                        repository = repository,
+                                        onOpenArticle = openArticle
+                                    )
+                                    Routes.LIBRARY -> com.mustakshif.app.ui.MustakshifLibraryScreen(
+                                        repository = repository,
+                                        onOpenArticle = openArticle
+                                    )
+                                    Routes.PROFILE -> com.mustakshif.app.ui.MustakshifProfileScreen(
+                                        repository = repository,
+                                        onRequestNotificationPermission = {
+                                            checkAndRequestNotificationPermission()
+                                        },
+                                        onOpenSubscription = {
+                                            previousRoute = Routes.PROFILE
+                                            onRouteChanged(Routes.SUBSCRIPTION)
+                                        }
+                                    )
+                                    Routes.AZAMA -> com.mustakshif.app.ui.MustakshifAzamaScreen(
+                                        repository = repository,
+                                        onOpenAzamaDetail = openAzamaDetail,
+                                        onBack = { onRouteChanged(Routes.HOME) }
+                                    )
+                                    Routes.AZAMA_DETAIL -> com.mustakshif.app.ui.MustakshifAzamaDetailScreen(
+                                        azamaId = activeAzamaId,
+                                        repository = repository,
+                                        onOpenAzamaDetail = openAzamaDetail,
+                                        onBack = { onRouteChanged(Routes.AZAMA) }
+                                    )
+                                    Routes.SUBSCRIPTION -> com.mustakshif.app.ui.SubscriptionScreen(
+                                        onBack = { onRouteChanged(previousRoute) }
                                     )
                                 }
-                                // Native Mustakshif Reader Content (currentScreen, activeMythId)
                             }
 
-                            // Anchored above bottom navigation; hidden in Article/Subscription and when Premium or consent/RemoteConfig unavailable
-                            BannerAdSlot(screen = currentScreen)
+                            BannerAdSlot(screen = AppScreen.fromRoute(currentRoute))
+
+                            if (currentRoute.showBottomBar) {
+                                com.mustakshif.app.ui.MustakshifBottomBar(
+                                    currentRoute = currentRoute,
+                                    onNavigate = { target -> onRouteChanged(target) }
+                                )
+                            }
                         }
 
                         AppOpenLoadingOverlay(visible = showAppOpenOverlay)
@@ -200,17 +282,19 @@ class MainActivity : ComponentActivity() {
             ?: intent?.getStringExtra("myth_id")
             ?: return
 
-        if (mythId.isNotBlank()) {
+        val repository = MythRepository(this)
+        if (mythId.isNotBlank() && repository.isEntryAvailable(mythId)) {
             activeMythId = mythId
-            currentScreen = AppScreen.ARTICLE
+            previousRoute = Routes.HOME
+            currentRoute = Routes.ARTICLE
             AnalyticsManager.logArticleOpen(mythId = mythId, category = "daily_myth")
             AnalyticsManager.logScreenView("article")
         }
     }
 
-    fun onScreenChanged(screen: AppScreen) {
-        currentScreen = screen
-        AnalyticsManager.logScreenView(screen.name.lowercase())
+    fun onRouteChanged(route: Routes) {
+        currentRoute = route
+        AnalyticsManager.logScreenView(route.name.lowercase())
     }
 
     fun onArticleProgressReached(
@@ -241,18 +325,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        com.mustakshif.app.data.EntitlementManager.refreshEntitlements(this)
+        BillingManager.refreshEntitlements(this)
     }
 
     override fun onStop() {
         super.onStop()
-        // Stop audio reading when screen exits or moves to background
         ttsManager?.stop()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        com.mustakshif.app.data.EntitlementManager.disconnect()
+        BillingManager.disconnect()
         ttsManager?.shutdown()
         ttsManager = null
     }

@@ -1,5 +1,6 @@
 import { storage } from '../data/storage';
 import { logAnalyticsEvent } from '../lib/firebase';
+import { canPurchasePremium } from '../data/longForm';
 
 export const PLAY_SUBSCRIPTIONS_URL =
   'https://play.google.com/store/account/subscriptions?package=com.sink.mustakshif';
@@ -23,7 +24,14 @@ export interface BillingActionResult {
   messageKey: string;
 }
 
-export function startPremiumSubscriptionPurchase(): BillingActionResult {
+export function startPremiumSubscriptionPurchase(targetEntryId?: string): BillingActionResult {
+  if (!canPurchasePremium(targetEntryId)) {
+    return {
+      success: false,
+      message: 'لا يمكن إتمام الاشتراك لمحتوى غير مكتمل',
+      messageKey: 'subscription.incompleteContentBlocked',
+    };
+  }
   logAnalyticsEvent('subscribe_start', { product_id: 'premium_monthly' });
   const details = storage.getSubscriptionDetails();
 

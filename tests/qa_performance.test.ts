@@ -3,15 +3,21 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-test('STEP 1: Counts - 62 myths, 10 civilizations, 17 deep stories, 52 public images', () => {
-  const myths = JSON.parse(fs.readFileSync('src/data/myths.json', 'utf8'));
+test('STEP 1: Counts - 62 myths, 10 civilizations, 18 deep stories, 52 public images', () => {
+  const myths = JSON.parse(fs.readFileSync('app/src/main/assets/content/myths.json', 'utf8'));
   const civs = JSON.parse(fs.readFileSync('src/data/civilizations.json', 'utf8'));
-  const stories = JSON.parse(fs.readFileSync('src/data/stories.json', 'utf8'));
-  const images = fs.readdirSync('public/images').filter((f) => !f.startsWith('.'));
+  const stories = JSON.parse(fs.readFileSync('app/src/main/assets/content/stories.json', 'utf8'));
+  const collectFiles = (dir: string): string[] =>
+    fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      if (entry.name.startsWith('.')) return [];
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? collectFiles(full) : [full];
+    });
+  const images = collectFiles('public/images');
 
   assert.equal(myths.length, 62, 'Total myths must be exactly 62');
   assert.equal(civs.length, 10, 'Total civilizations must be exactly 10');
-  assert.equal(Object.keys(stories).length, 17, 'Total deep stories must be 17');
+  assert.equal(Object.keys(stories).length, 18, 'Total deep stories must be 18');
   assert.ok(images.length >= 52, `Total images must be at least 52 (found ${images.length})`);
 });
 
@@ -25,11 +31,11 @@ test('STEP 1: Performance - Library list pagination (show 20, load more) and sea
   assert.ok(libCode.includes('handleScroll'), 'LibraryScreen must support loading more on window scroll');
 });
 
-test('STEP 1: Performance - Map markers frustum culling & 300ms search debounce', () => {
+test('STEP 1: Performance - Map filtered layer updates & 250ms search debounce', () => {
   const mapCode = fs.readFileSync('src/screens/MapScreen.tsx', 'utf8');
 
-  assert.ok(mapCode.includes('visibleMarkers'), 'MapScreen must render visibleMarkers with frustum culling');
-  assert.ok(mapCode.includes('visibleBounds'), 'MapScreen must track visibleBounds');
+  assert.ok(mapCode.includes('filteredItems'), 'MapScreen must filter items via memoized filteredItems');
+  assert.ok(mapCode.includes('clearLayers'), 'MapScreen must update Leaflet marker layer cleanly');
   assert.ok(mapCode.includes('useDebounce'), 'MapScreen must debounce search with useDebounce');
 });
 
@@ -40,13 +46,19 @@ test('STEP 1 & 3: Images have loading="lazy" and Arabic alt text', () => {
   const articleScreen = fs.readFileSync('src/screens/ArticleScreen.tsx', 'utf8');
   const libraryScreen = fs.readFileSync('src/screens/LibraryScreen.tsx', 'utf8');
   const mapScreen = fs.readFileSync('src/screens/MapScreen.tsx', 'utf8');
+  const lockedBadges = fs.readFileSync('src/components/primitives/LockedMediaBadges.tsx', 'utf8');
 
   assert.ok(civScreen.includes('loading="lazy"'), 'CivilizationsScreen must use loading="lazy"');
   assert.ok(civPage.includes('loading="lazy"'), 'CivilizationPage must use loading="lazy"');
   assert.ok(homeScreen.includes('loading="lazy"'), 'HomeScreen must use loading="lazy"');
   assert.ok(articleScreen.includes('loading="lazy"'), 'ArticleScreen must use loading="lazy"');
   assert.ok(libraryScreen.includes('loading="lazy"'), 'LibraryScreen must use loading="lazy"');
-  assert.ok(mapScreen.includes('loading="lazy"'), 'MapScreen must use loading="lazy"');
+  assert.ok(
+    mapScreen.includes('LockedHeroImage') &&
+      (lockedBadges.includes('loading="lazy"') ||
+        (lockedBadges.includes("loading = 'lazy'") && lockedBadges.includes('loading={loading}'))),
+    'MapScreen must use LockedHeroImage with loading="lazy"'
+  );
 });
 
 test('STEP 2: RTL audit - Arabic system font fallbacks and proper icon directions', () => {

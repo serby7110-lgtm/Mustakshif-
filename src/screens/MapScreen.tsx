@@ -22,8 +22,10 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Tag, TagVariant } from '../components/primitives/Tag';
+import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
+import type { AppLang } from '../i18n';
 import { storage } from '../data/storage';
 import { useDebounce } from '../hooks/useDebounce';
 import { normalizeArabic } from '../utils/arabicSearch';
@@ -39,6 +41,7 @@ import {
 import { ContentItem, ContentType } from '../content/catalogTypes';
 import { getEntryById } from '../data/seed';
 import { getLocalizedCivilization } from '../content';
+import { getEntityById } from '../content/entityCatalog';
 
 export interface MapScreenProps {
   onSelectEntry: (entry: MythEntry) => void;
@@ -63,6 +66,7 @@ interface GeoMapItem {
   tags: string[];
   rawItem?: ContentItem;
   rawCiv?: Civilization;
+  entryId?: string;
   searchIndex: string;
 }
 
@@ -183,7 +187,9 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         title: item.title[lang] || item.title.ar,
         kind: item.type,
         cultureLabel: getCultureLabel(item.culture, lang),
-        regionLabel: item.region.label[lang] || item.region.label.ar,
+        regionLabel: t(`map.pinRegions.${item.id}`, {
+          defaultValue: item.region.label[lang] || item.region.label.ar,
+        }),
         lat: item.region.lat,
         lng: item.region.lng,
         color: TYPE_PIN_COLORS[item.type],
@@ -221,6 +227,127 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         tags: [civ.era || t('map.civilizations')].filter(Boolean),
         rawCiv,
         searchIndex: `${rawCiv.name} ${civ.name} ${rawCiv.region} ${civ.region} ${civ.era}`,
+      });
+    }
+
+    const serendibEntity = getEntityById('serendib');
+    if (serendibEntity) {
+      const serendibTitle = serendibEntity.name[lang] || serendibEntity.name.ar;
+      items.push({
+        id: 'serendib',
+        title: serendibTitle,
+        kind: 'story',
+        cultureLabel: getCultureLabel('arabian', lang),
+        regionLabel: serendibTitle,
+        lat: 7.8731,
+        lng: 80.7718,
+        color: TYPE_PIN_COLORS.story,
+        isSquare: false,
+        isPublicDomain: true,
+        summary:
+          lang === 'ar'
+            ? 'الجزيرة التي خرج إليها السندباد عبر النهر تحت الجبل في رحلته السادسة ولقاء ملك سرنديب.'
+            : lang === 'id'
+            ? 'Pulau tujuan Sindbad keluar melalui sungai di bawah gunung pada pelayaran keenamnya bersama Raja Serendib.'
+            : lang === 'th'
+            ? 'เกาะที่สินแบดล่องแพผ่านแม่น้ำใต้ภูเขามาถึงในการเดินทางครั้งที่หกและได้พบกษัตริย์แห่งเซเรนดิบ'
+            : 'The jewel island reached by Sinbad through the river beneath the mountain on his sixth voyage.',
+        image: serendibEntity.image ? resolveHeroImageUrl(serendibEntity.image) : undefined,
+        tags: ['voyage', 'sea'],
+        entryId: 'sinbad',
+        searchIndex: [
+          ...Object.values(serendibEntity.name),
+          ...Object.values(serendibEntity.aliases).flat(),
+          'Sinbad',
+          'السندباد',
+        ].join(' '),
+      });
+    }
+
+    const antarahCatalogItem = CONTENT_CATALOG.find((c) => c.id === 'antarah');
+    const antarahPins: Array<{
+      id: string;
+      lat: number;
+      lng: number;
+      summary: Record<AppLang, string>;
+      tags: string[];
+    }> = [
+      {
+        id: 'diyar-abs',
+        lat: 27.5,
+        lng: 41.7,
+        summary: {
+          ar: 'منازل قبيلة بني عبس في نجد، حيث نشأ عنترة راعياً للإبل ثم نال حريته وذاع صيته.',
+          en: 'Homeland of Banu Abs in Najd, where Antarah grew up tending camels before winning freedom and renown.',
+          id: 'Tanah Bani Abs di Najd, tempat Antarah tumbuh sebagai gembala sebelum meraih kemerdekaan dan kejayaan.',
+          th: 'ถิ่นฐานของเผ่าบนูอับส์ในนัจญด์ ที่อันทาราห์เติบโตก่อนได้รับอิสรภาพและเกียรติยศ',
+        },
+        tags: ['تاريخ', 'خرافي'],
+      },
+      {
+        id: 'souq-ukaz',
+        lat: 21.45,
+        lng: 40.55,
+        summary: {
+          ar: 'أشهر أسواق العرب ومواسم الشعر والفصاحة قرب الطائف، حيث عُرفت مكانة عنترة بين الفرسان والشعراء.',
+          en: 'The famed Arabian seasonal market and poetry arena near Taif where Antarah’s fame resonated.',
+          id: 'Pasar musiman dan arena syair termasyhur dekat Taif tempat nama Antarah berkumandang.',
+          th: 'ตลาดกวีนิพนธ์อันเลื่องชื่อใกล้ตออิฟที่เกียรติคุณของอันทาราห์เป็นที่กล่าวขาน',
+        },
+        tags: ['تاريخ'],
+      },
+      {
+        id: 'jabal-tayy',
+        lat: 27.5114,
+        lng: 41.69,
+        summary: {
+          ar: 'جبلا أجا وسلمى في ديار طيء شمالي نجد، مسرح الوقائع الكبرى في سيرة عنترة.',
+          en: 'The twin mountains of Aja and Salma in Tayy territory, setting of major clashes in Antarah’s saga.',
+          id: 'Gunung Aja dan Salma di wilayah Tayy, panggung pertempuran besar dalam kisah Antarah.',
+          th: 'เทือกเขาอะญาและซัลมาในดินแดนไตย์ สมรภูมิสำคัญในมหากาพย์อันทาราห์',
+        },
+        tags: ['تاريخ', 'خرافي'],
+      },
+      {
+        id: 'wadi-al-khayl',
+        lat: 26.9,
+        lng: 42.2,
+        summary: {
+          ar: 'وادي الخيل في نجد حيث تُروى وقائع الكمين الأخير والسهم في سيرة عنترة بن شدّاد.',
+          en: 'The Valley of Horses in Najd, associated with the final ambush and arrow in Antarah’s legend.',
+          id: 'Lembah Kuda di Najd, lokasi penyergapan terakhir dalam legenda Antarah bin Syaddad.',
+          th: 'หุบเขาม้าในนัจญด์ สถานที่แห่งการซุ่มโจมตีครั้งสุดท้ายในตำนานอันทาราห์',
+        },
+        tags: ['تاريخ', 'خرافي'],
+      },
+    ];
+
+    for (const pin of antarahPins) {
+      const entity = getEntityById(pin.id);
+      if (!entity) continue;
+      const pinTitle = entity.name[lang] || entity.name.ar;
+      items.push({
+        id: pin.id,
+        title: pinTitle,
+        kind: 'story',
+        cultureLabel: getCultureLabel('arabian', lang),
+        regionLabel: pinTitle,
+        lat: pin.lat,
+        lng: pin.lng,
+        color: TYPE_PIN_COLORS.story,
+        isSquare: false,
+        isPublicDomain: true,
+        summary: pin.summary[lang] || pin.summary.ar,
+        image: entity.image ? resolveHeroImageUrl(entity.image) : undefined,
+        tags: pin.tags,
+        rawItem: antarahCatalogItem,
+        entryId: 'antarah',
+        searchIndex: [
+          ...Object.values(entity.name),
+          ...Object.values(entity.aliases).flat(),
+          'Antarah',
+          'عنترة',
+        ].join(' '),
       });
     }
 
@@ -344,7 +471,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
       onSelectCivilization?.(item.rawCiv.id);
       return;
     }
-    const myth = getEntryById(item.id);
+    const myth = getEntryById(item.entryId ?? item.id);
     if (myth) {
       onSelectEntry(myth);
     }
@@ -598,12 +725,17 @@ export const MapScreen: React.FC<MapScreenProps> = ({
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 min-w-0">
               {selectedItem.image ? (
-                <img
-                  src={selectedItem.image}
-                  alt={selectedItem.title}
-                  className="w-14 h-14 rounded-xl object-cover shrink-0 border"
-                  style={{ borderColor: tokens.borderSubtle }}
-                />
+                <div
+                  style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                  className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border"
+                >
+                  <LockedHeroImage
+                    src={selectedItem.image}
+                    alt={selectedItem.title}
+                    isLocked={Boolean(selectedItem.rawItem?.isPremium) && !storage.hasPremiumMonthly()}
+                    compact
+                  />
+                </div>
               ) : (
                 <div
                   style={{ backgroundColor: tokens.surface, color: tokens.deepAccent }}
@@ -618,6 +750,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                   <h3 style={{ color: tokens.deepAccent }} className="font-['Aref_Ruqaa',serif] text-lg font-bold truncate">
                     {selectedItem.title}
                   </h3>
+                  {selectedItem.rawItem?.isPremium && <PremiumPill />}
                   <span
                     style={{
                       backgroundColor: tokens.coolBlueTint,

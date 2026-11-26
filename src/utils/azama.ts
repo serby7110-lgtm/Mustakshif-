@@ -6,7 +6,7 @@
  * category filtering, sorting (world / page / alphabetical), and styling.
  */
 
-import azamaRawData from '../data/azama.json';
+import azamaRawData from '../../app/src/main/assets/content/azama.json';
 import {
   AzamaCategory,
   AzamaCategoryMeta,
@@ -34,9 +34,21 @@ export function getAzamaEntriesCount(): number {
   return ALL_AZAMA_ENTRIES.length;
 }
 
+const AZAMA_ID_ALIASES: Record<string, string> = {
+  'az-hut': 'az-w25',
+  'az-jasad': 'az-w26',
+  'az-ghashi': 'az-w27',
+};
+
+export function resolveAzamaId(id?: string | null): string {
+  if (!id || typeof id !== 'string') return '';
+  const trimmed = id.trim();
+  return AZAMA_ID_ALIASES[trimmed] ?? trimmed;
+}
+
 export function getAzamaEntryById(id?: string | null): AzamaEntry | undefined {
   if (!id) return undefined;
-  return AZAMA_BY_ID.get(id);
+  return AZAMA_BY_ID.get(id) ?? AZAMA_BY_ID.get(resolveAzamaId(id));
 }
 
 export function getAzamaCategoryMeta(cat: AzamaCategory): AzamaCategoryMeta {

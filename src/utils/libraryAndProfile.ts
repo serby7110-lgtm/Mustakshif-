@@ -181,7 +181,7 @@ export function computeBadges(
   // 4. "جامع الحكايات" (10 bookmarks)
   const bookmarksCount = safeBookmarks.length;
 
-  // 5. "صائد الأفكار" (star 10 hooks)
+  // 5. "حافظ الشواهد" (10 read chapters or saved highlights)
   const starredCount = safeStarred.length;
 
   // 6. "قارئ الليل" (read 30 min in dark mode)
@@ -225,9 +225,9 @@ export function computeBadges(
       iconType: 'stories',
     },
     {
-      id: 'idea_hunter',
-      name: 'صائد الأفكار',
-      description: 'تمييز ١٠ أفكار وبذور سردية بنجمة في الاستوديو',
+      id: 'quote_keeper',
+      name: 'حافظ الشواهد',
+      description: 'قراءة ١٠ فصول من الحكايات والأساطير الموثقة',
       target: 10,
       current: starredCount,
       unlocked: starredCount >= 10,

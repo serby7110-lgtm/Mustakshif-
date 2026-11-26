@@ -161,9 +161,9 @@ describe('libraryAndProfile utilities', () => {
     assert.ok(storyCollector?.unlocked);
     assert.equal(storyCollector?.name, 'جامع الحكايات');
 
-    const ideaHunter = badges.find((b) => b.id === 'idea_hunter');
-    assert.ok(ideaHunter?.unlocked);
-    assert.equal(ideaHunter?.name, 'صائد الأفكار');
+    const quoteKeeper = badges.find((b) => b.id === 'quote_keeper');
+    assert.ok(quoteKeeper?.unlocked);
+    assert.equal(quoteKeeper?.name, 'حافظ الشواهد');
 
     const nightReader = badges.find((b) => b.id === 'night_reader');
     assert.ok(nightReader?.unlocked);

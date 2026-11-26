@@ -20,6 +20,7 @@ import {
 } from '../utils/typography';
 
 export type { FontSize, ArabicFontId, EnglishFontId };
+import { resolveCanonicalId } from './types';
 
 const STORAGE_KEYS = {
   BOOKMARKS: 'mustakshif_saved_ids_v1',
@@ -43,6 +44,9 @@ const STORAGE_KEYS = {
   MYTH_DUAL_NARRATIVE_VIEW: 'mustakshif_myth_dual_narrative_view_v1',
   SENT_MESSAGES_COUNT: 'mustakshif_sent_messages_count',
   AUTO_DARK_MODE: 'mustakshif_auto_dark_mode_v1',
+  DAILY_MYTH_NOTIFICATION_ENABLED: 'mustakshif_daily_myth_notif_enabled_v1',
+  DAILY_MYTH_LAST_FIRED_DATE: 'mustakshif_daily_myth_last_fired_date_v1',
+  STORY_PARAGRAPH_PROGRESS: 'mustakshif_story_paragraph_progress_v1',
 } as const;
 
 export type ThemeMode = 'light' | 'dark' | 'darkTeal';
@@ -53,6 +57,7 @@ export interface LastReadChapter {
   chapterIndex: number;
   chapterTitle: string;
   progressPercent: number;
+  paragraphIndex?: number;
   timestamp?: number;
 }
 
@@ -62,25 +67,21 @@ export interface LongFormResumeState {
   lastChapterId: string;
   lastChapterTitle: string;
   chapterProgressPercent: number;
+  lastParagraphIndex?: number;
   updatedAt: number;
 }
 
-const DEFAULT_BOOKMARKS = ['al-anqa', 'al-ghul', 'iram-dhat-al-imad'];
-const DEFAULT_HISTORY = ['al-anqa', 'al-ghul', 'al-jinn', 'al-lat'];
-const DEFAULT_FAVORITE_QUOTES = ['ghul_quote_0', 'anqa_quote_1'];
-const DEFAULT_READ_CHAPTERS = ['ghul_0', 'ghul_1', 'irm_0', 'anqa_0'];
+const DEFAULT_BOOKMARKS = ['myth-anqa', 'myth-ghul', 'myth-irm'];
+const DEFAULT_HISTORY = ['myth-anqa', 'myth-ghul', 'myth-jinn', 'myth-allat'];
+const DEFAULT_FAVORITE_QUOTES = ['myth-ghul_quote_0', 'myth-anqa_quote_1'];
+const DEFAULT_READ_CHAPTERS = ['myth-ghul_0', 'myth-ghul_1', 'myth-irm_0', 'myth-anqa_0'];
 const DEFAULT_MYTH_PROGRESS: Record<string, number> = {
-  ghul: 65,
-  'al-ghul': 65,
-  anqa: 100,
-  'al-anqa': 100,
-  irm: 40,
-  'iram-dhat-al-imad': 40,
-  jinn: 100,
-  'al-jinn': 100,
-  allat: 100,
-  'al-lat': 100,
-  hubal: 100,
+  'myth-ghul': 65,
+  'myth-anqa': 100,
+  'myth-irm': 40,
+  'myth-jinn': 100,
+  'myth-allat': 100,
+  'myth-hubal': 100,
 };
 
 function warnStorage(context: string, err: unknown): void {
@@ -180,12 +181,15 @@ const safeStorage = {
 export const storage = {
   getBookmarks: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.BOOKMARKS);
-    return parseStringArray(data, DEFAULT_BOOKMARKS, STORAGE_KEYS.BOOKMARKS);
+    const list = parseStringArray(data, DEFAULT_BOOKMARKS, STORAGE_KEYS.BOOKMARKS);
+    return Array.from(new Set(list.map((id) => resolveCanonicalId(id))));
   },
 
   setBookmarks: (ids: string[]) => {
     try {
-      const safeIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+      const safeIds = Array.isArray(ids)
+        ? Array.from(new Set(ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0).map((id) => resolveCanonicalId(id))))
+        : [];
       safeStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(safeIds));
     } catch (err) {
       warnStorage('setBookmarks failed', err);
@@ -194,12 +198,15 @@ export const storage = {
 
   getHistory: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.HISTORY);
-    return parseStringArray(data, DEFAULT_HISTORY, STORAGE_KEYS.HISTORY);
+    const list = parseStringArray(data, DEFAULT_HISTORY, STORAGE_KEYS.HISTORY);
+    return Array.from(new Set(list.map((id) => resolveCanonicalId(id))));
   },
 
   setHistory: (ids: string[]) => {
     try {
-      const safeIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+      const safeIds = Array.isArray(ids)
+        ? Array.from(new Set(ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0).map((id) => resolveCanonicalId(id))))
+        : [];
       safeStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(safeIds));
     } catch (err) {
       warnStorage('setHistory failed', err);
@@ -345,6 +352,10 @@ export const storage = {
             typeof parsed.progressPercent === 'number' && Number.isFinite(parsed.progressPercent)
               ? parsed.progressPercent
               : 0,
+          paragraphIndex:
+            typeof parsed.paragraphIndex === 'number' && Number.isFinite(parsed.paragraphIndex)
+              ? Math.max(0, Math.round(parsed.paragraphIndex))
+              : undefined,
           timestamp: typeof parsed.timestamp === 'number' ? parsed.timestamp : undefined,
         };
       }
@@ -402,21 +413,25 @@ export const storage = {
 
   getAllMythProgress: (): Record<string, number> => {
     const data = safeStorage.getItem(STORAGE_KEYS.MYTH_PROGRESS);
-    return parseNumberMap(data, DEFAULT_MYTH_PROGRESS, STORAGE_KEYS.MYTH_PROGRESS);
+    const map = parseNumberMap(data, DEFAULT_MYTH_PROGRESS, STORAGE_KEYS.MYTH_PROGRESS);
+    const normalized: Record<string, number> = {};
+    for (const [k, v] of Object.entries(map)) {
+      const canonical = resolveCanonicalId(k);
+      normalized[canonical] = Math.max(normalized[canonical] ?? 0, v);
+      normalized[k] = v;
+    }
+    return normalized;
   },
 
   setMythProgress: (mythId: string, progress: number) => {
     if (!mythId) return;
     try {
+      const canonical = resolveCanonicalId(mythId);
       const safeProgress = Number.isFinite(progress) ? progress : 0;
-      const current = storage.getAllMythProgress();
+      const rawData = safeStorage.getItem(STORAGE_KEYS.MYTH_PROGRESS);
+      const current = parseNumberMap(rawData, DEFAULT_MYTH_PROGRESS, STORAGE_KEYS.MYTH_PROGRESS);
       const clamped = Math.min(100, Math.max(0, Math.round(safeProgress)));
-      current[mythId] = clamped;
-      if (mythId.startsWith('al-')) {
-        current[mythId.slice(3)] = clamped;
-      } else {
-        current[`al-${mythId}`] = clamped;
-      }
+      current[canonical] = clamped;
       safeStorage.setItem(STORAGE_KEYS.MYTH_PROGRESS, JSON.stringify(current));
     } catch (err) {
       warnStorage('setMythProgress failed', err);
@@ -586,6 +601,45 @@ export const storage = {
     }
   },
 
+  getDailyMythNotificationEnabled: (): boolean => {
+    try {
+      const val = safeStorage.getItem(STORAGE_KEYS.DAILY_MYTH_NOTIFICATION_ENABLED);
+      return val === null ? true : val === 'true';
+    } catch (err) {
+      warnStorage('getDailyMythNotificationEnabled failed', err);
+      return true;
+    }
+  },
+
+  setDailyMythNotificationEnabled: (enabled: boolean): void => {
+    try {
+      safeStorage.setItem(
+        STORAGE_KEYS.DAILY_MYTH_NOTIFICATION_ENABLED,
+        enabled ? 'true' : 'false'
+      );
+    } catch (err) {
+      warnStorage('setDailyMythNotificationEnabled failed', err);
+    }
+  },
+
+  getDailyMythLastFiredDate: (): string | null => {
+    try {
+      const val = safeStorage.getItem(STORAGE_KEYS.DAILY_MYTH_LAST_FIRED_DATE);
+      return val && /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : null;
+    } catch (err) {
+      warnStorage('getDailyMythLastFiredDate failed', err);
+      return null;
+    }
+  },
+
+  setDailyMythLastFiredDate: (dateKey: string | null): void => {
+    try {
+      safeStorage.setItem(STORAGE_KEYS.DAILY_MYTH_LAST_FIRED_DATE, dateKey ?? '');
+    } catch (err) {
+      warnStorage('setDailyMythLastFiredDate failed', err);
+    }
+  },
+
   hasPremiumMonthly: (): boolean => {
     try {
       const active = safeStorage.getItem('mustakshif_premium_monthly_v1') === 'true';
@@ -672,22 +726,42 @@ export const storage = {
     return parseNumberMap(raw, {}, 'mustakshif_long_form_chapter_progress_v1');
   },
 
+  getStoryParagraphIndex: (entryId: string, chapterId: string): number => {
+    if (!entryId || !chapterId) return 0;
+    const raw = safeStorage.getItem(STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
+    const map = parseNumberMap(raw, {}, STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
+    const val = map[`${entryId}:${chapterId}`];
+    return typeof val === 'number' && Number.isFinite(val) && val >= 0 ? Math.round(val) : 0;
+  },
+
   setLongFormChapterProgress: (
     entryId: string,
     chapterId: string,
     chapterIndex: number,
     chapterTitle: string,
-    progressPercent: number
+    progressPercent: number,
+    paragraphIndex?: number
   ): void => {
     if (!entryId || !chapterId) return;
     try {
       const safePercent = Number.isFinite(progressPercent) ? progressPercent : 0;
       const safeIndex = Number.isFinite(chapterIndex) && chapterIndex >= 0 ? Math.round(chapterIndex) : 0;
+      const safeParagraph =
+        typeof paragraphIndex === 'number' && Number.isFinite(paragraphIndex) && paragraphIndex >= 0
+          ? Math.round(paragraphIndex)
+          : undefined;
       const clamped = Math.min(100, Math.max(0, Math.round(safePercent)));
       const map = storage.getLongFormChapterProgressMap();
       const key = `${entryId}:${chapterId}`;
       map[key] = Math.max(map[key] || 0, clamped);
       safeStorage.setItem('mustakshif_long_form_chapter_progress_v1', JSON.stringify(map));
+
+      if (safeParagraph !== undefined) {
+        const paraRaw = safeStorage.getItem(STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
+        const paraMap = parseNumberMap(paraRaw, {}, STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
+        paraMap[key] = safeParagraph;
+        safeStorage.setItem(STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS, JSON.stringify(paraMap));
+      }
 
       const resumeRaw = safeStorage.getItem('mustakshif_long_form_resume_v1');
       const resumeMap = parsePlainObject<Record<string, unknown>>(
@@ -701,6 +775,7 @@ export const storage = {
         lastChapterId: chapterId,
         lastChapterTitle: chapterTitle || '',
         chapterProgressPercent: clamped,
+        lastParagraphIndex: safeParagraph ?? 0,
         updatedAt: Date.now(),
       };
       safeStorage.setItem('mustakshif_long_form_resume_v1', JSON.stringify(resumeMap));
@@ -729,6 +804,10 @@ export const storage = {
         chapterProgressPercent:
           typeof candidate.chapterProgressPercent === 'number' && Number.isFinite(candidate.chapterProgressPercent)
             ? candidate.chapterProgressPercent
+            : 0,
+        lastParagraphIndex:
+          typeof candidate.lastParagraphIndex === 'number' && Number.isFinite(candidate.lastParagraphIndex)
+            ? Math.max(0, Math.round(candidate.lastParagraphIndex))
             : 0,
         updatedAt:
           typeof candidate.updatedAt === 'number' && Number.isFinite(candidate.updatedAt)

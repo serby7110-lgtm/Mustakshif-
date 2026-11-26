@@ -2,24 +2,49 @@ package com.mustakshif.app.ads
 
 import com.mustakshif.app.BuildConfig
 import com.mustakshif.app.firebase.RemoteConfigManager
+import com.sink.mustakshif.ui.navigation.Routes
 
 /**
- * Navigation screens in Mustakshif used to enforce calm, non-intrusive ad placement rules.
+ * Navigation screens mapped to single-source-of-truth Routes table.
  */
 enum class AppScreen {
     HOME,
     ARTICLE,
     MAP,
     LIBRARY,
-    STUDIO,
     PROFILE,
-    SUBSCRIPTION
+    SUBSCRIPTION,
+    AZAMA,
+    AZAMA_DETAIL;
+
+    fun toRoute(): Routes = when (this) {
+        HOME -> Routes.HOME
+        ARTICLE -> Routes.ARTICLE
+        MAP -> Routes.MAP
+        LIBRARY -> Routes.LIBRARY
+        PROFILE -> Routes.PROFILE
+        SUBSCRIPTION -> Routes.SUBSCRIPTION
+        AZAMA -> Routes.AZAMA
+        AZAMA_DETAIL -> Routes.AZAMA_DETAIL
+    }
+
+    companion object {
+        fun fromRoute(route: Routes): AppScreen = when (route) {
+            Routes.HOME -> HOME
+            Routes.ARTICLE -> ARTICLE
+            Routes.MAP -> MAP
+            Routes.LIBRARY -> LIBRARY
+            Routes.PROFILE -> PROFILE
+            Routes.SUBSCRIPTION -> SUBSCRIPTION
+            Routes.AZAMA -> AZAMA
+            Routes.AZAMA_DETAIL -> AZAMA_DETAIL
+        }
+    }
 }
 
 /**
  * Central AdMob & Remote Config Placement Configuration.
  * Supports strictly THREE ad formats: Banner, Interstitial, and App Open.
- * Debug builds resolve official Google test IDs; Release builds resolve real IDs via BuildConfig.
  * Feature toggles & intervals are dynamically read from Firebase Remote Config.
  */
 object AdConfig {
@@ -51,18 +76,12 @@ object AdConfig {
     val appOpenEnabled: Boolean
         get() = adsEnabled && RemoteConfigManager.current.appOpenEnabled
 
-    /** Minimum time between interstitial impressions in milliseconds (Remote Config: interstitial_cap_seconds) */
     val interstitialCooldownMs: Long
         get() = RemoteConfigManager.current.interstitialCapSeconds * 1_000L
 
-    /** Show interstitial when an article reaches 100% OR every N completed articles */
     val interstitialArticleStep: Int
         get() = RemoteConfigManager.current.interstitialEveryNArticles
 
-    /** Screens permitted to show the anchored bottom banner above navigation */
-    val BANNER_ALLOWED_SCREENS = setOf(
-        AppScreen.HOME,
-        AppScreen.LIBRARY,
-        AppScreen.STUDIO
-    )
+    val BANNER_ALLOWED_SCREENS: Set<AppScreen>
+        get() = Routes.BANNER_ALLOWED_ROUTES.map { AppScreen.fromRoute(it) }.toSet()
 }

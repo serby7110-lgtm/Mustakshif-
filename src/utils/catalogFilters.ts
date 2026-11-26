@@ -9,6 +9,7 @@
 
 import type { AppLang } from '../i18n';
 import type { ContentItem, ContentType, CreatureEntry, CreatureKind } from '../content/catalogTypes';
+import { resolveCanonicalId } from '../data/types';
 import { normalizeArabic } from './arabicSearch';
 
 export interface ContentFilterCriteria {
@@ -40,14 +41,22 @@ export function filterContentItems(
   const trimmedQuery = query.trim();
   const normQ = normalizeArabic(trimmedQuery);
   const lowerQ = trimmedQuery.toLowerCase();
-  const favSet = onlyFavorites ? new Set(favoriteIds) : null;
+  const favSet = onlyFavorites
+    ? new Set(favoriteIds.flatMap((fid) => [fid, resolveCanonicalId(fid)]))
+    : null;
 
   return items.filter((item) => {
     if (!item) return false;
     if (type !== 'all' && item.type !== type) return false;
-    if (culture !== 'all' && item.culture !== culture) return false;
+    if (culture !== 'all') {
+      const normFilterCulture = culture.toLowerCase();
+      const normItemCulture = item.culture.toLowerCase();
+      const matchesArabicAlias =
+        normFilterCulture === 'arabian' && normItemCulture.startsWith('arabic');
+      if (item.culture !== culture && !matchesArabicAlias) return false;
+    }
     if (tag !== 'all' && !item.tags.includes(tag)) return false;
-    if (favSet && !favSet.has(item.id)) return false;
+    if (favSet && !favSet.has(item.id) && !favSet.has(resolveCanonicalId(item.id))) return false;
 
     if (trimmedQuery.length > 0) {
       const titles = Object.values(item.title).join(' ');

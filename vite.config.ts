@@ -31,6 +31,9 @@ export default defineConfig(() => {
         'i18next',
         'i18next-browser-languagedetector',
         'lucide-react',
+        'leaflet',
+        'firebase/app',
+        'firebase/analytics',
         'motion',
       ],
     },
@@ -60,7 +63,7 @@ export default defineConfig(() => {
                 return 'vendor-react';
               }
             }
-            if (id.includes('/src/content/')) {
+            if (id.includes('/src/content/') && !id.includes('/src/content/stories/')) {
               if (id.endsWith('/ar.json')) return 'content-ar';
               if (id.endsWith('/en.json')) return 'content-en';
               if (id.endsWith('/id.json')) return 'content-id';

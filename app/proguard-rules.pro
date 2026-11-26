@@ -35,6 +35,7 @@
 -keep class kotlinx.serialization.** { *; }
 -keep class com.mustakshif.app.data.** { *; }
 -keep class com.mustakshif.app.storage.** { *; }
+-keep class com.sink.mustakshif.** { *; }
 
 # 4. Java 8+ Desugaring API rules (coreLibraryDesugaring)
 -dontwarn java.time.**

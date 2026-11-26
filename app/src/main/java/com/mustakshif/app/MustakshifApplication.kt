@@ -12,15 +12,20 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.mustakshif.app.ads.AdConfig
-import com.mustakshif.app.ads.AdManager
 import com.mustakshif.app.firebase.AnalyticsManager
 import com.mustakshif.app.firebase.CrashlyticsHelper
 import com.mustakshif.app.firebase.PlayServicesGuard
 import com.mustakshif.app.firebase.RemoteConfigManager
+import com.mustakshif.app.notifications.DailyMythScheduler
+import com.sink.mustakshif.data.ContentLoader
+import com.sink.mustakshif.data.repo.ProgressRepo
+import com.sink.mustakshif.monetization.AdManager
+import com.sink.mustakshif.monetization.BillingManager
 import java.lang.ref.WeakReference
 
 /**
  * Application entry point for Mustakshif.
+ * - Preloads offline assets/content bundle once via ContentLoader, plus DataStore ProgressRepo & BillingManager.
  * - Guards Firebase and MobileAds initialization behind GoogleApiAvailability (API 21+ safe).
  * - Configures Google Mobile Ads for a GENERAL-AUDIENCE encyclopedia (MaxAdContentRating.T)
  *   with all child-directed / Families flags explicitly set to FALSE.
@@ -41,6 +46,12 @@ class MustakshifApplication : Application(), DefaultLifecycleObserver, Applicati
         super<Application>.onCreate()
         recordColdStartLaunch()
 
+        // Single startup read + cache for taxonomy, myths, stories, longform, and azama
+        ContentLoader.preload(this)
+        ProgressRepo.init(this)
+        BillingManager.init(this)
+        DailyMythScheduler.rescheduleIfEnabled(this)
+
         registerActivityLifecycleCallbacks(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
 
@@ -58,7 +69,6 @@ class MustakshifApplication : Application(), DefaultLifecycleObserver, Applicati
     override fun onStart(owner: LifecycleOwner) {
         val backgroundedAt = backgroundedAtElapsedMs
         if (backgroundedAt <= 0L) {
-            // Initial cold start is triggered explicitly once UMP consent resolves in MainActivity
             return
         }
         val backgroundDurationMs = SystemClock.elapsedRealtime() - backgroundedAt
@@ -117,9 +127,7 @@ class MustakshifApplication : Application(), DefaultLifecycleObserver, Applicati
     private fun initializeMobileAdsSafely() {
         try {
             val configBuilder = RequestConfiguration.Builder()
-                // General-audience encyclopedia with mild horror themes (MaxAdContentRating.T, NOT G)
                 .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
-                // Explicitly NOT child-directed and NOT under age of consent (no Google Play Families flags)
                 .setTagForChildDirectedTreatment(RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE)
                 .setTagForUnderAgeOfConsent(RequestConfiguration.TAG_FOR_UNDER_AGE_OF_CONSENT_FALSE)
 

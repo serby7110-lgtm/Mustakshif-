@@ -22,8 +22,8 @@ import { CREATURES_CATALOG } from '../content/creaturesCatalog.ts';
 import { CONTENT_CATALOG, getContentItemById, toMythEntry } from '../content/catalog.ts';
 
 describe('Public-domain stories & unified catalog validation', () => {
-  test('all 5 public-domain stories have complete 4-language data, coords, tags, source, and images', () => {
-    assert.equal(PUBLIC_DOMAIN_STORIES.length, 5);
+  test('all 4 public-domain stories have complete 4-language data, coords, tags, source, and images', () => {
+    assert.equal(PUBLIC_DOMAIN_STORIES.length, 4);
     const langs = ['ar', 'en', 'id', 'th'] as const;
     const types = new Set(PUBLIC_DOMAIN_STORIES.map((s) => s.type));
 
@@ -60,17 +60,17 @@ describe('Public-domain stories & unified catalog validation', () => {
     assert.equal(thaiOnly[0]?.id, 'pd-manohara-kinnari');
 
     const wisdomStories = filterContentItems(PUBLIC_DOMAIN_STORIES, { tag: 'wisdom_wit' });
-    assert.equal(wisdomStories.length, 3);
+    assert.equal(wisdomStories.length, 2);
 
     const favFiltered = filterContentItems(PUBLIC_DOMAIN_STORIES, {
       onlyFavorites: true,
-      favoriteIds: ['pd-cedar-forest', 'pd-juha-moon-well'],
+      favoriteIds: ['pd-cedar-forest', 'pd-dewi-sri'],
     });
     assert.equal(favFiltered.length, 2);
 
     // Search with Arabic normalization and Thai/Indonesian text
-    const searchAr = filterContentItems(PUBLIC_DOMAIN_STORIES, { query: 'القمر' });
-    assert.ok(searchAr.some((s) => s.id === 'pd-juha-moon-well'));
+    const searchAr = filterContentItems(PUBLIC_DOMAIN_STORIES, { query: 'الأرز' });
+    assert.ok(searchAr.some((s) => s.id === 'pd-cedar-forest'));
 
     const searchId = filterContentItems(PUBLIC_DOMAIN_STORIES, { query: 'Nusantara' });
     assert.ok(searchId.some((s) => s.id === 'pd-dewi-sri'));
@@ -134,7 +134,8 @@ describe('Public-domain stories & unified catalog validation', () => {
     const mythEn = toMythEntry(dewi!, 'en');
     assert.equal(mythEn.name, 'Dewi Sri and the Blessing of the Living Harvest');
     assert.equal(mythEn.typeLabel, 'Folklore');
-    assert.ok(getUniqueCultures(PUBLIC_DOMAIN_STORIES).length >= 5);
+    assert.ok(getUniqueCultures(PUBLIC_DOMAIN_STORIES).length >= 4);
+    assert.ok(getUniqueCultures(CONTENT_CATALOG).length >= 5);
     assert.ok(getUniqueTags(PUBLIC_DOMAIN_STORIES).length >= 5);
   });
 });

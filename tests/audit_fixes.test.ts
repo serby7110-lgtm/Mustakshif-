@@ -6,7 +6,7 @@ import path from 'node:path';
 import { MYTH_ENTRIES } from '../src/data/seed';
 import { DEEP_STORIES } from '../src/data/storyTypes';
 import { SUPPORTED_LANGS } from '../src/i18n';
-import mythsJson from '../src/data/myths.json';
+import mythsJson from '../app/src/main/assets/content/myths.json';
 
 test('Audit Phase 1: Zero external unsplash.com URLs in src/ and valid local image files exist on disk', () => {
   const seedCode = fs.readFileSync(path.resolve('src/data/seed.ts'), 'utf8');
@@ -40,24 +40,31 @@ test('Audit Phase 2: No external eruda CDN or legacy app_errors inline script in
   assert.equal(indexHtml.includes("STORAGE_KEY = 'app_errors'"), false, 'legacy inline app_errors script must be removed');
 });
 
-test('Audit Phase 3: Full 17-story parity (including dhul-qarnayn and sinbad) and non-empty badge units across all 4 languages', () => {
+test('Audit Phase 3: Full 17-story parity (including lf-dhul-qarnayn and lf-sinbad), stripped ar.json, and non-empty badge units across all 4 languages', () => {
   const deepKeys = Object.keys(DEEP_STORIES).sort();
-  assert.ok(deepKeys.includes('dhul-qarnayn'), 'DEEP_STORIES must include dhul-qarnayn');
-  assert.ok(deepKeys.includes('sinbad'), 'DEEP_STORIES must include sinbad');
+  assert.ok(deepKeys.includes('lf-dhul-qarnayn'), 'DEEP_STORIES must include lf-dhul-qarnayn');
+  assert.ok(deepKeys.includes('lf-sinbad'), 'DEEP_STORIES must include lf-sinbad');
+
+  const arContent = JSON.parse(
+    fs.readFileSync(path.resolve('src/content/ar.json'), 'utf8')
+  ) as { myths: Record<string, unknown>; civilizations: Record<string, unknown>; stories: Record<string, unknown> };
+  assert.deepEqual(arContent, { myths: {}, civilizations: {}, stories: {} }, 'PART A3: ar.json must be stripped of body text');
 
   for (const lang of SUPPORTED_LANGS) {
-    const content = JSON.parse(
-      fs.readFileSync(path.resolve(`src/content/${lang}.json`), 'utf8')
-    ) as { stories: Record<string, { chapters?: unknown[] }> };
+    if (lang !== 'ar') {
+      const content = JSON.parse(
+        fs.readFileSync(path.resolve(`src/content/${lang}.json`), 'utf8')
+      ) as { stories: Record<string, { chapters?: unknown[] }> };
 
-    for (const storyKey of deepKeys) {
-      assert.ok(content.stories[storyKey], `${lang}.json must contain story ${storyKey}`);
-      const expectedChapters = DEEP_STORIES[storyKey]?.chapters?.length ?? 0;
-      if (expectedChapters > 0) {
-        assert.ok(
-          Array.isArray(content.stories[storyKey].chapters) && content.stories[storyKey].chapters!.length > 0,
-          `${lang}.json story ${storyKey} must have translated chapters`
-        );
+      for (const storyKey of deepKeys) {
+        assert.ok(content.stories[storyKey], `${lang}.json must contain story ${storyKey}`);
+        const expectedChapters = DEEP_STORIES[storyKey]?.chapters?.length ?? 0;
+        if (expectedChapters > 0) {
+          assert.ok(
+            Array.isArray(content.stories[storyKey].chapters) && content.stories[storyKey].chapters!.length > 0,
+            `${lang}.json story ${storyKey} must have translated chapters`
+          );
+        }
       }
     }
 
@@ -75,6 +82,6 @@ test('Audit Phase 3: Full 17-story parity (including dhul-qarnayn and sinbad) an
       assert.ok(badge.unit && badge.unit.trim().length > 0, `${lang}.json badge ${badgeId} unit must be non-empty`);
     }
     assert.ok(locale.theme.autoSunDefault, `${lang}.json must include theme.autoSunDefault`);
-    assert.ok(locale.map.pinRegions['dhul-qarnayn'], `${lang}.json must include map.pinRegions.dhul-qarnayn`);
+    assert.ok(locale.map.pinRegions['lf-dhul-qarnayn'], `${lang}.json must include map.pinRegions.lf-dhul-qarnayn`);
   }
 });

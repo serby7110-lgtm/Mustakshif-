@@ -1,6 +1,8 @@
 import React from 'react';
-import { Lock, BookOpen } from 'lucide-react';
-import { resolveHeroImageUrl } from '../../utils/assets';
+import { Lock } from 'lucide-react';
+import { ContentRepo } from '../../data/contentRepo';
+import { EntityMedia } from './EntityMedia';
+import type { EntityType } from '../../content/entityCatalog';
 
 export const PremiumPill: React.FC<{ className?: string }> = ({ className = '' }) => (
   <span
@@ -13,6 +15,22 @@ export const PremiumPill: React.FC<{ className?: string }> = ({ className = '' }
     Premium
   </span>
 );
+
+export const PartialPill: React.FC<{ className?: string }> = ({ className = '' }) => {
+  const partialSpec = ContentRepo.getBadges().partial;
+  return (
+    <span
+      data-testid="partial-status-badge"
+      style={{
+        backgroundColor: partialSpec?.bg ?? '#ECE7F8',
+        color: partialSpec?.fg ?? '#583696',
+      }}
+      className={`px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs inline-flex items-center ${className}`}
+    >
+      {partialSpec?.label ?? 'قيد الإكمال'}
+    </span>
+  );
+};
 
 export const LockedLockBadge: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
   <span
@@ -31,53 +49,33 @@ export interface LockedHeroImageProps {
   src?: string | null;
   alt?: string | null;
   isLocked: boolean;
+  entityType?: EntityType;
   className?: string;
   compact?: boolean;
   loading?: 'lazy' | 'eager';
-  onError?: (e: React.SyntheticEvent<HTMLImageElement>) => void;
 }
 
 export const LockedHeroImage: React.FC<LockedHeroImageProps> = ({
   src,
   alt,
   isLocked,
+  entityType = 'creature',
   className = 'w-full h-full object-cover',
   compact = false,
   loading = 'lazy',
-  onError,
 }) => {
-  const resolvedSrc = resolveHeroImageUrl(src);
-  const handleImgError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    if (onError) {
-      onError(e);
-      return;
-    }
-    const img = e.currentTarget;
-    if (img.dataset.fallbackApplied === '1') return;
-    img.dataset.fallbackApplied = '1';
-    img.src = '/icons/icon.svg';
-  };
   return (
     <>
-      {resolvedSrc ? (
-        <img
-          src={resolvedSrc}
-          alt={alt ?? ''}
-          style={{ opacity: isLocked ? 0.55 : 1 }}
-          className={className}
-          loading={loading}
-          decoding="async"
-          onError={handleImgError}
-        />
-      ) : (
-        <div
-          aria-label={alt ?? ''}
-          style={{ opacity: isLocked ? 0.55 : 1 }}
-          className="w-full h-full flex items-center justify-center bg-black/5 dark:bg-white/5 text-current opacity-50"
-        >
-          <BookOpen size={compact ? 18 : 26} strokeWidth={1.6} />
-        </div>
-      )}
+      <EntityMedia
+        src={src}
+        alt={alt}
+        entityType={entityType}
+        className={className}
+        placeholderClassName="w-full h-full flex items-center justify-center"
+        compact={compact}
+        loading={loading}
+        style={{ opacity: isLocked ? 0.55 : 1 }}
+      />
       {isLocked && <LockedLockBadge compact={compact} />}
     </>
   );

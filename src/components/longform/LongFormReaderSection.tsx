@@ -13,8 +13,11 @@ import { Card } from '../primitives/Card';
 import {
   LongFormEntryData,
   LongFormChapter,
+  canPurchasePremium,
   isChapterUnlocked,
+  isLongFormChapterComplete,
 } from '../../data/longForm';
+import { PartialPill } from '../primitives/LockedMediaBadges';
 import { storage } from '../../data/storage';
 import { useTheme } from '../../theme/ThemeContext';
 import { logAnalyticsEvent } from '../../lib/firebase';
@@ -51,8 +54,14 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const entryId = entry?.id ?? '';
+  const isPartial = entry?.status === 'PARTIAL';
+  const canPurchase = canPurchasePremium(entryId);
   const chapters = useMemo(
-    () => (Array.isArray(entry?.chapters) ? entry.chapters : []),
+    () =>
+      (Array.isArray(entry?.chapters) ? entry.chapters : []).filter((ch) => {
+        const title = (ch?.title ?? '').trim();
+        return ch?.id !== 'dq-app-b' && title !== 'عدّة المبدع' && title !== 'عدة المبدع' && title !== 'Creator Kit';
+      }),
     [entry]
   );
 
@@ -115,7 +124,7 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
   };
 
   const handleActivatePremium = () => {
-    const res = startPremiumSubscriptionPurchase();
+    const res = startPremiumSubscriptionPurchase(entryId);
     setToastMessage(res.message);
     if (res.success) {
       setLocalHasPremiumMonthly(true);
@@ -210,6 +219,7 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
               <Award size={11} />
               <span>{t('longForm.premiumPill')}</span>
             </span>
+            {isPartial && <PartialPill />}
             <span
               style={{ color: tokens.textSecondary }}
               className="text-[11px] font-['Cairo',sans-serif]"
@@ -285,6 +295,7 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
         ) : chapters.map((chapter, mapIdx) => {
           const chIndex = chapter?.index ?? mapIdx;
           const chId = chapter?.id ?? `ch-${mapIdx}`;
+          const isCompleteChapter = isLongFormChapterComplete(chapter);
           const unlocked = isChapterUnlocked(entry, mapIdx, hasPremiumMonthly);
           const chProgress = chapterProgressMap[`${entryId}:${chId}`] || 0;
           const chEvidence = chapter?.evidenceLabel || 'خيال أدبي';
@@ -389,8 +400,25 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
                 </div>
               )}
 
-              {/* Chapter Body or Premium Lock Card */}
-              {unlocked ? (
+              {/* Chapter Body, Pending Notice (non-purchasable), or Premium Lock Card */}
+              {!isCompleteChapter ? (
+                <div
+                  data-testid={`long-chapter-pending-${chId}`}
+                  style={{
+                    backgroundColor: tokens.coolBlueTint,
+                    borderColor: tokens.border,
+                    color: tokens.textSecondary,
+                  }}
+                  className="p-4 rounded-2xl border space-y-1.5 text-xs leading-relaxed"
+                >
+                  <p style={{ color: tokens.deepAccent }} className="font-bold">
+                    {t('longForm.pendingNotice')}
+                  </p>
+                  <p>
+                    غير متاح للشراء أو الاشتراك حالياً حتى اكتمال جميع الفصول.
+                  </p>
+                </div>
+              ) : unlocked ? (
                 <div className="space-y-3">
                   {paragraphs.length > 0 ? (
                     <div
@@ -442,52 +470,60 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
                     <span>{t('longForm.chapter2LockTitle')}</span>
                   </div>
 
-                  {/* Benefits list */}
-                  <ul className="space-y-1.5">
-                    {SUBSCRIPTION_BENEFITS.map((benefit, idx) => (
-                      <li
-                        key={benefit}
-                        style={{ color: tokens.textPrimary }}
-                        className="flex items-center gap-2 text-xs font-medium"
-                      >
-                        <CheckCircle2 size={14} style={{ color: '#3DDC97' }} className="shrink-0" />
-                        <span>{t(`longForm.benefit${idx + 1}`, { defaultValue: benefit })}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {canPurchase ? (
+                    <>
+                      {/* Benefits list */}
+                      <ul className="space-y-1.5">
+                        {SUBSCRIPTION_BENEFITS.map((benefit, idx) => (
+                          <li
+                            key={benefit}
+                            style={{ color: tokens.textPrimary }}
+                            className="flex items-center gap-2 text-xs font-medium"
+                          >
+                            <CheckCircle2 size={14} style={{ color: '#3DDC97' }} className="shrink-0" />
+                            <span>{t(`longForm.benefit${idx + 1}`, { defaultValue: benefit })}</span>
+                          </li>
+                        ))}
+                      </ul>
 
-                  {/* Localized Play price */}
-                  <div className="text-xs font-bold font-mono" style={{ color: '#4A90D9' }}>
-                    {subDetails?.price || '$2.99'} / {t('subscription.monthly')} ({subDetails?.productId ?? 'premium_monthly'})
-                  </div>
+                      {/* Localized Play price */}
+                      <div className="text-xs font-bold font-mono" style={{ color: '#4A90D9' }}>
+                        {subDetails?.price || '$2.99'} / {t('subscription.monthly')} ({subDetails?.productId ?? 'premium_monthly'})
+                      </div>
 
-                  {/* Action Buttons: اشترك الآن + استعادة المشتريات */}
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={handleActivatePremium}
-                      style={{
-                        backgroundColor: '#4A90D9',
-                        color: '#FFFFFF',
-                      }}
-                      className="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px]"
-                    >
-                      {t('longForm.subscribeNow') || 'اشترك الآن'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleRestorePurchases}
-                      style={{
-                        backgroundColor: tokens.card,
-                        color: isDark ? '#7FB2E8' : '#4A90D9',
-                        borderColor: '#4A90D9',
-                      }}
-                      className="flex-1 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px] inline-flex items-center justify-center gap-1.5"
-                    >
-                      <RotateCcw size={13} />
-                      <span>{t('longForm.restorePurchases') || 'استعادة المشتريات'}</span>
-                    </button>
-                  </div>
+                      {/* Action Buttons: اشترك الآن + استعادة المشتريات */}
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={handleActivatePremium}
+                          style={{
+                            backgroundColor: '#4A90D9',
+                            color: '#FFFFFF',
+                          }}
+                          className="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px]"
+                        >
+                          {t('longForm.subscribeNow') || 'اشترك الآن'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleRestorePurchases}
+                          style={{
+                            backgroundColor: tokens.card,
+                            color: isDark ? '#7FB2E8' : '#4A90D9',
+                            borderColor: '#4A90D9',
+                          }}
+                          className="flex-1 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px] inline-flex items-center justify-center gap-1.5"
+                        >
+                          <RotateCcw size={13} />
+                          <span>{t('longForm.restorePurchases') || 'استعادة المشتريات'}</span>
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <p style={{ color: tokens.textSecondary }} className="text-xs leading-relaxed">
+                      هذا العمل قيد الإكمال — الشراء غير متاح حتى تكتمل جميع فصوله.
+                    </p>
+                  )}
                 </div>
               )}
             </Card>

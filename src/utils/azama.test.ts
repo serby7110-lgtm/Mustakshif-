@@ -20,13 +20,13 @@ import {
   formatAzamaNotificationPayload,
 } from './azama';
 
-test('azama.json contains exact 86 seeded entries with valid schema fields', () => {
-  const raw = JSON.parse(fs.readFileSync(path.resolve('src/data/azama.json'), 'utf8')) as unknown[];
-  assert.equal(raw.length, 86);
-  assert.equal(getAzamaEntriesCount(), 86);
+test('azama.json contains exact 85 seeded entries with valid schema fields', () => {
+  const raw = JSON.parse(fs.readFileSync(path.resolve('app/src/main/assets/content/azama.json'), 'utf8')) as unknown[];
+  assert.equal(raw.length, 85);
+  assert.equal(getAzamaEntriesCount(), 85);
 
   const entries = getAllAzamaEntries();
-  assert.equal(entries.length, 86);
+  assert.equal(entries.length, 85);
   assert.equal(entries[0].id, 'az-w01');
   assert.equal(entries[entries.length - 1].id, 'az-h06');
 
@@ -116,7 +116,7 @@ test('all 9 Azama categories are registered with exact labels and cool-palette c
   assert.equal(counts.malaika, 8);
   assert.equal(counts.nar, 20);
   assert.equal(counts.janna, 10);
-  assert.equal(counts.bad, 10);
+  assert.equal(counts.bad, 9);
   assert.equal(counts.ashrat, 0);
   assert.equal(counts.makh, 0);
   assert.equal(counts.hashr, 6);
@@ -139,7 +139,8 @@ test('search uses Arabic normalization across title, quote, and note', () => {
   assert.equal(byNote[0].id, 'az-w24');
 
   const definiteArticle = filterAndSortAzamaEntries(undefined, { query: 'حوت' });
-  assert.ok(definiteArticle.some((e) => e.id === 'az-hut'));
+  assert.ok(definiteArticle.some((e) => e.id === 'az-w25'));
+  assert.equal(getAzamaEntryById('az-hut')?.id, 'az-w25');
 });
 
 test('sorting supports world, page, and alphabetical orders', () => {
@@ -152,7 +153,7 @@ test('sorting supports world, page, and alphabetical orders', () => {
   assert.equal(byPage[byPage.length - 1].page, 156);
 
   const byAlpha = filterAndSortAzamaEntries(undefined, { sortBy: 'alphabetical' });
-  assert.equal(byAlpha.length, 86);
+  assert.equal(byAlpha.length, 85);
   const sortedTitles = [...byAlpha].map((e) => e.title);
   assert.deepEqual(
     sortedTitles,

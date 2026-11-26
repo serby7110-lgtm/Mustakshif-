@@ -24,8 +24,6 @@ import {
   Clock,
   Compass,
   Scroll,
-  PenLine,
-  User,
   Copy,
   X,
   Landmark,
@@ -34,17 +32,35 @@ import {
   Lock,
   Type,
   Languages,
+  CheckCircle2,
+  RotateCcw,
+  ShieldAlert,
+  Eye,
+  Moon,
+  Sun,
 } from 'lucide-react';
 
 import { Card } from '../components/primitives/Card';
 import { Tag, TagVariant } from '../components/primitives/Tag';
 import { IconButton } from '../components/primitives/IconButton';
-import { MythEntry, MythEra } from '../data/types';
+import { EntityMedia } from '../components/primitives/EntityMedia';
+import { PartialPill } from '../components/primitives/LockedMediaBadges';
+import { MythEntry, MythEra, isEntryAvailable } from '../data/types';
 import { MYTH_ENTRIES, getEntryById } from '../data/seed';
-import { getLongFormEntryById } from '../data/longForm';
+import { canPurchasePremium, getLongFormEntryById } from '../data/longForm';
+import { ContentRepo } from '../data/contentRepo';
 import { LongFormReaderSection } from '../components/longform/LongFormReaderSection';
+import { StructuredStoryReader } from '../components/reader/StructuredStoryReader';
+import { isModularStoryId, type ResolvedStoryChapter } from '../content/storyLoader';
+import type { StorySpeechQueue } from '../content/storyParser';
 import { getDeepStory } from '../data/storyTypes';
 import { storage, FontSize, ArabicFontId, EnglishFontId } from '../data/storage';
+import { logAnalyticsEvent } from '../lib/firebase';
+import {
+  SUBSCRIPTION_BENEFITS,
+  startPremiumSubscriptionPurchase,
+  restorePremiumPurchases,
+} from '../services/subscription';
 import {
   ARABIC_FONT_OPTIONS,
   ENGLISH_FONT_OPTIONS,
@@ -56,7 +72,7 @@ import {
   getBodyTextSizeClass,
   stepFontSize,
 } from '../utils/typography';
-import { getEstimatedReadingTime, formatReadingTime } from '../utils/readingTime';
+import { countWords, getEstimatedReadingTime, formatReadingTime } from '../utils/readingTime';
 import {
   resolveScrollMetrics,
   calculateReadingProgress,
@@ -65,12 +81,20 @@ import {
 import { useTheme } from '../theme/ThemeContext';
 import { useSpeechReader, SpeechReaderState } from '../hooks/useSpeechReader';
 import { SpeechReaderBar } from '../components/reader/SpeechReaderBar';
-import { CREATURES_CATALOG } from '../content/creaturesCatalog';
-import { getCreaturesForStory } from '../utils/catalogFilters';
-import { getContentItemById, getTagLabel } from '../content/catalog';
+import {
+  getCreatureCatalogIdForEntity,
+  getEntitiesForStory,
+  getEntityById,
+  getEntityDisplayName,
+  getNavigationTargetForEntity,
+  getRelatedEntitiesAcrossCultures,
+  type EntityRecord,
+} from '../content/entityCatalog';
+import { CONTENT_CATALOG, getCultureLabel, getTagLabel } from '../content/catalog';
 import { getCivByRelatedMythId } from '../data/civTypes';
 import { MethodologyScreen } from './MethodologyScreen';
 import { useI18n } from '../i18n/i18n';
+import type { AppLang } from '../i18n';
 import { resolveHeroImageUrl } from '../utils/assets';
 import { copyTextSafely } from '../utils/clipboard';
 import {
@@ -88,6 +112,7 @@ export interface ArticleScreenProps {
   isSaved?: boolean;
   onToggleSave?: (id: string) => void;
   initialChapterIndex?: number;
+  initialParagraphIndex?: number;
   onSelectCivilization?: (civId: string) => void;
   onOpenMethodology?: () => void;
   isPremiumActive?: boolean;
@@ -106,6 +131,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   isSaved = false,
   onToggleSave,
   initialChapterIndex,
+  initialParagraphIndex,
   onSelectCivilization,
   onOpenMethodology,
   isPremiumActive,
@@ -115,7 +141,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   onOpenCreature,
 }) => {
   const { t, lang, dir } = useI18n();
-  const { tokens, isDark } = useTheme();
+  const { tokens, isDark, toggleTheme } = useTheme();
 
   const [isMethodologyOpen, setIsMethodologyOpen] = useState(false);
 
@@ -129,20 +155,25 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   }, [rawEntry, lang]);
 
   const resolvedEntryId = entry?.id ?? '';
+  const isModularStory = isModularStoryId(resolvedEntryId);
+  const [sensitiveConfirmed, setSensitiveConfirmed] = useState(false);
+  useEffect(() => {
+    setSensitiveConfirmed(false);
+  }, [resolvedEntryId]);
 
   // Long-form premium entry data (Chapter 1 free teaser + locked Chapters 2+)
   const longFormEntry = useMemo(() => {
-    if (!resolvedEntryId) return undefined;
+    if (!resolvedEntryId || isModularStory) return undefined;
     const raw = getLongFormEntryById(resolvedEntryId);
     return raw ? getLocalizedLongFormEntry(raw, lang) : undefined;
-  }, [resolvedEntryId, lang]);
+  }, [resolvedEntryId, isModularStory, lang]);
 
   // Deep Story content for game developers and story writers
   const deepStory = useMemo(() => {
-    if (!resolvedEntryId) return undefined;
+    if (!resolvedEntryId || isModularStory) return undefined;
     const raw = getDeepStory(resolvedEntryId);
     return getLocalizedDeepStory(raw, resolvedEntryId, lang);
-  }, [resolvedEntryId, lang]);
+  }, [resolvedEntryId, isModularStory, lang]);
 
   // Cross-link: check if current myth belongs to any civilization's relatedMyths
   const relatedCivilization = useMemo(() => {
@@ -151,23 +182,92 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     return raw ? getLocalizedCivilization(raw, lang) : undefined;
   }, [resolvedEntryId, lang]);
 
-  // Catalog metadata & linked creatures (deities, spirits, creatures)
-  const catalogItem = useMemo(() => {
-    return resolvedEntryId ? getContentItemById(resolvedEntryId) : undefined;
-  }, [resolvedEntryId]);
+  // Unified Entity Record, Story Entity Links (via entityIds), and Related Across Cultures
+  const currentEntity = useMemo(() => {
+    return resolvedEntryId ? getEntityById(rawEntry?.entityId ?? resolvedEntryId) : undefined;
+  }, [rawEntry?.entityId, resolvedEntryId]);
 
-  const linkedCreatures = useMemo(() => {
+  const storyEntities = useMemo(() => {
     if (!resolvedEntryId) return [];
-    return getCreaturesForStory(resolvedEntryId, CREATURES_CATALOG, catalogItem?.creatureIds);
-  }, [resolvedEntryId, catalogItem?.creatureIds]);
+    const explicit =
+      rawEntry?.entityIds && rawEntry.entityIds.length > 0
+        ? rawEntry.entityIds
+        : deepStory?.entityIds;
+    return getEntitiesForStory(resolvedEntryId, explicit);
+  }, [resolvedEntryId, rawEntry?.entityIds, deepStory?.entityIds]);
+
+  const relatedAcrossCultures = useMemo(() => {
+    const primaryId = currentEntity?.id ?? resolvedEntryId;
+    if (!primaryId) return [];
+    return getRelatedEntitiesAcrossCultures(primaryId);
+  }, [currentEntity?.id, resolvedEntryId]);
+
+  const handleOpenEntityRecord = (entityItem: EntityRecord) => {
+    const target = getNavigationTargetForEntity(entityItem.id);
+    if (!target) return;
+    if (target.kind === 'civilization') {
+      onSelectCivilization?.(target.targetId);
+      return;
+    }
+    if (target.kind === 'myth') {
+      const myth = getEntryById(target.targetId);
+      if (myth) {
+        onSelectRelated(myth);
+        return;
+      }
+    }
+    if (target.kind === 'creature') {
+      onOpenCreature?.(target.targetId);
+    }
+  };
+
+  const [localHasPremiumMonthly, setLocalHasPremiumMonthly] = useState<boolean>(() =>
+    storage.hasPremiumMonthly()
+  );
+  const [subDetails, setSubDetails] = useState(() => storage.getSubscriptionDetails());
+  const effectivePremium = isPremiumActive ?? localHasPremiumMonthly;
+
+  useEffect(() => {
+    const syncEntitlement = () => {
+      setLocalHasPremiumMonthly(storage.hasPremiumMonthly());
+      setSubDetails(storage.getSubscriptionDetails());
+    };
+    window.addEventListener('mustakshif:entitlement-changed', syncEntitlement);
+    return () => window.removeEventListener('mustakshif:entitlement-changed', syncEntitlement);
+  }, []);
 
   // Reading progress state (bar pinned at top of ArticleScreen)
   const [readingProgress, setReadingProgress] = useState(0);
   const articleRef = useRef<HTMLElement | null>(null);
 
-  // Active chapter tracking for sticky chapter chips
+  // Active chapter tracking for sticky chapter chips & per-chapter progress
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
   const chapterChipRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+  const [deepChapterProgressMap, setDeepChapterProgressMap] = useState<Record<string, number>>(() =>
+    storage.getLongFormChapterProgressMap()
+  );
+  const [deepResumeState, setDeepResumeState] = useState(() =>
+    resolvedEntryId ? storage.getLongFormResumeState(resolvedEntryId) : null
+  );
+
+  useEffect(() => {
+    setDeepChapterProgressMap(storage.getLongFormChapterProgressMap());
+    setDeepResumeState(resolvedEntryId ? storage.getLongFormResumeState(resolvedEntryId) : null);
+  }, [resolvedEntryId]);
+
+  const isDeepStoryPremiumGate = Boolean(entry?.isPremium || deepStory?.isPremium);
+  useEffect(() => {
+    if (
+      resolvedEntryId &&
+      !isModularStory &&
+      deepStory?.chapters &&
+      deepStory.chapters.length > 1 &&
+      isDeepStoryPremiumGate &&
+      !effectivePremium
+    ) {
+      logAnalyticsEvent('paywall_view', { source: `deep_story:${resolvedEntryId}` });
+    }
+  }, [resolvedEntryId, isModularStory, deepStory?.chapters?.length, isDeepStoryPremiumGate, effectivePremium]);
 
   // Font size & typeface state (A- / A+ & Arabic/English fonts): persisted & synced across screens
   const [fontSize, setFontSizeState] = useState<FontSize>(() => storage.getFontSize());
@@ -209,7 +309,6 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   };
   const [activeEra, setActiveEra] = useState<MythEra>('جاهلية');
   const activeEraIndex = Math.max(0, eras.indexOf(activeEra));
-  const hookStrokeColor = isDark ? '#9FE8CC' : '#0E5C4D';
 
   // Myth Dual-narrative mode (mythTradition vs mythAnalysis)
   const [mythNarrativeView, setMythNarrativeView] = useState<'tradition' | 'analysis'>(() => {
@@ -405,6 +504,28 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   // Smooth scroll handler for chapter navigation
   const handleScrollToChapter = (idx: number) => {
     setActiveChapterIndex(idx);
+    const chList = Array.isArray(deepStory?.chapters) ? deepStory.chapters : [];
+    const targetCh = chList[idx];
+    const targetLocked =
+      Boolean(entry?.isPremium || deepStory?.isPremium) &&
+      idx > 0 &&
+      targetCh?.isFree !== true &&
+      !effectivePremium;
+    if (resolvedEntryId && targetCh && !targetLocked) {
+      const key = `${resolvedEntryId}:deep-${idx}`;
+      const existingPct = deepChapterProgressMap[key] || 0;
+      const nextPct = Math.max(existingPct, 25);
+      storage.setLongFormChapterProgress(resolvedEntryId, `deep-${idx}`, idx, targetCh.title ?? '', nextPct);
+      setDeepChapterProgressMap(storage.getLongFormChapterProgressMap());
+      setDeepResumeState(storage.getLongFormResumeState(resolvedEntryId));
+      storage.setLastReadChapter({
+        mythId: resolvedEntryId,
+        mythName: entry?.name ?? '',
+        chapterIndex: idx,
+        chapterTitle: targetCh.title ?? '',
+        progressPercent: nextPct,
+      });
+    }
     const chipEl = chapterChipRefs.current[idx];
     if (chipEl) {
       chipEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
@@ -496,7 +617,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           chapterTitle: chapters[currIdx]?.title ?? '',
           progressPercent: roundedProgress,
         });
-      } else if (progressChanged && roundedProgress > 0) {
+      } else if (!isModularStory && progressChanged && roundedProgress > 0) {
         storage.setLastReadChapter({
           mythId: entry.id,
           mythName: entry.name ?? '',
@@ -538,10 +659,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         resizeObserver.disconnect();
       }
     };
-  }, [deepStory, entry]);
+  }, [deepStory, entry, isModularStory]);
 
   // Deep-link to chapter if initialChapterIndex is provided with smooth scrolling
   useEffect(() => {
+    if (isModularStory) return;
     if (typeof initialChapterIndex === 'number' && Number.isFinite(initialChapterIndex) && initialChapterIndex >= 0) {
       const chaptersLen = deepStory?.chapters?.length ?? 0;
       const safeIdx = chaptersLen > 0 ? Math.min(initialChapterIndex, chaptersLen - 1) : initialChapterIndex;
@@ -586,12 +708,34 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     pause,
     resume,
     stop,
+    skipNext,
+    skipPrev,
     state: ttsState,
     speed: speechSpeed,
     setSpeed: setSpeechSpeed,
     isSupported,
+    currentIndex: ttsCurrentIndex,
+    totalItems: ttsTotalItems,
     speechLang,
   } = useSpeechReader(lang);
+
+  const modularSpeechRef = useRef<{
+    queue: string[];
+    langOverride?: AppLang;
+  }>({ queue: [] });
+
+  const handleSyncModularChapter = React.useCallback(
+    (chapter: ResolvedStoryChapter | null, sq: StorySpeechQueue, speechLangOverride?: AppLang) => {
+      modularSpeechRef.current = {
+        queue: sq.queue,
+        langOverride: speechLangOverride,
+      };
+      if (chapter && !chapter.isArabicFallback && ttsState !== 'idle') {
+        // Keep playback intact unless user changed chapters explicitly
+      }
+    },
+    [ttsState]
+  );
 
   const [copiedShare, setCopiedShare] = useState(false);
 
@@ -614,12 +758,26 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   const handleToggleSpeech = () => {
     if (!entry) return;
     if (ttsState === 'idle') {
-      const paragraphs = Array.isArray(entry.body)
+      if (isModularStory && modularSpeechRef.current.queue.length > 0) {
+        speak(modularSpeechRef.current.queue, 0, modularSpeechRef.current.langOverride);
+        return;
+      }
+      const hasChapters =
+        (Array.isArray(deepStory?.chapters) && deepStory.chapters.length > 0) ||
+        (Array.isArray(longFormEntry?.chapters) && longFormEntry.chapters.length > 0);
+      const isSingleBodyLockedNow =
+        Boolean(rawEntry?.isPremium) && !effectivePremium && !hasChapters && (entry.body?.length ?? 0) > 1;
+      const rawParagraphs = Array.isArray(entry.body)
         ? entry.body.filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
         : [];
+      const paragraphs = isSingleBodyLockedNow ? rawParagraphs.slice(0, 1) : rawParagraphs;
       const chapterParagraphs = Array.isArray(deepStory?.chapters)
         ? deepStory.chapters
-            .filter((ch) => Boolean(ch?.text))
+            .filter(
+              (ch, idx) =>
+                Boolean(ch?.text) &&
+                (!isDeepStoryPremiumGate || ch?.isFree === true || idx === 0 || effectivePremium)
+            )
             .map((ch) => `${ch.title ?? ''}. ${ch.text ?? ''}`)
         : [];
       speak([entry.name ?? '', entry.summary ?? '', ...paragraphs, ...chapterParagraphs]);
@@ -699,7 +857,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     return <MethodologyScreen onBack={() => setIsMethodologyOpen(false)} />;
   }
 
-  if (!rawEntry || !entry) {
+  if (!rawEntry || !entry || !isEntryAvailable(rawEntry)) {
     return (
       <article className="space-y-6 pb-12 animate-in fade-in duration-200" dir={dir}>
         <nav className="flex items-center justify-end pt-1">
@@ -741,10 +899,82 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
   const heroImageUrl = resolveHeroImageUrl(entry.heroImage);
   const safeBody = Array.isArray(entry.body) ? entry.body : [];
-  const safeDeepChapters = Array.isArray(deepStory?.chapters) ? deepStory.chapters.filter(Boolean) : [];
-  const hasLongFormChapters = Array.isArray(longFormEntry?.chapters) && longFormEntry.chapters.length > 0;
+  const isCreatorKitChapter = (ch?: { id?: string; title?: string }) => {
+    const title = (ch?.title ?? '').trim();
+    return Boolean(ch && (ch.id === 'dq-app-b' || title === 'عدّة المبدع' || title === 'عدة المبدع' || title === 'Creator Kit'));
+  };
+  const safeDeepChapters = Array.isArray(deepStory?.chapters)
+    ? deepStory.chapters.filter((ch) => Boolean(ch) && !isCreatorKitChapter(ch))
+    : [];
+  const hasLongFormChapters = Array.isArray(longFormEntry?.chapters)
+    ? longFormEntry.chapters.some((ch) => !isCreatorKitChapter(ch))
+    : false;
+  const useLongFormPartialReader = Boolean(longFormEntry && rawEntry.status === 'PARTIAL');
+  const visibleDeepChapters = useLongFormPartialReader ? [] : safeDeepChapters;
+  const isDeepStoryPremium = Boolean(entry.isPremium || deepStory?.isPremium);
+  const deepTotalWords =
+    deepStory?.totalWords ??
+    visibleDeepChapters.reduce((sum, ch) => sum + (ch.wordCount ?? countWords(ch.text)), 0);
+  const deepTotalMinutes =
+    deepStory?.estimatedReadingMinutes ?? Math.max(1, Math.ceil(deepTotalWords / 180));
+  const overallDeepProgress =
+    resolvedEntryId && visibleDeepChapters.length > 0
+      ? Math.round(
+          visibleDeepChapters.reduce(
+            (sum, _ch, idx) => sum + (deepChapterProgressMap[`${resolvedEntryId}:deep-${idx}`] || 0),
+            0
+          ) / visibleDeepChapters.length
+        )
+      : 0;
+  const handleMarkDeepChapterProgress = (idx: number, title: string, percent: number) => {
+    if (!resolvedEntryId) return;
+    storage.setLongFormChapterProgress(resolvedEntryId, `deep-${idx}`, idx, title, percent);
+    setDeepChapterProgressMap(storage.getLongFormChapterProgressMap());
+    setDeepResumeState(storage.getLongFormResumeState(resolvedEntryId));
+    setActiveChapterIndex(idx);
+    storage.setLastReadChapter({
+      mythId: resolvedEntryId,
+      mythName: entry.name ?? '',
+      chapterIndex: idx,
+      chapterTitle: title,
+      progressPercent: percent,
+    });
+  };
+  const isSingleBodyLocked =
+    Boolean(rawEntry?.isPremium) &&
+    !effectivePremium &&
+    !hasLongFormChapters &&
+    safeDeepChapters.length === 0 &&
+    safeBody.length > 1;
   const safeSources = Array.isArray(entry.sources) ? entry.sources : [];
   const safeRelatedIds = Array.isArray(entry.related) ? entry.related : [];
+  const shownCrossCultureIds = new Set(relatedAcrossCultures.map((item) => item.id));
+  const extraRelatedIds = safeRelatedIds.filter((relId) => {
+    const rawRel = getEntryById(relId);
+    if (!rawRel) return false;
+    const relEntity = getEntityById(rawRel.entityId ?? rawRel.id);
+    return !relEntity || !shownCrossCultureIds.has(relEntity.id);
+  });
+
+  const handleActivateSingleBodyPremium = () => {
+    logAnalyticsEvent('paywall_view', { source: `entry:${resolvedEntryId}` });
+    const res = startPremiumSubscriptionPurchase(resolvedEntryId);
+    showToast(res.message);
+    if (res.success) {
+      setLocalHasPremiumMonthly(true);
+      setSubDetails(storage.getSubscriptionDetails());
+      onPremiumChange?.(true);
+    }
+  };
+
+  const handleRestoreSingleBodyPurchases = () => {
+    const res = restorePremiumPurchases();
+    showToast(res.message);
+    const activeNow = storage.hasPremiumMonthly();
+    setLocalHasPremiumMonthly(activeNow);
+    setSubDetails(storage.getSubscriptionDetails());
+    onPremiumChange?.(activeNow);
+  };
 
   return (
     <article ref={articleRef} className="space-y-6 pb-12 animate-in fade-in duration-200" dir={dir}>
@@ -935,33 +1165,55 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             </button>
           </div>
 
-          <button
-            type="button"
-            data-testid="article-font-picker-btn"
-            onClick={() => setIsFontPickerOpen(true)}
-            aria-label={t('profile.fontSize')}
-            title={t('profile.fontSize')}
-            style={{
-              backgroundColor: tokens.card,
-              borderColor: tokens.border,
-              color: tokens.deepAccent,
-            }}
-            className="flex items-center gap-1.5 px-3.5 h-11 min-w-[44px] min-h-[44px] rounded-2xl border shadow-2xs hover:opacity-90 active:scale-95 transition-all cursor-pointer text-xs font-bold whitespace-nowrap shrink-0"
-          >
-            <Type size={16} className="shrink-0" />
-            <span>{t('profile.fontSize')}</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-testid="article-night-mode-toggle"
+              onClick={toggleTheme}
+              aria-label={isDark ? t('story.lightModeToggle') : t('story.nightModeToggle')}
+              title={isDark ? t('story.lightModeToggle') : t('story.nightModeToggle')}
+              style={{
+                backgroundColor: tokens.card,
+                borderColor: tokens.border,
+                color: tokens.deepAccent,
+              }}
+              className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-2xl border shadow-2xs hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+            >
+              {isDark ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+
+            <button
+              type="button"
+              data-testid="article-font-picker-btn"
+              onClick={() => setIsFontPickerOpen(true)}
+              aria-label={t('profile.fontSize')}
+              title={t('profile.fontSize')}
+              style={{
+                backgroundColor: tokens.card,
+                borderColor: tokens.border,
+                color: tokens.deepAccent,
+              }}
+              className="flex items-center gap-1.5 px-3.5 h-11 min-w-[44px] min-h-[44px] rounded-2xl border shadow-2xs hover:opacity-90 active:scale-95 transition-all cursor-pointer text-xs font-bold whitespace-nowrap shrink-0"
+            >
+              <Type size={16} className="shrink-0" />
+              <span>{t('profile.fontSize')}</span>
+            </button>
+          </div>
         </div>
       </nav>
 
-      {/* Web Speech Audio Reader Bar (UI Language + Play/Pause/Stop + Speed) */}
+      {/* Web Speech Audio Reader Bar (UI Language + Play/Pause/Skip/Stop + Speed) */}
       <SpeechReaderBar
         state={ttsState}
         speed={speechSpeed}
         speechLang={speechLang}
         isSupported={isSupported}
+        currentIndex={ttsCurrentIndex}
+        totalItems={ttsTotalItems}
         onPlayPause={handleToggleSpeech}
         onStop={stop}
+        onSkipPrev={skipPrev}
+        onSkipNext={skipNext}
         onChangeSpeed={setSpeechSpeed}
       />
 
@@ -1015,19 +1267,13 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           style={{ backgroundColor: tokens.surface }}
           className="relative h-60 sm:h-72 w-full rounded-[18px] overflow-hidden"
         >
-          {heroImageUrl ? (
-            <img
-              src={heroImageUrl}
-              alt={entry.name ?? ''}
-              className="w-full h-full object-cover object-center"
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center" style={{ color: tokens.textSecondary }}>
-              <BookOpen size={44} strokeWidth={1.4} className="opacity-50" />
-            </div>
-          )}
+          <EntityMedia
+            src={heroImageUrl}
+            alt={entry.name ?? ''}
+            entityType={currentEntity?.type ?? (isModularStory ? 'hero' : 'creature')}
+            className="w-full h-full object-cover object-center"
+            loading="lazy"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
           {/* Region Badge */}
@@ -1078,6 +1324,8 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             <span>{entry.typeLabel ?? ''}</span>
           </span>
 
+          {rawEntry.status === 'PARTIAL' && <PartialPill className="py-1 px-3 text-xs" />}
+
           <span
             style={{
               backgroundColor: tokens.coolBlueTint,
@@ -1104,8 +1352,8 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
           {(Array.isArray(rawEntry.tags) && rawEntry.tags.length > 0
             ? rawEntry.tags
-            : catalogItem?.tags ?? []
-          ).map((tagKey) => (
+            : CONTENT_CATALOG.find((c) => c.id === resolvedEntryId)?.tags ?? []
+          ).map((tagKey: string) => (
             <button
               key={tagKey}
               type="button"
@@ -1150,6 +1398,45 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         >
           {entry.summary}
         </p>
+
+        {/* Direct jump CTA from character/myth article into its Deep Story ("الحكاية الكاملة") */}
+        {!isModularStory && visibleDeepChapters.length > 0 && (
+          <div className="pt-1.5 px-1 max-w-md mx-auto">
+            <button
+              type="button"
+              data-testid="article-jump-deep-story-btn"
+              onClick={() => {
+                const target = document.getElementById('deep-story-section');
+                if (target) {
+                  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              style={{
+                backgroundColor: isDark ? 'rgba(127, 209, 174, 0.16)' : '#E8F8F2',
+                borderColor: isDark ? 'rgba(127, 209, 174, 0.4)' : '#9FE8CC',
+                color: tokens.deepAccent,
+              }}
+              className="w-full p-3 rounded-2xl border shadow-2xs hover:opacity-95 transition-all cursor-pointer flex items-center justify-between gap-2.5 text-start"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span
+                  style={{ backgroundColor: tokens.primaryMint, color: '#0E5C4D' }}
+                  className="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 inline-flex items-center gap-1"
+                >
+                  <Sparkles size={10} />
+                  <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                </span>
+                <span className="text-xs sm:text-sm font-bold truncate font-['Cairo',sans-serif]">
+                  {deepStory?.title || t('article.chapters') || 'الحكاية الكاملة'}
+                </span>
+              </div>
+              <span className="text-[11px] font-bold shrink-0 inline-flex items-center gap-1">
+                <span>{t('article.fullReadAction') || 'قراءة كاملة'}</span>
+                <BookOpen size={13} />
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Cross-link: Mint banner card under the summary */}
         {relatedCivilization && (
@@ -1209,7 +1496,122 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         )}
       </div>
 
-      {/* 4. Body Narrative Card with persisted font-size control applied */}
+      {/* 4. AccessPolicy Gate / Caution Bar + Body Narrative Card */}
+      {(() => {
+        const accessState = ContentRepo.resolveAccess(
+          {
+            sensitive: Boolean(rawEntry.sensitive),
+            status: rawEntry.status ?? 'COMPLETE',
+            collection: rawEntry.isLongForm ? 'LONGFORM' : 'MYTHS',
+            access: isDeepStoryPremium ? 'PREMIUM_TEASER' : rawEntry.isPremium ? 'PREMIUM' : 'FREE',
+            caution: rawEntry.caution,
+          },
+          effectivePremium,
+          sensitiveConfirmed
+        );
+        const cautionText = typeof rawEntry.caution === 'string' ? rawEntry.caution.trim() : '';
+
+        if (accessState.type === 'Blocked') {
+          return (
+            <Card
+              data-testid="article-sensitive-gate"
+              variant="white"
+              elevation="subtle"
+              className="p-5 sm:p-6 rounded-[22px] border-2 space-y-4 text-center"
+              style={{
+                backgroundColor: isDark ? 'rgba(142, 123, 232, 0.12)' : '#F5F2FD',
+                borderColor: isDark ? 'rgba(142, 123, 232, 0.45)' : 'rgba(142, 123, 232, 0.4)',
+              }}
+            >
+              <div
+                style={{
+                  backgroundColor: isDark ? 'rgba(142, 123, 232, 0.25)' : '#FFFFFF',
+                  color: isDark ? '#D5C8F7' : '#583696',
+                }}
+                className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center border border-black/5 shadow-2xs"
+              >
+                <ShieldAlert size={24} />
+              </div>
+              <div className="space-y-1.5">
+                <h2
+                  style={{ color: isDark ? '#E9E1FC' : '#3B2269' }}
+                  className="font-['Aref_Ruqaa',serif] text-lg font-bold"
+                >
+                  {accessState.reason}
+                </h2>
+                <p
+                  style={{ color: tokens.textSecondary }}
+                  className="text-xs font-['Cairo',sans-serif] leading-relaxed max-w-md mx-auto"
+                >
+                  {t('azama.sensitiveGateHint')}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="article-sensitive-confirm"
+                onClick={() => setSensitiveConfirmed(true)}
+                style={{
+                  backgroundColor: tokens.deepAccent,
+                  color: isDark ? '#0B2420' : '#FFFFFF',
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-xs hover:opacity-90 active:scale-95 transition-all cursor-pointer min-h-[44px]"
+              >
+                <Eye size={16} />
+                <span>{t('azama.sensitiveGate')}</span>
+              </button>
+            </Card>
+          );
+        }
+
+        return (
+          <>
+            {cautionText && (
+              <div
+                data-testid="article-caution-bar"
+                role="note"
+                style={{
+                  backgroundColor: isDark ? 'rgba(74, 144, 217, 0.16)' : '#E8F1FB',
+                  borderColor: '#4A90D9',
+                  color: isDark ? '#DDF3EC' : '#0E5C4D',
+                }}
+                className="p-3.5 rounded-[18px] border-2 flex items-start gap-2.5 text-start shadow-2xs"
+              >
+                <Info size={18} strokeWidth={2.1} style={{ color: '#4A90D9' }} className="shrink-0 mt-0.5" />
+                <p className="text-xs sm:text-sm font-bold leading-relaxed font-['Cairo',sans-serif]">
+                  {cautionText}
+                </p>
+              </div>
+            )}
+
+      {isModularStory ? (
+        <StructuredStoryReader
+          storyId={resolvedEntryId}
+          storyTitle={entry.name ?? ''}
+          lang={lang}
+          effectivePremium={effectivePremium}
+          subDetails={{
+            price: subDetails?.price || '$2.99',
+            period: subDetails?.period || t('subscription.monthly'),
+          }}
+          bodyTextSizeClass={bodyTextSizeClass}
+          initialChapterIndex={initialChapterIndex}
+          initialParagraphIndex={initialParagraphIndex}
+          onOpenSubscription={onOpenSubscription}
+          onPremiumChange={(active) => {
+            setLocalHasPremiumMonthly(active);
+            setSubDetails(storage.getSubscriptionDetails());
+            onPremiumChange?.(active);
+          }}
+          onEntityClick={handleOpenEntityRecord}
+          onToast={showToast}
+          ttsState={ttsState}
+          ttsCurrentIndex={ttsCurrentIndex}
+          onPlaySpeechQueue={(queue, startIdx, langOverride) => {
+            speak(queue, startIdx, langOverride);
+          }}
+          onActiveChapterSync={handleSyncModularChapter}
+        />
+      ) : (
       <Card
         variant="white"
         elevation="card"
@@ -1239,11 +1641,106 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             style={{ color: tokens.textPrimary }}
             className="space-y-4 reader-body-text font-['Cairo',sans-serif]"
           >
-            {safeBody.map((paragraph, index) => (
+            {(isSingleBodyLocked ? safeBody.slice(0, 1) : safeBody).map((paragraph, index) => (
               <p key={index} className={`text-start ${bodyTextSizeClass}`}>
                 {paragraph ?? ''}
               </p>
             ))}
+
+            {isSingleBodyLocked && (
+              <div
+                data-testid="single-body-paywall-card"
+                style={{
+                  backgroundColor: isDark ? 'rgba(74, 144, 217, 0.14)' : '#E8F1FB',
+                  borderColor: '#4A90D9',
+                }}
+                className="p-4 sm:p-5 rounded-2xl border space-y-3 text-start mt-2"
+              >
+                <div className="flex items-start gap-2.5">
+                  <Lock size={20} style={{ color: '#4A90D9' }} className="shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span
+                        style={{ backgroundColor: '#4A90D9', color: '#FFFFFF' }}
+                        className="px-2 py-0.5 rounded-full text-[10px] font-bold"
+                      >
+                        Premium
+                      </span>
+                      <span
+                        style={{ color: isDark ? '#9FE8CC' : '#0E5C4D' }}
+                        className="text-xs font-bold"
+                      >
+                        {t('longForm.freeParagraphBadge')}
+                      </span>
+                    </div>
+                    <p
+                      style={{ color: isDark ? '#9FE8CC' : '#0E5C4D' }}
+                      className="font-bold text-sm"
+                    >
+                      {t('longForm.remainingParagraphsLocked', { count: safeBody.length - 1 })}
+                    </p>
+                  </div>
+                </div>
+
+                {canPurchasePremium(resolvedEntryId) ? (
+                  <>
+                    <ul className="space-y-1.5">
+                      {SUBSCRIPTION_BENEFITS.map((benefit, bIdx) => (
+                        <li
+                          key={benefit}
+                          style={{ color: tokens.textPrimary }}
+                          className="flex items-center gap-2 text-xs font-semibold"
+                        >
+                          <CheckCircle2 size={15} style={{ color: '#3DDC97' }} className="shrink-0" />
+                          <span>
+                            {bIdx === 0
+                              ? t('longForm.benefit1', { defaultValue: benefit })
+                              : t('longForm.benefit2', { defaultValue: benefit })}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p style={{ color: tokens.coolBlueAccent }} className="text-xs font-bold font-mono">
+                      {subDetails?.price || '$2.99'} / {subDetails?.period || t('subscription.monthly')}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      <button
+                        type="button"
+                        data-testid="single-body-subscribe-btn"
+                        onClick={handleActivateSingleBodyPremium}
+                        style={{
+                          backgroundColor: '#4A90D9',
+                          color: '#FFFFFF',
+                        }}
+                        className="px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs hover:opacity-90 cursor-pointer min-h-[44px]"
+                      >
+                        {t('longForm.subscribeNow')}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="single-body-restore-btn"
+                        onClick={handleRestoreSingleBodyPurchases}
+                        style={{
+                          backgroundColor: tokens.card,
+                          borderColor: tokens.border,
+                          color: tokens.deepAccent,
+                        }}
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-bold hover:opacity-90 cursor-pointer min-h-[44px]"
+                      >
+                        <RotateCcw size={14} />
+                        <span>{t('longForm.restorePurchases')}</span>
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <p style={{ color: tokens.textSecondary }} className="text-xs leading-relaxed">
+                    هذا العمل قيد الإكمال — الشراء غير متاح حتى اكتمال جميع الفصول.
+                  </p>
+                )}
+              </div>
+            )}
           </div>
         ) : (
           <div
@@ -1258,9 +1755,10 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           </div>
         )}
       </Card>
+      )}
 
-      {/* 4.2. Long-Form Premium Chapters, Evidence Pills & Resume Reader (for entries without full deepStory chapters) */}
-      {longFormEntry && !(deepStory?.chapters && deepStory.chapters.length > 0) && (
+      {/* 4.2. Long-Form Premium Chapters, Evidence Pills & Resume Reader (for PARTIAL works or entries without full deepStory chapters) */}
+      {!isModularStory && longFormEntry && (useLongFormPartialReader || !(deepStory?.chapters && deepStory.chapters.length > 0)) && (
         <LongFormReaderSection
           entry={longFormEntry}
           bodyTextSizeClass={bodyTextSizeClass}
@@ -1269,14 +1767,22 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           onOpenSubscription={onOpenSubscription}
         />
       )}
+          </>
+        );
+      })()}
 
       {/* 4.5. Deep Story Content for Game Developers & Writers */}
-      {deepStory && (
-        <section aria-label={t('article.chapters')} className="space-y-6 pt-1 text-start">
+      {deepStory && (!rawEntry.sensitive || sensitiveConfirmed) && (
+        <section
+          id="deep-story-section"
+          data-testid="deep-story-section"
+          aria-label={t('article.chapters')}
+          className="space-y-6 pt-1 text-start scroll-mt-16"
+        >
           {/* Chapters */}
-          {safeDeepChapters.length > 0 ? (
+          {visibleDeepChapters.length > 0 ? (
             <div className="space-y-3.5">
-              {/* Sticky horizontal chapter chips with inline padding & soft fade masks */}
+              {/* Sticky horizontal chapter chips with word count & reading time */}
               <div
                 style={{
                   backgroundColor: isDark ? 'rgba(11, 36, 32, 0.94)' : 'rgba(242, 251, 247, 0.95)',
@@ -1302,6 +1808,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                   />
 
                   <div
+                    data-testid="deep-story-chapter-navigator"
                     style={{ paddingInline: '16px', scrollPaddingInline: '16px' }}
                     className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"
                   >
@@ -1311,8 +1818,12 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                     >
                       {t('article.chapters')}:
                     </span>
-                    {safeDeepChapters.map((ch, idx) => {
+                    {visibleDeepChapters.map((ch, idx) => {
                       const isActive = activeChapterIndex === idx;
+                      const chWords = ch.wordCount ?? countWords(ch.text);
+                      const chMins = ch.estimatedReadingMinutes ?? Math.max(1, Math.ceil(chWords / 180));
+                      const chLocked = isDeepStoryPremium && idx > 0 && ch.isFree !== true && !effectivePremium;
+                      const chPct = deepChapterProgressMap[`${resolvedEntryId}:deep-${idx}`] || 0;
                       return (
                         <button
                           key={idx}
@@ -1320,6 +1831,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                             chapterChipRefs.current[idx] = el;
                           }}
                           type="button"
+                          data-testid={`deep-chapter-chip-${idx}`}
                           onClick={(e) => {
                             e.currentTarget.scrollIntoView({
                               behavior: 'smooth',
@@ -1337,6 +1849,14 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                         >
                           <span className="text-[10px] opacity-75">#{idx + 1}</span>
                           <span>{ch.title ?? ''}</span>
+                          <span className="text-[10px] font-mono opacity-80">
+                            ({t('article.wordsCount', { count: chWords })} • {formatReadingTime(chMins, lang)})
+                          </span>
+                          {chLocked ? (
+                            <Lock size={11} style={{ color: '#4A90D9' }} />
+                          ) : chPct >= 100 ? (
+                            <CheckCircle2 size={11} style={{ color: '#0E5C4D' }} />
+                          ) : null}
                         </button>
                       );
                     })}
@@ -1344,61 +1864,189 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pb-1">
-                <h3
-                  style={{ color: tokens.textPrimary }}
-                  className="font-['Aref_Ruqaa',serif] text-xl font-bold flex items-center gap-2"
-                >
-                  <BookOpen size={20} style={{ color: tokens.primaryMint }} />
-                  <span>{t('article.chapters') || 'الحكاية الكاملة'}</span>
-                </h3>
-                <span
-                  style={{
-                    backgroundColor: tokens.coolBlueTint,
-                    color: tokens.coolBlueAccent,
-                  }}
-                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
-                >
-                  {t('article.chaptersCount', { count: safeDeepChapters.length })}
-                </span>
+              <div className="flex items-center justify-between gap-2 pb-1 flex-wrap">
+                <div>
+                  <h3
+                    style={{ color: tokens.textPrimary }}
+                    className="font-['Aref_Ruqaa',serif] text-xl font-bold flex items-center gap-2"
+                  >
+                    <BookOpen size={20} style={{ color: tokens.primaryMint }} />
+                    <span>{t('article.chapters') || 'الحكاية الكاملة'}</span>
+                  </h3>
+                  {deepStory.title && deepStory.title !== entry.name && (
+                    <p
+                      data-testid="deep-story-title"
+                      style={{ color: tokens.deepAccent }}
+                      className="text-sm font-bold font-['Aref_Ruqaa',serif] mt-0.5"
+                    >
+                      {deepStory.title}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span
+                    style={{
+                      backgroundColor: tokens.coolBlueTint,
+                      color: tokens.coolBlueAccent,
+                    }}
+                    className="text-[11px] font-bold px-2.5 py-0.5 rounded-full"
+                  >
+                    {t('article.chaptersCount', { count: visibleDeepChapters.length })}
+                  </span>
+                  <span
+                    style={{
+                      backgroundColor: tokens.surface,
+                      color: tokens.deepAccent,
+                      borderColor: tokens.borderSubtle,
+                    }}
+                    className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full border"
+                  >
+                    {t('article.wordsCount', { count: deepTotalWords })} • {formatReadingTime(deepTotalMinutes, lang)}
+                  </span>
+                </div>
               </div>
 
+              {/* Deep Story Progress + Resume Position Card */}
+              <Card
+                variant="white"
+                elevation="subtle"
+                padded="md"
+                data-testid="deep-story-resume-card"
+                className="rounded-[18px] space-y-2.5"
+              >
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span
+                      style={{
+                        backgroundColor: tokens.primaryMint,
+                        color: '#0E5C4D',
+                      }}
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
+                    >
+                      <Sparkles size={11} />
+                      <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                    </span>
+                    {isDeepStoryPremium && (
+                      <span
+                        style={{
+                          backgroundColor: '#4A90D9',
+                          color: '#FFFFFF',
+                        }}
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
+                      >
+                        <span>{t('longForm.premiumPill')}</span>
+                      </span>
+                    )}
+                  </div>
+                  <span style={{ color: tokens.deepAccent }} className="text-xs font-bold font-mono">
+                    {overallDeepProgress}%
+                  </span>
+                </div>
+
+                <div
+                  style={{ backgroundColor: tokens.borderSubtle }}
+                  className="w-full h-1.5 rounded-full overflow-hidden"
+                >
+                  <div
+                    style={{
+                      width: `${overallDeepProgress}%`,
+                      backgroundColor: tokens.deepAccent,
+                    }}
+                    className="h-full transition-all duration-300 rounded-full"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between flex-wrap gap-2 pt-0.5">
+                  <div className="text-xs" style={{ color: tokens.textSecondary }}>
+                    {deepResumeState ? (
+                      <span>
+                        {t('longForm.lastPosition')}{' '}
+                        <strong style={{ color: tokens.textPrimary }}>
+                          {visibleDeepChapters[deepResumeState.lastChapterIndex]?.title ??
+                            deepResumeState.lastChapterTitle ??
+                            ''}
+                        </strong>{' '}
+                        ({Number.isFinite(deepResumeState.chapterProgressPercent)
+                          ? deepResumeState.chapterProgressPercent
+                          : 0}
+                        %)
+                      </span>
+                    ) : (
+                      <span>
+                        {isDeepStoryPremium
+                          ? t('longForm.freeChapterNote')
+                          : t('article.chaptersSubtitle')}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="deep-story-resume-btn"
+                    onClick={() => handleScrollToChapter(deepResumeState?.lastChapterIndex ?? 0)}
+                    style={{
+                      backgroundColor: tokens.deepAccent,
+                      color: isDark ? '#0B2420' : '#FFFFFF',
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90 min-h-[36px]"
+                  >
+                    <Play size={12} />
+                    <span>
+                      {deepResumeState
+                        ? t('longForm.resume')
+                        : isDeepStoryPremium
+                        ? t('longForm.startFree')
+                        : t('article.fullReadAction')}
+                    </span>
+                  </button>
+                </div>
+              </Card>
+
               <div className="space-y-4">
-                {safeDeepChapters.map((chapter, idx) => {
-                  const effectivePremium = isPremiumActive ?? storage.hasPremiumMonthly();
-                  const isChapterLocked = Boolean(entry.isPremium) && idx > 0 && !effectivePremium;
+                {visibleDeepChapters.map((chapter, idx) => {
+                  const isChapterLocked =
+                    isDeepStoryPremium && idx > 0 && chapter.isFree !== true && !effectivePremium;
                   const chText = chapter.text ?? '';
-                  const chEvLabel = chapter.evidenceLabel ?? '';
-                  const hasChWords = typeof chapter.wordCount === 'number' && Number.isFinite(chapter.wordCount) && chapter.wordCount > 0;
+                  const chEvLabel = chapter.evidenceLabel || deepStory.evidenceLabels?.[0] || '';
+                  const chWords = chapter.wordCount ?? countWords(chText);
+                  const chMins = chapter.estimatedReadingMinutes ?? Math.max(1, Math.ceil(chWords / 180));
+                  const chProgress = deepChapterProgressMap[`${resolvedEntryId}:deep-${idx}`] || 0;
 
                   return (
                     <React.Fragment key={idx}>
                       <div className="space-y-1.5">
-                        {chEvLabel && (
+                        {(chEvLabel || chWords > 0) && (
                           <div className="flex items-center justify-between gap-2 px-1">
-                            <span
-                              style={{
-                                backgroundColor: chEvLabel.includes('نص قرآني') || chEvLabel.includes('حديث')
-                                  ? (isDark ? 'rgba(127, 209, 174, 0.2)' : 'rgba(127, 209, 174, 0.28)')
-                                  : tokens.coolBlueTint,
-                                color: chEvLabel.includes('نص قرآني') || chEvLabel.includes('حديث')
-                                  ? (isDark ? '#9FE8CC' : '#0E5C4D')
-                                  : tokens.coolBlueAccent,
-                                borderColor: tokens.border,
-                              }}
-                              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-2xs"
-                            >
-                              {localizeEvidenceLabel(chEvLabel, lang)}
-                            </span>
-                            {hasChWords && (
+                            {chEvLabel ? (
+                              <span
+                                data-testid={`deep-chapter-evidence-${idx}`}
+                                style={{
+                                  backgroundColor:
+                                    chEvLabel.includes('نص قرآني') || chEvLabel.includes('حديث')
+                                      ? isDark
+                                        ? 'rgba(127, 209, 174, 0.2)'
+                                        : 'rgba(127, 209, 174, 0.28)'
+                                      : tokens.coolBlueTint,
+                                  color:
+                                    chEvLabel.includes('نص قرآني') || chEvLabel.includes('حديث')
+                                      ? isDark
+                                        ? '#9FE8CC'
+                                        : '#0E5C4D'
+                                      : tokens.coolBlueAccent,
+                                  borderColor: tokens.border,
+                                }}
+                                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border shadow-2xs"
+                              >
+                                {localizeEvidenceLabel(chEvLabel, lang)}
+                              </span>
+                            ) : (
+                              <span />
+                            )}
+                            {chWords > 0 && (
                               <span
                                 style={{ color: tokens.textSecondary }}
                                 className="text-[11px] font-mono"
                               >
-                                {formatReadingTime(
-                                  chapter.estimatedReadingMinutes ?? Math.max(1, Math.ceil((chapter.wordCount ?? 0) / 180)),
-                                  lang
-                                )}
+                                {t('article.wordsCount', { count: chWords })} • {formatReadingTime(chMins, lang)}
                               </span>
                             )}
                           </div>
@@ -1413,7 +2061,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                         >
                           <div
                             style={{ borderColor: tokens.borderSubtle }}
-                            className="border-b pb-2 flex items-center justify-between"
+                            className="border-b pb-2 flex items-center justify-between gap-2 flex-wrap"
                           >
                             <h4
                               style={{ color: tokens.deepAccent }}
@@ -1421,62 +2069,212 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                             >
                               {chapter.title ?? ''}
                             </h4>
-                            <span
-                              style={{ color: tokens.textSecondary }}
-                              className="text-[11px] font-mono"
-                            >
-                              #{idx + 1}
-                            </span>
+                            <div className="flex items-center gap-2 shrink-0">
+                              {isDeepStoryPremium && (
+                                <span
+                                  style={{
+                                    backgroundColor:
+                                      idx === 0 || chapter.isFree === true
+                                        ? 'rgba(127, 209, 174, 0.25)'
+                                        : '#4A90D9',
+                                    color:
+                                      idx === 0 || chapter.isFree === true
+                                        ? tokens.deepAccent
+                                        : '#FFFFFF',
+                                  }}
+                                  className="px-2.5 py-0.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1"
+                                >
+                                  {idx === 0 || chapter.isFree === true ? (
+                                    <>
+                                      <Sparkles size={11} />
+                                      <span>{t('longForm.freeChapterBadge')}</span>
+                                    </>
+                                  ) : !isChapterLocked ? (
+                                    <>
+                                      <CheckCircle2 size={11} />
+                                      <span>{t('longForm.unlockedBadge')}</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Lock size={11} strokeWidth={1.9} />
+                                      <span>{t('longForm.lockedBadge')}</span>
+                                    </>
+                                  )}
+                                </span>
+                              )}
+                              <span
+                                style={{ color: tokens.textSecondary }}
+                                className="text-[11px] font-mono"
+                              >
+                                #{idx + 1}
+                              </span>
+                            </div>
                           </div>
+
+                          {/* Per-chapter progress bar */}
+                          {!isChapterLocked && chProgress > 0 && (
+                            <div className="space-y-1">
+                              <div
+                                className="flex items-center justify-between text-[11px]"
+                                style={{ color: tokens.textSecondary }}
+                              >
+                                <span>{t('longForm.chapterProgress')}</span>
+                                <span className="font-mono font-bold">{chProgress}%</span>
+                              </div>
+                              <div
+                                style={{ backgroundColor: tokens.borderSubtle }}
+                                className="w-full h-1.5 rounded-full overflow-hidden"
+                              >
+                                <div
+                                  style={{
+                                    width: `${chProgress}%`,
+                                    backgroundColor: tokens.primaryMint,
+                                  }}
+                                  className="h-full rounded-full transition-all"
+                                />
+                              </div>
+                            </div>
+                          )}
 
                           {isChapterLocked ? (
                             <div
+                              data-testid={`deep-chapter-paywall-${idx}`}
                               style={{
                                 backgroundColor: isDark ? 'rgba(74, 144, 217, 0.14)' : '#E8F1FB',
                                 borderColor: '#4A90D9',
                               }}
-                              className="p-4 rounded-2xl border flex items-center justify-between gap-3 flex-wrap"
+                              className="p-4 rounded-2xl border space-y-3"
                             >
-                              <div className="flex items-center gap-2 text-xs font-bold" style={{ color: tokens.textPrimary }}>
-                                <Lock size={15} strokeWidth={1.9} style={{ color: '#4A90D9' }} />
+                              <div
+                                className="flex items-center gap-2 text-xs sm:text-sm font-bold"
+                                style={{ color: tokens.textPrimary }}
+                              >
+                                <Lock size={16} strokeWidth={1.9} style={{ color: '#4A90D9' }} />
                                 <span>{t('longForm.chapter2LockTitle')}</span>
                               </div>
-                              <button
-                                type="button"
-                                onClick={() => onOpenSubscription?.()}
-                                style={{ backgroundColor: '#4A90D9', color: '#FFFFFF' }}
-                                className="px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer hover:opacity-90"
-                              >
-                                {t('longForm.subscribeNow') || 'اشترك الآن'}
-                              </button>
-                            </div>
-                          ) : (
-                            <div
-                              style={{ color: tokens.textPrimary }}
-                              className={`space-y-3 reader-body-text font-['Cairo',sans-serif] text-start whitespace-pre-line ${bodyTextSizeClass}`}
-                            >
-                              {chText.includes('[إعادة تخيل أدبي]') ? (
+                              {canPurchasePremium(resolvedEntryId) ? (
                                 <>
-                                  <div>{chText.split('[إعادة تخيل أدبي]')[0].trimEnd()}</div>
+                                  <ul className="space-y-1.5">
+                                    {SUBSCRIPTION_BENEFITS.map((benefit, bIdx) => (
+                                      <li
+                                        key={benefit}
+                                        style={{ color: tokens.textPrimary }}
+                                        className="flex items-center gap-2 text-xs font-medium"
+                                      >
+                                        <CheckCircle2
+                                          size={14}
+                                          style={{ color: '#3DDC97' }}
+                                          className="shrink-0"
+                                        />
+                                        <span>
+                                          {t(`longForm.benefit${bIdx + 1}`, { defaultValue: benefit })}
+                                        </span>
+                                      </li>
+                                    ))}
+                                  </ul>
+
                                   <div
-                                    style={{
-                                      backgroundColor: tokens.coolBlueTint,
-                                      borderColor: tokens.border,
-                                    }}
-                                    className="p-3.5 rounded-2xl border space-y-1.5"
+                                    className="text-xs font-bold font-mono"
+                                    style={{ color: '#4A90D9' }}
                                   >
-                                    <span
-                                      style={{ color: tokens.coolBlueAccent }}
-                                      className="inline-block text-[11px] font-bold"
+                                    {subDetails?.price || '$2.99'} / {t('subscription.monthly')} (
+                                    {subDetails?.productId ?? 'premium_monthly'})
+                                  </div>
+
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <button
+                                      type="button"
+                                      data-testid={`deep-chapter-subscribe-btn-${idx}`}
+                                      onClick={handleActivateSingleBodyPremium}
+                                      style={{ backgroundColor: '#4A90D9', color: '#FFFFFF' }}
+                                      className="flex-1 px-4 py-2.5 rounded-xl text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px]"
                                     >
-                                      [إعادة تخيل أدبي]
-                                    </span>
-                                    <div>{chText.split('[إعادة تخيل أدبي]').slice(1).join('[إعادة تخيل أدبي]').trim()}</div>
+                                      {t('longForm.subscribeNow') || 'اشترك الآن'}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      data-testid={`deep-chapter-restore-btn-${idx}`}
+                                      onClick={handleRestoreSingleBodyPurchases}
+                                      style={{
+                                        backgroundColor: tokens.card,
+                                        color: isDark ? '#7FB2E8' : '#4A90D9',
+                                        borderColor: '#4A90D9',
+                                      }}
+                                      className="flex-1 px-4 py-2.5 rounded-xl border text-xs font-bold cursor-pointer hover:opacity-90 min-h-[42px] inline-flex items-center justify-center gap-1.5"
+                                    >
+                                      <RotateCcw size={13} />
+                                      <span>{t('longForm.restorePurchases') || 'استعادة المشتريات'}</span>
+                                    </button>
                                   </div>
                                 </>
                               ) : (
-                                chText || t('article.noStoryYet')
+                                <span
+                                  style={{ color: tokens.textSecondary }}
+                                  className="text-[11px] font-semibold"
+                                >
+                                  غير متاح للشراء حتى اكتمال العمل
+                                </span>
                               )}
+                            </div>
+                          ) : (
+                            <div className="space-y-3">
+                              <div
+                                style={{ color: tokens.textPrimary }}
+                                className={`space-y-3 reader-body-text font-['Cairo',sans-serif] text-start whitespace-pre-line ${bodyTextSizeClass}`}
+                              >
+                                {chText.includes('[إعادة تخيل أدبي]') ? (
+                                  <>
+                                    <div>{chText.split('[إعادة تخيل أدبي]')[0].trimEnd()}</div>
+                                    <div
+                                      style={{
+                                        backgroundColor: tokens.coolBlueTint,
+                                        borderColor: tokens.border,
+                                      }}
+                                      className="p-3.5 rounded-2xl border space-y-1.5"
+                                    >
+                                      <span
+                                        style={{ color: tokens.coolBlueAccent }}
+                                        className="inline-block text-[11px] font-bold"
+                                      >
+                                        [إعادة تخيل أدبي]
+                                      </span>
+                                      <div>
+                                        {chText
+                                          .split('[إعادة تخيل أدبي]')
+                                          .slice(1)
+                                          .join('[إعادة تخيل أدبي]')
+                                          .trim()}
+                                      </div>
+                                    </div>
+                                  </>
+                                ) : (
+                                  chText || t('article.noStoryYet')
+                                )}
+                              </div>
+
+                              <div className="flex items-center justify-end gap-2 pt-1">
+                                <button
+                                  type="button"
+                                  data-testid={`deep-chapter-complete-btn-${idx}`}
+                                  onClick={() =>
+                                    handleMarkDeepChapterProgress(idx, chapter.title ?? '', 100)
+                                  }
+                                  style={{
+                                    backgroundColor:
+                                      chProgress >= 100 ? tokens.primaryMint : tokens.surface,
+                                    color: tokens.deepAccent,
+                                    borderColor: tokens.border,
+                                  }}
+                                  className="px-3.5 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                                >
+                                  <CheckCircle2 size={13} />
+                                  <span>
+                                    {chProgress >= 100
+                                      ? t('longForm.completed100')
+                                      : t('longForm.markComplete')}
+                                  </span>
+                                </button>
+                              </div>
                             </div>
                           )}
 
@@ -1489,7 +2287,8 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                               className="pt-2.5 border-t text-[11px] font-['Cairo',sans-serif] flex items-center justify-between gap-2"
                             >
                               <span>
-                                {t('article.sourceLabel')} <strong style={{ color: tokens.deepAccent }}>{chapter.source}</strong>
+                                {t('article.sourceLabel')}{' '}
+                                <strong style={{ color: tokens.deepAccent }}>{chapter.source}</strong>
                               </span>
                             </div>
                           )}
@@ -1497,7 +2296,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                       </div>
 
                       {/* Ornamental divider between chapters */}
-                      {idx < (deepStory.chapters?.length ?? 0) - 1 && (
+                      {idx < visibleDeepChapters.length - 1 && (
                       <div className="flex items-center justify-center my-3 gap-3" aria-hidden="true">
                         <div
                           style={{
@@ -1637,245 +2436,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
           {/* Dual-narrative mode (after quotes): الرواية الشعبية / التحليل التاريخي */}
           {renderDualNarrativeSection()}
-
-          {/* Creator Kit section */}
-          <div className="space-y-3.5">
-            <div className="flex items-center justify-between pb-1">
-              <h3
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-xl font-bold flex items-center gap-2"
-              >
-                <Sparkles size={20} style={{ color: tokens.deepAccent }} />
-                <span>{t('article.creatorKit') || 'عدّة المبدع'}</span>
-              </h3>
-              <span
-                style={{
-                  backgroundColor: tokens.coolBlueTint,
-                  color: tokens.coolBlueAccent,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('article.creativeSeeds')}
-              </span>
-            </div>
-
-            {/* Above them three chip rows with Arabic labels: "العناصر الدرامية" (motifs), "الثيمات" (themes), "شخصيات الحكاية" (cast) */}
-            <div
-              style={{
-                backgroundColor: tokens.card,
-                borderColor: tokens.border,
-              }}
-              className="p-4 rounded-[20px] border shadow-xs space-y-3.5"
-            >
-              {/* Row 1: motifs */}
-              {deepStory.motifs && deepStory.motifs.length > 0 && (
-                <div className="space-y-1.5">
-                  <span
-                    style={{ color: tokens.deepAccent }}
-                    className="text-xs font-bold block"
-                  >
-                    {t('article.motifsThemes') || 'العناصر الدرامية'}:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {deepStory.motifs.map((motif, i) => (
-                      <span
-                        key={i}
-                        style={{
-                          backgroundColor: isDark ? 'rgba(127, 209, 174, 0.15)' : 'rgba(127, 209, 174, 0.22)',
-                          color: tokens.deepAccent,
-                          borderColor: tokens.border,
-                        }}
-                        className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
-                      >
-                        ✦ {motif}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Row 2: themes */}
-              {deepStory.themes && deepStory.themes.length > 0 && (
-                <div className="space-y-1.5">
-                  <span
-                    style={{ color: tokens.deepAccent }}
-                    className="text-xs font-bold block"
-                  >
-                    {t('article.motifsThemes') || 'الثيمات'}:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {deepStory.themes.map((theme, i) => (
-                      <span
-                        key={i}
-                        style={{
-                          backgroundColor: tokens.coolBlueTint,
-                          color: tokens.coolBlueAccent,
-                          borderColor: tokens.border,
-                        }}
-                        className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border"
-                      >
-                        ● {theme}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Row 3: cast */}
-              {deepStory.cast && deepStory.cast.length > 0 && (
-                <div className="space-y-1.5">
-                  <span
-                    style={{ color: tokens.deepAccent }}
-                    className="text-xs font-bold block"
-                  >
-                    {t('article.mainCast') || 'شخصيات الحكاية'}:
-                  </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {deepStory.cast.map((c, i) => (
-                      <span
-                        key={i}
-                        style={{
-                          backgroundColor: tokens.surface,
-                          color: tokens.textPrimary,
-                          borderColor: tokens.borderSubtle,
-                        }}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border"
-                      >
-                        <User size={14} strokeWidth={1.9} style={{ color: hookStrokeColor }} />
-                        <span>{c}</span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Story writers card */}
-            {deepStory.writingHooks && deepStory.writingHooks.length > 0 && (
-              <Card
-                variant="white"
-                elevation="card"
-                padded={false}
-                className="rounded-[20px] px-4 py-5 space-y-3"
-              >
-                <div
-                  style={{ borderColor: tokens.borderSubtle }}
-                  className="flex items-center gap-2 pb-2.5 border-b"
-                >
-                  <div
-                    style={{
-                      backgroundColor: isDark ? 'rgba(127, 209, 174, 0.2)' : 'rgba(127, 209, 174, 0.25)',
-                      color: hookStrokeColor,
-                    }}
-                    className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
-                  >
-                    <PenLine size={18} strokeWidth={1.9} style={{ color: hookStrokeColor }} />
-                  </div>
-                  <h4
-                    style={{ color: tokens.deepAccent }}
-                    className="font-['Aref_Ruqaa',serif] text-lg font-bold"
-                  >
-                    {t('article.writingHooks')}
-                  </h4>
-                </div>
-
-                <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed">
-                  {deepStory.writingHooks.map((hook, i) => (
-                    <li
-                      key={i}
-                      style={{ color: tokens.textPrimary }}
-                      className="flex items-start gap-2"
-                    >
-                      <PenLine
-                        size={18}
-                        strokeWidth={1.9}
-                        style={{ color: hookStrokeColor }}
-                        className="shrink-0 mt-0.5"
-                      />
-                      <span>{hook}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Card>
-            )}
-
-            {/* Story writing seeds (storyHooks) */}
-            {deepStory.storyHooks && deepStory.storyHooks.length > 0 && (
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                }}
-                className="px-4 py-5 rounded-2xl border shadow-xs space-y-2"
-              >
-                <span
-                  style={{ color: tokens.deepAccent }}
-                  className="text-xs font-bold flex items-center gap-1.5"
-                >
-                  <Scroll size={14} style={{ color: tokens.primaryMint }} />
-                  <span>{t('article.storyHooksLabel')}:</span>
-                </span>
-                <ul className="space-y-1.5 text-xs sm:text-[13px] leading-relaxed">
-                  {deepStory.storyHooks.map((hook, i) => (
-                    <li key={i} style={{ color: tokens.textPrimary }} className="flex items-start gap-2">
-                      <span style={{ color: tokens.primaryMint }} className="shrink-0 mt-0.5 font-bold">✦</span>
-                      <span>{hook}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Scenes timeline */}
-            {deepStory.scenes && deepStory.scenes.length > 0 && (
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                }}
-                className="p-4 sm:p-5 rounded-2xl border shadow-xs space-y-3.5"
-              >
-                <h4
-                  style={{ color: tokens.deepAccent }}
-                  className="font-['Aref_Ruqaa',serif] text-lg font-bold flex items-center gap-2"
-                >
-                  <Sparkles size={18} style={{ color: tokens.primaryMint }} />
-                  <span>{t('article.scenes')}</span>
-                </h4>
-
-                <div className="relative ps-5 space-y-4 border-s-2" style={{ borderColor: tokens.primaryMint }}>
-                  {deepStory.scenes.map((scene, idx) => (
-                    <div key={idx} className="relative">
-                      {/* Teal node per scene */}
-                      <div
-                        style={{
-                          backgroundColor: tokens.deepAccent,
-                          borderColor: tokens.primaryMint,
-                        }}
-                        className="absolute -start-[27px] top-1 w-3.5 h-3.5 rounded-full border-2 ring-4 ring-[#7FD1AE]/20"
-                      />
-                      <div className="space-y-1">
-                        <h5
-                          style={{ color: tokens.deepAccent }}
-                          className="font-['Aref_Ruqaa',serif] text-base font-bold leading-snug"
-                        >
-                          {scene.title}
-                        </h5>
-                        <p style={{ color: tokens.textSecondary }} className="text-xs sm:text-[13px] leading-relaxed">
-                          {scene.text}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
         </section>
       )}
 
       {/* Fallback for entries without quotes section */}
-      {!Boolean(deepStory && deepStory.quotes && deepStory.quotes.length > 0) && renderDualNarrativeSection()}
+      {(!rawEntry.sensitive || sensitiveConfirmed) && !Boolean(deepStory && deepStory.quotes && deepStory.quotes.length > 0) && renderDualNarrativeSection()}
 
       {/* 5. Decorative Divider */}
       <div className="flex items-center justify-center my-6 gap-3" aria-hidden="true">
@@ -2090,11 +2655,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         </div>
       </div>
 
-      {/* 7.5. Linked Creatures / Beings Directory */}
-      {linkedCreatures.length > 0 && (
+      {/* 7.5. Story Entities (resolved strictly via entityIds) */}
+      {storyEntities.length > 0 && (
         <section
           data-testid="article-linked-creatures"
-          aria-label={t('article.linkedCreatures')}
+          aria-label={t('article.storyEntities') || t('article.linkedCreatures')}
           className="space-y-3 pt-1"
         >
           <div className="flex items-center justify-between gap-2">
@@ -2103,71 +2668,161 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
               className="font-['Aref_Ruqaa',serif] text-lg font-bold flex items-center gap-2"
             >
               <Sparkles size={18} style={{ color: tokens.deepAccent }} />
-              <span>{t('article.linkedCreatures')}</span>
+              <span>{t('article.storyEntities') || t('article.linkedCreatures')}</span>
             </h3>
             <span style={{ color: tokens.textSecondary }} className="text-[11px]">
-              {t('article.linkedCreaturesSub')}
+              {t('article.storyEntitiesSub') || t('article.linkedCreaturesSub')}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {linkedCreatures.map((creature) => (
-              <button
-                key={creature.id}
-                type="button"
-                data-testid={`article-creature-${creature.id}`}
-                onClick={() => onOpenCreature?.(creature.id)}
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                }}
-                className="flex items-center gap-3 p-3 rounded-2xl border shadow-xs hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer text-start min-h-[64px]"
-              >
-                <div
+          <div data-testid="story-linked-entities" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {storyEntities.map((entityItem) => {
+              const target = getNavigationTargetForEntity(entityItem.id);
+              const legacyCreatureId = getCreatureCatalogIdForEntity(entityItem.id);
+              const cultureLabel = entityItem.cultures?.[0]
+                ? getCultureLabel(entityItem.cultures[0], lang)
+                : '';
+              return (
+                <button
+                  key={entityItem.id}
+                  type="button"
+                  data-testid={
+                    legacyCreatureId
+                      ? `article-creature-${legacyCreatureId}`
+                      : `story-entity-${entityItem.id}`
+                  }
+                  disabled={!target}
+                  onClick={() => target && handleOpenEntityRecord(entityItem)}
                   style={{
-                    backgroundColor: tokens.surface,
-                    borderColor: tokens.borderSubtle,
+                    backgroundColor: tokens.card,
+                    borderColor: tokens.border,
                   }}
-                  className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
+                  className="flex items-center gap-3 p-3 rounded-2xl border shadow-xs hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer disabled:cursor-default disabled:opacity-80 text-start min-h-[64px]"
                 >
-                  <img
-                    src={resolveHeroImageUrl(creature.image) || creature.image}
-                    alt={creature.name[lang] || creature.name.ar}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div className="flex-1 min-w-0 space-y-0.5">
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div
+                    style={{
+                      backgroundColor: tokens.surface,
+                      borderColor: tokens.borderSubtle,
+                    }}
+                    className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
+                  >
+                    <EntityMedia
+                      src={entityItem.image}
+                      alt={getEntityDisplayName(entityItem, lang)}
+                      entityType={entityItem.type}
+                      compact
+                      loading="eager"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        style={{ color: tokens.textPrimary }}
+                        className="font-['Aref_Ruqaa',serif] text-sm font-bold truncate"
+                      >
+                        {getEntityDisplayName(entityItem, lang)}
+                      </span>
+                      <span
+                        style={{
+                          backgroundColor: tokens.coolBlueTint,
+                          color: tokens.coolBlueAccent,
+                        }}
+                        className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                      >
+                        {t(`entityTypes.${entityItem.type}`) || entityItem.type}
+                      </span>
+                    </div>
+                    {cultureLabel && (
+                      <p style={{ color: tokens.textSecondary }} className="text-[11px] truncate">
+                        {cultureLabel}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 7.8. Related across cultures (built from entities.json related field) */}
+      {relatedAcrossCultures.length > 0 && (
+        <section
+          data-testid="related-across-cultures"
+          aria-label={t('article.relatedAcrossCultures') || 'Related across cultures'}
+          className="space-y-3 pt-1"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h3
+              style={{ color: tokens.textPrimary }}
+              className="font-['Aref_Ruqaa',serif] text-lg font-bold flex items-center gap-2"
+            >
+              <Compass size={18} style={{ color: tokens.deepAccent }} />
+              <span>{t('article.relatedAcrossCultures') || 'Related across cultures'}</span>
+            </h3>
+            <span style={{ color: tokens.textSecondary }} className="text-[11px]">
+              {t('article.relatedAcrossCulturesSub') || `${relatedAcrossCultures.length}`}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar -mx-1 px-1">
+            {relatedAcrossCultures.map((relEntity) => {
+              const target = getNavigationTargetForEntity(relEntity.id);
+              const cultureLabel = relEntity.cultures?.[0]
+                ? getCultureLabel(relEntity.cultures[0], lang)
+                : '';
+              return (
+                <button
+                  key={relEntity.id}
+                  type="button"
+                  data-testid={`related-entity-${relEntity.id}`}
+                  disabled={!target}
+                  onClick={() => target && handleOpenEntityRecord(relEntity)}
+                  style={{
+                    backgroundColor: tokens.card,
+                    borderColor: tokens.border,
+                  }}
+                  className="flex items-center gap-3 p-2.5 px-3 rounded-2xl border shadow-xs transition-all duration-200 cursor-pointer disabled:cursor-default disabled:opacity-80 shrink-0 text-start group min-h-[56px]"
+                >
+                  <div
+                    style={{
+                      backgroundColor: tokens.surface,
+                      borderColor: tokens.borderSubtle,
+                    }}
+                    className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border flex items-center justify-center"
+                  >
+                    <EntityMedia
+                      src={relEntity.image}
+                      alt={getEntityDisplayName(relEntity, lang)}
+                      entityType={relEntity.type}
+                      compact
+                      loading="eager"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="text-start">
                     <span
                       style={{ color: tokens.textPrimary }}
-                      className="font-['Aref_Ruqaa',serif] text-sm font-bold truncate"
+                      className="font-['Aref_Ruqaa',serif] text-sm font-bold block truncate max-w-[140px]"
                     >
-                      {creature.name[lang] || creature.name.ar}
+                      {getEntityDisplayName(relEntity, lang)}
                     </span>
                     <span
-                      style={{
-                        backgroundColor: tokens.coolBlueTint,
-                        color: tokens.coolBlueAccent,
-                      }}
-                      className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                      style={{ color: tokens.textSecondary }}
+                      className="text-[11px] block truncate max-w-[140px]"
                     >
-                      {t(`creatures.${creature.kind}`)}
+                      {cultureLabel}
                     </span>
                   </div>
-                  <p style={{ color: tokens.textSecondary }} className="text-[11px] truncate">
-                    {creature.epithet[lang] || creature.epithet.ar}
-                  </p>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
           </div>
         </section>
       )}
 
       {/* 8. Related Entities */}
-      {safeRelatedIds.length > 0 && (
+      {extraRelatedIds.length > 0 && (
         <div className="space-y-3 pt-1">
           <div className="flex items-center justify-between">
             <h3
@@ -2183,7 +2838,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           </div>
 
           <div className="flex items-center gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar -mx-1 px-1">
-            {safeRelatedIds.map((relId) => {
+            {extraRelatedIds.map((relId) => {
               const rawRel = getEntryById(relId);
               if (!rawRel) return null;
               const rel = getLocalizedEntry(rawRel, lang);
@@ -2207,17 +2862,14 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                     }}
                     className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border flex items-center justify-center"
                   >
-                    {relHeroUrl ? (
-                      <img
-                        src={relHeroUrl}
-                        alt={rel.name ?? ''}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <BookOpen size={18} style={{ color: tokens.textSecondary }} className="opacity-60" />
-                    )}
+                    <EntityMedia
+                      src={relHeroUrl}
+                      alt={rel.name ?? ''}
+                      entityType={getEntityById(rawRel.entityId ?? rel.id)?.type ?? 'creature'}
+                      compact
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                    />
                   </div>
 
                   <div className="text-start">

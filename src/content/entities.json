@@ -1,0 +1,3476 @@
+[
+  {
+    "id": "ghul",
+    "type": "creature",
+    "name": {
+      "ar": "الغول",
+      "en": "Al-Ghul (The Ghoul)",
+      "id": "Al-Ghul (Ghul)",
+      "th": "อัลฆูล (Al-Ghul)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Ghul"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/ghul.webp",
+    "related": [
+      "saqlaba",
+      "qutrub",
+      "jinn",
+      "hama"
+    ]
+  },
+  {
+    "id": "anqa",
+    "type": "creature",
+    "name": {
+      "ar": "العنقاء",
+      "en": "Al-Anqa",
+      "id": "Al-Anqa",
+      "th": "อัลอันกออ์"
+    },
+    "aliases": {
+      "ar": [
+        "عنقاء مُغرب"
+      ],
+      "en": [
+        "Al-Anqa",
+        "Arabian Phoenix"
+      ],
+      "id": [
+        "Al-Anqa",
+        "Burung Anqa"
+      ],
+      "th": [
+        "นกอังกอ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/anqa.webp",
+    "related": [
+      "rukh",
+      "simurgh",
+      "phoenix",
+      "bennu",
+      "jabal-qaf",
+      "kinnari"
+    ]
+  },
+  {
+    "id": "irm",
+    "type": "place",
+    "name": {
+      "ar": "مدينة إرم ذات العماد",
+      "en": "Iram of the Pillars",
+      "id": "Kota Iram yang Bertiang Tinggi",
+      "th": "อิร็อมแห่งเสาสูง"
+    },
+    "aliases": {
+      "ar": [
+        "إرم",
+        "إرم ذات العماد",
+        "أوبار"
+      ],
+      "en": [
+        "Iram",
+        "Ubar"
+      ],
+      "id": [
+        "Iram",
+        "Kota Pilar Iram"
+      ],
+      "th": [
+        "อิรอม",
+        "นครแห่งเสาหิน"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/irm.webp",
+    "related": [
+      "people-of-aad",
+      "people-of-thamud"
+    ]
+  },
+  {
+    "id": "allat",
+    "type": "deity",
+    "name": {
+      "ar": "اللات",
+      "en": "Al-Lat",
+      "id": "Al-Lat",
+      "th": "อัลลาต"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/allat.webp",
+    "related": [
+      "aluzza",
+      "manat",
+      "hubal"
+    ]
+  },
+  {
+    "id": "jinn",
+    "type": "creature",
+    "name": {
+      "ar": "الجن",
+      "en": "Al-Jinn",
+      "id": "Jin",
+      "th": "อัลญิน"
+    },
+    "aliases": {
+      "ar": [
+        "أرواح البادية",
+        "الجان"
+      ],
+      "en": [
+        "Al-Jinn",
+        "Spirits of the Valleys"
+      ],
+      "id": [
+        "Al-Jin",
+        "Jin Padang Pasir"
+      ],
+      "th": [
+        "ญิน",
+        "ดวงวิญญาณแห่งหุบเขา"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/jinn.webp",
+    "related": [
+      "ghul",
+      "ifrit",
+      "marid"
+    ]
+  },
+  {
+    "id": "aluzza",
+    "type": "deity",
+    "name": {
+      "ar": "العزّى",
+      "en": "Al-Uzza",
+      "id": "Al-Uzza",
+      "th": "อัลอุซซา"
+    },
+    "aliases": {
+      "ar": [
+        "العزى"
+      ],
+      "en": [
+        "Al-Uzza"
+      ],
+      "id": [
+        "Al-Uzza"
+      ],
+      "th": [
+        "อัลอุซซา"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/aluzza.webp",
+    "related": [
+      "allat",
+      "manat",
+      "hubal"
+    ]
+  },
+  {
+    "id": "manat",
+    "type": "deity",
+    "name": {
+      "ar": "مناة",
+      "en": "Manat",
+      "id": "Manat",
+      "th": "มะนาต (Manat)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/manat.webp",
+    "related": [
+      "allat",
+      "aluzza"
+    ]
+  },
+  {
+    "id": "hubal",
+    "type": "deity",
+    "name": {
+      "ar": "هُبل",
+      "en": "Hubal",
+      "id": "Hubal",
+      "th": "ฮุบัล (Hubal)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/hubal.webp",
+    "related": [
+      "allat",
+      "aluzza",
+      "wadd",
+      "civ-mecca"
+    ]
+  },
+  {
+    "id": "wadd",
+    "type": "deity",
+    "name": {
+      "ar": "وَدّ",
+      "en": "Wadd",
+      "id": "Wadd",
+      "th": "วัดด์ (Wadd)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/wadd.webp",
+    "related": [
+      "suwa",
+      "yaghuth",
+      "yauq"
+    ]
+  },
+  {
+    "id": "suwa",
+    "type": "deity",
+    "name": {
+      "ar": "سواع",
+      "en": "Suwa'",
+      "id": "Suwa'",
+      "th": "สุวาอ์ (Suwa')"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Suwa"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/suwa.webp",
+    "related": [
+      "hubal",
+      "wadd"
+    ]
+  },
+  {
+    "id": "yaghuth",
+    "type": "deity",
+    "name": {
+      "ar": "يغوث",
+      "en": "Yaghuth",
+      "id": "Yaghuts",
+      "th": "ยะฆูษ (Yaghuth)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/yaghuth.webp",
+    "related": [
+      "yauq",
+      "nasr",
+      "wadd"
+    ]
+  },
+  {
+    "id": "yauq",
+    "type": "deity",
+    "name": {
+      "ar": "يعوق",
+      "en": "Ya'uq",
+      "id": "Ya'uq",
+      "th": "ยะอูก (Ya'uq)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/yauq.webp",
+    "related": [
+      "yaghuth",
+      "nasr"
+    ]
+  },
+  {
+    "id": "nasr",
+    "type": "deity",
+    "name": {
+      "ar": "نسر",
+      "en": "Nasr",
+      "id": "Nasr",
+      "th": "นัสรฺ (Nasr)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/nasr.webp",
+    "related": [
+      "yaghuth",
+      "yauq"
+    ]
+  },
+  {
+    "id": "saqlaba",
+    "type": "creature",
+    "name": {
+      "ar": "السعلاة",
+      "en": "Al-Si'lah",
+      "id": "As-Si'lah",
+      "th": "อัซซิอ์ลาฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "السعلوة",
+        "أم الصبيان"
+      ],
+      "en": [
+        "As-Sa'labah",
+        "Al-Silah",
+        "Si-la"
+      ],
+      "id": [
+        "Al-Silah",
+        "Sila"
+      ],
+      "th": [
+        "อัลซิละฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/saqlaba.webp",
+    "related": [
+      "ghul",
+      "qutrub"
+    ]
+  },
+  {
+    "id": "qutrub",
+    "type": "creature",
+    "name": {
+      "ar": "القطرب",
+      "en": "Al-Qutrub",
+      "id": "Al-Qutrub",
+      "th": "อัลกุฏรุบ (Al-Qutrub)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/qutrub.webp",
+    "related": [
+      "ghul",
+      "saqlaba"
+    ]
+  },
+  {
+    "id": "umm-duwais",
+    "type": "creature",
+    "name": {
+      "ar": "أم الدويس",
+      "en": "Umm al-Duwais",
+      "id": "Ummu ad-Duwais",
+      "th": "อุมมุ อัดดุวัยส์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Umm Ad-Duwais"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/umm-duwais.webp",
+    "related": [
+      "ghul",
+      "ifrit",
+      "jinn"
+    ]
+  },
+  {
+    "id": "nasanis",
+    "type": "creature",
+    "name": {
+      "ar": "النسناس",
+      "en": "Al-Nasnas",
+      "id": "An-Nasnas",
+      "th": "อันนัสนัส"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "An-Nasanis"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/nasanis.webp",
+    "related": [
+      "jinn",
+      "hama",
+      "saqlaba"
+    ]
+  },
+  {
+    "id": "hama",
+    "type": "creature",
+    "name": {
+      "ar": "الهامّة",
+      "en": "Al-Hama",
+      "id": "Al-Hamah",
+      "th": "อัลฮามะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "الهامة",
+        "الصدى"
+      ],
+      "en": [
+        "Al-Hamah",
+        "Owl Spirit"
+      ],
+      "id": [
+        "Al-Hamah",
+        "Roh Burung Hantu"
+      ],
+      "th": [
+        "อัลฮามะฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/hama.webp",
+    "related": [
+      "nasanis",
+      "ghul",
+      "qutrub"
+    ]
+  },
+  {
+    "id": "ifrit",
+    "type": "creature",
+    "name": {
+      "ar": "العفريت",
+      "en": "Al-Ifrit",
+      "id": "Al-'Ifrit",
+      "th": "อัลอิฟรีต"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Ifrit"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/ifrit.webp",
+    "related": [
+      "marid",
+      "jinn",
+      "suleiman"
+    ]
+  },
+  {
+    "id": "marid",
+    "type": "creature",
+    "name": {
+      "ar": "المارد",
+      "en": "Al-Marid",
+      "id": "Al-Marid",
+      "th": "อัลมาริด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Marid"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/marid.webp",
+    "related": [
+      "ifrit",
+      "jinn",
+      "irm",
+      "water-naga"
+    ]
+  },
+  {
+    "id": "wad-abqar",
+    "type": "place",
+    "name": {
+      "ar": "وادي عبقر",
+      "en": "Wadi Abqar",
+      "id": "Lembah Abqar",
+      "th": "หุบเขาอับก็อร"
+    },
+    "aliases": {
+      "ar": [
+        "عبقر",
+        "وادي الجن"
+      ],
+      "en": [
+        "Wadi Abqar",
+        "Valley of Abqar"
+      ],
+      "id": [
+        "Lembah Abqar"
+      ],
+      "th": [
+        "หุบเขาอับกอร์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/wad-abqar.webp",
+    "related": [
+      "jinn",
+      "ifrit",
+      "marid"
+    ]
+  },
+  {
+    "id": "jabal-qaf",
+    "type": "place",
+    "name": {
+      "ar": "جبل قاف",
+      "en": "Mount Qaf",
+      "id": "Gunung Qaf",
+      "th": "เทือกเขาอัลกอฟ"
+    },
+    "aliases": {
+      "ar": [
+        "قاف",
+        "جبال قاف"
+      ],
+      "en": [
+        "Qaf Mountain"
+      ],
+      "id": [
+        "Gunung Qaf"
+      ],
+      "th": [
+        "ภูเขาคอฟ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/jabal-qaf.webp",
+    "related": [
+      "anqa",
+      "val-waqwaq",
+      "rukh",
+      "humbaba"
+    ]
+  },
+  {
+    "id": "city-of-brass",
+    "type": "place",
+    "name": {
+      "ar": "مدينة النحاس",
+      "en": "City of Brass",
+      "id": "Kota Tembaga",
+      "th": "นครทองเหลือง"
+    },
+    "aliases": {
+      "ar": [
+        "مدينة الصفر"
+      ],
+      "en": [
+        "The City of Brass",
+        "City of Copper"
+      ],
+      "id": [
+        "Kota Tembaga",
+        "Kota Kuningan"
+      ],
+      "th": [
+        "นครทองสัมฤทธิ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/city-of-brass.webp",
+    "related": [
+      "irm",
+      "jinn",
+      "marid"
+    ]
+  },
+  {
+    "id": "bahr-rih",
+    "type": "place",
+    "name": {
+      "ar": "بحر الريح",
+      "en": "Sea of Wind",
+      "id": "Laut Angin",
+      "th": "ทะเลแห่งสายลม"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/bahr-rih.webp",
+    "related": [
+      "rukh",
+      "val-waqwaq",
+      "jabal-qaf"
+    ]
+  },
+  {
+    "id": "val-waqwaq",
+    "type": "place",
+    "name": {
+      "ar": "جزر الواق الواق",
+      "en": "Waqwaq Island",
+      "id": "Pulau Waqwaq",
+      "th": "เกาะวากวาก"
+    },
+    "aliases": {
+      "ar": [
+        "الواق الواق",
+        "جزر الوقواق"
+      ],
+      "en": [
+        "Waq-Waq Islands",
+        "Al-Waqwaq"
+      ],
+      "id": [
+        "Kepulauan Waq-Waq"
+      ],
+      "th": [
+        "หมู่เกาะวักวัก"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/val-waqwaq.webp",
+    "related": [
+      "jabal-qaf",
+      "nasanis",
+      "rukh",
+      "sinbad",
+      "bahr-rih",
+      "bahr-zulumat"
+    ]
+  },
+  {
+    "id": "balqis",
+    "type": "hero",
+    "name": {
+      "ar": "بلقيس",
+      "en": "Bilqis (Queen of Sheba)",
+      "id": "Bilqis (Ratu Saba')",
+      "th": "บิลกิส (ราชินีแห่งซะบะอ์)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Bilqis"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/balqis.webp",
+    "related": [
+      "suleiman",
+      "tuba",
+      "civ-saba"
+    ]
+  },
+  {
+    "id": "suleiman",
+    "type": "hero",
+    "name": {
+      "ar": "سليمان",
+      "en": "Solomon (Sulayman)",
+      "id": "Nabi Sulaiman AS",
+      "th": "นบีสุลัยมาน (โซโลมอน)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Sulayman"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/suleiman.webp",
+    "related": [
+      "ifrit",
+      "marid",
+      "balqis"
+    ]
+  },
+  {
+    "id": "sayf",
+    "type": "hero",
+    "name": {
+      "ar": "سيف بن ذي يزن",
+      "en": "Sayf ibn Dhi Yazan",
+      "id": "Saif bin Dzi Yazan",
+      "th": "ซัยฟ์ อิบน์ ซี ยะซัน"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/sayf.webp",
+    "related": [
+      "jinn",
+      "tuba"
+    ]
+  },
+  {
+    "id": "antarah",
+    "type": "hero",
+    "name": {
+      "ar": "عنترة بن شدّاد",
+      "en": "Antarah ibn Shaddad",
+      "id": "Antarah bin Syaddad",
+      "th": "อันทาราห์ อิบน์ ชัดดาด"
+    },
+    "aliases": {
+      "ar": [
+        "عنترة بن شداد",
+        "عنترة",
+        "عنترة العبسي"
+      ],
+      "en": [
+        "Antara",
+        "Antarah"
+      ],
+      "id": [],
+      "th": [
+        "อันตะเราะฮ์ อิบน์ ชัดดาด"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/antarah.webp",
+    "related": [
+      "zir-salem",
+      "abuzayd",
+      "abla",
+      "al-abjar"
+    ]
+  },
+  {
+    "id": "zir-salem",
+    "type": "hero",
+    "name": {
+      "ar": "الزير سالم",
+      "en": "Al-Zir Salim",
+      "id": "Az-Zir Salim",
+      "th": "อัซซีร ซาลิม"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Zir Salem"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/zir-salem.webp",
+    "related": [
+      "antarah",
+      "abuzayd"
+    ]
+  },
+  {
+    "id": "juha",
+    "type": "hero",
+    "name": {
+      "ar": "جحا",
+      "en": "Juha",
+      "id": "Juha (Abu Nawas / Nasruddin)",
+      "th": "ญุฮา (Juha)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/juha.webp",
+    "related": [
+      "abuzayd",
+      "antarah"
+    ]
+  },
+  {
+    "id": "abuzayd",
+    "type": "hero",
+    "name": {
+      "ar": "أبو زيد الهلالي",
+      "en": "Abu Zayd al-Hilali",
+      "id": "Abu Zaid al-Hilali",
+      "th": "อะบูซัยด์ อัลฮิลาลี"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/abuzayd.webp",
+    "related": [
+      "juha",
+      "antarah",
+      "zir-salem"
+    ]
+  },
+  {
+    "id": "harut-marut",
+    "type": "creature",
+    "name": {
+      "ar": "هاروت وماروت",
+      "en": "Harut and Marut",
+      "id": "Harut dan Marut",
+      "th": "ฮารูตและมารูต"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Harut & Marut"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/harut-marut.webp",
+    "related": [
+      "sihr",
+      "jinn",
+      "ifrit",
+      "celestial-spheres-keeper"
+    ]
+  },
+  {
+    "id": "khidr",
+    "type": "hero",
+    "name": {
+      "ar": "الخضر",
+      "en": "Al-Khidr (The Green One)",
+      "id": "Nabi Khidir",
+      "th": "อัลคิฎร์ (ผู้เขียวขจี)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Khidr"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/khidr.webp",
+    "related": [
+      "suleiman",
+      "balqis",
+      "bahr-rih",
+      "dhul-qarnayn"
+    ]
+  },
+  {
+    "id": "malik",
+    "type": "creature",
+    "name": {
+      "ar": "مالك خازن النار",
+      "en": "Malik (Keeper of the Fire)",
+      "id": "Malaikat Malik",
+      "th": "มาลิก (ผู้พิทักษ์ไฟนรก)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Malik"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/malik.webp",
+    "related": [
+      "jinn",
+      "ifrit",
+      "harut-marut",
+      "celestial-spheres-keeper"
+    ]
+  },
+  {
+    "id": "tatayyur",
+    "type": "concept",
+    "name": {
+      "ar": "التطير",
+      "en": "Al-Tatayyur (Ill Omens)",
+      "id": "Tathayyur (Firasat Burung)",
+      "th": "อัตตะฏ็อยยุร (ความเชื่อลางร้าย)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Tatayyur (Omens)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/tatayyur.webp",
+    "related": [
+      "kahana",
+      "hama"
+    ]
+  },
+  {
+    "id": "iyafa",
+    "type": "concept",
+    "name": {
+      "ar": "العيافة",
+      "en": "Al-Iyafah (Bird Divination)",
+      "id": "Iyafah (Ilmu Terbang Burung)",
+      "th": "อัลอิยาฟะฮ์ (การเสี่ยงทายจากนก)"
+    },
+    "aliases": {
+      "ar": [
+        "العيافة والزجر",
+        "زجر الطير"
+      ],
+      "en": [
+        "Iyafa (Augury)",
+        "Iyafah and Bird Augury",
+        "Bird Divination"
+      ],
+      "id": [
+        "Iyafah dan Ramalan Burung"
+      ],
+      "th": [
+        "อิยาฟะฮ์และการเสี่ยงทายนก"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/iyafa.webp",
+    "related": [
+      "tatayyur",
+      "kahana",
+      "anwaa"
+    ]
+  },
+  {
+    "id": "kahana",
+    "type": "concept",
+    "name": {
+      "ar": "الكهانة",
+      "en": "Al-Kahanah (Soothsaying)",
+      "id": "Kahanah (Peramalan)",
+      "th": "อัลกะฮานะฮ์ (การพยากรณ์โหร)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Kahana (Soothsaying)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/kahana.webp",
+    "related": [
+      "tatayyur",
+      "jinn",
+      "sihr"
+    ]
+  },
+  {
+    "id": "istisqa",
+    "type": "concept",
+    "name": {
+      "ar": "الاستسقاء القديم",
+      "en": "Ancient Rain Rituals",
+      "id": "Ritual Memohon Hujan Kuno",
+      "th": "พิธีขอฝนโบราณ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Ancient Istisqa"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/istisqa.webp",
+    "related": [
+      "anwaa",
+      "wadd",
+      "allat"
+    ]
+  },
+  {
+    "id": "anwaa",
+    "type": "concept",
+    "name": {
+      "ar": "الأنواء",
+      "en": "Al-Anwa' (Rain-Star Lore)",
+      "id": "Al-Anwa' (Ilmu Bintang Musim)",
+      "th": "อัลอันวาอ์ (คติดวงดาวแห่งสายฝน)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Anwa' (Star Lore)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/anwaa.webp",
+    "related": [
+      "istisqa",
+      "tatayyur",
+      "zuhal",
+      "suhayl"
+    ]
+  },
+  {
+    "id": "zuhal",
+    "type": "object",
+    "name": {
+      "ar": "زحل (كوكب النحس)",
+      "en": "Zuhal (Saturn, Star of Ill-Fortune)",
+      "id": "Zuhal (Planet Saturnus)",
+      "th": "ซุฮัล (ดาวเสาร์ ดวงดาวแห่งเคราะห์กรรม)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Zuhal (Saturn)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/zuhal.webp",
+    "related": [
+      "anwaa",
+      "sihr",
+      "suhayl"
+    ]
+  },
+  {
+    "id": "suhayl",
+    "type": "object",
+    "name": {
+      "ar": "سهيل",
+      "en": "Suhayl (Canopus)",
+      "id": "Bintang Suhail (Canopus)",
+      "th": "สุฮัยล์ (ดาวคาโนปุส)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/suhayl.webp",
+    "related": [
+      "anwaa",
+      "zuhal",
+      "thurayya"
+    ]
+  },
+  {
+    "id": "thurayya",
+    "type": "object",
+    "name": {
+      "ar": "الثريا",
+      "en": "Al-Thurayya (The Pleiades)",
+      "id": "Ats-Tsurayya (Pleiades)",
+      "th": "อัษษุร็อยยา (กระจุกดาวลูกไก่)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Thurayya (Pleiades)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/thurayya.webp",
+    "related": [
+      "anwaa",
+      "suhayl",
+      "istisqa"
+    ]
+  },
+  {
+    "id": "qamar-saba",
+    "type": "object",
+    "name": {
+      "ar": "قمر سبأ",
+      "en": "Moon of Sheba (Almaqah)",
+      "id": "Bulan Sabit Saba'",
+      "th": "จันทราแห่งซะบะอ์ (อัลมะเกาะฮ์)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Moon of Saba"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/qamar-saba.webp",
+    "related": [
+      "balqis",
+      "suhayl"
+    ]
+  },
+  {
+    "id": "ain-zumurrud",
+    "type": "place",
+    "name": {
+      "ar": "عين الزمرد",
+      "en": "Emerald Spring",
+      "id": "Mata Air Zamrud",
+      "th": "ตาน้ำมรกต"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Eye of Emerald"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/ain-zumurrud.webp",
+    "related": [
+      "city-of-brass",
+      "irm",
+      "jinn"
+    ]
+  },
+  {
+    "id": "people-of-thamud",
+    "type": "concept",
+    "name": {
+      "ar": "قوم ثمود",
+      "en": "People of Thamud",
+      "id": "Kaum Tsamud",
+      "th": "ชนชาติษะมูด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Thamud"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/people-of-thamud.webp",
+    "related": [
+      "irm",
+      "people-of-aad",
+      "marid",
+      "civ-thamud"
+    ]
+  },
+  {
+    "id": "people-of-aad",
+    "type": "concept",
+    "name": {
+      "ar": "قوم عاد",
+      "en": "People of Aad",
+      "id": "Kaum 'Ad",
+      "th": "ชนชาติอ๊าด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "'Aad"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/people-of-aad.webp",
+    "related": [
+      "irm",
+      "people-of-thamud",
+      "marid",
+      "civ-aad"
+    ]
+  },
+  {
+    "id": "tuba",
+    "type": "hero",
+    "name": {
+      "ar": "تُبَّع",
+      "en": "Tubba'",
+      "id": "Tubba'",
+      "th": "ตุบบะอ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/tuba.webp",
+    "related": [
+      "sayf",
+      "balqis"
+    ]
+  },
+  {
+    "id": "sihr",
+    "type": "concept",
+    "name": {
+      "ar": "السحر",
+      "en": "Sorcery (Al-Sihr)",
+      "id": "Sihir (Al-Sihr)",
+      "th": "ไสยศาสตร์ (อัซซิห์ร)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Sihr (Magic)"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/sihr.webp",
+    "related": [
+      "kahana",
+      "jinn",
+      "harut-marut"
+    ]
+  },
+  {
+    "id": "bahr-zulumat",
+    "type": "place",
+    "name": {
+      "ar": "بحر الظلمات",
+      "en": "Sea of Darkness",
+      "id": "Lautan Kegelapan",
+      "th": "ทะเลแห่งความมืดมิด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/bahr-zulumat.webp",
+    "related": [
+      "bahr-rih",
+      "val-waqwaq",
+      "jabal-qaf"
+    ]
+  },
+  {
+    "id": "zarqa-al-yamama",
+    "type": "hero",
+    "name": {
+      "ar": "زرقاء اليمامة",
+      "en": "Zarqa al-Yamama",
+      "id": "Zarqa al-Yamamah",
+      "th": "ซัรกออ์ อัลยะมามะฮ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/zarqa-al-yamama.webp",
+    "related": [
+      "amr-ibn-muzayqiya"
+    ]
+  },
+  {
+    "id": "kulayb",
+    "type": "hero",
+    "name": {
+      "ar": "كليب بن ربيعة",
+      "en": "Kulayb ibn Rabi'ah",
+      "id": "Kulaib bin Rabi'ah",
+      "th": "กุลัยบ์ อิบน์ เราะบีอะฮ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Kulayb ibn Rabia"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/kulayb.webp",
+    "related": [
+      "zir-salem",
+      "antarah"
+    ]
+  },
+  {
+    "id": "taabbata-sharran",
+    "type": "hero",
+    "name": {
+      "ar": "تأبط شراً",
+      "en": "Ta'abbata Sharran",
+      "id": "Ta'abbata Syarran",
+      "th": "ตะอับบะเฏาะ ชัรรอน"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Taabbata Sharran"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/taabbata-sharran.webp",
+    "related": [
+      "ghul",
+      "al-shanfara"
+    ]
+  },
+  {
+    "id": "al-shanfara",
+    "type": "hero",
+    "name": {
+      "ar": "الشنفرى الأزدي",
+      "en": "Al-Shanfara al-Azdi",
+      "id": "Asy-Syanfara al-Azdi",
+      "th": "อัชชันฟะรอ อัลอัซดี"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Shanfara"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-shanfara.webp",
+    "related": [
+      "taabbata-sharran",
+      "urwa-ibn-al-ward"
+    ]
+  },
+  {
+    "id": "urwa-ibn-al-ward",
+    "type": "hero",
+    "name": {
+      "ar": "عروة بن الورد",
+      "en": "Urwah ibn al-Ward",
+      "id": "Urwah bin al-Ward",
+      "th": "อุรวะฮ์ อิบน์ อัลวัรด์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Urwa ibn al-Ward"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/urwa-ibn-al-ward.webp",
+    "related": [
+      "antarah",
+      "al-shanfara"
+    ]
+  },
+  {
+    "id": "al-sulayk",
+    "type": "hero",
+    "name": {
+      "ar": "السليك بن السلكة",
+      "en": "Al-Sulayk ibn al-Sulakah",
+      "id": "As-Sulaik bin as-Sulakah",
+      "th": "อัซซุลัยก์ อิบน์ อัซซุละกะฮ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Sulayk ibn al-Sulaka"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-sulayk.webp",
+    "related": [
+      "taabbata-sharran",
+      "al-shanfara"
+    ]
+  },
+  {
+    "id": "jadhima",
+    "type": "hero",
+    "name": {
+      "ar": "جذيمة الأبرش",
+      "en": "Jadhima al-Abrash",
+      "id": "Jadzimah al-Abrasy",
+      "th": "ญะซีมะฮ์ อัลอับรัช"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/jadhima.webp",
+    "related": [
+      "al-zabba",
+      "qasir-ibn-saad"
+    ]
+  },
+  {
+    "id": "al-zabba",
+    "type": "hero",
+    "name": {
+      "ar": "الزباء (زنوبيا ملكة تدمر)",
+      "en": "Al-Zabba (Queen Zenobia of Palmyra)",
+      "id": "Az-Zabba (Ratu Zenobia dari Palmyra)",
+      "th": "อัซซับบาอ์ (ราชินีเซโนเบียแห่งพัลไมรา)"
+    },
+    "aliases": {
+      "ar": [
+        "الزباء",
+        "زنوبيا"
+      ],
+      "en": [
+        "Al-Zabba (Zenobia)",
+        "Zenobia",
+        "Queen of Palmyra"
+      ],
+      "id": [
+        "Zenobia",
+        "Ratu Tadmur"
+      ],
+      "th": [
+        "ราชินีเซโนเบีย"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-zabba.webp",
+    "related": [
+      "jadhima",
+      "qasir-ibn-saad"
+    ]
+  },
+  {
+    "id": "al-samawal",
+    "type": "hero",
+    "name": {
+      "ar": "السموأل بن عادياء",
+      "en": "Al-Samaw'al ibn Adiya",
+      "id": "As-Samau'al bin Adiya",
+      "th": "อัซซะเมาวัล อิบน์ อะดิยาอ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Al-Samawal ibn Adiya"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-samawal.webp",
+    "related": [
+      "antarah"
+    ]
+  },
+  {
+    "id": "qasir-ibn-saad",
+    "type": "hero",
+    "name": {
+      "ar": "قصير بن سعد",
+      "en": "Qasir ibn Sa'd",
+      "id": "Qashir bin Sa'd",
+      "th": "เกาะศีร อิบน์ สะอ์ด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Qasir ibn Saad"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/qasir-ibn-saad.webp",
+    "related": [
+      "jadhima",
+      "al-zabba"
+    ]
+  },
+  {
+    "id": "amr-ibn-muzayqiya",
+    "type": "hero",
+    "name": {
+      "ar": "عمرو بن عامر (مُزَيْقِياء)",
+      "en": "Amr ibn Amir (Muzayqiya)",
+      "id": "Amr bin Amir (Muzaiqiya)",
+      "th": "อัมร์ อิบน์ อามิร (มุซัยกิยะฮ์)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Amr ibn Muzayqiya"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/amr-ibn-muzayqiya.webp",
+    "related": [
+      "zarqa-al-yamama",
+      "civ-saba"
+    ]
+  },
+  {
+    "id": "shiqq-satih",
+    "type": "hero",
+    "name": {
+      "ar": "شق وسطيح",
+      "en": "Shiqq and Satih",
+      "id": "Syiqq dan Sathih",
+      "th": "ชิกก์และสะตีห์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/shiqq-satih.webp",
+    "related": [
+      "kahana",
+      "sayf"
+    ]
+  },
+  {
+    "id": "dhul-qarnayn",
+    "type": "hero",
+    "name": {
+      "ar": "ذو القرنين",
+      "en": "Dhul-Qarnayn",
+      "id": "Zulkarnain",
+      "th": "ซุลก็อรนัยน์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/dhul-qarnayn.webp",
+    "related": [
+      "khidr",
+      "irm",
+      "suleiman"
+    ]
+  },
+  {
+    "id": "sinbad",
+    "type": "hero",
+    "name": {
+      "ar": "السندباد البحري",
+      "en": "Sinbad the Sailor",
+      "id": "Sindbad sang Pelaut",
+      "th": "ซินแบดยอดนักเดินเรือ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian",
+      "persian"
+    ],
+    "image": "/images/entities/sinbad.webp",
+    "related": [
+      "anqa",
+      "ibn-battuta",
+      "irm",
+      "val-waqwaq",
+      "rukh"
+    ]
+  },
+  {
+    "id": "ibn-battuta",
+    "type": "hero",
+    "name": {
+      "ar": "ابن بطوطة",
+      "en": "Ibn Battuta",
+      "id": "Ibnu Battutah",
+      "th": "อิบน์ บัฏฏูเฏาะฮ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/ibn-battuta.webp",
+    "related": [
+      "sinbad",
+      "dhul-qarnayn"
+    ]
+  },
+  {
+    "id": "dewi-sri",
+    "type": "deity",
+    "name": {
+      "ar": "ديوي سري",
+      "en": "Dewi Sri",
+      "id": "Dewi Sri",
+      "th": "เทวีศรี"
+    },
+    "aliases": {
+      "ar": [
+        "ربة الأرز والخصب الجاوية"
+      ],
+      "en": [
+        "Nyai Pohaci Sanghyang Asri",
+        "Rice Goddess of Java"
+      ],
+      "id": [
+        "Nyai Pohaci Sanghyang Asri",
+        "Dewi Padi"
+      ],
+      "th": [
+        "เทพีแห่งข้าวชวา"
+      ]
+    },
+    "cultures": [
+      "indonesian"
+    ],
+    "image": "/images/entities/dewi-sri.webp",
+    "related": [
+      "water-naga",
+      "istisqa",
+      "humbaba"
+    ]
+  },
+  {
+    "id": "kinnari",
+    "type": "creature",
+    "name": {
+      "ar": "الكيناري",
+      "en": "Kinnari",
+      "id": "Kinnari",
+      "th": "กินรี"
+    },
+    "aliases": {
+      "ar": [
+        "مانوهارا الكيناري"
+      ],
+      "en": [
+        "Manohara",
+        "Himmapan Winged Spirit"
+      ],
+      "id": [
+        "Manohara",
+        "Burung Bidadari"
+      ],
+      "th": [
+        "มโนราห์",
+        "กินนร"
+      ]
+    },
+    "cultures": [
+      "thai",
+      "southeast_asian"
+    ],
+    "image": "/images/entities/kinnari.webp",
+    "related": [
+      "anqa",
+      "phoenix",
+      "water-naga",
+      "celestial-spheres-keeper"
+    ]
+  },
+  {
+    "id": "humbaba",
+    "type": "creature",
+    "name": {
+      "ar": "خمبابا",
+      "en": "Humbaba",
+      "id": "Humbaba",
+      "th": "ฮุมบาบา"
+    },
+    "aliases": {
+      "ar": [
+        "خوواوا",
+        "حارس غابة الأرز"
+      ],
+      "en": [
+        "Huwawa",
+        "Guardian of the Cedar Forest"
+      ],
+      "id": [
+        "Huwawa",
+        "Penjaga Hutan Aras"
+      ],
+      "th": [
+        "ฮูวาวา",
+        "ผู้พิทักษ์ป่าสนซีดาร์"
+      ]
+    },
+    "cultures": [
+      "mesopotamian"
+    ],
+    "image": "/images/entities/humbaba.webp",
+    "related": [
+      "jabal-qaf",
+      "anqa",
+      "ghul"
+    ]
+  },
+  {
+    "id": "water-naga",
+    "type": "creature",
+    "name": {
+      "ar": "ناغا الينابيع",
+      "en": "Water Naga",
+      "id": "Naga Air",
+      "th": "พญานาคแห่งสายน้ำ"
+    },
+    "aliases": {
+      "ar": [
+        "ثعبان الأنهار المقدسة",
+        "ناغا الغابات"
+      ],
+      "en": [
+        "River Naga",
+        "Serpent Guardian of Springs"
+      ],
+      "id": [
+        "Naga Air Nusantara"
+      ],
+      "th": [
+        "พญานาค",
+        "นาคราช"
+      ]
+    },
+    "cultures": [
+      "indonesian",
+      "thai"
+    ],
+    "image": "/images/entities/water-naga.webp",
+    "related": [
+      "dewi-sri",
+      "kinnari",
+      "marid",
+      "whale-island",
+      "sea-stallion"
+    ]
+  },
+  {
+    "id": "celestial-spheres-keeper",
+    "type": "creature",
+    "name": {
+      "ar": "ملائكة الأفلاك والرياح",
+      "en": "Keepers of the Celestial Spheres",
+      "id": "Penjaga Lapisan Langit & Angin",
+      "th": "เทพผู้พิทักษ์วงโคจรและสายลม"
+    },
+    "aliases": {
+      "ar": [
+        "حفظة المدارات السماوية"
+      ],
+      "en": [
+        "Guardians of Cosmic Thresholds"
+      ],
+      "id": [
+        "Penjaga Batas Cakrawala"
+      ],
+      "th": [
+        "ผู้ดูแลเขตแดนแห่งฟากฟ้า"
+      ]
+    },
+    "cultures": [
+      "babylonian_arabian"
+    ],
+    "image": "/images/entities/celestial-spheres-keeper.webp",
+    "related": [
+      "seven-spheres",
+      "malik",
+      "harut-marut",
+      "kinnari"
+    ]
+  },
+  {
+    "id": "seven-spheres",
+    "type": "concept",
+    "name": {
+      "ar": "الأفلاك السبعة وبحر السماء",
+      "en": "The Seven Celestial Spheres",
+      "id": "Tujuh Lapisan Langit",
+      "th": "จักรวาลเจ็ดชั้นแห่งฟากฟ้า"
+    },
+    "aliases": {
+      "ar": [
+        "البحر السماوي المعلّق"
+      ],
+      "en": [
+        "Suspended Celestial Sea"
+      ],
+      "id": [
+        "Samudra Cakrawala"
+      ],
+      "th": [
+        "มหานทีแห่งฟากฟ้า"
+      ]
+    },
+    "cultures": [
+      "babylonian_arabian"
+    ],
+    "image": "/images/entities/seven-spheres.webp",
+    "related": [
+      "celestial-spheres-keeper",
+      "zuhal",
+      "suhayl",
+      "thurayya",
+      "anwaa"
+    ]
+  },
+  {
+    "id": "phoenix",
+    "type": "creature",
+    "name": {
+      "ar": "الفينيق",
+      "en": "Phoenix",
+      "id": "Phoenix",
+      "th": "ฟีนิกซ์"
+    },
+    "aliases": {
+      "ar": [
+        "طائر النار المتجدد"
+      ],
+      "en": [
+        "Firebird of Rebirth"
+      ],
+      "id": [
+        "Burung Api Kebangkitan"
+      ],
+      "th": [
+        "วิหคเพลิงอมตะ"
+      ]
+    },
+    "cultures": [
+      "greek",
+      "mediterranean"
+    ],
+    "image": "/images/entities/phoenix.webp",
+    "related": [
+      "anqa",
+      "simurgh",
+      "bennu",
+      "rukh"
+    ]
+  },
+  {
+    "id": "simurgh",
+    "type": "creature",
+    "name": {
+      "ar": "السيمرغ",
+      "en": "Simurgh",
+      "id": "Simurgh",
+      "th": "ซีมูร์ก"
+    },
+    "aliases": {
+      "ar": [
+        "عنقاء الفرس",
+        "سيمورغ"
+      ],
+      "en": [
+        "Senmurv",
+        "King of Birds"
+      ],
+      "id": [
+        "Burung Agung Persia"
+      ],
+      "th": [
+        "พญาปักษีเปอร์เซีย"
+      ]
+    },
+    "cultures": [
+      "persian"
+    ],
+    "image": "",
+    "related": [
+      "anqa",
+      "phoenix",
+      "bennu",
+      "rukh",
+      "jabal-qaf"
+    ]
+  },
+  {
+    "id": "bennu",
+    "type": "creature",
+    "name": {
+      "ar": "طائر البنو",
+      "en": "Bennu",
+      "id": "Bennu",
+      "th": "นกเบนนู"
+    },
+    "aliases": {
+      "ar": [
+        "طائر الشمس المصري"
+      ],
+      "en": [
+        "Egyptian Heron of Creation"
+      ],
+      "id": [
+        "Burung Matahari Mesir"
+      ],
+      "th": [
+        "ปักษีแห่งสุริยเทพอียิปต์"
+      ]
+    },
+    "cultures": [
+      "egyptian"
+    ],
+    "image": "",
+    "related": [
+      "phoenix",
+      "anqa",
+      "simurgh"
+    ]
+  },
+  {
+    "id": "rukh",
+    "type": "creature",
+    "name": {
+      "ar": "طائر الرُخ",
+      "en": "The Roc (Al-Rukh)",
+      "id": "Burung Rukh",
+      "th": "นกรุคห์"
+    },
+    "aliases": {
+      "ar": [
+        "الرخ",
+        "الرخّ",
+        "الرخّ العملاق"
+      ],
+      "en": [
+        "Roc",
+        "The Roc",
+        "Rukh"
+      ],
+      "id": [
+        "Rokh (Burung Raksasa)",
+        "Burung Raksasa Samudra"
+      ],
+      "th": [
+        "นกร็อก",
+        "พญานกยักษ์แห่งมหาสมุทร"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "persian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/rukh.webp",
+    "related": [
+      "anqa",
+      "phoenix",
+      "simurgh",
+      "bennu",
+      "sinbad",
+      "valley-of-diamonds",
+      "valley-serpents"
+    ]
+  },
+  {
+    "id": "civ-madyan",
+    "type": "place",
+    "name": {
+      "ar": "قوم مدين",
+      "en": "People of Midian (Madyan)",
+      "id": "Kaum Madyan",
+      "th": "ชาวมัดยัน (Midian)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Midian"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-madyan.webp",
+    "related": [
+      "kahana",
+      "sihr"
+    ]
+  },
+  {
+    "id": "civ-aad",
+    "type": "place",
+    "name": {
+      "ar": "قوم عاد",
+      "en": "People of Aad",
+      "id": "Kaum 'Ad",
+      "th": "ชนชาติอ๊าด (Aad)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "'Ad / Iram"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-aad.webp",
+    "related": [
+      "irm",
+      "people-of-aad",
+      "marid"
+    ]
+  },
+  {
+    "id": "civ-thamud",
+    "type": "place",
+    "name": {
+      "ar": "قوم ثمود",
+      "en": "People of Thamud",
+      "id": "Kaum Tsamud",
+      "th": "ชนชาติษะมูด (Thamud)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Thamud"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-thamud.webp",
+    "related": [
+      "people-of-thamud",
+      "irm"
+    ]
+  },
+  {
+    "id": "civ-saba",
+    "type": "place",
+    "name": {
+      "ar": "مملكة سبأ ومعين",
+      "en": "Kingdoms of Sheba and Ma'in",
+      "id": "Kerajaan Saba' dan Ma'in",
+      "th": "อาณาจักรซะบะอ์และมะอีน"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Saba & Ma'in"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-saba.webp",
+    "related": [
+      "balqis",
+      "suleiman",
+      "amr-ibn-muzayqiya"
+    ]
+  },
+  {
+    "id": "civ-himyar",
+    "type": "place",
+    "name": {
+      "ar": "مملكة حمير والتبابعة",
+      "en": "Kingdom of Himyar and the Tubba' Kings",
+      "id": "Kerajaan Himyar dan Para Tubba'",
+      "th": "อาณาจักรฮิมยัรและราชวงศ์ตุบบะอ์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Himyar"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-himyar.webp",
+    "related": [
+      "tuba",
+      "sayf"
+    ]
+  },
+  {
+    "id": "civ-nabataean",
+    "type": "place",
+    "name": {
+      "ar": "مملكة الأنباط والحِجر",
+      "en": "Nabataean Kingdom & Hegra",
+      "id": "Kerajaan Nabatea dan Al-Hijr",
+      "th": "อาณาจักรแนบาเทียนและอัลฮิจญ์ร (เฮกรา)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Nabataea"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-nabataean.webp",
+    "related": [
+      "people-of-thamud"
+    ]
+  },
+  {
+    "id": "civ-tasm-jadis",
+    "type": "place",
+    "name": {
+      "ar": "طسم وجديس",
+      "en": "Tasm and Jadis",
+      "id": "Thasm dan Jadis",
+      "th": "ฏ็อสม์และญะดีส"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Tasm & Jadis"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-tasm-jadis.webp",
+    "related": [
+      "zarqa-al-yamama"
+    ]
+  },
+  {
+    "id": "civ-lakhm",
+    "type": "place",
+    "name": {
+      "ar": "مملكة اللخميين (الحيرة)",
+      "en": "Lakhmid Kingdom (Al-Hirah)",
+      "id": "Kerajaan Lakhmiyah (Al-Hirah)",
+      "th": "อาณาจักรลัคมิด (อัลฮีเราะฮ์)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Lakhmids / Al-Hira"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-lakhm.webp",
+    "related": []
+  },
+  {
+    "id": "civ-ghassan",
+    "type": "place",
+    "name": {
+      "ar": "مملكة الغساسنة (الشام)",
+      "en": "Ghassanid Kingdom (Levant)",
+      "id": "Kerajaan Ghassaniyah (Syam)",
+      "th": "อาณาจักรฆ็อสซานิด (เลแวนต์)"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Ghassanids"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-ghassan.webp",
+    "related": [
+      "amr-ibn-muzayqiya"
+    ]
+  },
+  {
+    "id": "civ-mecca",
+    "type": "place",
+    "name": {
+      "ar": "مكة وقريش قبل الإسلام",
+      "en": "Pre-Islamic Mecca and Quraysh",
+      "id": "Makkah Pra-Islam dan Quraisy",
+      "th": "มักกะฮ์ยุคก่อนอิสลามและเผ่ากุร็อยช์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Mecca & Quraysh"
+      ],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/civ-mecca.webp",
+    "related": [
+      "hubal",
+      "allat",
+      "aluzza",
+      "manat"
+    ]
+  },
+  {
+    "id": "whale-island",
+    "type": "creature",
+    "name": {
+      "ar": "حوت الجزيرة",
+      "en": "The Island-Whale",
+      "id": "Paus Pulau",
+      "th": "ปลาวาฬเกาะ"
+    },
+    "aliases": {
+      "ar": [
+        "السمكة الجزيرة",
+        "الحوت العظيم"
+      ],
+      "en": [
+        "Island-Whale",
+        "Giant Leviathan"
+      ],
+      "id": [
+        "Ikan Pulau",
+        "Paus Raksasa"
+      ],
+      "th": [
+        "วาฬเกาะยักษ์"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "persian",
+      "indian_ocean"
+    ],
+    "image": "",
+    "related": [
+      "water-naga",
+      "sea-stallion",
+      "marid",
+      "bahr-zulumat"
+    ]
+  },
+  {
+    "id": "sea-stallion",
+    "type": "creature",
+    "name": {
+      "ar": "حصان البحر",
+      "en": "Sea Stallion",
+      "id": "Kuda Laut",
+      "th": "ม้าทะเล"
+    },
+    "aliases": {
+      "ar": [
+        "خيل البحر",
+        "فحل البحر"
+      ],
+      "en": [
+        "Ocean Stallion",
+        "Marine Steed"
+      ],
+      "id": [
+        "Kuda Samudra"
+      ],
+      "th": [
+        "อาชาสมุทร"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "persian"
+    ],
+    "image": "",
+    "related": [
+      "whale-island",
+      "water-naga",
+      "mihrajan-kingdom"
+    ]
+  },
+  {
+    "id": "mihrajan-kingdom",
+    "type": "place",
+    "name": {
+      "ar": "مملكة مِهرجان",
+      "en": "Kingdom of Mihrajan",
+      "id": "Kerajaan Mihrajan",
+      "th": "อาณาจักรมิหราจัน"
+    },
+    "aliases": {
+      "ar": [
+        "جزيرة المهرجان",
+        "مملكة المهرجان"
+      ],
+      "en": [
+        "Isle of Mihrajan"
+      ],
+      "id": [
+        "Pulau Mihrajan"
+      ],
+      "th": [
+        "เกาะมิหราจัน"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "",
+    "related": [
+      "basra",
+      "val-waqwaq",
+      "sea-stallion"
+    ]
+  },
+  {
+    "id": "basra",
+    "type": "place",
+    "name": {
+      "ar": "البصرة",
+      "en": "Basra",
+      "id": "Basra",
+      "th": "บัสรา"
+    },
+    "aliases": {
+      "ar": [
+        "مرفأ البصرة",
+        "البصرة الفيحاء"
+      ],
+      "en": [
+        "Port of Basra"
+      ],
+      "id": [
+        "Pelabuhan Basra"
+      ],
+      "th": [
+        "ท่าเรือบัสรา"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "baghdad",
+      "mihrajan-kingdom",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "baghdad",
+    "type": "place",
+    "name": {
+      "ar": "بغداد",
+      "en": "Baghdad",
+      "id": "Baghdad",
+      "th": "แบกแดด"
+    },
+    "aliases": {
+      "ar": [
+        "مدينة السلام",
+        "دار السلام"
+      ],
+      "en": [
+        "City of Peace"
+      ],
+      "id": [
+        "Kota Kedamaian"
+      ],
+      "th": [
+        "นครแห่งสันติภาพ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/baghdad.webp",
+    "related": [
+      "basra",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "valley-of-diamonds",
+    "type": "place",
+    "name": {
+      "ar": "وادي الماس",
+      "en": "Valley of Diamonds",
+      "id": "Lembah Berlian",
+      "th": "หุบเขาเพชร"
+    },
+    "aliases": {
+      "ar": [
+        "وادي الألماس"
+      ],
+      "en": [
+        "Diamond Valley"
+      ],
+      "id": [
+        "Lembah Permata"
+      ],
+      "th": [
+        "หุบเขาอัญมณี"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/valley-of-diamonds.webp",
+    "related": [
+      "rukh",
+      "valley-serpents",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "valley-serpents",
+    "type": "creature",
+    "name": {
+      "ar": "أفاعي الوادي",
+      "en": "The Valley Serpents",
+      "id": "Ular Lembah",
+      "th": "งูแห่งหุบเขา"
+    },
+    "aliases": {
+      "ar": [
+        "حيات وادي الماس",
+        "أفاعي وادي الماس"
+      ],
+      "en": [
+        "Serpents of the Valley of Diamonds"
+      ],
+      "id": [
+        "Ular Lembah Berlian"
+      ],
+      "th": [
+        "พญางูแห่งหุบเขาเพชร"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/valley-serpents.webp",
+    "related": [
+      "valley-of-diamonds",
+      "rukh",
+      "sinbad",
+      "island-serpent"
+    ]
+  },
+  {
+    "id": "island-of-the-hairy-ones",
+    "type": "place",
+    "name": {
+      "ar": "جزيرة الشعر الأحمر",
+      "en": "Island of the Red-Haired Ones",
+      "id": "Pulau Berambut Merah",
+      "th": "เกาะแห่งผู้มีขนสีแดง"
+    },
+    "aliases": {
+      "ar": [
+        "جزيرة الزغْب",
+        "جزيرة الأقزام الحمر"
+      ],
+      "en": [
+        "Island of the Hairy Dwarfs",
+        "Ape Island"
+      ],
+      "id": [
+        "Pulau Kurcaci Berambut Merah"
+      ],
+      "th": [
+        "เกาะคนแคระขนแดง"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "",
+    "related": [
+      "hairy-dwarfs",
+      "island-ogre",
+      "sinbad",
+      "val-waqwaq"
+    ]
+  },
+  {
+    "id": "hairy-dwarfs",
+    "type": "creature",
+    "name": {
+      "ar": "أقزام الشعر الأحمر",
+      "en": "The Red-Haired Dwarfs",
+      "id": "Kurcaci Berambut Merah",
+      "th": "คนแคระขนแดง"
+    },
+    "aliases": {
+      "ar": [
+        "الزغب",
+        "أقزام الجزيرة الحمر"
+      ],
+      "en": [
+        "Hairy Dwarfs",
+        "Red-Haired Pygmies"
+      ],
+      "id": [
+        "Kurcaci Berbulu Merah"
+      ],
+      "th": [
+        "เหล่าคนแคระขนแดง"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/hairy-dwarfs.webp",
+    "related": [
+      "island-of-the-hairy-ones",
+      "nasanis",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "island-ogre",
+    "type": "creature",
+    "name": {
+      "ar": "عملاق الجزيرة ذو العين الواحدة",
+      "en": "The One-Eyed Ogre of the Island",
+      "id": "Raksasa Bermata Satu",
+      "th": "ยักษ์ตาเดียว"
+    },
+    "aliases": {
+      "ar": [
+        "الغول ذو العين الواحدة",
+        "العملاق الأسود"
+      ],
+      "en": [
+        "One-Eyed Giant",
+        "Black Giant of the Ebony Palace"
+      ],
+      "id": [
+        "Raksasa Istana Eboni"
+      ],
+      "th": [
+        "ยักษ์ตาเดียวแห่งเกาะ"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/island-ogre.webp",
+    "related": [
+      "island-of-the-hairy-ones",
+      "humbaba",
+      "ghul",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "island-serpent",
+    "type": "creature",
+    "name": {
+      "ar": "أفعى الجزيرة",
+      "en": "The Island Serpent",
+      "id": "Ular Raksasa Pulau",
+      "th": "งูยักษ์แห่งเกาะ"
+    },
+    "aliases": {
+      "ar": [
+        "الأفعى الهائلة",
+        "ثعبان الجزيرة"
+      ],
+      "en": [
+        "Giant Island Serpent"
+      ],
+      "id": [
+        "Ular Pulau"
+      ],
+      "th": [
+        "พญางูแห่งเกาะ"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/island-serpent.webp",
+    "related": [
+      "valley-serpents",
+      "water-naga",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "island-of-the-green-paste",
+    "type": "place",
+    "name": {
+      "ar": "جزيرة الطعام الأخضر",
+      "en": "Island of the Green Feast",
+      "id": "Pulau Hidangan Hijau",
+      "th": "เกาะแห่งอาหารสีเขียว"
+    },
+    "aliases": {
+      "ar": [
+        "جزيرة العجينة الخضراء"
+      ],
+      "en": [
+        "Island of the Green Paste"
+      ],
+      "id": [
+        "Pulau Pasta Hijau"
+      ],
+      "th": [
+        "เกาะอาหารสีเขียว"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/island-of-the-green-paste.webp",
+    "related": [
+      "city-of-the-burial-law",
+      "island-of-the-hairy-ones",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "city-of-the-burial-law",
+    "type": "place",
+    "name": {
+      "ar": "مدينة سنّة الدفن",
+      "en": "The City of the Burial Law",
+      "id": "Kota Hukum Penguburan",
+      "th": "เมืองแห่งกฎการฝังศพ"
+    },
+    "aliases": {
+      "ar": [
+        "مدينة الدفن الحي"
+      ],
+      "en": [
+        "City of the Burial Custom"
+      ],
+      "id": [
+        "Kota Adat Penguburan"
+      ],
+      "th": [
+        "นครแห่งกฎการฝัง"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/city-of-the-burial-law.webp",
+    "related": [
+      "burial-cavern",
+      "island-of-the-green-paste",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "burial-cavern",
+    "type": "place",
+    "name": {
+      "ar": "مغارة الدفن",
+      "en": "The Burial Cavern",
+      "id": "Gua Penguburan",
+      "th": "ถ้ำฝังศพ"
+    },
+    "aliases": {
+      "ar": [
+        "بئر المغارة",
+        "مغارة الموتى"
+      ],
+      "en": [
+        "Cavern of the Dead",
+        "Mountain Burial Pit"
+      ],
+      "id": [
+        "Gua Kematian"
+      ],
+      "th": [
+        "ถ้ำสุสาน"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/burial-cavern.webp",
+    "related": [
+      "city-of-the-burial-law",
+      "valley-of-diamonds",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "old-man-of-the-sea",
+    "type": "creature",
+    "name": {
+      "ar": "شيخ البحر",
+      "en": "The Old Man of the Sea",
+      "id": "Orang Tua Laut",
+      "th": "ชายชราแห่งท้องทะเล"
+    },
+    "aliases": {
+      "ar": [
+        "الشيخ الجبار",
+        "شيخ الجزيرة"
+      ],
+      "en": [
+        "Old Man of the Sea"
+      ],
+      "id": [
+        "Kakek Laut"
+      ],
+      "th": [
+        "เฒ่าแห่งท้องทะเล"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/old-man-of-the-sea.webp",
+    "related": [
+      "island-of-the-old-man",
+      "ghul",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "island-of-the-old-man",
+    "type": "place",
+    "name": {
+      "ar": "جزيرة شيخ البحر",
+      "en": "Island of the Old Man of the Sea",
+      "id": "Pulau Orang Tua Laut",
+      "th": "เกาะชายชราแห่งท้องทะเล"
+    },
+    "aliases": {
+      "ar": [
+        "جزيرة البستان والجداول"
+      ],
+      "en": [
+        "Garden Island of the Old Man"
+      ],
+      "id": [
+        "Pulau Taman Orang Tua Laut"
+      ],
+      "th": [
+        "เกาะสวนแห่งเฒ่าทะเล"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/island-of-the-old-man.webp",
+    "related": [
+      "old-man-of-the-sea",
+      "island-of-the-coconut-apes",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "island-of-the-coconut-apes",
+    "type": "place",
+    "name": {
+      "ar": "جزيرة القرود وجوز الهند",
+      "en": "Island of the Coconut Apes",
+      "id": "Pulau Kera Kelapa",
+      "th": "เกาะลิงมะพร้าว"
+    },
+    "aliases": {
+      "ar": [
+        "مدينة القرود",
+        "غابة جوز الهند"
+      ],
+      "en": [
+        "City of the Apes",
+        "Coconut Forest"
+      ],
+      "id": [
+        "Kota Kera Kelapa"
+      ],
+      "th": [
+        "เมืองแห่งลิงมะพร้าว"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/island-of-the-coconut-apes.webp",
+    "related": [
+      "island-of-the-old-man",
+      "hairy-dwarfs",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "mountain-of-wrecks",
+    "type": "place",
+    "name": {
+      "ar": "جبل حطام السفن",
+      "en": "The Mountain of Wrecks",
+      "id": "Gunung Bangkai Kapal",
+      "th": "ภูเขาแห่งซากเรือ"
+    },
+    "aliases": {
+      "ar": [
+        "ساحل حطام السفن"
+      ],
+      "en": [
+        "Mountain of Shipwrecks"
+      ],
+      "id": [
+        "Gunung Karam Kapal"
+      ],
+      "th": [
+        "หน้าผาซากเรืออับปาง"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/mountain-of-wrecks.webp",
+    "related": [
+      "underground-river",
+      "serendib",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "underground-river",
+    "type": "place",
+    "name": {
+      "ar": "النهر تحت الجبل",
+      "en": "The River Beneath the Mountain",
+      "id": "Sungai di Bawah Gunung",
+      "th": "แม่น้ำใต้ภูเขา"
+    },
+    "aliases": {
+      "ar": [
+        "النهر الجوفي"
+      ],
+      "en": [
+        "Subterranean River"
+      ],
+      "id": [
+        "Sungai Bawah Tanah"
+      ],
+      "th": [
+        "แม่น้ำใต้ดิน"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/underground-river.webp",
+    "related": [
+      "mountain-of-wrecks",
+      "serendib",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "serendib",
+    "type": "place",
+    "name": {
+      "ar": "سرنديب",
+      "en": "Serendib",
+      "id": "Serendib (Sri Lanka)",
+      "th": "เซเรนดิบ (ศรีลังกา)"
+    },
+    "aliases": {
+      "ar": [
+        "سيلان",
+        "سريلانكا"
+      ],
+      "en": [
+        "Sri Lanka",
+        "Ceylon",
+        "Sarandib"
+      ],
+      "id": [
+        "Sri Lanka",
+        "Ceylon",
+        "Sarandib"
+      ],
+      "th": [
+        "ศรีลังกา",
+        "ซีลอน",
+        "สารันดิบ"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/serendib.webp",
+    "related": [
+      "king-of-serendib",
+      "underground-river",
+      "sinbad",
+      "ibn-battuta"
+    ]
+  },
+  {
+    "id": "king-of-serendib",
+    "type": "hero",
+    "name": {
+      "ar": "ملك سرنديب",
+      "en": "The King of Serendib",
+      "id": "Raja Serendib",
+      "th": "กษัตริย์แห่งเซเรนดิบ"
+    },
+    "aliases": {
+      "ar": [
+        "سلطان سرنديب"
+      ],
+      "en": [
+        "King of Ceylon"
+      ],
+      "id": [
+        "Raja Sailan"
+      ],
+      "th": [
+        "ราชาแห่งลังกา"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "indian_ocean"
+    ],
+    "image": "/images/entities/king-of-serendib.webp",
+    "related": [
+      "serendib",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "shaddad",
+    "type": "hero",
+    "name": {
+      "ar": "شدّاد بن قراد",
+      "en": "Shaddad ibn Qarad",
+      "id": "Syaddad bin Qarad",
+      "th": "ชัดดาด อิบน์ ก็อรอด"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "zabibah",
+      "diyar-abs"
+    ]
+  },
+  {
+    "id": "zabibah",
+    "type": "hero",
+    "name": {
+      "ar": "زبيبة",
+      "en": "Zabibah",
+      "id": "Zabibah",
+      "th": "ซาบีบะห์"
+    },
+    "aliases": {
+      "ar": [
+        "زبيبة الحبشية"
+      ],
+      "en": [
+        "Zabiba"
+      ],
+      "id": [
+        "Zabiba"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "shaddad"
+    ]
+  },
+  {
+    "id": "diyar-abs",
+    "type": "place",
+    "name": {
+      "ar": "ديار بني عبس",
+      "en": "The Lands of Banu Abs",
+      "id": "Tanah Bani Abs",
+      "th": "ดินแดนบนูอับส์"
+    },
+    "aliases": {
+      "ar": [
+        "ديار عبس"
+      ],
+      "en": [
+        "Lands of Abs"
+      ],
+      "id": [
+        "Wilayah Bani Abs"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "abla",
+      "shaddad"
+    ]
+  },
+  {
+    "id": "abla",
+    "type": "hero",
+    "name": {
+      "ar": "عبلة بنت مالك",
+      "en": "Abla bint Malik",
+      "id": "Abla binti Malik",
+      "th": "อับลา บินตี มาลิก"
+    },
+    "aliases": {
+      "ar": [
+        "عبلة"
+      ],
+      "en": [
+        "Abla",
+        "Ablah"
+      ],
+      "id": [
+        "Abla",
+        "Ablah"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "diyar-abs"
+    ]
+  },
+  {
+    "id": "al-abjar",
+    "type": "creature",
+    "name": {
+      "ar": "أبجر",
+      "en": "Abjar the Horse",
+      "id": "Kuda Abjar",
+      "th": "ม้าอับญัร"
+    },
+    "aliases": {
+      "ar": [
+        "فرس عنترة",
+        "الأبجر"
+      ],
+      "en": [
+        "Abjar"
+      ],
+      "id": [
+        "Abjar"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah"
+    ]
+  },
+  {
+    "id": "souq-ukaz",
+    "type": "place",
+    "name": {
+      "ar": "سوق عكاظ",
+      "en": "The Market of Ukaz",
+      "id": "Pasar Ukaz",
+      "th": "ตลาดอูกาซ"
+    },
+    "aliases": {
+      "ar": [
+        "عكاظ"
+      ],
+      "en": [
+        "Ukaz",
+        "Okaz"
+      ],
+      "id": [
+        "Ukaz",
+        "Okaz"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "civ-mecca"
+    ]
+  },
+  {
+    "id": "jabal-tayy",
+    "type": "place",
+    "name": {
+      "ar": "جبل طيء",
+      "en": "The Mountain of Tayy",
+      "id": "Gunung Tayy",
+      "th": "ภูเขาไตย์"
+    },
+    "aliases": {
+      "ar": [
+        "أجا وسلمى"
+      ],
+      "en": [
+        "Aja and Salma"
+      ],
+      "id": [
+        "Aja dan Salma"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "al-abjar"
+    ]
+  },
+  {
+    "id": "amr-bn-madikarib",
+    "type": "hero",
+    "name": {
+      "ar": "عمرو بن معد يكرب",
+      "en": "Amr ibn Ma'dikarib",
+      "id": "Amr bin Ma'dikarib",
+      "th": "อัมร์ อิบน์ มะอ์ดิการิบ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "jabal-tayy"
+    ]
+  },
+  {
+    "id": "wizr-bn-jabir",
+    "type": "hero",
+    "name": {
+      "ar": "وزر بن جابر",
+      "en": "Wizr ibn Jabir",
+      "id": "Wizr bin Jabir",
+      "th": "วิซร์ อิบน์ ญาบิร"
+    },
+    "aliases": {
+      "ar": [
+        "الأسد الرهيص"
+      ],
+      "en": [
+        "Al-Asad al-Rahis"
+      ],
+      "id": [
+        "Al-Asad al-Rahis"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "wadi-al-khayl"
+    ]
+  },
+  {
+    "id": "wadi-al-khayl",
+    "type": "place",
+    "name": {
+      "ar": "وادي الخيل",
+      "en": "The Valley of Horses",
+      "id": "Lembah Kuda",
+      "th": "หุบเขาม้า"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "antarah",
+      "wizr-bn-jabir"
+    ]
+  }
+]

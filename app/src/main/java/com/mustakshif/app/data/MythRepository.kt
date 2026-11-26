@@ -1,10 +1,22 @@
 package com.mustakshif.app.data
 
 import android.content.Context
-import org.json.JSONArray
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import kotlin.math.ceil
+import com.sink.mustakshif.data.model.Access
+import com.sink.mustakshif.data.model.AzamaCategoryTaxonomy
+import com.sink.mustakshif.data.model.AzamaEntry
+import com.sink.mustakshif.data.model.DeepStory
+import com.sink.mustakshif.data.model.LongForm
+import com.sink.mustakshif.data.model.Myth
+import com.sink.mustakshif.data.model.MythCategoryTaxonomy
+import com.sink.mustakshif.data.model.SearchCollection
+import com.sink.mustakshif.data.model.SearchMatch
+import com.sink.mustakshif.data.model.Status
+import com.sink.mustakshif.data.model.Taxonomy
+import com.sink.mustakshif.data.repo.ContentRepo
+import com.sink.mustakshif.data.repo.DefaultContentRepo
+import com.sink.mustakshif.domain.AccessPolicy
+import com.sink.mustakshif.domain.Badges
+import com.sink.mustakshif.domain.Counts
 
 data class MythModel(
     val id: String,
@@ -19,229 +31,173 @@ data class MythModel(
     val isLongForm: Boolean = false,
     val isPremium: Boolean = false,
     val isHistorical: Boolean = false,
+    val isAvailable: Boolean = true,
+    val requiredSubscription: String? = null,
     val entryType: String = typeLabel,
     val evidenceLabels: List<String> = emptyList(),
     val targetWords: Int = 0,
-    val sourcesCount: Int = 0
+    val sourcesCount: Int = 0,
+    val isPartial: Boolean = false,
+    val caution: String? = null,
+    val sensitive: Boolean = false
 )
 
 /**
- * Offline-first repository that loads local mythology encyclopedia data
- * from packaged assets (myths.json + long_form_entries.json).
- * Completely works on API 21 without network and includes ALL entries (free + isPremium)
- * in category lists, library, and search results.
+ * Facade delegating all content loading, counting, search, and gating to
+ * com.sink.mustakshif.data.repo.DefaultContentRepo (single source of truth under assets/content/).
  */
-class MythRepository(private val context: Context) {
+class MythRepository(context: Context) {
 
-    private var cachedMyths: List<MythModel>? = null
-    private var cachedLongFormEntries: List<LongFormEntry>? = null
+    private val repo: ContentRepo = DefaultContentRepo(context.applicationContext)
 
-    private fun countWords(text: String): Int {
-        val trimmed = text.trim()
-        if (trimmed.isEmpty()) return 0
-        return trimmed.split(Regex("\\s+")).count { it.isNotBlank() }
-    }
+    fun getTaxonomy(): Taxonomy = repo.getTaxonomy()
 
-    private fun computeReadingTimeMinutes(
-        body: List<String>,
-        chapters: List<LongFormChapter> = emptyList(),
-        quotes: List<String> = emptyList()
-    ): Int {
-        val bodyWords = body.sumOf { countWords(it) }
-        val chapterWords = chapters.sumOf { ch ->
-            countWords(ch.title) + ch.paragraphs.sumOf { countWords(it) }
-        }
-        val quoteWords = quotes.sumOf { countWords(it) }
-        val total = bodyWords + chapterWords + quoteWords
-        return ceil(total / 180.0).toInt().coerceAtLeast(1)
-    }
+    fun getMythCategories(): List<MythCategoryTaxonomy> = repo.getMythCategories()
 
-    fun getMyths(): List<MythModel> {
-        cachedMyths?.let { return it }
+    fun getAzamaCategories(): List<AzamaCategoryTaxonomy> = repo.getAzamaCategories()
 
-        val mythsList = mutableListOf<MythModel>()
-        try {
-            val inputStream = context.assets.open("myths.json")
-            val reader = BufferedReader(InputStreamReader(inputStream, "UTF-8"))
-            val jsonString = reader.use { it.readText() }
+    fun getMyths(): List<MythModel> = repo.getAvailableMyths().map { it.toMythModel() }
 
-            val jsonArray = JSONArray(jsonString)
-            for (i in 0 until jsonArray.length()) {
-                val obj = jsonArray.getJSONObject(i)
-                val bodyArray = obj.optJSONArray("body") ?: JSONArray()
-                val bodyList = mutableListOf<String>()
-                for (j in 0 until bodyArray.length()) {
-                    bodyList.add(bodyArray.getString(j))
-                }
-                val sourcesArray = obj.optJSONArray("sources") ?: JSONArray()
-                val evidenceArray = obj.optJSONArray("evidenceLabels") ?: JSONArray()
-                val evidenceList = mutableListOf<String>()
-                for (j in 0 until evidenceArray.length()) {
-                    evidenceList.add(evidenceArray.getString(j))
-                }
+    fun getEntriesByCategory(category: String): List<MythModel> =
+        repo.getMythsByCategory(category).map { it.toMythModel() }
 
-                mythsList.add(
-                    MythModel(
-                        id = obj.getString("id"),
-                        name = obj.getString("name"),
-                        typeLabel = obj.optString("typeLabel", ""),
-                        category = obj.optString("category", "creatures"),
-                        summary = obj.optString("summary", ""),
-                        body = bodyList,
-                        region = obj.optString("region", "شبه الجزيرة العربية"),
-                        readingTimeMinutes = computeReadingTimeMinutes(bodyList),
-                        heroImage = obj.optString("heroImage", ""),
-                        isLongForm = obj.optBoolean("isLongForm", false),
-                        isPremium = obj.optBoolean("isPremium", false),
-                        isHistorical = obj.optBoolean("isHistorical", false),
-                        entryType = obj.optString("entryType", obj.optString("typeLabel", "")),
-                        evidenceLabels = evidenceList,
-                        sourcesCount = sourcesArray.length()
-                    )
-                )
-            }
-        } catch (_: Exception) {
-            // Graceful fallback if asset read fails
-        }
+    fun getCategoryCounts(): Map<String, Int> = repo.getCategoryCounts()
 
-        // Merge registered premium long-form entries so categories, library, and search include ALL entries
-        for (longEntry in getLongFormEntries()) {
-            val existingIdx = mythsList.indexOfFirst { it.id == longEntry.id }
-            val model = MythModel(
-                id = longEntry.id,
-                name = longEntry.name,
-                typeLabel = longEntry.entryType,
-                category = longEntry.categoryKey,
-                summary = longEntry.summary,
-                body = longEntry.body,
-                region = longEntry.region,
-                readingTimeMinutes = computeReadingTimeMinutes(longEntry.body, longEntry.chapters),
-                heroImage = longEntry.heroImage,
-                isLongForm = longEntry.isLongForm,
-                isPremium = longEntry.isPremium,
-                isHistorical = longEntry.isHistorical,
-                entryType = longEntry.entryType,
-                evidenceLabels = longEntry.evidenceLabels,
-                targetWords = longEntry.targetWords,
-                sourcesCount = longEntry.evidenceLabels.size
-            )
-            if (existingIdx >= 0) {
-                mythsList[existingIdx] = model
-            } else {
-                mythsList.add(model)
-            }
-        }
-
-        cachedMyths = mythsList
-        return mythsList
-    }
-
-    fun getEntriesByCategory(category: String): List<MythModel> {
-        val key = if (category == "الشخصيات" || category == "شخصيات") "personalities" else category
-        return getMyths().filter { it.category == key }
-    }
-
-    fun getDocumentedCount(category: String): Int {
-        return getEntriesByCategory(category).count { it.sourcesCount > 0 || it.evidenceLabels.isNotEmpty() }
-    }
+    fun getDocumentedCount(category: String): Int = repo.getDocumentedCount(category)
 
     fun searchEntries(query: String): List<MythModel> {
-        val q = query.trim()
-        if (q.isEmpty()) return emptyList()
-        return getMyths().filter { entry ->
-            entry.name.contains(q, ignoreCase = true) ||
-                entry.summary.contains(q, ignoreCase = true) ||
-                entry.region.contains(q, ignoreCase = true)
+        val matches = repo.search(query, setOf(SearchCollection.MYTH, SearchCollection.LONG_FORM))
+        return matches.mapNotNull { getMythById(it.id) }
+    }
+
+    fun searchUnified(
+        query: String,
+        collections: Set<SearchCollection> = SearchCollection.entries.toSet()
+    ): List<SearchMatch> = repo.search(query, collections)
+
+    fun getLongFormEntries(): List<LongFormEntry> =
+        repo.getAvailableLongForm().map { it.toLegacyLongFormEntry() }
+
+    fun getHiddenLongFormEntryIds(): List<String> = repo.getHiddenLongFormIds()
+
+    fun getLongFormEntryById(id: String): LongFormEntry? =
+        repo.getLongFormById(id)?.toLegacyLongFormEntry()
+
+    fun getMythById(id: String): MythModel? = repo.getMythById(id)?.toMythModel()
+
+    fun getDeepStory(mythId: String): DeepStory? = repo.getDeepStory(mythId)
+
+    fun getAzamaEntries(): List<AzamaEntry> = repo.getAzamaEntries()
+
+    fun getAzamaPreviewEntries(): List<AzamaEntry> = repo.getAzamaPreviewEntries()
+
+    fun getAzamaById(id: String): AzamaEntry? = repo.getAzamaById(id)
+
+    fun getAzamaByCategory(categoryId: String): List<AzamaEntry> = repo.getAzamaByCategory(categoryId)
+
+    fun getAzamaCategoryCounts(): Map<String, Int> = repo.getAzamaCategoryCounts()
+
+    fun formatCategoryCountLabel(categoryKey: String, count: Int): String {
+        val cat = repo.getMythCategories().find { it.key == categoryKey }
+        return Counts.formatCategoryCountLabel(cat, count)
+    }
+
+    fun isEntryAvailable(id: String): Boolean = repo.isEntryAvailable(id)
+
+    fun canPurchasePremiumForEntry(entryId: String? = null): Boolean =
+        repo.canPurchasePremium(entryId)
+
+    private fun Myth.toMythModel(): MythModel {
+        val longForm = repo.getLongFormById(id)
+        val access = repo.getAccessById(id)
+        val isPremium = access != Access.FREE
+        val evLabels = if (longForm != null) {
+            (longForm.chapters.map { it.evidence.label } + longForm.appendices.map { it.evidence.label }).distinct()
+        } else {
+            listOf(evidence.label)
         }
+        return MythModel(
+            id = id,
+            name = title,
+            typeLabel = typeLabel,
+            category = categoryId,
+            summary = summary,
+            body = body,
+            region = region,
+            readingTimeMinutes = repo.getReadingTimeMinutes(id),
+            heroImage = heroImage,
+            isLongForm = longForm != null,
+            isPremium = isPremium,
+            isHistorical = longForm?.isHistorical ?: Badges.isDocumentedEvidence(evidence),
+            isAvailable = status != Status.STRUCTURE,
+            requiredSubscription = if (isPremium) LongForm.PREMIUM_MONTHLY_PRODUCT_ID else null,
+            entryType = longForm?.entryType ?: typeLabel,
+            evidenceLabels = evLabels,
+            targetWords = longForm?.targetWords ?: wordCount,
+            sourcesCount = maxOf(sources.size, if (Badges.isDocumentedEvidence(evidence)) 1 else 0),
+            isPartial = status == Status.PARTIAL,
+            caution = caution,
+            sensitive = sensitive
+        )
     }
 
-    fun getLongFormEntries(): List<LongFormEntry> {
-        cachedLongFormEntries?.let { return it }
-
-        val result = mutableListOf<LongFormEntry>()
-        try {
-            val inputStream = context.assets.open("long_form_entries.json")
-            val reader = BufferedReader(InputStreamReader(inputStream, "UTF-8"))
-            val jsonString = reader.use { it.readText() }
-
-            val jsonArray = JSONArray(jsonString)
-            for (i in 0 until jsonArray.length()) {
-                val obj = jsonArray.getJSONObject(i)
-
-                val bodyArray = obj.optJSONArray("body") ?: JSONArray()
-                val bodyList = mutableListOf<String>()
-                for (j in 0 until bodyArray.length()) {
-                    bodyList.add(bodyArray.getString(j))
-                }
-
-                val evidenceArray = obj.optJSONArray("evidenceLabels") ?: JSONArray()
-                val evidenceList = mutableListOf<String>()
-                for (j in 0 until evidenceArray.length()) {
-                    evidenceList.add(evidenceArray.getString(j))
-                }
-
-                val chaptersArray = obj.optJSONArray("chapters") ?: JSONArray()
-                val chaptersList = mutableListOf<LongFormChapter>()
-                for (c in 0 until chaptersArray.length()) {
-                    val chObj = chaptersArray.getJSONObject(c)
-                    val pArray = chObj.optJSONArray("paragraphs") ?: JSONArray()
-                    val paragraphs = mutableListOf<String>()
-                    for (p in 0 until pArray.length()) {
-                        paragraphs.add(pArray.getString(p))
-                    }
-
-                    val index = chObj.optInt("index", c)
-                    chaptersList.add(
-                        LongFormChapter(
-                            id = chObj.getString("id"),
-                            index = index,
-                            title = chObj.getString("title"),
-                            evidenceLabel = chObj.optString("evidenceLabel", evidenceList.firstOrNull().orEmpty()),
-                            isAppendix = chObj.optBoolean("isAppendix", false),
-                            isFree = chObj.optBoolean("isFree", index == 0),
-                            estimatedWords = chObj.optInt("estimatedWords", 0),
-                            contentPending = chObj.optBoolean("contentPending", paragraphs.isEmpty()),
-                            paragraphs = paragraphs
-                        )
-                    )
-                }
-
-                result.add(
-                    LongFormEntry(
-                        id = obj.getString("id"),
-                        name = obj.getString("name"),
-                        latinName = obj.optString("latinName", ""),
-                        category = obj.optString("category", "شخصيات"),
-                        categoryKey = obj.optString("categoryKey", "personalities"),
-                        entryType = obj.optString("entryType", obj.optString("typeLabel", "")),
-                        isLongForm = obj.optBoolean("isLongForm", true),
-                        isPremium = obj.optBoolean("isPremium", true),
-                        isHistorical = obj.optBoolean("isHistorical", false),
-                        requiredSubscription = obj.optString("requiredSubscription", LongFormEntry.PREMIUM_MONTHLY_PRODUCT_ID),
-                        heroImage = obj.optString("heroImage", ""),
-                        evidenceLabels = evidenceList,
-                        targetWords = obj.optInt("targetWords", 0),
-                        region = obj.optString("region", ""),
-                        approxYear = obj.optInt("approxYear", 0),
-                        summary = obj.optString("summary", ""),
-                        body = bodyList,
-                        chapters = chaptersList
-                    )
-                )
-            }
-        } catch (_: Exception) {
-            // Graceful fallback if long_form_entries.json is missing
+    private fun LongForm.toLegacyLongFormEntry(): LongFormEntry {
+        val access = repo.getAccessById(id)
+        val isPremium = access != Access.FREE
+        val catLabel = repo.getMythCategories().find { it.key == categoryId }?.androidTitle
+            ?: repo.getTaxonomy().collections["myths"]?.categories?.get(categoryId)?.label
+            ?: categoryId
+        val combinedChapters = chapters.map { ch ->
+            val pending = AccessPolicy.isPlaceholderText(ch.text)
+            LongFormChapter(
+                id = ch.chapterId(id),
+                index = ch.index,
+                title = ch.title,
+                evidenceLabel = ch.evidence.label,
+                isAppendix = false,
+                isFree = ch.isFree,
+                estimatedWords = ch.wordCount,
+                contentPending = pending,
+                paragraphs = if (pending) emptyList() else ch.text.split("\n\n").filter { it.isNotBlank() }
+            )
+        } + appendices.mapIndexed { offset, app ->
+            val pending = AccessPolicy.isPlaceholderText(app.text)
+            LongFormChapter(
+                id = "${id}_app_$offset",
+                index = chapters.size + offset,
+                title = app.title,
+                evidenceLabel = app.evidence.label,
+                isAppendix = true,
+                isFree = false,
+                estimatedWords = 0,
+                contentPending = pending,
+                paragraphs = if (pending) emptyList() else app.text.split("\n\n").filter { it.isNotBlank() }
+            )
         }
 
-        cachedLongFormEntries = result
-        return result
-    }
-
-    fun getLongFormEntryById(id: String): LongFormEntry? {
-        return getLongFormEntries().find { it.id == id }
-    }
-
-    fun getMythById(id: String): MythModel? {
-        return getMyths().find { it.id == id }
+        return LongFormEntry(
+            id = id,
+            name = title,
+            latinName = repo.getLongFormLatinName(id),
+            category = catLabel,
+            categoryKey = categoryId,
+            entryType = entryType,
+            isLongForm = true,
+            isPremium = isPremium,
+            isHistorical = isHistorical,
+            isAvailable = status != Status.STRUCTURE,
+            requiredSubscription = LongForm.PREMIUM_MONTHLY_PRODUCT_ID,
+            heroImage = heroImage,
+            evidenceLabels = (chapters.map { it.evidence.label } + appendices.map { it.evidence.label }).distinct(),
+            targetWords = targetWords,
+            region = repo.getLongFormRegion(id),
+            approxYear = 0,
+            summary = repo.getLongFormSummary(id),
+            body = repo.getLongFormIntroBody(id),
+            chapters = combinedChapters,
+            status = status,
+            caution = caution,
+            sensitive = sensitive
+        )
     }
 }

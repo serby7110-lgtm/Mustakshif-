@@ -29,24 +29,28 @@ import {
   Shuffle,
   Globe2,
   Filter,
+  Sword,
 } from 'lucide-react';
 
 import { Card } from '../components/primitives/Card';
 import { Tag, TagVariant } from '../components/primitives/Tag';
 import { SectionTitle } from '../components/primitives/SectionTitle';
 import { Logo } from '../components/primitives/Logo';
-import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
+import { LockedHeroImage, PartialPill, PremiumPill } from '../components/primitives/LockedMediaBadges';
 import { MythEntry, MythCategory } from '../data/types';
 import { MYTH_ENTRIES, getAllEntries, getEntriesByCategory, getEntryById } from '../data/seed';
+import { ContentRepo } from '../data/contentRepo';
+import { hasDeepStory } from '../data/storyTypes';
 import { getAllCivilizations } from '../data/civTypes';
-import { getAzamaEntriesCount } from '../utils/azama';
 import { storage, LastReadChapter } from '../data/storage';
 import { searchEntries, searchCivilizations } from '../utils/arabicSearch';
 import { getCivImageUrl, resolveHeroImageUrl } from '../utils/assets';
 import { getEstimatedReadingTime, formatReadingTime } from '../utils/readingTime';
 import { useTheme } from '../theme/ThemeContext';
-import anqaBannerImg from '../assets/images/anqa_oasis_banner_1793094389649.jpg';
+import { EntityMedia } from '../components/primitives/EntityMedia';
 import { SurpriseMeButton } from '../components/primitives/SurpriseMeButton';
+
+const ANQA_BANNER_IMG = '/images/stories/anqa-oasis-banner.webp';
 import { logAnalyticsEvent } from '../lib/firebase';
 import { useI18n } from '../i18n/i18n';
 import { getLocalizedEntry, getLocalizedCivilization, localizeTag } from '../content';
@@ -84,7 +88,7 @@ const CrystalBallIcon = ({ size = 20, className = '' }: { size?: number; classNa
 );
 
 export interface HomeScreenProps {
-  onSelectEntry: (entry: MythEntry, chapterIndex?: number) => void;
+  onSelectEntry: (entry: MythEntry, chapterIndex?: number, paragraphIndex?: number) => void;
   onOpenProfile?: () => void;
   onSelectCategoryFilter?: (category: MythCategory) => void;
   savedIds: string[];
@@ -115,7 +119,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const { t, lang, dir } = useI18n();
   const { tokens, isDark } = useTheme();
   const effectivePremium = isPremiumActive ?? storage.hasPremiumMonthly();
-  const azamaCount = useMemo(() => getAzamaEntriesCount(), []);
+  const azamaCount = useMemo(() => ContentRepo.getAzamaEntries().length, []);
+  const taxonomyCategories = useMemo(() => ContentRepo.getTaxonomyMythCategories(), []);
+  const azamaCollectionMeta = useMemo(() => ContentRepo.getTaxonomyCollections().azama, []);
 
   React.useEffect(() => {
     if (!effectivePremium) {
@@ -187,13 +193,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
   // Phoenix entry for Hero Banner
   const anqaEntry = useMemo(() => {
-    const raw = getEntryById('al-anqa') ?? MYTH_ENTRIES[1] ?? MYTH_ENTRIES[0];
+    const raw = getEntryById('myth-anqa') ?? MYTH_ENTRIES[1] ?? MYTH_ENTRIES[0];
     return raw ? getLocalizedEntry(raw, lang) : null;
   }, [lang]);
 
-  // Entries for "الأكثر قراءة": الغول (al-ghul), إرم ذات العماد (iram-dhat-al-imad), الجن (al-jinn)
+  // Entries for "الأكثر قراءة": الغول (myth-ghul), إرم ذات العماد (myth-irm), الجن (myth-jinn)
   const mostReadEntries = useMemo(() => {
-    const ids = ['al-ghul', 'iram-dhat-al-imad', 'al-jinn', 'al-lat', 'zarqa-al-yamama'];
+    const ids = ['myth-ghul', 'myth-irm', 'myth-jinn', 'myth-allat', 'myth-zarqa-al-yamama'];
     const selected = ids
       .map((id) => getEntryById(id))
       .filter((e): e is MythEntry => Boolean(e))
@@ -472,7 +478,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSelectEntry(lastReadEntry, safeChapterIdx)}
+                onClick={() => onSelectEntry(lastReadEntry, safeChapterIdx, lastRead.paragraphIndex)}
                 style={{
                   backgroundColor: tokens.primaryMint,
                   color: '#0E5C4D',
@@ -753,7 +759,20 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           >
                             {renderHighlighted(entry?.name ?? '', searchQuery)}
                           </span>
+                          {!entry.isLongForm && (entry.hasDeepStory || hasDeepStory(entry.id)) && (
+                            <span
+                              style={{
+                                backgroundColor: tokens.primaryMint,
+                                color: '#0E5C4D',
+                              }}
+                              className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-0.5"
+                            >
+                              <Sparkles size={9} />
+                              <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                            </span>
+                          )}
                           {entry.isPremium && <PremiumPill />}
+                          {entry.status === 'PARTIAL' && <PartialPill />}
                           <span
                             style={{
                               color: tokens.deepAccent,
@@ -813,381 +832,91 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         />
 
         <div className="grid grid-cols-2 gap-3 mt-3">
-          {/* Tile 1: creatures */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('creatures')}
-            style={{
-              backgroundColor: tokens.coolBlueTint,
-              borderColor: isDark ? 'rgba(127, 178, 232, 0.35)' : 'rgba(74, 144, 217, 0.3)',
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: tokens.coolBlueAccent,
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <Sparkles size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: tokens.coolBlueAccent,
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.creaturesCount', { count: getEntriesByCategory('creatures').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.creatures')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.creaturesSub')}
-              </span>
-            </div>
-          </button>
+          {taxonomyCategories.map((cat) => {
+            const catCount = getEntriesByCategory(cat.key).length;
+            const accentHex = cat.accentHex || '#4A90D9';
+            const tileTint = cat.tileTint || '#F2FBF7';
+            const needsContrastInk = accentHex.toUpperCase() === '#2FD8E8';
+            const inkColor = isDark
+              ? (accentHex.toUpperCase() === '#147F6E' ? '#7FD1AE' : accentHex)
+              : (needsContrastInk ? '#0E5C4D' : accentHex);
 
-          {/* Tile 2: gods */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('gods')}
-            style={{
-              backgroundColor: tokens.surface,
-              borderColor: tokens.border,
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: tokens.deepAccent,
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <Crown size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: tokens.deepAccent,
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.godsCount', { count: getEntriesByCategory('gods').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.gods')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.godsSub')}
-              </span>
-            </div>
-          </button>
+            const renderCatIcon = () => {
+              switch (cat.icon) {
+                case 'sparkles':
+                  return <Sparkles size={20} strokeWidth={1.8} />;
+                case 'crown':
+                  return <Crown size={20} strokeWidth={1.8} />;
+                case 'flame':
+                  return <Flame size={20} strokeWidth={1.8} />;
+                case 'landmark':
+                  return <Landmark size={20} strokeWidth={1.8} />;
+                case 'users':
+                  return <Users size={20} strokeWidth={1.8} />;
+                case 'sword':
+                  return <Sword size={20} strokeWidth={1.8} />;
+                case 'runner':
+                  return <RunnerIcon size={20} />;
+                case 'crystal-ball':
+                  return <CrystalBallIcon size={20} />;
+                default:
+                  return <BookOpen size={20} strokeWidth={1.8} />;
+              }
+            };
 
-          {/* Tile 3: artifacts/rituals */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('rituals')}
-            style={{
-              backgroundColor: isDark ? 'rgba(159, 232, 204, 0.12)' : 'rgba(14, 92, 77, 0.07)',
-              borderColor: tokens.border,
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                data-testid={`home-category-tile-${cat.key}`}
+                onClick={() => onSelectCategoryFilter?.(cat.key as MythCategory)}
                 style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: tokens.deepAccent,
+                  backgroundColor: isDark ? `${accentHex}1F` : tileTint,
+                  borderColor: isDark ? `${accentHex}59` : `${accentHex}4D`,
                 }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
+                className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group col-span-1"
               >
-                <Flame size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: tokens.deepAccent,
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.ritualsCount', { count: getEntriesByCategory('rituals').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.rituals')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.ritualsSub')}
-              </span>
-            </div>
-          </button>
-
-          {/* Tile 4: places */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('places')}
-            style={{
-              backgroundColor: tokens.card,
-              borderColor: tokens.border,
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.surface,
-                  borderColor: tokens.border,
-                  color: tokens.deepAccent,
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <Landmark size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: tokens.deepAccent,
-                  backgroundColor: tokens.surface,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.placesCount', { count: getEntriesByCategory('places').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.places')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.placesSub')}
-              </span>
-            </div>
-          </button>
-
-          {/* Tile 5: personalities */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('personalities')}
-            style={{
-              backgroundColor: tokens.coolBlueTint,
-              borderColor: isDark ? 'rgba(127, 178, 232, 0.35)' : 'rgba(74, 144, 217, 0.3)',
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: tokens.coolBlueAccent,
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <Users size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: tokens.coolBlueAccent,
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.personalitiesCount', { count: getEntriesByCategory('personalities').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.personalities')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.personalitiesSub')}
-              </span>
-            </div>
-          </button>
-
-          {/* Tile 6: sa3aleek */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('sa3aleek')}
-            style={{
-              backgroundColor: isDark ? tokens.surface : '#F2FBF7',
-              borderColor: isDark ? tokens.border : 'rgba(23, 135, 123, 0.25)',
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: isDark ? tokens.deepAccent : '#17877B',
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <RunnerIcon size={20} />
-              </div>
-              <span
-                style={{
-                  color: isDark ? tokens.deepAccent : '#17877B',
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.sa3aleekCount', { count: getEntriesByCategory('sa3aleek').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: isDark ? tokens.textPrimary : '#0E5C4D' }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.sa3aleek')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.sa3aleekSub')}
-              </span>
-            </div>
-          </button>
-
-          {/* Tile 7: kings */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('kings')}
-            style={{
-              backgroundColor: isDark ? tokens.coolBlueTint : '#E8F1FB',
-              borderColor: isDark ? 'rgba(127, 178, 232, 0.35)' : 'rgba(74, 144, 217, 0.3)',
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: isDark ? tokens.coolBlueAccent : '#4A90D9',
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <Crown size={20} strokeWidth={1.8} />
-              </div>
-              <span
-                style={{
-                  color: isDark ? tokens.coolBlueAccent : '#4A90D9',
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.kingsCount', { count: getEntriesByCategory('kings').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: isDark ? tokens.textPrimary : '#0E5C4D' }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.kings')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.kingsSub')}
-              </span>
-            </div>
-          </button>
-
-          {/* Tile 8: seers */}
-          <button
-            type="button"
-            onClick={() => onSelectCategoryFilter?.('seers')}
-            style={{
-              backgroundColor: isDark ? 'rgba(236, 231, 248, 0.14)' : '#ECE7F8',
-              borderColor: isDark ? 'rgba(236, 231, 248, 0.35)' : 'rgba(150, 120, 220, 0.28)',
-            }}
-            className="p-3.5 rounded-[18px] border text-start flex flex-col justify-between gap-2.5 min-h-[124px] hover:-translate-y-0.5 shadow-sm transition-all duration-200 cursor-pointer group col-span-1"
-          >
-            <div className="flex items-center justify-between">
-              <div
-                style={{
-                  backgroundColor: tokens.card,
-                  borderColor: tokens.border,
-                  color: '#6D28D9',
-                }}
-                className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
-              >
-                <CrystalBallIcon size={20} />
-              </div>
-              <span
-                style={{
-                  color: '#6D28D9',
-                  backgroundColor: tokens.card,
-                }}
-                className="text-[11px] font-bold px-2 py-0.5 rounded-full"
-              >
-                {t('cat.seersCount', { count: getEntriesByCategory('seers').length })}
-              </span>
-            </div>
-            <div>
-              <span
-                style={{ color: tokens.textPrimary }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
-              >
-                {t('cat.seers')}
-              </span>
-              <span
-                style={{ color: tokens.textSecondary }}
-                className="text-[11px] font-['Cairo',sans-serif] font-medium"
-              >
-                {t('cat.seersSub')}
-              </span>
-            </div>
-          </button>
+                <div className="flex items-center justify-between">
+                  <div
+                    style={{
+                      backgroundColor: tokens.card,
+                      borderColor: tokens.border,
+                      color: inkColor,
+                    }}
+                    className="w-9 h-9 rounded-xl border flex items-center justify-center group-hover:scale-110 transition-transform"
+                  >
+                    {renderCatIcon()}
+                  </div>
+                  <span
+                    data-testid={`home-category-count-${cat.key}`}
+                    style={{
+                      color: inkColor,
+                      backgroundColor: tokens.card,
+                    }}
+                    className="text-[11px] font-bold px-2 py-0.5 rounded-full"
+                  >
+                    {lang === 'ar'
+                      ? `${catCount} ${cat.countSuffix}`
+                      : t(`cat.${cat.key}Count`, { count: catCount })}
+                  </span>
+                </div>
+                <div>
+                  <span
+                    style={{ color: tokens.textPrimary }}
+                    className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
+                  >
+                    {lang === 'ar' ? cat.label : t(`cat.${cat.key}`, { defaultValue: cat.label })}
+                  </span>
+                  <span
+                    style={{ color: tokens.textSecondary }}
+                    className="text-[11px] font-['Cairo',sans-serif] font-medium"
+                  >
+                    {lang === 'ar' ? cat.subLabel : t(`cat.${cat.key}Sub`, { defaultValue: cat.subLabel })}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
 
           {/* Tile 9: الطبقات والأكوان (Kitab al-Azama) */}
           <button
@@ -1226,7 +955,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 style={{ color: isDark ? tokens.textPrimary : '#0E5C4D' }}
                 className="font-['Aref_Ruqaa',serif] text-lg font-bold block leading-tight"
               >
-                {t('azama.tileTitle')}
+                {lang === 'ar'
+                  ? (azamaCollectionMeta?.label ?? t('azama.tileTitle'))
+                  : t('azama.tileTitle')}
               </span>
               <span
                 style={{ color: tokens.textSecondary }}
@@ -1263,7 +994,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
         >
           <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-black/40">
             <img
-              src={anqaBannerImg}
+              src={ANQA_BANNER_IMG}
               alt={t('home.heroAlt')}
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
@@ -1375,18 +1106,19 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             className="rounded-[22px] border shadow-sm overflow-hidden cursor-pointer hover:border-[#7FD1AE] transition-all flex flex-col sm:flex-row"
           >
             <div className="relative h-40 sm:h-auto sm:w-40 shrink-0 overflow-hidden" style={{ backgroundColor: tokens.surface }}>
-              <img
-                src={resolveHeroImageUrl(storyOfDayItem.image)}
+              <LockedHeroImage
+                src={storyOfDayItem.image}
                 alt={storyOfDayItem.title[lang] || storyOfDayItem.title.ar}
+                entityType={storyOfDayItem.type === 'story' ? 'hero' : storyOfDayItem.type === 'cosmology' ? 'concept' : 'creature'}
+                isLocked={Boolean(storyOfDayItem.isPremium) && !effectivePremium}
                 className="w-full h-full object-cover"
-                loading="lazy"
               />
               <span
                 style={{
                   backgroundColor: '#4A90D9',
                   color: '#FFFFFF',
                 }}
-                className="absolute top-2.5 start-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs"
+                className="absolute top-2.5 end-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs"
               >
                 {t('discover.storyOfDay')}
               </span>
@@ -1395,6 +1127,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             <div className="p-3.5 sm:p-4 flex-1 min-w-0 flex flex-col justify-between gap-2 text-start">
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 flex-wrap">
+                  {storyOfDayItem.isPremium && <PremiumPill />}
                   <span
                     style={{ backgroundColor: tokens.surface, color: tokens.deepAccent }}
                     className="text-[10px] font-bold px-2 py-0.5 rounded-full"
@@ -1535,7 +1268,9 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </Card>
         ) : (
           <div className="space-y-2.5">
-            {filteredCatalog.slice(0, 6).map((item) => (
+            {filteredCatalog.slice(0, 6).map((item) => {
+              const isLocked = Boolean(item.isPremium) && !effectivePremium;
+              return (
               <div
                 key={item.id}
                 data-testid={`explorer-card-${item.id}`}
@@ -1546,18 +1281,24 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 }}
                 className="p-3 rounded-[18px] border shadow-2xs flex items-center gap-3 cursor-pointer hover:border-[#7FD1AE] transition-all text-start"
               >
-                <img
-                  src={resolveHeroImageUrl(item.image)}
-                  alt={item.title[lang] || item.title.ar}
-                  className="w-14 h-14 rounded-xl object-cover shrink-0 border"
-                  style={{ borderColor: tokens.borderSubtle }}
-                  loading="lazy"
-                />
+                <div
+                  style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                  className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border"
+                >
+                  <LockedHeroImage
+                    src={item.image}
+                    alt={item.title[lang] || item.title.ar}
+                    entityType={item.type === 'story' ? 'hero' : item.type === 'cosmology' ? 'concept' : 'creature'}
+                    isLocked={isLocked}
+                    compact
+                  />
+                </div>
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span style={{ color: tokens.textPrimary }} className="font-['Aref_Ruqaa',serif] text-base font-bold truncate">
                       {item.title[lang] || item.title.ar}
                     </span>
+                    {item.isPremium && <PremiumPill />}
                     <span
                       style={{ backgroundColor: tokens.coolBlueTint, color: tokens.coolBlueAccent }}
                       className="text-[10px] font-bold px-2 py-0.5 rounded-full"
@@ -1598,7 +1339,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 </div>
                 <ChevronLeft size={16} style={{ color: tokens.deepAccent }} className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'} />
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
@@ -1648,9 +1390,10 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 >
                   {civImg && (
                     <div className="relative h-28 w-full overflow-hidden border-b border-black/5">
-                      <img
+                      <EntityMedia
                         src={civImg}
                         alt={civ.name}
+                        entityType="place"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
@@ -1819,6 +1562,18 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     >
                       {entry.name ?? ''}
                     </h3>
+                    {!entry.isLongForm && (entry.hasDeepStory || hasDeepStory(entry.id)) && (
+                      <span
+                        style={{
+                          backgroundColor: tokens.primaryMint,
+                          color: '#0E5C4D',
+                        }}
+                        className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-0.5"
+                      >
+                        <Sparkles size={9} />
+                        <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                      </span>
+                    )}
                     {entry.isPremium && <PremiumPill />}
                   </div>
                   <p

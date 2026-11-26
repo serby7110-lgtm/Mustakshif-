@@ -76,21 +76,21 @@ test('PWA STEP 2: public/sw.js handles precaching, offline app-shell fallback, a
   assert.ok(offlineHtml.includes('dir="rtl"') && offlineHtml.includes('lang="ar"'), 'offline.html must be Arabic RTL');
 });
 
-test('PWA STEP 3: index.html links manifest, theme-color #0f766e, apple-touch-icon, and sw.js registration is guarded with catch', () => {
+test('PWA STEP 3: index.html links manifest, theme-color #0f766e, apple-touch-icon, and src/index.tsx registers sw.js only in production', () => {
   const htmlPath = path.resolve('index.html');
   const htmlContent = fs.readFileSync(htmlPath, 'utf8');
   assert.ok(htmlContent.includes('rel="manifest" href="/manifest.json"'), 'Must link manifest.json');
   assert.ok(htmlContent.includes('name="theme-color" content="#0f766e"'), 'Must set theme-color #0f766e');
   assert.ok(htmlContent.includes('rel="apple-touch-icon"'), 'Must define apple-touch-icon');
-  assert.ok(htmlContent.includes("'serviceWorker' in navigator"), 'index.html must check serviceWorker support');
-  assert.ok(htmlContent.includes("navigator.serviceWorker.register('/sw.js', { scope: '/' })"), 'index.html must register /sw.js cleanly');
-  assert.ok(htmlContent.includes('.catch('), 'index.html SW registration must handle errors');
+  assert.equal(htmlContent.includes('serviceWorker.register'), false, 'index.html must not register SW unconditionally in dev');
 
   const indexTsxPath = path.resolve('src', 'index.tsx');
   assert.ok(fs.existsSync(indexTsxPath), 'src/index.tsx must exist');
   const indexContent = fs.readFileSync(indexTsxPath, 'utf8');
+  assert.ok(indexContent.includes("import.meta.env.PROD && 'serviceWorker' in navigator"), 'Must gate SW registration on import.meta.env.PROD');
   assert.ok(indexContent.includes("register('/sw.js', { scope: '/' })"), 'Must register /sw.js with root scope in src/index.tsx');
   assert.ok(indexContent.includes('.catch('), 'Must handle registration errors in src/index.tsx');
+  assert.ok(indexContent.includes('getRegistrations()'), 'Must unregister service workers in development');
 
   const mainContent = fs.readFileSync(path.resolve('src', 'main.tsx'), 'utf8');
   assert.ok(mainContent.includes("import './index.tsx'"), 'src/main.tsx must import src/index.tsx');

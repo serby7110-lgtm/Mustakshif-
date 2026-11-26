@@ -66,7 +66,7 @@ test('3. Consent Mode: UMP syncs ANALYTICS_STORAGE, AD_STORAGE, AD_USER_DATA, AD
   assert.ok(analytics.includes('ConsentType.AD_USER_DATA'), 'Maps AD_USER_DATA');
   assert.ok(analytics.includes('ConsentType.AD_PERSONALIZATION'), 'Maps AD_PERSONALIZATION');
 
-  const consent = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/ConsentManager.kt'), 'utf8');
+  const consent = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/monetization/ConsentManager.kt'), 'utf8');
   assert.ok(consent.includes('syncFirebaseConsentMode'), 'Syncs UMP consent resolution to Firebase Consent Mode');
   assert.ok(consent.includes('IABTCF_PurposeConsents'), 'Reads UMP TCF purpose consents');
 });
@@ -147,10 +147,10 @@ test('7. Release QA Pass: Crashlytics mapping upload, ProGuard rules, consent cl
   assert.ok(proguard.includes('com.google.android.gms.common.GoogleApiAvailability'), 'ProGuard keeps PlayServicesGuard dependency');
   assert.ok(proguard.includes('-renamesourcefileattribute SourceFile'), 'Preserves SourceFile for Crashlytics');
 
-  const consent = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/ConsentManager.kt'), 'utf8');
+  const consent = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/monetization/ConsentManager.kt'), 'utf8');
   assert.ok(consent.includes('AdManager.clearLoadedAds()'), 'Clears preloaded ads when UMP consent is denied or revoked');
 
-  const adManager = fs.readFileSync(path.resolve('app/src/main/java/com/mustakshif/app/ads/AdManager.kt'), 'utf8');
+  const adManager = fs.readFileSync(path.resolve('app/src/main/java/com/sink/mustakshif/monetization/AdManager.kt'), 'utf8');
   assert.ok(adManager.includes('if (completedArticlesCount % step != 0)'), 'Enforces interstitial_every_n_articles cleanly');
   assert.ok(adManager.includes('fun clearLoadedAds()'), 'Provides clearLoadedAds()');
 
@@ -169,7 +169,7 @@ test('8. Firebase Hosting Migration: zero Netlify/Cloudflare leftovers, local as
   const manifest = fs.readFileSync(path.resolve('public/manifest.json'), 'utf8');
   assert.ok(!manifest.includes('netlify'), 'public/manifest.json must not reference Netlify');
 
-  const androidMyths = fs.readFileSync(path.resolve('app/src/main/assets/myths.json'), 'utf8');
+  const androidMyths = fs.readFileSync(path.resolve('app/src/main/assets/content/myths.json'), 'utf8');
   assert.ok(!androidMyths.includes('http://') && !androidMyths.includes('https://'), 'Android myths.json must use bundled local assets only');
 
   const rootHtml = fs.readFileSync(path.resolve('index.html'), 'utf8');

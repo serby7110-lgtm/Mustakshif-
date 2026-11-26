@@ -27,6 +27,9 @@ export function normalizeArabic(text?: string | null): string {
     .replace(/\u0640/g, '')
     // Normalize Alef variants
     .replace(/[أإآا]/g, 'ا')
+    // Normalize Waw/Yaa Hamza variants
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
     // Normalize Taa Marbuta to Haa
     .replace(/ة/g, 'ه')
     // Normalize Yaa / Alef Maqsura
@@ -63,29 +66,36 @@ export interface PrebuiltSearchItem {
   normTags: string[];
   latinName: string;
   normBody: string[];
+  isRestricted: boolean;
 }
 
 let _prebuiltIndex: PrebuiltSearchItem[] | null = null;
 let _prebuiltEntriesRef: MythEntry[] | null = null;
 
 export function buildSearchIndex(entries: MythEntry[] = []): PrebuiltSearchItem[] {
-  const safeEntries = Array.isArray(entries) ? entries.filter(Boolean) : [];
+  const safeEntries = Array.isArray(entries)
+    ? entries.filter((e) => Boolean(e) && e.status !== 'STRUCTURE')
+    : [];
   _prebuiltEntriesRef = safeEntries;
-  _prebuiltIndex = safeEntries.map((entry) => ({
-    entry,
-    normName: normalizeArabic(entry?.name ?? ''),
-    bareName: stripDefiniteArticle(entry?.name ?? ''),
-    normSummary: normalizeArabic(entry?.summary ?? ''),
-    normRegion: normalizeArabic(entry?.region ?? ''),
-    normTags: (Array.isArray(entry?.tags) ? entry.tags : []).map((t) => normalizeArabic(t)),
-    latinName: (entry?.latinName ?? '').toLowerCase(),
-    normBody: (Array.isArray(entry?.body) ? entry.body : []).map((p) => normalizeArabic(p)),
-  }));
+  _prebuiltIndex = safeEntries.map((entry) => {
+    const isRestricted = Boolean(entry.sensitive || (typeof entry.caution === 'string' && entry.caution.trim().length > 0));
+    return {
+      entry,
+      normName: normalizeArabic(entry?.name ?? ''),
+      bareName: stripDefiniteArticle(entry?.name ?? ''),
+      normSummary: isRestricted ? '' : normalizeArabic(entry?.summary ?? ''),
+      normRegion: normalizeArabic(entry?.region ?? ''),
+      normTags: (Array.isArray(entry?.tags) ? entry.tags : []).map((t) => normalizeArabic(t)),
+      latinName: (entry?.latinName ?? '').toLowerCase(),
+      normBody: isRestricted ? [] : (Array.isArray(entry?.body) ? entry.body : []).map((p) => normalizeArabic(p)),
+      isRestricted,
+    };
+  });
   return _prebuiltIndex;
 }
 
 export function getOrBuildSearchIndex(entries: MythEntry[] = []): PrebuiltSearchItem[] {
-  const safeEntries = Array.isArray(entries) ? entries : [];
+  const safeEntries = Array.isArray(entries) ? entries.filter((e) => Boolean(e) && e.status !== 'STRUCTURE') : [];
   if (!_prebuiltIndex || _prebuiltEntriesRef !== safeEntries || _prebuiltIndex.length !== safeEntries.length) {
     return buildSearchIndex(safeEntries);
   }
@@ -109,7 +119,7 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
   const results: SearchMatch[] = [];
 
   for (const item of index) {
-    const { entry, normName, bareName, normSummary, normRegion, normTags, latinName, normBody } = item;
+    const { entry, normName, bareName, normSummary, normRegion, normTags, latinName, normBody, isRestricted } = item;
 
     let score = 0;
     let matchedField: SearchMatch['matchedField'] = 'name';
@@ -139,8 +149,8 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
       if (score < 40) matchedField = 'region';
     }
 
-    // 4. Summary match
-    if (normSummary.includes(normQuery) || normSummary.includes(bareQuery)) {
+    // 4. Summary match (excluded for sensitive/caution items)
+    if (!isRestricted && (normSummary.includes(normQuery) || normSummary.includes(bareQuery))) {
       score += 25;
       if (score < 40) {
         matchedField = 'summary';
@@ -148,20 +158,22 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
       }
     }
 
-    // 5. Body paragraphs match using pre-normalized normBody
-    for (let i = 0; i < normBody.length; i++) {
-      const normParagraph = normBody[i];
-      if (normParagraph.includes(normQuery) || (bareQuery.length > 2 && normParagraph.includes(bareQuery))) {
-        score += 15;
-        if (!snippet) {
-          matchedField = 'body';
-          const paragraph = (Array.isArray(entry?.body) ? entry.body[i] : '') ?? '';
-          const idx = normParagraph.indexOf(normQuery !== '' ? normQuery : bareQuery);
-          const start = Math.max(0, idx - 40);
-          const end = Math.min(paragraph.length, idx + 80);
-          snippet = (start > 0 ? '...' : '') + paragraph.substring(start, end).trim() + (end < paragraph.length ? '...' : '');
+    // 5. Body paragraphs match using pre-normalized normBody (excluded for sensitive/caution items)
+    if (!isRestricted) {
+      for (let i = 0; i < normBody.length; i++) {
+        const normParagraph = normBody[i];
+        if (normParagraph.includes(normQuery) || (bareQuery.length > 2 && normParagraph.includes(bareQuery))) {
+          score += 15;
+          if (!snippet) {
+            matchedField = 'body';
+            const paragraph = (Array.isArray(entry?.body) ? entry.body[i] : '') ?? '';
+            const idx = normParagraph.indexOf(normQuery !== '' ? normQuery : bareQuery);
+            const start = Math.max(0, idx - 40);
+            const end = Math.min(paragraph.length, idx + 80);
+            snippet = (start > 0 ? '...' : '') + paragraph.substring(start, end).trim() + (end < paragraph.length ? '...' : '');
+          }
+          break;
         }
-        break;
       }
     }
 
@@ -170,12 +182,12 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
       const allTokensInEntry = queryTokens.every(
         (tok) =>
           normName.includes(tok) ||
-          normSummary.includes(tok) ||
+          (!isRestricted && normSummary.includes(tok)) ||
           normRegion.includes(tok)
       );
       if (allTokensInEntry) {
         score += 20;
-        matchedField = 'summary';
+        matchedField = isRestricted ? 'name' : 'summary';
       }
     }
 
@@ -184,7 +196,7 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
         entry,
         score,
         matchedField,
-        snippet: snippet || entry.summary,
+        snippet: isRestricted ? undefined : (snippet || entry.summary),
       });
     }
   }

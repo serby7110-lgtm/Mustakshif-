@@ -131,6 +131,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               {descText}
             </p>
 
+            {this.state.error?.message?.includes("reading 'useState'") && (
+              <p
+                data-testid="duplicate-react-hint"
+                dir="ltr"
+                className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3 py-2"
+              >
+                Probably duplicate React copies
+              </p>
+            )}
+
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <button
                 type="button"

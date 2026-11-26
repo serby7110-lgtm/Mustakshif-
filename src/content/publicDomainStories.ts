@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Five original public-domain literary retellings (ar / en / id / th)
+ * Original public-domain literary retellings (ar / en / id / th)
  * crafted to exercise all content types (story, myth, cosmology, folklore),
  * cross-cultural tag comparisons, Leaflet map coordinates, Web Speech TTS,
  * and bidirectional creature links.
@@ -75,7 +75,8 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '2100 BCE',
     },
-    image: '/images/pd-cedar.jpg',
+    image: '/images/entities/humbaba.webp',
+    entityIds: ['humbaba', 'anqa'],
     creatureIds: ['being-humbaba', 'being-anqa'],
     legacyCategory: 'places',
     isPublicDomain: true,
@@ -144,78 +145,10 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '850 CE',
     },
-    image: '/images/pd-spheres.jpg',
+    image: '/images/entities/seven-spheres.webp',
+    entityIds: ['seven-spheres', 'celestial-spheres-keeper', 'kinnari'],
     creatureIds: ['being-malik', 'being-kinnari'],
     legacyCategory: 'places',
-    isPublicDomain: true,
-  },
-  {
-    id: 'pd-juha-moon-well',
-    type: 'story',
-    culture: 'arabian',
-    region: {
-      lat: 33.3152,
-      lng: 44.3661,
-      label: {
-        ar: 'فناء بغداد العتيقة، العراق',
-        en: 'Old Baghdad Courtyard, Iraq',
-        id: 'Pelataran Baghdad Lama, Irak',
-        th: 'ลานบ้านเมืองเก่าแบกแดด อิรัก',
-      },
-    },
-    tags: ['wisdom_wit', 'sky_water', 'night_journey'],
-    title: {
-      ar: 'جحا والقمر الساقط في البئر',
-      en: 'Juha and the Moon Fallen into the Well',
-      id: 'Juha dan Bulan yang Jatuh ke Dalam Sumur',
-      th: 'ญุฮากับดวงจันทร์ที่ตกลงไปในบ่อน้ำ',
-    },
-    summary: {
-      ar: 'طرفة شعبية ساخرة حين ظنّ جحا أن الهلال غرق في ماء البئر، فحاول انتشاله بدلوٍ وحبل تحت السماء الصافية.',
-      en: 'A beloved folk tale in which Juha spots the crescent moon shimmering inside his courtyard well and tries to rescue it with a bucket.',
-      id: 'Kisah rakyat jenaka ketika Juha melihat pantulan bulan sabit di dasar sumurnya dan berusaha menyelamatkannya dengan timba.',
-      th: 'นิทานมุขตลกแฝงปัญญา เมื่อญุฮาเห็นเงาดวงจันทร์เสี้ยวส่องประกายในบ่อน้ำ จึงพยายามใช้ถังเชือกช่วยดึงขึ้นมา',
-    },
-    text: {
-      ar: [
-        'خرج جحا في ليلةٍ مقمرةٍ ليشرب من بئر الدار، فلما أطال النظر إلى سطح الماء الساكن أبصر هلالاً فضياً يتلألأ في القاع. فصاح في فناء الحارة: يا حسرتاه! لقد هوى القمر في بئرنا وانطفأت سماء المسافرين.',
-        'أحضر حبلَه الطويل وربط الدلو بقوة، ثم أنزله متمهلاً حتى غاص في العتمة الزرقاء. وحين حاول الجذب، علقت حافة الدلو بنتوءٍ من حجارة البئر فثقل الحمل وشدّ جحا بكل ما أوتي من عزم.',
-        'انفلت الحبل فجأة فسقط جحا على ظهره، وما إن فتح عينيه حتى رأى القمر ساطعاً بين النجوم فوق النخيل، فابتسم قائلاً: الحمد لله، لقد تعبتُ في انتشاله، لكنني أعدتُه إلى مكانه سالماً!',
-      ],
-      en: [
-        'One still night, Juha stepped into his courtyard to draw water from the stone well. Peering down into the dark ripples, he saw a luminous crescent gleaming in the depths and gasped that the moon itself had tumbled out of the sky.',
-        'Determined to restore light to night travelers, he tied a sturdy rope to his wooden bucket and lowered it gently into the blue water. As he tugged upward, the rim snagged firmly beneath a jutting stone inside the shaft.',
-        'Pulling with all his strength, the rope suddenly slipped free and Juha tumbled backward onto the flagstones. Looking up, he beheld the bright crescent floating serenely above the date palms and sighed in relief: "That was exhausting, yet thank goodness I hoisted it safely back into place!"',
-      ],
-      id: [
-        'Pada suatu malam yang hening, Juha melangkah ke pelataran rumah untuk menimba air dari sumur batu. Saat menatap permukaan air yang tenang, ia melihat bulan sabit perak berkilau di dasar sumur dan mengira bulan telah jatuh dari langit.',
-        'Demi menyelamatkan penerang bagi para musafir malam, ia mengikatkan tali kuat pada timba kayu lalu menurunkannya perlahan ke air biru. Ketika ditarik ke atas, bibir timba tersangkut pada batu sumur yang menonjol.',
-        'Dengan segenap tenaga ia menarik tali hingga tiba-tiba pegangan terlepas dan Juha terjatuh telentang di ubin halaman. Begitu menengadah, dilihatnya bulan sabit bersinar tenang di atas pohon kurma, lalu ia bergumam lega: "Melelahkan sekali, tetapi syukurlah bulan berhasil kukembalikan ke tempatnya!"',
-      ],
-      th: [
-        'ในคืนอันเงียบสงบคืนหนึ่ง ญุฮาเดินออกไปยังลานบ้านเพื่อตักน้ำจากบ่อหิน เมื่อชะโงกมองลงไปในผิวน้ำที่นิ่งสงบ เขาเห็นเงาจันทร์เสี้ยวสีเงินส่องประกายอยู่ก้นบ่อ จึงตกใจคิดว่าดวงจันทร์ร่วงหล่นลงมาจากฟากฟ้าเสียแล้ว',
-        'ด้วยความตั้งใจจะกอบกู้แสงสว่างให้แก่นักเดินทางยามราตรี เขาจึงผูกเชือกเส้นหนาเข้ากับถังไม้แล้วหย่อนลงไปในน้ำสีคราม ครั้นออกแรงดึงขึ้น ขอบถังกลับไปเกี่ยวติดกับก้อนหินที่ยื่นออกมาภายในผนังบ่อ',
-        'ญุฮาออกแรงดึงสุดกำลังจนเชือกหลุดผึงและตัวเขาล้มหงายหลังลงบนลานหิน เมื่อเงยหน้าขึ้นมองท้องฟ้าเหนือยอดอินทผาลัม เขาก็เห็นดวงจันทร์ลอยเด่นอยู่กลางหมู่ดาว จึงถอนหายใจด้วยความโล่งอกพลางยิ้มว่า "เหนื่อยแทบแย่ แต่ดีเหลือเกินที่ช่วยดึงกลับขึ้นไปไว้ที่เดิมได้สำเร็จ!"',
-      ],
-    },
-    source: {
-      title: {
-        ar: 'نوادر جحا التراثية (صياغة أدبية من الملك العام)',
-        en: 'Classical Juha & Nasreddin Folktales (Public-Domain Retelling)',
-        id: 'Kisah Hikmah Klasik Juha (Saduran Domain Publik)',
-        th: 'นิทานพื้นบ้านคลาสสิกของญุฮา (เรียบเรียงใหม่จากสมบัติสาธารณะ)',
-      },
-      author: {
-        ar: 'الأدب الشعبي العربي والشرقي',
-        en: 'Arabian & Near Eastern Folk Wit',
-        id: 'Sastra Rakyat Arab & Timur Dekat',
-        th: 'คติชนอาหรับและตะวันออกใกล้',
-      },
-      year: '1300 CE',
-    },
-    image: '/images/pd-juha-well.jpg',
-    creatureIds: ['being-jinn', 'being-ghul'],
-    legacyCategory: 'personalities',
     isPublicDomain: true,
   },
   {
@@ -282,7 +215,8 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '1500 CE',
     },
-    image: '/images/pd-dewi-rice.jpg',
+    image: '/images/entities/dewi-sri.webp',
+    entityIds: ['dewi-sri', 'water-naga'],
     creatureIds: ['being-dewi-sri', 'being-naga-air'],
     legacyCategory: 'gods',
     isPublicDomain: true,
@@ -351,7 +285,8 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '1600 CE',
     },
-    image: '/images/pd-kinnari-lake.jpg',
+    image: '/images/entities/kinnari.webp',
+    entityIds: ['kinnari', 'anqa'],
     creatureIds: ['being-kinnari', 'being-anqa'],
     legacyCategory: 'creatures',
     isPublicDomain: true,

@@ -1,5 +1,7 @@
 package com.mustakshif.app.data
 
+import com.sink.mustakshif.data.model.Status
+
 /**
  * Long-Form & Premium Encyclopedia Schema for Mustakshif (API 21+, offline-first).
  * Supports multi-chapter works (including appendices), per-chapter evidence classification pills,
@@ -30,6 +32,7 @@ data class LongFormEntry(
     val isLongForm: Boolean = true,
     val isPremium: Boolean = true,
     val isHistorical: Boolean = false,
+    val isAvailable: Boolean = true,
     val requiredSubscription: String = PREMIUM_MONTHLY_PRODUCT_ID,
     val heroImage: String,
     val evidenceLabels: List<String>,
@@ -38,8 +41,36 @@ data class LongFormEntry(
     val approxYear: Int,
     val summary: String,
     val body: List<String>,
-    val chapters: List<LongFormChapter>
+    val chapters: List<LongFormChapter>,
+    val status: Status = Status.COMPLETE,
+    val caution: String? = null,
+    val sensitive: Boolean = false
 ) {
+    val hasIncompleteChapters: Boolean
+        get() = chapters.isEmpty() || chapters.any { ch ->
+            ch.contentPending ||
+                ch.paragraphs.isEmpty() ||
+                ch.paragraphs.any { p ->
+                    val trimmed = p.trim()
+                    trimmed.isEmpty() || trimmed.equals("contentPending", ignoreCase = true)
+                }
+        }
+
+    val isPartial: Boolean
+        get() = status == Status.PARTIAL || (isAvailable && chapters.any { it.contentPending } && chapters.any { !it.contentPending && it.paragraphs.isNotEmpty() })
+
+    val isEffectivelyAvailable: Boolean
+        get() = status != Status.STRUCTURE &&
+            isAvailable &&
+            chapters.any { !it.contentPending && it.paragraphs.isNotEmpty() } &&
+            !summary.trim().equals("contentPending", ignoreCase = true)
+
+    val isCompleteForPurchase: Boolean
+        get() = status == Status.COMPLETE &&
+            isAvailable &&
+            !hasIncompleteChapters &&
+            !summary.trim().equals("contentPending", ignoreCase = true)
+
     fun isChapterUnlocked(chapterIndex: Int, hasPremiumMonthly: Boolean): Boolean {
         val chapter = chapters.getOrNull(chapterIndex) ?: return false
         return chapter.index == 0 || chapter.isFree || !isPremium || hasPremiumMonthly

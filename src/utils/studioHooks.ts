@@ -7,7 +7,7 @@
  */
 
 import { DeepStoriesMap } from '../data/storyTypes';
-import { MythEntry } from '../data/types';
+import { MythEntry, resolveCanonicalId } from '../data/types';
 
 export type HookType = 'writing';
 
@@ -53,22 +53,28 @@ export function resolveMythForStoryKey(
   const exact = safeEntries.find((m) => m.id === storyKey);
   if (exact) return exact;
 
-  // Prefix al- match
-  const withAl = safeEntries.find((m) => m.id === `al-${storyKey}`);
-  if (withAl) return withAl;
+  // Canonical prefixed ID match (e.g., sulayk -> myth-al-sulayk, ghul -> myth-ghul, dhul-qarnayn -> lf-dhul-qarnayn)
+  const canonical = resolveCanonicalId(storyKey);
+  const byCanonical = safeEntries.find(
+    (m) => m.id === canonical || resolveCanonicalId(m.id) === canonical
+  );
+  if (byCanonical) return byCanonical;
 
-  // Stripped al- match
-  if (storyKey.startsWith('al-')) {
-    const stripped = storyKey.slice(3);
-    const withoutAl = safeEntries.find((m) => m.id === stripped);
-    if (withoutAl) return withoutAl;
-  }
-
-  // Known alias mappings
-  if (storyKey === 'irm') {
-    const iram = safeEntries.find((m) => m.id === 'iram-dhat-al-imad' || m.id === 'irm');
-    if (iram) return iram;
-  }
+  // Stripped myth-/lf-/al- fallback
+  const bare = storyKey.replace(/^myth-/, '').replace(/^lf-/, '').replace(/^al-/, '');
+  const byBare = safeEntries.find((m) => {
+    const mCanon = resolveCanonicalId(m.id);
+    return (
+      m.id === `myth-${bare}` ||
+      m.id === `myth-al-${bare}` ||
+      m.id === `lf-${bare}` ||
+      m.id === bare ||
+      mCanon === `myth-${bare}` ||
+      mCanon === `myth-al-${bare}` ||
+      mCanon === `lf-${bare}`
+    );
+  });
+  if (byBare) return byBare;
 
   // Name substring fallback
   const byName = safeEntries.find(

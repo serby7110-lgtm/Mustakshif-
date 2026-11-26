@@ -217,3 +217,48 @@ self.addEventListener("fetch", (event) => {
     }
   }
 });
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const data = event.notification && event.notification.data ? event.notification.data : {};
+  const mythId = typeof data.mythId === "string" ? data.mythId : "";
+  const targetUrl =
+    typeof data.url === "string" && data.url
+      ? data.url
+      : mythId
+      ? "/?myth=" + encodeURIComponent(mythId) + "&autostart=1"
+      : "/?autostart=1";
+
+  event.waitUntil(
+    (async () => {
+      const windowClients = await self.clients.matchAll({
+        type: "window",
+        includeUncontrolled: true,
+      });
+
+      for (const client of windowClients) {
+        if ("focus" in client) {
+          await client.focus();
+        }
+        client.postMessage({
+          type: "OPEN_MYTH",
+          mythId,
+          url: targetUrl,
+        });
+        if ("navigate" in client && typeof client.navigate === "function") {
+          try {
+            await client.navigate(targetUrl);
+          } catch {
+            // PostMessage already handles SPA deep-link routing if navigate is blocked
+          }
+        }
+        return;
+      }
+
+      if (self.clients.openWindow) {
+        await self.clients.openWindow(targetUrl);
+      }
+    })()
+  );
+});
+

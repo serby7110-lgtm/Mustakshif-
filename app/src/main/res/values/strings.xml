@@ -15,6 +15,13 @@
     <string name="notification_permission_rationale_body">يحتاج تطبيق مستكشف إلى إذن الإشعارات لإرسال تنبيه يومي بأسطورة مختارة. يمكنك المتابعة والقراءة بحرية حتى في حال الرفض.</string>
     <string name="notification_permission_allow">سماح</string>
     <string name="notification_permission_later">لاحقاً</string>
+    <string name="notification_daily_myth_title_format">أسطورة اليوم: %1$s</string>
+    <string name="notification_daily_myth_fallback_body">افتح البطاقة الصباحية واقرأ التفاصيل التراثية الموثقة.</string>
+    <string name="profile_daily_myth_title">تنبيه أسطورة اليوم (٩:٠٠ صباحاً)</string>
+    <string name="profile_daily_myth_subtitle">إشعار يومي كل صباح بأسطورة عربية مختارة يفتحها مباشرة</string>
+    <string name="profile_daily_myth_schedule_hint">الموعد المجدول: 09:00 صباحاً يومياً بالتوقيت المحلي</string>
+    <string name="profile_daily_myth_preview_cta">معاينة التنبيه الآن</string>
+    <string name="profile_daily_myth_permission_missing">يرجى السماح بإذن الإشعارات لاستلام التنبيه الصباحي</string>
 
     <!-- Long-Form & Premium Arabic UI Strings -->
     <string name="badge_long_form">طويلة</string>

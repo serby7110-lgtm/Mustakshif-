@@ -79,10 +79,9 @@ test('Article v2: contains fixed reading progress, sticky chapter chips, font co
   assert.ok(articleCode.includes('handleCopyQuote'), 'Must implement handleCopyQuote');
   assert.ok(articleCode.includes('${quoteText} — ${quoteSource}'), 'Must copy quote text and source with dash');
 
-  // STEP 2.5: Cool-blue "ألهمني" button and modal dialog
-  assert.ok(articleCode.includes('ألهمني'), 'Must render "ألهمني" button');
-  assert.ok(articleCode.includes('inspireModalOpen'), 'Must control inspire modal dialog');
-  assert.ok(articleCode.includes('handleCopyHook'), 'Must provide hook copy action');
+  // STEP 2.5: Creator kit UI removed cleanly from ArticleScreen
+  assert.equal(articleCode.includes('article.creatorKit'), false, 'Creator kit section must be removed from ArticleScreen');
+  assert.ok(articleCode.includes('isCreatorKitChapter'), 'ArticleScreen must filter out dq-app-b / Creator Kit chapter');
 });
 
 test('UI Audit Fixes 1-6: typography, text-start alignment, full reading time, chapter navigator, stroke icons, active timeline', () => {
@@ -90,8 +89,11 @@ test('UI Audit Fixes 1-6: typography, text-start alignment, full reading time, c
   const longFormUiCode = fs.readFileSync(path.resolve('src/components/longform/LongFormReaderSection.tsx'), 'utf-8');
   const civCode = fs.readFileSync(path.resolve('src/screens/CivilizationPage.tsx'), 'utf-8');
 
-  // 1. Body typography: 17px mobile / 18px tablet+, line-height 1.95, 16px horizontal padding (px-4)
-  assert.ok(articleCode.includes('text-[17px] sm:text-[18px] leading-[1.95]'), 'Base body must be 17px mobile / 18px tablet+ with line-height 1.95');
+  const typographyCode = fs.readFileSync(path.resolve('src/utils/typography.ts'), 'utf-8');
+
+  // 1. Body typography: 17px mobile / 18px tablet+, line-height 1.95 (defined in typography.ts and applied via bodyTextSizeClass), 16px horizontal padding (px-4)
+  assert.ok(typographyCode.includes('text-[17px] sm:text-[18px] leading-[1.95]'), 'Base body in typography.ts must be 17px mobile / 18px tablet+ with line-height 1.95');
+  assert.ok(articleCode.includes('bodyTextSizeClass'), 'ArticleScreen must apply bodyTextSizeClass');
   assert.ok(articleCode.includes('px-4 py-5'), 'Text cards must use 16px horizontal padding (px-4)');
 
   // 2. Text alignment: no text-justify left in reader screens; use text-start
@@ -111,20 +113,18 @@ test('UI Audit Fixes 1-6: typography, text-start alignment, full reading time, c
   assert.ok(articleCode.includes("paddingInline: '16px'"), 'Chapter navigator must set 16px inline padding');
   assert.ok(articleCode.includes('linear-gradient(to'), 'Chapter navigator must render soft fade mask');
 
-  // 5. No emojis in UI; PenLine + Gamepad2 at 18px, strokeWidth 1.9, #0E5C4D / #9FE8CC
+  // 5. No emojis in UI; Lock icon at 15px, strokeWidth 1.9, #0E5C4D / #9FE8CC
   const emojiRegex = /[\u{1F300}-\u{1FAFF}]/u;
   for (const rel of [
     'src/screens/ArticleScreen.tsx',
     'src/screens/ProfileScreen.tsx',
     'src/screens/ContactScreen.tsx',
-    'src/screens/StudioScreen.tsx',
     'src/screens/LibraryScreen.tsx',
   ]) {
     const srcText = fs.readFileSync(path.resolve(rel), 'utf-8');
     assert.equal(emojiRegex.test(srcText), false, `${rel} must contain zero emojis`);
   }
-  assert.ok(articleCode.includes('<PenLine'), 'Must use PenLine stroke icon');
-  assert.ok(articleCode.includes('<Gamepad2'), 'Must use Gamepad2 stroke icon');
+  assert.equal(fs.existsSync(path.resolve('src/screens/StudioScreen.tsx')), false, 'StudioScreen.tsx must be deleted');
   assert.ok(articleCode.includes('strokeWidth={1.9}'), 'Icons must use stroke 1.9');
   assert.ok(articleCode.includes('#0E5C4D') && articleCode.includes('#9FE8CC'), 'Icons must use #0E5C4D light / #9FE8CC dark');
 

@@ -5,9 +5,11 @@
 
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import {
+  Bell,
   Bookmark,
   X,
   ChevronLeft,
+  Sparkles,
 } from 'lucide-react';
 
 import { AppShell } from './components/layout/AppShell';
@@ -15,7 +17,8 @@ import { TabId } from './components/layout/TabBar';
 import { Tag, TagVariant } from './components/primitives/Tag';
 import { IconButton } from './components/primitives/IconButton';
 import { MYTH_ENTRIES, getAllEntries, getEntriesByCategory, getEntryById } from './data/seed';
-import { MythEntry, MythCategory, CATEGORY_LABELS } from './data/types';
+import { hasDeepStory } from './data/storyTypes';
+import { MythEntry, MythCategory, CATEGORY_LABELS, isEntryAvailable } from './data/types';
 import { AzamaEntry } from './data/azamaTypes';
 import { storage, FontSize } from './data/storage';
 import { ThemeProvider, useTheme } from './theme/ThemeContext';
@@ -26,9 +29,16 @@ import { applyTypographyToDocument, FONT_SETTINGS_EVENT } from './utils/typograp
 import { HomeScreen } from './screens/HomeScreen';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { SplashScreen } from './screens/SplashScreen';
-import { LockedHeroImage, PremiumPill } from './components/primitives/LockedMediaBadges';
+import { LockedHeroImage, PartialPill, PremiumPill } from './components/primitives/LockedMediaBadges';
 import { logAnalyticsEvent } from './lib/firebase';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import {
+  dailyMythScheduler,
+  DAILY_MYTH_NOTIFICATION_EVENT,
+  OPEN_MYTH_DEEP_LINK_EVENT,
+  resolveDeepLinkedMythId,
+  DailyMythNotificationPayload,
+} from './utils/dailyMythScheduler';
 
 const ArticleScreen = lazy(() => import('./screens/ArticleScreen'));
 const AzamaDetailScreen = lazy(() =>
@@ -60,8 +70,20 @@ function AppContent() {
   const { theme, isDark, toggleTheme, tokens } = useTheme();
   const { t, lang, dir } = useI18n();
 
-  // Splash Screen shown for ~1.5s on app start
+  const initialDeepLinkedEntryRef = useRef<MythEntry | null>(null);
+  if (initialDeepLinkedEntryRef.current === null && typeof window !== 'undefined') {
+    const deepId = resolveDeepLinkedMythId(window.location.search, window.location.hash);
+    if (deepId) {
+      const resolved = getEntryById(deepId);
+      if (resolved && isEntryAvailable(resolved)) {
+        initialDeepLinkedEntryRef.current = resolved;
+      }
+    }
+  }
+
+  // Splash Screen shown for ~1.5s on app start (skipped when deep-linking or autostarting)
   const [showSplash, setShowSplash] = useState<boolean>(() => {
+    if (initialDeepLinkedEntryRef.current) return false;
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       if (params.get('autostart') === '1' || params.get('nosplash') === '1') {
@@ -75,14 +97,22 @@ function AppContent() {
   const [savedIds, setSavedIds] = useState<string[]>(() => storage.getBookmarks() ?? []);
   const [historyIds, setHistoryIds] = useState<string[]>(() => storage.getHistory() ?? []);
   const [fontSize, setFontSize] = useState<FontSize>(() => storage.getFontSize());
-  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState<boolean>(() =>
-    storage.getHasCompletedOnboarding()
-  );
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = useState<boolean>(() => {
+    if (initialDeepLinkedEntryRef.current) return true;
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('autostart') === '1') return true;
+    }
+    return storage.getHasCompletedOnboarding();
+  });
 
   const [activeTab, setActiveTab] = useState<TabId>('home');
-  const [selectedEntry, setSelectedEntry] = useState<MythEntry | null>(null);
+  const [selectedEntry, setSelectedEntry] = useState<MythEntry | null>(() => initialDeepLinkedEntryRef.current);
   const [targetChapterIndex, setTargetChapterIndex] = useState<number | undefined>(undefined);
-  const [entryStack, setEntryStack] = useState<MythEntry[]>([]);
+  const [targetParagraphIndex, setTargetParagraphIndex] = useState<number | undefined>(undefined);
+  const [entryStack, setEntryStack] = useState<MythEntry[]>(() =>
+    initialDeepLinkedEntryRef.current ? [initialDeepLinkedEntryRef.current] : []
+  );
   const [selectedAzamaEntry, setSelectedAzamaEntry] = useState<AzamaEntry | null>(null);
   const [azamaStack, setAzamaStack] = useState<AzamaEntry[]>([]);
   const [civSegmentOverride, setCivSegmentOverride] = useState<{
@@ -98,6 +128,8 @@ function AppContent() {
   const [showCreatures, setShowCreatures] = useState<boolean>(false);
   const [selectedCreatureId, setSelectedCreatureId] = useState<string | null>(null);
   const [isPremiumActive, setIsPremiumActive] = useState<boolean>(() => storage.hasPremiumMonthly());
+  const [activeNotificationBanner, setActiveNotificationBanner] =
+    useState<DailyMythNotificationPayload | null>(null);
   const logoTapCountRef = useRef<number>(0);
   const logoTapTimerRef = useRef<number | null>(null);
 
@@ -154,11 +186,17 @@ function AppContent() {
     });
   };
 
-  const handleOpenEntry = (entry: MythEntry, chapterIndex?: number) => {
-    if (!entry) return;
+  const handleOpenEntry = (entry: MythEntry, chapterIndex?: number, paragraphIndex?: number) => {
+    if (!entry || !isEntryAvailable(entry)) return;
+    setActiveNotificationBanner(null);
     setActiveTagKey(null);
     setShowCreatures(false);
     setSelectedCreatureId(null);
+    setShowSubscription(false);
+    setShowMethodology(false);
+    setCategoryFilterModal(null);
+    setSelectedAzamaEntry(null);
+    setAzamaStack([]);
     if (entry.isPremium && !isPremiumActive) {
       logAnalyticsEvent('locked_entry_tap', { entry_id: entry.id });
     }
@@ -169,7 +207,71 @@ function AppContent() {
     setEntryStack([entry]);
     setSelectedEntry(entry);
     setTargetChapterIndex(chapterIndex);
+    setTargetParagraphIndex(paragraphIndex);
   };
+
+  const openDeepLinkedMythId = (rawId: string | null | undefined) => {
+    if (!rawId) return;
+    const resolved = getEntryById(rawId);
+    if (resolved && isEntryAvailable(resolved)) {
+      setShowSplash(false);
+      setHasCompletedOnboarding(true);
+      storage.setHasCompletedOnboarding(true);
+      handleOpenEntry(resolved);
+    }
+  };
+
+  useEffect(() => {
+    dailyMythScheduler.setLanguage(lang);
+  }, [lang]);
+
+  useEffect(() => {
+    dailyMythScheduler.start(lang);
+
+    const onDailyMythNotification = (event: Event) => {
+      const detail = (event as CustomEvent<DailyMythNotificationPayload>).detail;
+      if (detail && detail.mythId) {
+        setActiveNotificationBanner(detail);
+      }
+    };
+
+    const onOpenMythDeepLink = (event: Event) => {
+      const detail = (event as CustomEvent<{ mythId?: string }>).detail;
+      openDeepLinkedMythId(detail?.mythId);
+    };
+
+    const onRouteDeepLinkChange = () => {
+      const id = resolveDeepLinkedMythId(window.location.search, window.location.hash);
+      if (id) {
+        openDeepLinkedMythId(id);
+      }
+    };
+
+    const onServiceWorkerMessage = (event: MessageEvent) => {
+      if (event.data && event.data.type === 'OPEN_MYTH' && typeof event.data.mythId === 'string') {
+        openDeepLinkedMythId(event.data.mythId);
+      }
+    };
+
+    window.addEventListener(DAILY_MYTH_NOTIFICATION_EVENT, onDailyMythNotification);
+    window.addEventListener(OPEN_MYTH_DEEP_LINK_EVENT, onOpenMythDeepLink);
+    window.addEventListener('popstate', onRouteDeepLinkChange);
+    window.addEventListener('hashchange', onRouteDeepLinkChange);
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', onServiceWorkerMessage);
+    }
+
+    return () => {
+      dailyMythScheduler.stop();
+      window.removeEventListener(DAILY_MYTH_NOTIFICATION_EVENT, onDailyMythNotification);
+      window.removeEventListener(OPEN_MYTH_DEEP_LINK_EVENT, onOpenMythDeepLink);
+      window.removeEventListener('popstate', onRouteDeepLinkChange);
+      window.removeEventListener('hashchange', onRouteDeepLinkChange);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.removeEventListener('message', onServiceWorkerMessage);
+      }
+    };
+  }, []);
 
   const handleOpenTag = (tagKey: string) => {
     if (!tagKey) return;
@@ -210,10 +312,12 @@ function AppContent() {
     });
     setSelectedEntry(rel);
     setTargetChapterIndex(undefined);
+    setTargetParagraphIndex(undefined);
   };
 
   const handleBackFromArticle = () => {
     setTargetChapterIndex(undefined);
+    setTargetParagraphIndex(undefined);
     if (entryStack.length > 1) {
       const nextStack = entryStack.slice(0, -1);
       const prevEntry = nextStack[nextStack.length - 1];
@@ -348,6 +452,7 @@ function AppContent() {
           setSelectedEntry(null);
           setEntryStack([]);
           setTargetChapterIndex(undefined);
+          setTargetParagraphIndex(undefined);
           setSelectedAzamaEntry(null);
           setAzamaStack([]);
           setSelectedCivId(null);
@@ -394,12 +499,94 @@ function AppContent() {
           </div>
         }
       >
+        {/* Daily 9:00 AM Myth of the Day Notification Banner (Deep-links directly to featured entry) */}
+        {activeNotificationBanner && (
+          <div
+            data-testid="daily-myth-notification-banner"
+            style={{
+              backgroundColor: tokens.card,
+              borderColor: tokens.coolBlueAccent,
+            }}
+            className="fixed top-3 inset-x-3 z-50 mx-auto max-w-lg rounded-[20px] border-2 p-3.5 shadow-2xl animate-in fade-in slide-in-from-top-3 duration-200"
+          >
+            <div className="flex items-start gap-3">
+              <div
+                style={{
+                  backgroundColor: tokens.primaryMint,
+                  color: isDark ? tokens.background : tokens.deepAccent,
+                }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 mt-0.5"
+              >
+                <Bell size={18} />
+              </div>
+
+              <div className="flex-1 min-w-0 space-y-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    style={{ color: tokens.deepAccent }}
+                    className="text-[11px] font-bold"
+                  >
+                    {t('notifications.dailyMythBannerTag')}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid="daily-myth-notification-dismiss"
+                    onClick={() => setActiveNotificationBanner(null)}
+                    style={{ color: tokens.textSecondary }}
+                    className="p-1 rounded-lg hover:opacity-80 cursor-pointer"
+                    aria-label={t('common.close')}
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+
+                <h4
+                  style={{ color: tokens.textPrimary }}
+                  className="font-['Aref_Ruqaa',serif] text-base font-bold leading-snug"
+                >
+                  {activeNotificationBanner.title}
+                </h4>
+
+                <p
+                  style={{ color: tokens.textSecondary }}
+                  className="text-xs line-clamp-2 leading-relaxed"
+                >
+                  {activeNotificationBanner.body}
+                </p>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    data-testid="daily-myth-notification-open"
+                    onClick={() => {
+                      const entry = getEntryById(activeNotificationBanner.mythId);
+                      setActiveNotificationBanner(null);
+                      if (entry) {
+                        handleOpenEntry(entry);
+                      }
+                    }}
+                    style={{
+                      backgroundColor: tokens.deepAccent,
+                      color: isDark ? tokens.background : '#FFFFFF',
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold shadow-xs cursor-pointer min-h-[38px]"
+                  >
+                    <span>{t('notifications.dailyMythReadNow')}</span>
+                    <ChevronLeft size={14} className={dir === 'ltr' ? 'rotate-180' : ''} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Category Filter Modal / Bottom Sheet */}
         {categoryFilterModal && (() => {
           const modalEntries = (getEntriesByCategory(categoryFilterModal) ?? []).filter(Boolean);
           const documentedCount = modalEntries.filter(
             (e) =>
               (Array.isArray(e?.sources) && e.sources.length > 0) ||
+              hasDeepStory(e?.id ?? '') ||
               (Array.isArray(e?.evidenceLabels) && e.evidenceLabels.length > 0)
           ).length;
 
@@ -421,9 +608,12 @@ function AppContent() {
                       style={{ color: tokens.deepAccent }}
                       className="font-['Aref_Ruqaa',serif] text-xl font-bold"
                     >
-                      {t(`cat.${categoryFilterModal}`, { defaultValue: CATEGORY_LABELS[categoryFilterModal] })}
+                      {lang === 'ar'
+                        ? CATEGORY_LABELS[categoryFilterModal]
+                        : t(`cat.${categoryFilterModal}`, { defaultValue: CATEGORY_LABELS[categoryFilterModal] })}
                     </h3>
                     <p
+                      data-testid="category-modal-documented-count"
                       style={{ color: tokens.textSecondary }}
                       className="text-xs"
                     >
@@ -485,7 +675,21 @@ function AppContent() {
                                 {t('longForm.longPill') || 'طويلة'}
                               </span>
                             )}
+                            {!item?.isLongForm && (rawItem?.hasDeepStory || hasDeepStory(rawItem.id)) && (
+                              <span
+                                data-testid={`deep-story-badge-${rawItem.id}`}
+                                style={{
+                                  backgroundColor: tokens.primaryMint,
+                                  color: '#0E5C4D',
+                                }}
+                                className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-0.5"
+                              >
+                                <Sparkles size={10} style={{ color: '#0E5C4D' }} />
+                                <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                              </span>
+                            )}
                             {item?.isPremium && <PremiumPill />}
+                            {rawItem?.status === 'PARTIAL' && <PartialPill />}
                             {Array.isArray(item?.tags) && item.tags[0] && (
                               <Tag variant={getTagVariant(item.tags[0])} size="sm">
                                 {localizeTag(item.tags[0], lang)}
@@ -563,6 +767,7 @@ function AppContent() {
               isSaved={(savedIds ?? []).includes(selectedEntry.id)}
               onToggleSave={(id) => toggleSave(id)}
               initialChapterIndex={targetChapterIndex}
+              initialParagraphIndex={targetParagraphIndex}
               onSelectCivilization={(civId) => {
                 setSelectedEntry(null);
                 setSelectedCivId(civId);
@@ -594,7 +799,7 @@ function AppContent() {
             {activeTab === 'home' && (
               <ErrorBoundary>
                 <HomeScreen
-                  onSelectEntry={(entry, chIdx) => handleOpenEntry(entry, chIdx)}
+                  onSelectEntry={(entry, chIdx, pIdx) => handleOpenEntry(entry, chIdx, pIdx)}
                   onOpenProfile={() => setActiveTab('profile')}
                   onSelectCategoryFilter={(cat) => setCategoryFilterModal(cat)}
                   savedIds={savedIds}

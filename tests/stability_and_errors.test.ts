@@ -52,9 +52,9 @@ test('storage recovers cleanly from corrupted JSON, null strings, wrong types, a
 
     const { storage } = await import(`../src/data/storage?t=${Date.now()}`);
 
-    assert.deepEqual(storage.getBookmarks(), ['al-anqa', 'al-ghul', 'iram-dhat-al-imad']);
-    assert.deepEqual(storage.getHistory(), ['al-anqa', 'al-ghul', 'al-jinn', 'al-lat']);
-    assert.equal(typeof storage.getAllMythProgress().ghul, 'number');
+    assert.deepEqual(storage.getBookmarks(), ['myth-anqa', 'myth-ghul', 'myth-irm']);
+    assert.deepEqual(storage.getHistory(), ['myth-anqa', 'myth-ghul', 'myth-jinn', 'myth-allat']);
+    assert.equal(typeof storage.getAllMythProgress()['myth-ghul'], 'number');
     assert.equal(storage.getMapSheetsCount(), 10);
     assert.equal(storage.getDarkReadingMinutes(), 32);
     assert.equal(storage.getLongFormResumeState('dhul-qarnayn'), null);
@@ -128,8 +128,8 @@ test('assets, readingTime, and arabicSearch handle null/undefined and partial da
   assert.equal(resolveHeroImageUrl(undefined), '');
   assert.equal(resolveHeroImageUrl(null), '');
   assert.equal(resolveHeroImageUrl('   '), '');
-  assert.equal(resolveHeroImageUrl('images/ghul.jpg'), '/images/ghul.jpg');
-  assert.equal(resolveHeroImageUrl('/images/ghul.jpg'), '/images/ghul.jpg');
+  assert.equal(resolveHeroImageUrl('images/entities/ghul.webp'), '/images/entities/ghul.webp');
+  assert.equal(resolveHeroImageUrl('/images/entities/ghul.webp'), '/images/entities/ghul.webp');
 
   const { countWords, getEstimatedReadingTime, formatReadingTime } = await import('../src/utils/readingTime');
   assert.equal(countWords(undefined), 0);
@@ -180,7 +180,7 @@ test('libraryAndProfile, studioHooks, civTypes, and content helpers tolerate par
   assert.deepEqual(getAggregatedHooks(undefined, undefined), []);
   assert.deepEqual(getAggregatedQuotes(undefined, undefined), []);
   assert.equal(formatQuoteForCopy(undefined), '');
-  const hooks = getAggregatedHooks({ partial: { gameHooks: ['  فكرة  ', ''] as unknown as string[] } }, []);
+  const hooks = getAggregatedHooks({ partial: { writingHooks: ['  فكرة  ', ''] as unknown as string[] } }, []);
   assert.equal(hooks.length, 1);
   assert.equal(hooks[0].text, 'فكرة');
 

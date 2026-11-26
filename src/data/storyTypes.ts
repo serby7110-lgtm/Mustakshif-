@@ -6,7 +6,8 @@
  * Deep-content layer for game developers and story writers.
  */
 
-import storiesData from './stories.json';
+import storiesData from '../../app/src/main/assets/content/stories.json';
+import longFormEntriesJson from '../../app/src/main/assets/content/longform.json';
 
 export interface DeepChapter {
   title: string;
@@ -14,6 +15,7 @@ export interface DeepChapter {
   evidenceLabel?: string;
   source?: string;
   isAppendix?: boolean;
+  isFree?: boolean;
   wordCount?: number;
   estimatedReadingMinutes?: number;
 }
@@ -25,7 +27,15 @@ export interface DeepQuote {
 }
 
 export interface DeepStory {
+  title?: string;
+  summary?: string;
+  heroImage?: string;
+  evidenceLabels?: string[];
+  isPremium?: boolean;
+  requiredSubscription?: string;
+  status?: 'COMPLETE' | 'PARTIAL' | 'STRUCTURE';
   source?: string;
+  entityIds?: string[];
   chapters?: DeepChapter[];
   chaptersCount?: number;
   totalWords?: number;
@@ -45,36 +55,97 @@ export interface DeepStory {
 
 export type DeepStoriesMap = Record<string, DeepStory>;
 
-export const DEEP_STORIES: DeepStoriesMap = storiesData as unknown as DeepStoriesMap;
+interface RawLongFormChapter {
+  title: string;
+  evidenceLabel?: string;
+  isAppendix?: boolean;
+  wordCount?: number;
+  estimatedReadingMinutes?: number;
+  paragraphs?: string[];
+}
+
+interface RawLongFormItem {
+  id: string;
+  entityIds?: string[];
+  chapters?: RawLongFormChapter[];
+}
+
+const rawStoriesMap = storiesData as unknown as DeepStoriesMap;
+const rawLongFormList = longFormEntriesJson as unknown as RawLongFormItem[];
+
+export const DEEP_STORIES: DeepStoriesMap = Object.entries(rawStoriesMap).reduce<DeepStoriesMap>(
+  (acc, [storyId, story]) => {
+    const lfMatch = rawLongFormList.find((item) => item.id === storyId);
+    const hydratedChapters: DeepChapter[] | undefined =
+      Array.isArray(story.chapters) && story.chapters.length > 0
+        ? story.chapters
+        : lfMatch && Array.isArray(lfMatch.chapters) && lfMatch.chapters.length > 0
+        ? lfMatch.chapters.map((ch) => ({
+            title: ch.title,
+            text: Array.isArray(ch.paragraphs) ? ch.paragraphs.join('\n\n') : '',
+            evidenceLabel: ch.evidenceLabel,
+            isAppendix: ch.isAppendix,
+            wordCount: ch.wordCount,
+            estimatedReadingMinutes: ch.estimatedReadingMinutes,
+          }))
+        : undefined;
+
+    acc[storyId] = {
+      ...story,
+      entityIds: story.entityIds ?? lfMatch?.entityIds,
+      ...(hydratedChapters ? { chapters: hydratedChapters } : {}),
+    };
+    return acc;
+  },
+  {}
+);
 
 const ID_ALIASES: Record<string, string> = {
-  'al-ghul': 'ghul',
-  'al-anqa': 'anqa',
-  'iram-dhat-al-imad': 'irm',
-  'al-si-la': 'saqlaba',
-  'al-hama': 'hama',
-  'wadi-abqar': 'wad_abqar',
-  'al-sulayk': 'sulayk',
-  'jadhima-al-abrash': 'jadhima',
-  'al-shiqq': 'shiqq-satih',
-  'kahana-arrafa': 'shiqq-satih',
-  'nasnas': 'nasanis',
+  ghul: 'myth-ghul',
+  'al-ghul': 'myth-ghul',
+  anqa: 'myth-anqa',
+  'al-anqa': 'myth-anqa',
+  irm: 'myth-irm',
+  'iram-dhat-al-imad': 'myth-irm',
+  jinn: 'myth-jinn',
+  'al-jinn': 'myth-jinn',
+  saqlaba: 'myth-saqlaba',
+  'al-si-la': 'myth-saqlaba',
+  hama: 'myth-hama',
+  'al-hama': 'myth-hama',
+  wad_abqar: 'myth-wad_abqar',
+  'wadi-abqar': 'myth-wad_abqar',
+  sulayk: 'myth-al-sulayk',
+  'al-sulayk': 'myth-al-sulayk',
+  'myth-sulayk': 'myth-al-sulayk',
+  jadhima: 'myth-jadhima',
+  'jadhima-al-abrash': 'myth-jadhima',
+  'shiqq-satih': 'myth-shiqq-satih',
+  'al-shiqq': 'myth-shiqq-satih',
+  'kahana-arrafa': 'myth-shiqq-satih',
+  nasanis: 'myth-nasanis',
+  nasnas: 'myth-nasanis',
+  'dhul-qarnayn': 'lf-dhul-qarnayn',
+  sinbad: 'lf-sinbad',
+  juha: 'myth-juha',
 };
 
 /**
- * Retrieve deep story by myth ID (stories.json keys are myth ids from myths.json)
+ * Retrieve deep story by myth or longform ID (stories.json keys use canonical myth-* / lf-* ids)
  */
 export function getDeepStory(id: string): DeepStory | undefined {
   if (!id) return undefined;
+  if (DEEP_STORIES[id]) return DEEP_STORIES[id];
   if (ID_ALIASES[id] && DEEP_STORIES[ID_ALIASES[id]]) {
     return DEEP_STORIES[ID_ALIASES[id]];
   }
-  if (DEEP_STORIES[id]) return DEEP_STORIES[id];
-  if (id.startsWith('al-') && DEEP_STORIES[id.slice(3)]) {
-    return DEEP_STORIES[id.slice(3)];
-  }
-  if (!id.startsWith('al-') && DEEP_STORIES[`al-${id}`]) {
-    return DEEP_STORIES[`al-${id}`];
+  const canonicalMyth = id.startsWith('myth-') ? id : `myth-${id}`;
+  if (DEEP_STORIES[canonicalMyth]) return DEEP_STORIES[canonicalMyth];
+  const canonicalLf = id.startsWith('lf-') ? id : `lf-${id}`;
+  if (DEEP_STORIES[canonicalLf]) return DEEP_STORIES[canonicalLf];
+  const stripped = id.replace(/^myth-/, '').replace(/^lf-/, '');
+  if (ID_ALIASES[stripped] && DEEP_STORIES[ID_ALIASES[stripped]]) {
+    return DEEP_STORIES[ID_ALIASES[stripped]];
   }
   return undefined;
 }

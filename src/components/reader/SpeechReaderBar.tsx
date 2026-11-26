@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { Play, Pause, Square, Volume2, Gauge } from 'lucide-react';
+import { Play, Pause, Square, Volume2, Gauge, SkipBack, SkipForward } from 'lucide-react';
 import { useTheme } from '../../theme/ThemeContext';
 import { useI18n } from '../../i18n/i18n';
 import type { SpeechReaderState, SpeechSpeed } from '../../hooks/useSpeechReader';
@@ -17,8 +17,12 @@ export interface SpeechReaderBarProps {
   speed: SpeechSpeed;
   speechLang: string;
   isSupported: boolean;
+  currentIndex?: number;
+  totalItems?: number;
   onPlayPause: () => void;
   onStop: () => void;
+  onSkipPrev?: () => void;
+  onSkipNext?: () => void;
   onChangeSpeed: (speed: SpeechSpeed) => void;
 }
 
@@ -29,8 +33,12 @@ export const SpeechReaderBar: React.FC<SpeechReaderBarProps> = ({
   speed,
   speechLang,
   isSupported,
+  currentIndex = 0,
+  totalItems = 0,
   onPlayPause,
   onStop,
+  onSkipPrev,
+  onSkipNext,
   onChangeSpeed,
 }) => {
   const { tokens, isDark } = useTheme();
@@ -84,6 +92,19 @@ export const SpeechReaderBar: React.FC<SpeechReaderBarProps> = ({
               >
                 {speechLang}
               </span>
+              {state !== 'idle' && totalItems > 0 && (
+                <span
+                  data-testid="speech-queue-progress"
+                  style={{
+                    backgroundColor: tokens.card,
+                    color: tokens.deepAccent,
+                    borderColor: tokens.borderSubtle,
+                  }}
+                  className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border"
+                >
+                  {currentIndex + 1}/{totalItems}
+                </span>
+              )}
             </div>
             <p style={{ color: tokens.textSecondary }} className="text-[11px] truncate">
               {statusText}
@@ -92,6 +113,25 @@ export const SpeechReaderBar: React.FC<SpeechReaderBarProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {state !== 'idle' && onSkipPrev && (
+            <button
+              type="button"
+              data-testid="speech-skip-prev"
+              onClick={onSkipPrev}
+              disabled={currentIndex <= 0}
+              style={{
+                backgroundColor: tokens.card,
+                borderColor: tokens.border,
+                color: tokens.textPrimary,
+              }}
+              className="inline-flex items-center justify-center w-10 h-11 min-w-[40px] min-h-[44px] rounded-xl border hover:opacity-85 disabled:opacity-40 active:scale-95 transition-all cursor-pointer"
+              aria-label={t('speech.prev')}
+              title={t('speech.prev')}
+            >
+              <SkipBack size={15} className={dir === 'rtl' ? 'rotate-180' : ''} />
+            </button>
+          )}
+
           <button
             type="button"
             data-testid="speech-play-pause"
@@ -118,6 +158,24 @@ export const SpeechReaderBar: React.FC<SpeechReaderBarProps> = ({
                 : t('speech.play')}
             </span>
           </button>
+
+          {state !== 'idle' && onSkipNext && (
+            <button
+              type="button"
+              data-testid="speech-skip-next"
+              onClick={onSkipNext}
+              style={{
+                backgroundColor: tokens.card,
+                borderColor: tokens.border,
+                color: tokens.textPrimary,
+              }}
+              className="inline-flex items-center justify-center w-10 h-11 min-w-[40px] min-h-[44px] rounded-xl border hover:opacity-85 active:scale-95 transition-all cursor-pointer"
+              aria-label={t('speech.next')}
+              title={t('speech.next')}
+            >
+              <SkipForward size={15} className={dir === 'rtl' ? 'rotate-180' : ''} />
+            </button>
+          )}
 
           {state !== 'idle' && (
             <button

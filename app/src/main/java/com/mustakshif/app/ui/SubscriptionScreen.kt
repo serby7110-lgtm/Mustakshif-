@@ -40,6 +40,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,12 +62,11 @@ import com.mustakshif.app.theme.LightSurface
 import com.mustakshif.app.theme.LightTextPrimary
 import com.mustakshif.app.theme.LightTextSecondary
 import com.mustakshif.app.theme.PrimaryEmerald
+import com.sink.mustakshif.data.ContentLoader
 
 /**
  * Subscription Screen ("الاشتراك") for Mustakshif.
- * Displays entitlement status ("مفعّل" #3DDC97 / "غير مفعّل" muted), renewal date,
- * benefits list, Play price & billing period, activate/restore/manage actions,
- * and consumable tip products (tip_1, tip_3, tip_5).
+ * Reads benefits/manageUrl from single-source taxonomy.json and entitlement/billing state from EntitlementRepo/BillingManager.
  */
 @Composable
 fun SubscriptionScreen(
@@ -84,6 +84,15 @@ fun SubscriptionScreen(
     val renewalDate by EntitlementManager.renewalDateText.collectAsState()
     val tipPrices by EntitlementManager.tipPrices.collectAsState()
     val statusMessage by EntitlementManager.statusMessage.collectAsState()
+
+    val taxonomySubscription = remember(context) {
+        ContentLoader.load(context.applicationContext).taxonomy.subscription
+    }
+    val fallbackBenefits = listOf(
+        stringResource(R.string.subscription_benefit_stories),
+        stringResource(R.string.subscription_benefit_ads)
+    )
+    val benefits = taxonomySubscription.benefits.ifEmpty { fallbackBenefits }
 
     val surfaceColor = if (isDark) DarkSurface else LightSurface
     val borderColor = if (isDark) Color(0xFF1C443C) else Color(0xFFD7EFE6)
@@ -147,7 +156,6 @@ fun SubscriptionScreen(
                 }
             }
 
-            // Status Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),
@@ -198,7 +206,6 @@ fun SubscriptionScreen(
                 }
             }
 
-            // Benefits Card
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),
@@ -215,10 +222,7 @@ fun SubscriptionScreen(
                         fontWeight = FontWeight.Bold,
                         color = textPrimary
                     )
-                    listOf(
-                        stringResource(R.string.subscription_benefit_stories),
-                        stringResource(R.string.subscription_benefit_ads)
-                    ).forEach { benefit ->
+                    benefits.forEach { benefit ->
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Rounded.CheckCircle,
@@ -237,7 +241,6 @@ fun SubscriptionScreen(
                 }
             }
 
-            // Primary Actions
             Button(
                 onClick = { activity?.let { EntitlementManager.launchPurchaseFlow(it) } },
                 colors = ButtonDefaults.buttonColors(
@@ -277,10 +280,10 @@ fun SubscriptionScreen(
             OutlinedButton(
                 onClick = {
                     AnalyticsManager.logManageSubscription()
-                    val intent = Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse(EntitlementManager.MANAGE_SUBSCRIPTIONS_URL)
-                    )
+                    val manageUrl = taxonomySubscription.manageUrl.ifBlank {
+                        EntitlementManager.MANAGE_SUBSCRIPTIONS_URL
+                    }
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(manageUrl))
                     context.startActivity(intent)
                 },
                 shape = RoundedCornerShape(14.dp),
@@ -296,7 +299,6 @@ fun SubscriptionScreen(
                 )
             }
 
-            // Consumable Tips Row (tip_1, tip_3, tip_5)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),

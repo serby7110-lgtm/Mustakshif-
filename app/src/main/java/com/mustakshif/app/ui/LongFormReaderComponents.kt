@@ -256,6 +256,20 @@ fun MythEntryCard(
                                 )
                             }
                         }
+                        if (entry.isPartial) {
+                            Surface(
+                                shape = RoundedCornerShape(999.dp),
+                                color = if (isDark) Color(0xFF342259) else Color(0xFFECE7F8)
+                            ) {
+                                Text(
+                                    text = "قيد الإكمال",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (isDark) Color(0xFFD5C8F7) else Color(0xFF583696),
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                )
+                            }
+                        }
                     }
                 }
 
@@ -288,9 +302,10 @@ fun MythEntryCard(
 fun LongFormLibraryBadges(
     isLongForm: Boolean,
     isPremium: Boolean,
+    isPartial: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    if (!isLongForm && !isPremium) return
+    if (!isLongForm && !isPremium && !isPartial) return
     val isDark = isSystemInDarkTheme()
 
     val mintBg = if (isDark) Color(0xFF1A4B3E) else PrimaryMint
@@ -350,6 +365,20 @@ fun LongFormLibraryBadges(
                             color = Color.White
                         )
                     }
+                }
+            }
+            if (isPartial) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = if (isDark) Color(0xFF342259) else Color(0xFFECE7F8)
+                ) {
+                    Text(
+                        text = "قيد الإكمال",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) Color(0xFFD5C8F7) else Color(0xFF583696),
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
                 }
             }
         }
@@ -505,6 +534,7 @@ fun LongFormChapterCard(
     onReadChapter: () -> Unit,
     onUnlockPremium: () -> Unit,
     onRestorePurchases: () -> Unit,
+    canPurchase: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val isDark = isSystemInDarkTheme()
@@ -577,32 +607,38 @@ fun LongFormChapterCard(
                     Spacer(modifier = Modifier.height(8.dp))
                 }
 
-                if (isUnlocked) {
-                    if (chapter.paragraphs.isNotEmpty()) {
-                        chapter.paragraphs.forEach { paragraph ->
-                            Text(
-                                text = paragraph,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = textPrimary,
-                                modifier = Modifier.padding(bottom = 8.dp)
+                if (chapter.contentPending || chapter.paragraphs.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                color = if (isDark) Color(0xFF342259) else Color(0xFFECE7F8),
+                                shape = RoundedCornerShape(12.dp)
                             )
-                        }
-                    } else {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .background(
-                                    color = if (isDark) DarkCoolBlueTint else CoolBlueTint,
-                                    shape = RoundedCornerShape(12.dp)
-                                )
-                                .padding(12.dp)
-                        ) {
+                            .padding(14.dp)
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                text = "قيد الإكمال",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isDark) Color(0xFFD5C8F7) else Color(0xFF583696)
+                            )
                             Text(
                                 text = stringResource(R.string.long_form_batch_pending),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = textSecondary
                             )
                         }
+                    }
+                } else if (isUnlocked) {
+                    chapter.paragraphs.forEach { paragraph ->
+                        Text(
+                            text = paragraph,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = textPrimary,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
                     }
 
                     Spacer(modifier = Modifier.height(4.dp))
@@ -623,6 +659,30 @@ fun LongFormChapterCard(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold
                         )
+                    }
+                } else if (!canPurchase) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(
+                                color = if (isDark) Color(0xFF342259) else Color(0xFFECE7F8),
+                                shape = RoundedCornerShape(14.dp)
+                            )
+                            .padding(14.dp)
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                text = "قيد الإكمال",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isDark) Color(0xFFD5C8F7) else Color(0xFF583696)
+                            )
+                            Text(
+                                text = "هذا العمل قيد الإكمال — الشراء غير متاح حتى اكتمال جميع الفصول.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = textSecondary
+                            )
+                        }
                     }
                 } else {
                     LaunchedEffect(chapter.id) {
@@ -725,3 +785,130 @@ fun LongFormChapterCard(
         }
     }
 }
+
+/**
+ * Cool Blue Paywall Card rendered after Paragraph 1 / Chapter 1 for premium stories
+ * (e.g., myth-juha deep story) while Chapters 2+ remain locked behind premium_monthly.
+ */
+@Composable
+fun SingleBodyPremiumPaywallCard(
+    entryId: String,
+    localizedPrice: String,
+    onUnlockPremium: () -> Unit,
+    onRestorePurchases: () -> Unit,
+    canPurchase: Boolean = true,
+    modifier: Modifier = Modifier
+) {
+    val isDark = isSystemInDarkTheme()
+    val accentPrimary = if (isDark) DarkPrimaryMint else PrimaryEmerald
+    val accentBlue = if (isDark) DarkCoolBlueAccent else CoolBlueAccent
+    val textPrimary = if (isDark) DarkTextPrimary else LightTextPrimary
+
+    LaunchedEffect(entryId) {
+        AnalyticsManager.logPaywallView("single_body_paywall_card")
+    }
+
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            color = if (isDark) DarkCoolBlueTint else CoolBlueTint,
+            border = BorderStroke(1.5.dp, Color(0xFF4A90D9))
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = Color(0xFF4A90D9),
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "متابعة القصة كاملة متاحة لمشتركي Premium.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = textPrimary
+                    )
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    listOf(
+                        stringResource(R.string.subscription_benefit_stories),
+                        stringResource(R.string.subscription_benefit_ads)
+                    ).forEach { benefit ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Rounded.CheckCircle,
+                                contentDescription = null,
+                                tint = accentPrimary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = benefit,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = textPrimary
+                            )
+                        }
+                    }
+                }
+
+                if (localizedPrice.isNotBlank()) {
+                    Text(
+                        text = "$localizedPrice / شهرياً",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = accentBlue
+                    )
+                }
+
+                if (canPurchase) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Button(
+                            onClick = onUnlockPremium,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color(0xFF4A90D9),
+                                contentColor = Color.White
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.long_form_unlock_cta),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = onRestorePurchases,
+                            shape = RoundedCornerShape(12.dp),
+                            border = BorderStroke(1.dp, Color(0xFF4A90D9).copy(alpha = 0.5f)),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.long_form_restore_cta),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = accentBlue
+                            )
+                        }
+                    }
+                } else {
+                    Text(
+                        text = "هذا العمل قيد الإكمال — الشراء غير متاح حتى اكتمال جميع الفصول.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (isDark) DarkTextSecondary else LightTextSecondary
+                    )
+                }
+            }
+        }
+    }
+}
+

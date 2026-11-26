@@ -10,8 +10,10 @@
 import React, { useMemo } from 'react';
 import { ChevronRight, ChevronLeft, Globe2, Tag as TagIcon, BookOpen } from 'lucide-react';
 import { Card } from '../components/primitives/Card';
+import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
+import { storage } from '../data/storage';
 import {
   CONTENT_CATALOG,
   getCultureLabel,
@@ -164,7 +166,9 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                 </div>
 
                 <div className="space-y-2.5">
-                  {group.items.map((item) => (
+                  {group.items.map((item) => {
+                    const isLocked = Boolean(item.isPremium) && !storage.hasPremiumMonthly();
+                    return (
                     <button
                       key={item.id}
                       type="button"
@@ -176,18 +180,23 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                       }}
                       className="w-full p-3 rounded-2xl border shadow-xs flex items-center gap-3 text-start cursor-pointer hover:border-[#7FD1AE] transition-all min-h-[72px]"
                     >
-                      <img
-                        src={resolveHeroImageUrl(item.image)}
-                        alt={item.title[lang] || item.title.ar}
-                        className="w-16 h-16 rounded-xl object-cover shrink-0 border"
-                        style={{ borderColor: tokens.borderSubtle }}
-                        loading="lazy"
-                      />
+                      <div
+                        style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
+                        className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border"
+                      >
+                        <LockedHeroImage
+                          src={item.image}
+                          alt={item.title[lang] || item.title.ar}
+                          isLocked={isLocked}
+                          compact
+                        />
+                      </div>
                       <div className="flex-1 min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span style={{ color: tokens.textPrimary }} className="font-['Aref_Ruqaa',serif] text-base font-bold truncate">
                             {item.title[lang] || item.title.ar}
                           </span>
+                          {item.isPremium && <PremiumPill />}
                           <span
                             style={{
                               backgroundColor: tokens.coolBlueTint,
@@ -208,7 +217,8 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                       </div>
                       <ChevronLeft size={16} style={{ color: tokens.deepAccent }} className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'} />
                     </button>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}

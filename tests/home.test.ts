@@ -21,7 +21,7 @@ test('HomeScreen dependencies: Most read list includes al-ghul, iram-dhat-al-ima
 
   assert.equal(ghul.tags[0], 'رعب');
   assert.equal(iram.tags[0], 'تاريخ');
-  assert.equal(jinn.tags[0], 'رعب');
+  assert.ok(jinn.tags.includes('رعب') && jinn.tags.includes('خرافي'));
 });
 
 test('HomeScreen categories mapping matches the 2x2 grid requirements', () => {

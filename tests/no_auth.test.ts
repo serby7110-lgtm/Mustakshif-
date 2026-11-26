@@ -66,23 +66,23 @@ test('Android keeps Firebase Analytics, Crashlytics, Remote Config, and FCM whil
   assert.match(gradle, /com\.android\.billingclient:billing-ktx/);
   assert.doesNotMatch(gradle, /firebase-auth/);
 
-  const entitlement = fs.readFileSync(
-    path.join(ROOT, 'app/src/main/java/com/mustakshif/app/data/EntitlementManager.kt'),
+  const billingKt = fs.readFileSync(
+    path.join(ROOT, 'app/src/main/java/com/sink/mustakshif/monetization/BillingManager.kt'),
     'utf8'
   );
-  assert.match(entitlement, /BillingClient/);
-  assert.match(entitlement, /queryPurchasesAsync/);
-  assert.match(entitlement, /BillingClient\.ProductType\.SUBS/);
-  assert.match(entitlement, /PRODUCT_PREMIUM_MONTHLY/);
-  assert.match(entitlement, /acknowledgePurchase/);
-  assert.doesNotMatch(entitlement, /setPremiumMonthlyActive/);
+  assert.match(billingKt, /BillingClient/);
+  assert.match(billingKt, /queryPurchasesAsync/);
+  assert.match(billingKt, /BillingClient\.ProductType\.SUBS/);
+  assert.match(billingKt, /PRODUCT_PREMIUM_MONTHLY/);
+  assert.match(billingKt, /acknowledgePurchase/);
+  assert.doesNotMatch(billingKt, /setPremiumMonthlyActive/);
 
   const mainKt = fs.readFileSync(
     path.join(ROOT, 'app/src/main/java/com/mustakshif/app/MainActivity.kt'),
     'utf8'
   );
-  assert.match(mainKt, /EntitlementManager\.init\(this\)/);
-  assert.match(mainKt, /EntitlementManager\.refreshEntitlements\(this\)/);
+  assert.match(mainKt, /BillingManager\.init\(this\)/);
+  assert.match(mainKt, /BillingManager\.refreshEntitlements\(this\)/);
 });
 
 test('Bookmarks, reading progress, badges, and settings stay in local storage (Web localStorage & Android Room/DataStore)', () => {
@@ -98,10 +98,16 @@ test('Bookmarks, reading progress, badges, and settings stay in local storage (W
   assert.match(gradle, /androidx\.room:room-ktx/);
   assert.match(gradle, /androidx\.datastore:datastore-preferences/);
 
+  const localStoreKt = fs.readFileSync(
+    path.join(ROOT, 'app/src/main/java/com/sink/mustakshif/data/LocalStore.kt'),
+    'utf8'
+  );
+  assert.match(localStoreKt, /preferencesDataStore/);
+
   const progressStore = fs.readFileSync(
     path.join(ROOT, 'app/src/main/java/com/mustakshif/app/storage/LongFormProgressStore.kt'),
     'utf8'
   );
-  assert.match(progressStore, /getSharedPreferences/);
+  assert.match(progressStore, /ProgressRepo/);
   assert.match(progressStore, /recordChapterProgress/);
 });

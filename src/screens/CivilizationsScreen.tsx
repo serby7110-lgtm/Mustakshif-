@@ -33,6 +33,7 @@ import { Card } from '../components/primitives/Card';
 import { useTheme } from '../theme/ThemeContext';
 import { normalizeArabic } from '../utils/arabicSearch';
 import { getCivImageUrl } from '../utils/assets';
+import { EntityMedia } from '../components/primitives/EntityMedia';
 import { storage } from '../data/storage';
 
 import { useI18n } from '../i18n/i18n';
@@ -1080,9 +1081,10 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
                   {/* Visual Header / Thumbnail if available */}
                   {civImg && (
                     <div className="relative h-36 sm:h-44 w-full overflow-hidden border-b border-black/5">
-                      <img
+                      <EntityMedia
                         src={civImg}
                         alt={civ.name}
+                        entityType="place"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />

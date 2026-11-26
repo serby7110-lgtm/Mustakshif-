@@ -1,105 +1,99 @@
 {
   "myths": {
-    "al-ghul": {
+    "myth-ghul": {
       "name": "Al-Ghul (The Ghoul)",
-      "typeLabel": "Predatory Mythical Creature",
-      "region": "Deserts of Najd, Tihama, and the Arabian Wilderness",
-      "summary": "A predatory desert shapeshifter that lures travelers off their path to devour them in the wastelands.",
+      "typeLabel": "Mythical Creature",
+      "region": "Arabia and the Great Deserts",
+      "summary": "Terrifying desert creature that impersonates loved ones to lead lone travelers astray.",
       "body": [
-        "In classical Arabic lexicons and desert lore, the Ghul belongs to a class of demonic shapeshifters believed by pre-Islamic Arabs to appear to travelers in desolate wastes, changing its form and color to deceive and destroy them.",
-        "Al-Jahiz recorded in Kitab al-Hayawan that pre-Islamic Arabs described the Ghul as having a hideous face and donkey-like hooves. Legend held that a single decisive sword blow killed it instantly, whereas striking a second time brought it back to life—giving rise to the proverb: 'One blow for the Ghul.'",
-        "The Ghul is closely tied to desert knights and vagabond poets (Sa'alik), most famously Ta'abbata Sharran, who recounted wrestling and slaying a Ghul on a pitch-black night in Tihama and carrying it under his arm until dawn.",
-        "The creature endured across centuries of Arabic folklore and entered the Arabian Nights as a symbol of fear of the unknown desert night, eventually passing into European languages as 'Ghoul'."
+        "Al-Ghul is a feared desert spirit in Arabian folklore believed to inhabit wastelands, ruins, and lonely paths, shifting into animals or familiar voices.",
+        "Tales claim it is slain with a single decisive blow, while a second strike revives it—entering Arabic proverbs as an emblem of deceit."
       ],
       "sources": [
         {
-          "title": "Kitab al-Hayawan (Book of Animals)",
+          "title": "Kitab al-Asnam",
+          "author": "Hisham ibn al-Kalbi",
+          "year": "2nd Century AH"
+        },
+        {
+          "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
+          "year": "3rd Century AH"
         },
         {
           "title": "Lisan al-Arab",
           "author": "Ibn Manzur",
-          "year": "711 AH / 1311 CE"
-        },
-        {
-          "title": "Kitab al-Aghani (Book of Songs)",
-          "author": "Abu al-Faraj al-Isfahani",
-          "year": "356 AH / 967 CE"
+          "year": "8th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Established as the chief terror of desert roads and lone caravans."
+          "note": "Desert creature embodying night fear and disorientation."
         },
         {
           "era": "Early Islam",
-          "note": "Prophetic guidance advised calling the Adhan to dispel nocturnal illusions of the Ghul."
+          "note": "Used as a moral metaphor for falsehood."
         },
         {
           "era": "Abbasid Era",
-          "note": "Al-Jahiz documented tribal tales and analyzed the myth critically."
+          "note": "Entered One Thousand and One Nights literature."
         }
       ],
-      "mythTradition": "In folk tradition, the Ghul is real: it shapeshifts, leads travelers astray, dies from a single strike, and haunts caravan tales told around campfires.",
-      "mythAnalysis": "Analytically, the Ghul personifies desert perils—mirages, disorientation, night dread, and hyenas—while pre-Islamic poetry and Prophetic denial reflect a widespread belief later reinterpreted."
+      "mythTradition": "In folk lore, the Ghul shapeshifts, deceives caravans, and falls only to a single strike.",
+      "mythAnalysis": "Analytically a personification of desert hazards—mirages, night dread, and scavenging predators."
     },
-    "al-anqa": {
-      "name": "Al-Anqa (The Arabian Phoenix)",
-      "typeLabel": "Immortal Mythical Bird",
-      "region": "Mount Qaf and the Isles of the Indian Ocean",
-      "summary": "A colossal long-necked mythical bird proverbial for the impossible, said to vanish into the farthest horizons.",
+    "myth-anqa": {
+      "name": "Al-Anqa",
+      "typeLabel": "Mythical Creature",
+      "region": "Remote Mountains and Wastelands",
+      "summary": "The colossal bird never truly seen, eternal emblem of the impossible.",
       "body": [
-        "Al-Anqa, or Anqa Mughrib, is one of the grandest mythical birds in Arab and human imagination—named for its long graceful neck (unq) or white collar, and called Mughrib because it flies far westward beyond human reach.",
-        "In Arabic tradition, Al-Anqa forms part of the famed triad of impossibilities: 'The Ghul, the Anqa, and the truly loyal friend,' signifying things heard of in tales yet never seen.",
-        "Al-Mas'udi in Muruj al-Dhahab and Ibn al-Kalbi preserved accounts placing Al-Anqa on Mount Qaf or a remote eastern island, with wings vast enough to eclipse the sun and talons strong enough to carry off oxen and camels.",
-        "In later Abbasid Sufi and philosophical literature, such as the works of Al-Suhrawardi and Ibn Arabi, Al-Anqa evolved into a sublime allegory of the Universal Intellect and the soul's luminous ascent."
+        "Celebrated in pre-Islamic verse and literature as proverbial for the unattainable: 'More elusive than Al-Anqa.'",
+        "Al-Jahiz counted it among marvels known solely by rumor rather than sight."
       ],
       "sources": [
         {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
+          "year": "3rd Century AH"
         },
         {
-          "title": "Muruj al-Dhahab (Meadows of Gold)",
+          "title": "Muruj al-Dhahab",
           "author": "Al-Mas'udi",
-          "year": "346 AH / 957 CE"
+          "year": "4th Century AH"
         },
         {
-          "title": "Thimar al-Qulub",
-          "author": "Al-Tha'alibi",
-          "year": "429 AH / 1038 CE"
+          "title": "Al-Iqd al-Farid",
+          "author": "Ibn Abd Rabbih",
+          "year": "3rd Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Renowned as an unreachable mythical bird symbolizing the impossible."
+          "note": "Proverbial symbol of the impossible."
         },
         {
           "era": "Early Islam",
-          "note": "Endured in rhetorical similes and folklore without religious veneration."
+          "note": "Remained in literary rhetoric."
         },
         {
           "era": "Abbasid Era",
-          "note": "Adopted by mystics and philosophers as a symbol of transcendent intellect."
+          "note": "Blended with Roc lore and mystical philosophy."
         }
       ],
-      "mythTradition": "Oral lore describes a giant bird glimpsed once a generation, dwelling high upon Mount Qaf.",
-      "mythAnalysis": "Al-Anqa functions primarily as a linguistic symbol of rarity and the unattainable, sharing an Eastern symbolic lineage with the Phoenix and Simurgh."
+      "mythTradition": "Lore speaks of a vast bird spotted once an age dwelling atop Mount Qaf.",
+      "mythAnalysis": "A linguistic emblem of rarity belonging to the Eastern symbolic family of Phoenix and Simurgh."
     },
-    "iram-dhat-al-imad": {
+    "myth-irm": {
       "name": "Iram of the Pillars",
-      "typeLabel": "Lost Mythical City",
-      "region": "Al-Ahqaf Desert between Hadhramaut, Dhofar, and the Empty Quarter",
-      "summary": "The fabled capital of the people of Aad, famed for its towering pillars and golden palaces buried beneath the sands of Al-Ahqaf.",
+      "typeLabel": "Mythical Place",
+      "region": "Al-Ahqaf / Hadhramaut",
+      "summary": "The lost pillared metropolis of Aad without equal across the lands.",
       "body": [
-        "Iram of the Pillars is the lost metropolis immortalized in the Quran as 'the like of which had never been created in the land'—the capital of ancient Aad in Al-Ahqaf between Hadhramaut and Oman.",
-        "Classical chronicles like Al-Tabari's History and Al-Mas'udi's Meadows of Gold tell how Shaddad ibn Aad built Iram to rival Paradise, raising palaces of gold and silver on emerald pillars over rivers of milk and honey.",
-        "Just as Shaddad rode forth in royal procession to enter his finished city, a fierce roaring wind struck for seven nights and eight days, burying the towering pillars beneath the shifting dunes.",
-        "Known in modern times as the 'Atlantis of the Sands,' Iram continues to inspire archaeological quests, notably satellite-guided excavations around Ubar/Shisr in Oman."
+        "Named in the Quran as the peerless capital of ancient Aad destroyed by a relentless wind.",
+        "Later tales imagined Iram as the golden 'Atlantis of the Sands,' sought by desert wanderers and linked by researchers to Ubar."
       ],
       "sources": [
         {
@@ -108,144 +102,106 @@
           "year": "7th Century CE"
         },
         {
-          "title": "Tarikh al-Rusul wa al-Muluk",
-          "author": "Al-Tabari",
-          "year": "310 AH / 923 CE"
+          "title": "Akhbar Makkah",
+          "author": "Al-Zubayr ibn Bakkar",
+          "year": "3rd Century AH"
         },
         {
           "title": "Mu'jam al-Buldan",
           "author": "Yaqut al-Hamawi",
-          "year": "626 AH / 1229 CE"
+          "year": "7th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Echoes of its monumental stonework and ruin lingered in Yemeni poetry."
+          "note": "First capital of Aad in ancient memory."
         },
         {
           "era": "Early Islam",
-          "note": "Mentioned in Surah Al-Fajr as a warning against arrogant empires."
+          "note": "Immortalized in the Quran as an admonition."
         },
         {
           "era": "Abbasid Era",
-          "note": "Chroniclers narrated Abd Allah ibn Qilaba's legendary rediscovery under Mu'awiya."
+          "note": "Became a legend of buried desert treasure."
         }
       ],
-      "mythTradition": "Folk lore tells of a golden city built in pride by Shaddad that vanishes into the dunes, glimpsed once by a wandering Bedouin.",
-      "mythAnalysis": "Historically linked to ancient caravan hubs like Ubar/Shisr, the space between scriptural memory and desert stones keeps the legend alive."
+      "mythTradition": "A golden city built by Shaddad in pride that vanishes beneath desert dunes.",
+      "mythAnalysis": "Quranic memory paired with caravan-station archaeology at Ubar/Shisr."
     },
-    "al-lat": {
+    "myth-allat": {
       "name": "Al-Lat",
-      "typeLabel": "Deity of Fertility & Sovereignty",
-      "region": "Taif, Hijaz Highlands, and the Syrian Desert",
-      "summary": "One of the chief pre-Islamic Arabian deities venerated in Taif around a sacred white cubic stone guarded by Thaqif.",
+      "typeLabel": "Ancient Deity",
+      "region": "Taif / Hijaz",
+      "summary": "The great pre-Islamic deity of Taif, one of the three principal shrines of pre-Islamic Hijaz.",
       "body": [
-        "Al-Lat was one of the foremost female deities worshipped across Hijaz and northern Arabia prior to Islam, serving as the patron deity of the Thaqif tribe in Taif alongside Al-Uzza and Manat.",
-        "Her sanctuary housed a carved white square stone adorned with curtains, surrounded by a sacred precinct where neither trees could be felled nor game hunted, attended by custodians of Banu Attab ibn Malik.",
-        "Nabataean, Palmyrene, Safaitic, and Thamudic inscriptions across Syria, Petra, and Najd invoke Al-Lat as protector of caravans and giver of prosperity centuries before Islam.",
-        "Her shrine was demolished in 9 AH (630 CE) following the conversion of Taif, marking the close of her cult."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Asnam (Book of Idols)",
-          "author": "Hisham ibn al-Kalbi",
-          "year": "204 AH / 819 CE"
-        },
-        {
-          "title": "Al-Sirah al-Nabawiyyah",
-          "author": "Ibn Hisham",
-          "year": "218 AH / 833 CE"
-        },
-        {
-          "title": "Al-Mufassal fi Tarikh al-Arab qabl al-Islam",
-          "author": "Dr. Jawad Ali",
-          "year": "1971 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Reached the height of veneration with a sacred sanctuary in Taif."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Demolished in 9 AH / 630 CE after the submission of Thaqif."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Ibn al-Kalbi documented her custodianship and poetry in Kitab al-Asnam."
-        }
-      ]
-    },
-    "al-jinn": {
-      "name": "Al-Jinn",
-      "typeLabel": "Hidden Fiery Beings",
-      "region": "Wadi Abqar, Wadi Julud, and the Wastes of Arabia",
-      "summary": "Unseen beings created of smokeless fire who dwell in valleys, deserts, and ruins, taking varied shapes alongside humankind.",
-      "body": [
-        "In ancient Arabian belief, the Jinn are invisible beings of scorching fire who inhabited Earth before humanity, organized into tribes, kingdoms, and diverse faiths.",
-        "Pre-Islamic Arabs believed great poets received verses from Jinn companions in valleys such as Wadi Abqar, while attributing monumental ruins like Ghumdan and Palmyra to Jinn builders.",
-        "Al-Jahiz classified their ranks in Kitab al-Hayawan: ordinary Jinni, house-dwelling Amir, mischievous Shaytan, mighty Marid, and cunning Ifrit.",
-        "The Quran affirmed the Jinn as morally accountable beings—including believers and disbelievers—while folklore kept their courts, markets, and tales vivid in One Thousand and One Nights."
-      ],
-      "sources": [
-        {
-          "title": "The Noble Quran (Surah Al-Jinn & Al-Rahman)",
-          "author": "Foundational Text",
-          "year": "7th Century CE"
-        },
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
-        },
-        {
-          "title": "Akam al-Marjan fi Ghara'ib al-Akhbar",
-          "author": "Al-Shibli al-Dimashqi",
-          "year": "769 AH / 1367 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Travelers invoked lords of desert valleys for safe passage."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Defined as accountable creation while forbidding polytheistic refuge in them."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Scholars compiled encyclopedic treatises on their lore and hierarchies."
-        }
-      ],
-      "mythTradition": "Folk lore imagines the Jinn as a parallel society with kings, markets, and strict etiquette for shared spaces.",
-      "mythAnalysis": "Before Islam, Jinn beliefs explained sudden illness, echoes, and desert dread; Islamic texts reframed them as morally responsible beings."
-    },
-    "al-uzza": {
-      "name": "Al-Uzza",
-      "typeLabel": "Deity of Might & Honor",
-      "region": "Wadi Nakhlah near Mecca",
-      "summary": "The supreme idol of Quraysh and Mudar in Wadi Nakhlah, venerated as a symbol of might and victory.",
-      "body": [
-        "Al-Uzza was among the highest deities of Quraysh and Banu Kinanah, centered at a sanctuary of three sacred acacia (samur) trees in Wadi Nakhlah where offerings were presented."
+        "Venerated at a sacred white stone sanctuary in Taif with custodians and offerings; demolished in 9 AH after Taif embraced Islam."
       ],
       "sources": [
         {
           "title": "Kitab al-Asnam",
           "author": "Hisham ibn al-Kalbi",
-          "year": "204 AH / 819 CE"
+          "year": "2nd Century AH"
+        },
+        {
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "4th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Revered by Quraysh who swore oaths by her name in war."
+          "note": "Chief shrine and sanctuary of Taif."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Demolished in 9 AH (630 CE)."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Documented in books of ancient sects."
         }
       ]
     },
-    "manat": {
+    "myth-jinn": {
+      "name": "Al-Jinn",
+      "typeLabel": "Mythical Being",
+      "region": "Every Land, Especially Ruins and Valleys",
+      "summary": "Spirits of smokeless fire inhabiting an unseen parallel realm alongside humankind.",
+      "body": [
+        "Believed in Arab lore to possess tribes, kingdoms, poets, and diverse beliefs, dwelling in lonely valleys and ancient ruins."
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Hayawan",
+          "author": "Al-Jahiz",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Al-Haba'ik fi Akhbar al-Mala'ik",
+          "author": "Al-Suyuti",
+          "year": "9th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Venerated and feared in desert valleys."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Defined as accountable creation alongside humankind."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Encyclopedic compilation in wonder literature."
+        }
+      ],
+      "mythTradition": "Folk tradition imagines a parallel world of Jinn kings, markets, and threshold etiquette.",
+      "mythAnalysis": "Explained unseen ailments and echoes before Islam reframed them as accountable creation."
+    },
+    "myth-manat": {
       "name": "Manat",
       "typeLabel": "Deity of Fate & Time",
       "region": "Al-Mushallal / Red Sea Coast",
@@ -282,7 +238,7 @@
         }
       ]
     },
-    "hubal": {
+    "myth-hubal": {
       "name": "Hubal",
       "typeLabel": "Chief Idol of Mecca",
       "region": "Mecca / The Kaaba",
@@ -319,7 +275,7 @@
         }
       ]
     },
-    "wadd": {
+    "myth-wadd": {
       "name": "Wadd",
       "typeLabel": "Deity of Love & Kinship",
       "region": "Dumat al-Jandal / Northern Arabia",
@@ -356,7 +312,7 @@
         }
       ]
     },
-    "suwa": {
+    "myth-suwa": {
       "name": "Suwa'",
       "typeLabel": "Deity of Banu Hudhayl",
       "region": "Ruhat / Nakhlah in Hijaz",
@@ -387,7 +343,7 @@
         }
       ]
     },
-    "yaghuth": {
+    "myth-yaghuth": {
       "name": "Yaghuth",
       "typeLabel": "Deity of Aid & Rescue",
       "region": "Yemen / Jurash",
@@ -423,7 +379,7 @@
         }
       ]
     },
-    "yauq": {
+    "myth-yauq": {
       "name": "Ya'uq",
       "typeLabel": "Deity of Khaywan",
       "region": "Yemen / Khaywan",
@@ -459,7 +415,7 @@
         }
       ]
     },
-    "nasr": {
+    "myth-nasr": {
       "name": "Nasr",
       "typeLabel": "Chief Deity of Himyar",
       "region": "Yemen / Balkha",
@@ -495,7 +451,7 @@
         }
       ]
     },
-    "dhu-al-khalasa": {
+    "myth-dhu-al-khalasa": {
       "name": "Dhu al-Khalasa",
       "typeLabel": "The Yemeni Kaaba",
       "region": "Tabalah in Asir and Southern Hijaz",
@@ -517,29 +473,42 @@
         }
       ]
     },
-    "al-si-la": {
+    "myth-saqlaba": {
       "name": "Al-Si'lah",
-      "typeLabel": "Witch of the Thickets",
-      "region": "Thickets of Tihama and Dark Valleys of Najd",
-      "summary": "A cunning female desert spirit said to assume the form of a fair woman or mimic loved ones' voices.",
+      "typeLabel": "Mythical Creature",
+      "region": "Deserts and Ruins",
+      "summary": "Female ghoul of the dark who imitates familiar voices to ambush lone travelers.",
       "body": [
-        "Described as more cunning than the Ghul, Al-Si'lah reportedly dances by moonlight in lonely groves and lures travelers into ambush."
+        "Said to haunt deserted ruins by dusk, mimicking the voice of a traveler's kin until dawn exposes her claws."
       ],
       "sources": [
         {
           "title": "Kitab al-Hayawan",
           "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Al-Muhadarat",
+          "author": "Al-Dinawari",
+          "year": "4th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Desert poets warned lone riders against her voice."
+          "note": "Feared nocturnal spirit of desert ruins."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Metaphor for deceit and peril."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Featured in marvel tales."
         }
       ]
     },
-    "al-rukh": {
+    "myth-al-rukh": {
       "name": "The Roc (Al-Rukh)",
       "typeLabel": "Colossal Mythical Bird",
       "region": "Far Eastern Seas and the Indian Ocean",
@@ -561,73 +530,101 @@
         }
       ]
     },
-    "al-shiqq": {
-      "name": "Al-Shiqq",
-      "typeLabel": "Half-Bodied Demon",
-      "region": "Deserts of Najd and Margins of the Syrian Steppe",
-      "summary": "A split creature with half a head, half a body, one arm, and one leg, bounding like the wind.",
+    "myth-shiqq-satih": {
+      "name": "Shiqq and Satih",
+      "typeLabel": "Legendary Pre-Islamic Seers",
+      "region": "Borderlands of Syria and Yemen",
+      "summary": "Two extraordinary rhyming-prose seers who interpreted King Rabi'ah ibn Nasr's dream foretelling a coming prophet.",
       "body": [
-        "Folklore claimed Al-Shiqq ambushed lone travelers in empty wastes, striking them with a poisoned staff."
+        "Famed for cryptic rhymed utterances (saj'), they foretold the end of Himyarite rule, Abyssinian invasion, and the dawn of Islam."
       ],
       "sources": [
         {
-          "title": "Aja'ib al-Makhluqat",
-          "author": "Al-Qazwini",
-          "year": "682 AH / 1283 CE"
+          "title": "Al-Sirah al-Nabawiyyah",
+          "author": "Ibn Hisham",
+          "year": "213 AH / 828 CE"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Featured in Bedouin tales of solitary desert crossings."
+          "note": "Consulted by kings of Yemen and Quraysh on fateful dreams."
         }
-      ]
+      ],
+      "mythTradition": "Two uncanny long-lived seers who deciphered royal visions and foresaw the dawn of Islam.",
+      "mythAnalysis": "Kahanah and its rhymed prose functioned as an oral interpretive institution in pre-Islamic political life."
     },
-    "al-marid": {
+    "myth-marid": {
       "name": "Al-Marid",
-      "typeLabel": "Rebellious Giant of the Jinn",
-      "region": "Sea Depths and Ancient Ruins",
-      "summary": "A towering, rebellious class of Jinn known for immense strength and storm-like fury.",
+      "typeLabel": "Mythical Being",
+      "region": "Seas, Mountains, and Ruins",
+      "summary": "Towering giant of the Jinn renowned for raw power and defiance.",
       "body": [
-        "Ranked among the mightiest Jinn in folklore, often bound inside sealed brass vessels by Solomon's signet."
+        "Depictions span mighty builders serving Solomon to rebellious titans haunting lonely wildernesses."
       ],
       "sources": [
         {
-          "title": "Akam al-Marjan",
-          "author": "Al-Shibli",
-          "year": "769 AH / 1367 CE"
+          "title": "Islah al-Ghalat",
+          "author": "Ibn Qutaybah",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "One Thousand and One Nights",
+          "author": "Folk Tradition",
+          "year": "9th Century AH"
         }
       ],
       "timeline": [
         {
-          "era": "Abbasid Era",
-          "note": "Became a recurring figure in Baghdad and Cairo tales."
-        }
-      ]
-    },
-    "al-ifrit": {
-      "name": "Al-Ifrit",
-      "typeLabel": "Cunning Power of the Jinn",
-      "region": "Caverns and Ruined Palaces of Yemen & Petra",
-      "summary": "The shrewdest and swiftest of the Jinn, famed in legend as guardian of buried treasures.",
-      "body": [
-        "Combining blinding speed with fierce cunning, the Ifrit is depicted in lore with fiery eyes piercing the night."
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "346 AH / 957 CE"
-        }
-      ],
-      "timeline": [
+          "era": "Pre-Islamic Era",
+          "note": "Gigantic builders and rebels."
+        },
         {
           "era": "Early Islam",
-          "note": "Mentioned in the Quran offering to fetch the Queen of Sheba's throne."
+          "note": "Subdued or defiant titans."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Symbol of untamed might."
         }
       ]
     },
-    "qutrub": {
+    "myth-ifrit": {
+      "name": "Al-Ifrit",
+      "typeLabel": "Mythical Being",
+      "region": "Unseen Realms of the Jinn",
+      "summary": "Mighty and cunning among the Jinn, guardian of buried treasures and sealed vessels.",
+      "body": [
+        "Mentioned in Surah Al-Naml offering to bring Bilqis's throne swiftly, and celebrated in One Thousand and One Nights for the Fisherman and the Jinni."
+      ],
+      "sources": [
+        {
+          "title": "The Noble Quran (Surah Al-Naml)",
+          "author": "Foundational Text",
+          "year": "7th Century CE"
+        },
+        {
+          "title": "One Thousand and One Nights",
+          "author": "Folk Tradition",
+          "year": "9th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Fierce desert spirit."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Recorded in the Quranic narrative of Solomon."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Iconic antagonist in Arabian Nights tales."
+        }
+      ]
+    },
+    "myth-qutrub": {
       "name": "Al-Qutrub",
       "typeLabel": "Mythical Creature",
       "region": "Graveyards and Night Roads",
@@ -663,51 +660,77 @@
         }
       ]
     },
-    "al-hama": {
+    "myth-hama": {
       "name": "Al-Hama",
-      "typeLabel": "Funerary Bird of Vengeance",
-      "region": "Najd and the Hijaz",
-      "summary": "A spectral owl-like bird said to rise from a slain victim's grave crying 'Give me drink!' until avenged.",
+      "typeLabel": "Mythical Creature",
+      "region": "Graveyards and Wilderness",
+      "summary": "Spectral bird of a slain victim crying out above the tomb until avenged.",
       "body": [
-        "A deep-rooted pre-Islamic belief linking the unavenged dead with a spectral bird silenced only when blood-vengeance was exacted."
+        "Pre-Islamic superstition claimed a black bird rose from an unavenged corpse until blood-revenge transformed it; refuted by Prophetic tradition."
       ],
       "sources": [
         {
-          "title": "Bulugh al-Arab",
-          "author": "Al-Alusi",
-          "year": "1342 AH / 1924 CE"
+          "title": "Lisan al-Arab",
+          "author": "Ibn Manzur",
+          "year": "8th Century AH"
+        },
+        {
+          "title": "Al-Nihayah fi Gharib al-Hadith",
+          "author": "Ibn al-Athir",
+          "year": "6th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Fueled prolonged blood feuds such as the Basus War."
+          "note": "Vengeful spirit bird of the slain."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Refuted in Prophetic Hadith."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Endured as poetic motif."
         }
       ]
     },
-    "al-sada": {
-      "name": "Al-Sada",
-      "typeLabel": "Winged Grave Phantom",
-      "region": "Deserts of the Arabian Peninsula",
-      "summary": "The companion phantom of the dead in pre-Islamic lore that flutters above graves calling out by night.",
+    "myth-sad": {
+      "name": "People of Aad",
+      "typeLabel": "Ancient Nation",
+      "region": "Al-Ahqaf / Hadhramaut",
+      "summary": "Mighty builders of Al-Ahqaf who raised Iram and perished in a seven-night tempest.",
       "body": [
-        "Paired with Al-Hama in classical proverbs; dismantled by Prophetic tradition rejecting superstitions of omens and funerary birds."
+        "Addressed by Prophet Hud, Aad boasted 'Who is mightier in strength than we?' before the fierce wind laid their cities bare."
       ],
       "sources": [
         {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
+          "title": "The Noble Quran (Surah Hud / Al-Fajr / Al-Haqqah)",
+          "author": "Foundational Text",
+          "year": "7th Century CE"
+        },
+        {
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "4th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Rejected in Islam with the hadith: 'No contagion, no omen, no Hama.'"
+          "note": "Legendary giants of Al-Ahqaf."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Quranic lesson against hubris."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Search for Iram's lost treasures."
         }
       ]
     },
-    "dabbat-al-ard": {
+    "myth-dabbat-al-ard": {
       "name": "Dabbat al-Ard (The Beast of the Earth)",
       "typeLabel": "Eschatological Creature",
       "region": "Ajyad in Mecca and Tihama",
@@ -729,7 +752,7 @@
         }
       ]
     },
-    "faluk-snake": {
+    "myth-faluk-snake": {
       "name": "Faluk (The Cosmic Serpent)",
       "typeLabel": "Mythical Cosmic Serpent",
       "region": "Abyssal Oceans Beneath the Earth",
@@ -751,51 +774,77 @@
         }
       ]
     },
-    "waq-waq": {
-      "name": "The Waq Waq Islands",
-      "typeLabel": "Eastern Archipelago of Wonders",
-      "region": "Far China Sea and Indian Ocean",
-      "summary": "Mysterious islands whose trees bear human-like fruits that cry out 'Waq Waq!' as they fall.",
+    "myth-val_waqwaq": {
+      "name": "Waqwaq Island",
+      "typeLabel": "Mythical Place",
+      "region": "Indian Ocean / China Sea",
+      "summary": "Remote island of wondrous trees whose human-shaped fruits cry 'Waqwaq!' in the wind.",
       "body": [
-        "A cornerstone of medieval Arab maritime lore cited in travelers' marvels and Al-Idrisi's maps at the eastern edge of the known world."
+        "Represented the furthest eastern frontier in medieval Arabic geographical wonders."
       ],
       "sources": [
         {
-          "title": "Aja'ib al-Hind (Wonders of India)",
-          "author": "Buzurg ibn Shahriyar",
-          "year": "342 AH / 953 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Abbasid Era",
-          "note": "Retold by sailors from Siraf and Basra across Indian Ocean routes."
-        }
-      ]
-    },
-    "jabal-qaf": {
-      "name": "Mount Qaf",
-      "typeLabel": "Emerald Range Encircling the World",
-      "region": "Horizons Surrounding the Seven Seas",
-      "summary": "A towering range of green emerald encircling the inhabited Earth and supporting the dome of heaven.",
-      "body": [
-        "Medieval cosmographers imagined the blue sky as the reflection of Mount Qaf's radiant green emerald peaks."
-      ],
-      "sources": [
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "4th Century AH"
+        },
         {
           "title": "Mu'jam al-Buldan",
           "author": "Yaqut al-Hamawi",
-          "year": "626 AH / 1229 CE"
+          "year": "7th Century AH"
         }
       ],
       "timeline": [
         {
+          "era": "Pre-Islamic Era",
+          "note": "Distant mythical isles."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Maritime wonder reports."
+        },
+        {
           "era": "Abbasid Era",
-          "note": "Used by poets and mystics as an emblem of cosmic boundaries."
+          "note": "Geography of marvels."
         }
       ]
     },
-    "well-of-barhout": {
+    "myth-qaf": {
+      "name": "Mount Qaf",
+      "typeLabel": "Mythical Place",
+      "region": "Edges of the Earth",
+      "summary": "The emerald mountain ring enclosing the earth and home to Al-Anqa.",
+      "body": [
+        "Medieval cosmography pictured Qaf as a giant green mountain encircling the world, lending the sky its hue."
+      ],
+      "sources": [
+        {
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Aja'ib al-Makhluqat",
+          "author": "Al-Qazwini",
+          "year": "7th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Rim of the known world."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Cosmographical horizon."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Symbol of the unseen edge."
+        }
+      ]
+    },
+    "myth-well-of-barhout": {
       "name": "Well of Barhout",
       "typeLabel": "Abyss of Haunted Winds",
       "region": "Al-Mahrah and Hadhramaut, Yemen",
@@ -817,29 +866,42 @@
         }
       ]
     },
-    "wadi-abqar": {
+    "myth-wad_abqar": {
       "name": "Wadi Abqar",
-      "typeLabel": "Valley of Poetic Inspiration",
-      "region": "Najd and Hijaz",
-      "summary": "A legendary valley inhabited by Jinn muses, giving rise to the Arabic word 'Abqari' (genius).",
+      "typeLabel": "Mythical Place",
+      "region": "Najd / Tihama",
+      "summary": "Hidden valley of the Jinn muses from which poets drew extraordinary eloquence.",
       "body": [
-        "Poets were said to spend nights in Wadi Abqar seeking inspiration from Jinn muses, birthing the lasting Arabic term for brilliance."
+        "Classical tradition traced poetic genius (abqari) to visions received in the mysterious Wadi Abqar."
       ],
       "sources": [
         {
-          "title": "Lisan al-Arab",
-          "author": "Ibn Manzur",
-          "year": "711 AH / 1311 CE"
+          "title": "Kitab al-Hayawan",
+          "author": "Al-Jahiz",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Islah al-Ghalat",
+          "author": "Ibn Qutaybah",
+          "year": "3rd Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Rooted in Arabic language as the origin of 'Abqari' (genius)."
+          "note": "Seat of poetic Jinn companions."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Preserved in the Arabic word 'Abqari'."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Literary emblem of inspiration."
         }
       ]
     },
-    "marib-dam": {
+    "myth-marib-dam": {
       "name": "Great Dam of Marib",
       "typeLabel": "Cradle of Sabaean Engineering",
       "region": "Marib, Yemen",
@@ -861,29 +923,7 @@
         }
       ]
     },
-    "city-of-brass": {
-      "name": "The City of Brass",
-      "typeLabel": "Enchanted Fortress of Solomon",
-      "region": "Western Sahara and Maghreb Desert",
-      "summary": "A gleaming desert city of yellow brass said to be built by Jinn, sealed tight with silent admonitions.",
-      "body": [
-        "Immortalized in One Thousand and One Nights through the legendary expedition dispatched by Musa ibn Nusayr under Umayyad Caliph Abd al-Malik."
-      ],
-      "sources": [
-        {
-          "title": "One Thousand and One Nights",
-          "author": "Arabic Folk Tradition",
-          "year": "Abbasid Era"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Abbasid Era",
-          "note": "Inspired moral reflections on mortality engraved upon silent brass gates."
-        }
-      ]
-    },
-    "ghumdan-palace": {
+    "myth-ghumdan-palace": {
       "name": "Ghumdan Palace",
       "typeLabel": "Ancient Skyscraper of Sanaa",
       "region": "Old Sanaa, Yemen",
@@ -905,7 +945,7 @@
         }
       ]
     },
-    "jabal-al-dukhan": {
+    "myth-jabal-al-dukhan": {
       "name": "Mountain of Smoke",
       "typeLabel": "Volcanic Ridge of Legends",
       "region": "Volcanic Fields (Harrat) of Hijaz",
@@ -927,7 +967,7 @@
         }
       ]
     },
-    "rub-al-khali": {
+    "myth-rub-al-khali": {
       "name": "Rub' al-Khali (The Empty Quarter)",
       "typeLabel": "Sea of Shifting Sands",
       "region": "Southern Arabian Peninsula",
@@ -949,7 +989,7 @@
         }
       ]
     },
-    "zarqa-al-yamama": {
+    "myth-zarqa-al-yamama": {
       "name": "Zarqa al-Yamama",
       "typeLabel": "Famed Sharp-Sighted Seeress",
       "region": "Al-Yamama, Najd",
@@ -973,7 +1013,7 @@
       "mythTradition": "Memory tells of a woman who saw an approaching army three days distant and was disbelieved until it was too late.",
       "mythAnalysis": "Zarqa embodies the tragic Cassandra archetype in Arabian memory, condensing the fall of Tasm and Jadis."
     },
-    "antarah": {
+    "myth-antarah": {
       "name": "Antarah ibn Shaddad",
       "typeLabel": "Mythical Hero & Poet",
       "region": "Najd / Banu Abs",
@@ -1010,7 +1050,7 @@
         }
       ]
     },
-    "luqman-eagles": {
+    "myth-luqman-eagles": {
       "name": "Luqman of Aad and the Seven Eagles",
       "typeLabel": "Legendary Sage of Longevity",
       "region": "Al-Ahqaf and Borders of Hijaz",
@@ -1032,51 +1072,77 @@
         }
       ]
     },
-    "sayf-dhi-yazan": {
+    "myth-sayf": {
       "name": "Sayf ibn Dhi Yazan",
-      "typeLabel": "King of Himyar & Epic Hero",
+      "typeLabel": "Epic Hero",
       "region": "Yemen / Himyar",
-      "summary": "The Himyarite liberator whose historic expulsion of Aksumite rule blossomed into a sprawling folk romance.",
+      "summary": "Liberator of Yemen whose historic triumph grew into an enchanted folk epic.",
       "body": [
-        "His historical struggle to reclaim Yemen blended with popular imagination in Sirat Sayf ibn Dhi Yazan, full of enchanted realms, talismans, and Jinn alliances."
+        "Historical Himyarite ruler transformed in popular storytelling into a hero battling sorcerers and monsters."
       ],
       "sources": [
         {
-          "title": "Al-Sirah al-Nabawiyyah",
-          "author": "Ibn Hisham",
-          "year": "213 AH / 828 CE"
+          "title": "Sirat Sayf ibn Dhi Yazan",
+          "author": "Anonymous",
+          "year": "c. 10th Century AH"
+        },
+        {
+          "title": "Al-Iklil / Al-Ansab",
+          "author": "Al-Hamdani",
+          "year": "4th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Received congratulatory Arab delegations including Abd al-Muttalib ibn Hashim."
+          "note": "Historical liberator of Yemen."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Transition into heroic legend."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Birth of the grand folk romance."
         }
       ]
     },
-    "al-zeer-salem": {
-      "name": "Al-Zir Salim (Abu Layla al-Muhalhil)",
-      "typeLabel": "Knight of Vengeance & Basus Hero",
-      "region": "Najd and the Jazira",
-      "summary": "Poet-warrior of Taghlib who waged the forty-year Basus War to avenge his brother Kulayb ibn Rabi'ah.",
+    "myth-zir_salem": {
+      "name": "Al-Zir Salim",
+      "typeLabel": "Epic Hero",
+      "region": "Najd / Taghlib",
+      "summary": "Warrior-poet of Banu Taghlib who waged the forty-year Basus War for honor and brotherhood.",
       "body": [
-        "Praised as one of the earliest masters of refined Arabic qasida verse, his tragic vendetta became one of the longest oral folk epics."
+        "Central hero of the Basus War epic, torn between grief, poetry, and relentless vengeance."
       ],
       "sources": [
+        {
+          "title": "Sirat Al-Zir Salim",
+          "author": "Anonymous",
+          "year": "Middle Ages"
+        },
         {
           "title": "Kitab al-Aghani",
           "author": "Al-Isfahani",
-          "year": "356 AH / 967 CE"
+          "year": "4th Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Led Banu Taghlib through the battles of Dhana'ib and Unayzah."
+          "note": "Spark of the historical Basus War."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Proverbial benchmark of vengeance."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Flourishing of the oral epic."
         }
       ]
     },
-    "kulayb": {
+    "myth-kulayb": {
       "name": "Kulayb ibn Rabi'ah",
       "typeLabel": "Chieftain of Rabi'ah",
       "region": "Najd and Wadi al-Khazaz",
@@ -1100,7 +1166,7 @@
       "mythTradition": "Folk memory hails Kulayb as the proudest Arabian chieftain whose treacherous murder launched a forty-year war.",
       "mythAnalysis": "Historically, Kulayb reflects early Taghlibi confederations competing over scarce Najdi pastures."
     },
-    "taabbata-sharran": {
+    "myth-taabbata-sharran": {
       "name": "Ta'abbata Sharran",
       "typeLabel": "Renowned Sa'luk Poet-Warrior",
       "region": "Tihama and Fahm Mountains, Hijaz",
@@ -1124,7 +1190,7 @@
       "mythTradition": "Popular lore portrays him as a fearless runner who befriended wolves and subdued a Ghul under his arm.",
       "mythAnalysis": "The Sa'alik poets voiced social defiance against rigid tribal hierarchy, turning desert solitude into heroic art."
     },
-    "al-shanfara": {
+    "myth-al-shanfara": {
       "name": "Al-Shanfara al-Azdi",
       "typeLabel": "Sa'luk of the Wilderness",
       "region": "Tihama and Sarat Mountains",
@@ -1148,7 +1214,7 @@
       "mythTradition": "Folklore relates his vow of vengeance against Banu Salaman, fulfilled even after his death.",
       "mythAnalysis": "Lamiyyat al-Arab is a peerless literary portrait of desert ecology and existential self-reliance."
     },
-    "urwa-ibn-al-ward": {
+    "myth-urwa-ibn-al-ward": {
       "name": "Urwah ibn al-Ward",
       "typeLabel": "Prince of the Sa'alik",
       "region": "Najd / Ghatafan",
@@ -1172,7 +1238,7 @@
       "mythTradition": "Remembered as the noble outlaw who raided the arrogant to feed the hungry and infirm.",
       "mythAnalysis": "Urwah represents social solidarity within the Sa'alik movement, crafting a mutual-aid ethic for the marginalized."
     },
-    "al-sulayk": {
+    "myth-al-sulayk": {
       "name": "Al-Sulayk ibn al-Sulakah",
       "typeLabel": "Swiftest Guide of the Steppe",
       "region": "Najd and Al-Dahna Desert",
@@ -1196,7 +1262,7 @@
       "mythTradition": "Renowned across Arabia as an unerring desert pathfinder who outran mounted pursuers.",
       "mythAnalysis": "Reflects Bedouin mastery of desert geography, star navigation, and concealed water sources."
     },
-    "al-harith-zalim": {
+    "myth-al-harith-zalim": {
       "name": "Al-Harith ibn Dhalim al-Murri",
       "typeLabel": "Legendary Daredevil Warrior",
       "region": "Territories of Banu Murrah and Ghatafan, Najd",
@@ -1218,7 +1284,7 @@
         }
       ]
     },
-    "jadhima": {
+    "myth-jadhima": {
       "name": "Jadhima al-Abrash",
       "typeLabel": "Legendary King of Al-Hirah",
       "region": "Al-Hirah, Al-Anbar, and Lower Iraq",
@@ -1242,7 +1308,7 @@
       "mythTradition": "Lord of Al-Hirah who chose twin stars as drinking companions, only to be lured and slain by al-Zabba.",
       "mythAnalysis": "Confirmed historically by 3rd-century CE inscriptions attesting to the Tanukh confederation in Iraq and Syria."
     },
-    "al-zabba": {
+    "myth-al-zabba": {
       "name": "Al-Zabba (Queen Zenobia of Palmyra)",
       "typeLabel": "Warrior Queen of Palmyra",
       "region": "Palmyra, Syrian Desert, and the Euphrates",
@@ -1266,7 +1332,7 @@
       "mythTradition": "Warrior queen who built a secret tunnel between her palaces and took her own life rather than surrender.",
       "mythAnalysis": "Al-Zabba represents the Arabic literary memory of historical Queen Zenobia of Palmyra (3rd century CE)."
     },
-    "al-samawal": {
+    "myth-al-samawal": {
       "name": "Al-Samaw'al ibn Adiya",
       "typeLabel": "Paragon of Loyalty",
       "region": "Tayma and Northern Hijaz",
@@ -1290,7 +1356,7 @@
       "mythTradition": "Lord of Al-Ablaq in Tayma, eternal symbol of keeping a sacred trust at any cost.",
       "mythAnalysis": "Embodies the inviolable pre-Islamic ethic of dhimmah (oath of protection), anchored at the historic fortress of Tayma."
     },
-    "qasir-ibn-saad": {
+    "myth-qasir-ibn-saad": {
       "name": "Qasir ibn Sa'd",
       "typeLabel": "Master Strategist of Vengeance",
       "region": "Al-Hirah and Palmyra",
@@ -1314,7 +1380,7 @@
       "mythTradition": "Feigned betrayal to infiltrate al-Zabba's court before bringing hidden horsemen inside trade packs.",
       "mythAnalysis": "Reflects ancient Arab stratagem lore, structurally akin to the Trojan Horse motif."
     },
-    "amr-ibn-muzayqiya": {
+    "myth-amr-ibn-muzayqiya": {
       "name": "Amr ibn Amir (Muzayqiya)",
       "typeLabel": "Sabaean King of the Great Migration",
       "region": "Marib, Yemen, and Hijaz",
@@ -1338,31 +1404,7 @@
       "mythTradition": "Heeding the omen of a blind rat gnawing Marib Dam, he sold his lands and guided Azd to safety.",
       "mythAnalysis": "Preserves collective historical memory of South Arabian migrations following the late-antique decline of Marib Dam."
     },
-    "shiqq-satih": {
-      "name": "Shiqq and Satih",
-      "typeLabel": "Legendary Pre-Islamic Seers",
-      "region": "Borderlands of Syria and Yemen",
-      "summary": "Two extraordinary rhyming-prose seers who interpreted King Rabi'ah ibn Nasr's dream foretelling a coming prophet.",
-      "body": [
-        "Famed for cryptic rhymed utterances (saj'), they foretold the end of Himyarite rule, Abyssinian invasion, and the dawn of Islam."
-      ],
-      "sources": [
-        {
-          "title": "Al-Sirah al-Nabawiyyah",
-          "author": "Ibn Hisham",
-          "year": "213 AH / 828 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Consulted by kings of Yemen and Quraysh on fateful dreams."
-        }
-      ],
-      "mythTradition": "Two uncanny long-lived seers who deciphered royal visions and foresaw the dawn of Islam.",
-      "mythAnalysis": "Kahanah and its rhymed prose functioned as an oral interpretive institution in pre-Islamic political life."
-    },
-    "nar-sal": {
+    "myth-nar-sal": {
       "name": "Rain-Seeking Fire of Sila'",
       "typeLabel": "Ancient Rain Ritual",
       "region": "Mountains of Hijaz and Najd",
@@ -1384,7 +1426,7 @@
         }
       ]
     },
-    "atirah-rajab": {
+    "myth-atirah-rajab": {
       "name": "Atirah of Rajab",
       "typeLabel": "Votive Sacrifice Ritual",
       "region": "Hijaz and Al-Yamama",
@@ -1406,7 +1448,7 @@
         }
       ]
     },
-    "baheera-saaiba": {
+    "myth-baheera-saaiba": {
       "name": "Bahirah, Sa'ibah, and Wasilah",
       "typeLabel": "Livestock Consecration Taboos",
       "region": "Mecca and Lands of Khuza'ah & Kinanah",
@@ -1428,51 +1470,42 @@
         }
       ]
     },
-    "al-iyafa-wa-al-zajar": {
-      "name": "Iyafah and Bird Augury",
-      "typeLabel": "Augury by Flight & Cry",
-      "region": "Across the Arabian Peninsula",
-      "summary": "Foretelling journeys and battles by startling birds and reading their flight to the right (sanih) or left (barih).",
+    "myth-kahana": {
+      "name": "Al-Kahanah (Soothsaying)",
+      "typeLabel": "Ancient Ritual",
+      "region": "Arabia and Iraq",
+      "summary": "Pre-Islamic oracle practice delivering cryptic judgments in rhymed prose.",
       "body": [
-        "Pre-Islamic travelers consulted bird flights and raven cries before launching caravans or raids."
+        "Kahins acted as judges and prophets in tribal disputes before Islam ended reliance on soothsayers."
       ],
       "sources": [
         {
-          "title": "Bulugh al-Arab",
-          "author": "Al-Alusi",
-          "year": "1342 AH / 1924 CE"
+          "title": "Lisan al-Arab",
+          "author": "Ibn Manzur",
+          "year": "8th Century AH"
+        },
+        {
+          "title": "Al-Mufaddaliyat",
+          "author": "Al-Mufaddal al-Dabbi",
+          "year": "2nd Century AH"
         }
       ],
       "timeline": [
         {
           "era": "Pre-Islamic Era",
-          "note": "Shaped trade departures, raids, and heroic poetry."
+          "note": "Spiritual and judicial authority."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Strictly forbidden in Islamic law."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Reduced to street fortune-telling."
         }
       ]
     },
-    "kahana-arrafa": {
-      "name": "Kahanah and Seer Rhymes",
-      "typeLabel": "Oracle & Divination",
-      "region": "Najran, Mecca, and Syrian Steppe",
-      "summary": "Oracular rhymed prose (saj') uttered by pre-Islamic seers claiming spirit informants.",
-      "body": [
-        "Seers adjudicated disputes, lost property, and blood feuds in enigmatic rhymed pronouncements."
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "346 AH / 957 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Served as spiritual arbiters in tribal society."
-        }
-      ]
-    },
-    "istisam-al-azlam": {
+    "myth-istisam-al-azlam": {
       "name": "Divination by Arrows (Azlam)",
       "typeLabel": "Casting Lots Before Hubal",
       "region": "The Kaaba, Mecca",
@@ -1494,7 +1527,7 @@
         }
       ]
     },
-    "qasam-al-khalf": {
+    "myth-qasam-al-khalf": {
       "name": "Hilf al-Fudul & Oath Rituals",
       "typeLabel": "Sacred Pact & Tribal Oaths",
       "region": "House of Ibn Jud'an, Mecca",
@@ -1516,7 +1549,7 @@
         }
       ]
     },
-    "dhul-qarnayn": {
+    "lf-dhul-qarnayn": {
       "name": "Dhul-Qarnayn",
       "typeLabel": "Quranic Figure",
       "entryType": "Quranic Figure",
@@ -1671,7 +1704,7 @@
         }
       ]
     },
-    "sinbad": {
+    "lf-sinbad": {
       "name": "Sinbad the Sailor",
       "typeLabel": "Literary Hero",
       "entryType": "Literary Hero",
@@ -1760,7 +1793,7 @@
         }
       ]
     },
-    "ibn-battuta": {
+    "lf-ibn-battuta": {
       "name": "Ibn Battuta",
       "typeLabel": "Historical Traveler",
       "entryType": "Historical Traveler",
@@ -1892,208 +1925,7 @@
         }
       ]
     },
-    "ghul": {
-      "name": "Al-Ghul (The Ghoul)",
-      "typeLabel": "Mythical Creature",
-      "region": "Arabia and the Great Deserts",
-      "summary": "Terrifying desert creature that impersonates loved ones to lead lone travelers astray.",
-      "body": [
-        "Al-Ghul is a feared desert spirit in Arabian folklore believed to inhabit wastelands, ruins, and lonely paths, shifting into animals or familiar voices.",
-        "Tales claim it is slain with a single decisive blow, while a second strike revives it—entering Arabic proverbs as an emblem of deceit."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Asnam",
-          "author": "Hisham ibn al-Kalbi",
-          "year": "2nd Century AH"
-        },
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibn Manzur",
-          "year": "8th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Desert creature embodying night fear and disorientation."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Used as a moral metaphor for falsehood."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Entered One Thousand and One Nights literature."
-        }
-      ],
-      "mythTradition": "In folk lore, the Ghul shapeshifts, deceives caravans, and falls only to a single strike.",
-      "mythAnalysis": "Analytically a personification of desert hazards—mirages, night dread, and scavenging predators."
-    },
-    "anqa": {
-      "name": "Al-Anqa",
-      "typeLabel": "Mythical Creature",
-      "region": "Remote Mountains and Wastelands",
-      "summary": "The colossal bird never truly seen, eternal emblem of the impossible.",
-      "body": [
-        "Celebrated in pre-Islamic verse and literature as proverbial for the unattainable: 'More elusive than Al-Anqa.'",
-        "Al-Jahiz counted it among marvels known solely by rumor rather than sight."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "4th Century AH"
-        },
-        {
-          "title": "Al-Iqd al-Farid",
-          "author": "Ibn Abd Rabbih",
-          "year": "3rd Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Proverbial symbol of the impossible."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Remained in literary rhetoric."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Blended with Roc lore and mystical philosophy."
-        }
-      ],
-      "mythTradition": "Lore speaks of a vast bird spotted once an age dwelling atop Mount Qaf.",
-      "mythAnalysis": "A linguistic emblem of rarity belonging to the Eastern symbolic family of Phoenix and Simurgh."
-    },
-    "irm": {
-      "name": "Iram of the Pillars",
-      "typeLabel": "Mythical Place",
-      "region": "Al-Ahqaf / Hadhramaut",
-      "summary": "The lost pillared metropolis of Aad without equal across the lands.",
-      "body": [
-        "Named in the Quran as the peerless capital of ancient Aad destroyed by a relentless wind.",
-        "Later tales imagined Iram as the golden 'Atlantis of the Sands,' sought by desert wanderers and linked by researchers to Ubar."
-      ],
-      "sources": [
-        {
-          "title": "The Noble Quran (Surah Al-Fajr)",
-          "author": "Foundational Text",
-          "year": "7th Century CE"
-        },
-        {
-          "title": "Akhbar Makkah",
-          "author": "Al-Zubayr ibn Bakkar",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "7th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "First capital of Aad in ancient memory."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Immortalized in the Quran as an admonition."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Became a legend of buried desert treasure."
-        }
-      ],
-      "mythTradition": "A golden city built by Shaddad in pride that vanishes beneath desert dunes.",
-      "mythAnalysis": "Quranic memory paired with caravan-station archaeology at Ubar/Shisr."
-    },
-    "allat": {
-      "name": "Al-Lat",
-      "typeLabel": "Ancient Deity",
-      "region": "Taif / Hijaz",
-      "summary": "The great pre-Islamic deity of Taif, one of the three principal shrines of pre-Islamic Hijaz.",
-      "body": [
-        "Venerated at a sacred white stone sanctuary in Taif with custodians and offerings; demolished in 9 AH after Taif embraced Islam."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Asnam",
-          "author": "Hisham ibn al-Kalbi",
-          "year": "2nd Century AH"
-        },
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Chief shrine and sanctuary of Taif."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Demolished in 9 AH (630 CE)."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Documented in books of ancient sects."
-        }
-      ]
-    },
-    "jinn": {
-      "name": "Al-Jinn",
-      "typeLabel": "Mythical Being",
-      "region": "Every Land, Especially Ruins and Valleys",
-      "summary": "Spirits of smokeless fire inhabiting an unseen parallel realm alongside humankind.",
-      "body": [
-        "Believed in Arab lore to possess tribes, kingdoms, poets, and diverse beliefs, dwelling in lonely valleys and ancient ruins."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Al-Haba'ik fi Akhbar al-Mala'ik",
-          "author": "Al-Suyuti",
-          "year": "9th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Venerated and feared in desert valleys."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Defined as accountable creation alongside humankind."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Encyclopedic compilation in wonder literature."
-        }
-      ],
-      "mythTradition": "Folk tradition imagines a parallel world of Jinn kings, markets, and threshold etiquette.",
-      "mythAnalysis": "Explained unseen ailments and echoes before Islam reframed them as accountable creation."
-    },
-    "aluzza": {
+    "myth-aluzza": {
       "name": "Al-Uzza",
       "typeLabel": "Ancient Deity",
       "region": "Wadi Nakhlah",
@@ -2128,42 +1960,7 @@
         }
       ]
     },
-    "saqlaba": {
-      "name": "Al-Si'lah",
-      "typeLabel": "Mythical Creature",
-      "region": "Deserts and Ruins",
-      "summary": "Female ghoul of the dark who imitates familiar voices to ambush lone travelers.",
-      "body": [
-        "Said to haunt deserted ruins by dusk, mimicking the voice of a traveler's kin until dawn exposes her claws."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Al-Muhadarat",
-          "author": "Al-Dinawari",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Feared nocturnal spirit of desert ruins."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Metaphor for deceit and peril."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Featured in marvel tales."
-        }
-      ]
-    },
-    "umm_duwais": {
+    "myth-umm_duwais": {
       "name": "Umm al-Duwais",
       "typeLabel": "Mythical Creature",
       "region": "Arabian Gulf and Rub' al-Khali",
@@ -2198,7 +1995,7 @@
         }
       ]
     },
-    "nasanis": {
+    "myth-nasanis": {
       "name": "Al-Nasnas",
       "typeLabel": "Mythical Creature",
       "region": "Remote Islands and Deep Forests",
@@ -2233,182 +2030,7 @@
         }
       ]
     },
-    "hama": {
-      "name": "Al-Hama",
-      "typeLabel": "Mythical Creature",
-      "region": "Graveyards and Wilderness",
-      "summary": "Spectral bird of a slain victim crying out above the tomb until avenged.",
-      "body": [
-        "Pre-Islamic superstition claimed a black bird rose from an unavenged corpse until blood-revenge transformed it; refuted by Prophetic tradition."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibn Manzur",
-          "year": "8th Century AH"
-        },
-        {
-          "title": "Al-Nihayah fi Gharib al-Hadith",
-          "author": "Ibn al-Athir",
-          "year": "6th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Vengeful spirit bird of the slain."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Refuted in Prophetic Hadith."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Endured as poetic motif."
-        }
-      ]
-    },
-    "ifrit": {
-      "name": "Al-Ifrit",
-      "typeLabel": "Mythical Being",
-      "region": "Unseen Realms of the Jinn",
-      "summary": "Mighty and cunning among the Jinn, guardian of buried treasures and sealed vessels.",
-      "body": [
-        "Mentioned in Surah Al-Naml offering to bring Bilqis's throne swiftly, and celebrated in One Thousand and One Nights for the Fisherman and the Jinni."
-      ],
-      "sources": [
-        {
-          "title": "The Noble Quran (Surah Al-Naml)",
-          "author": "Foundational Text",
-          "year": "7th Century CE"
-        },
-        {
-          "title": "One Thousand and One Nights",
-          "author": "Folk Tradition",
-          "year": "9th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Fierce desert spirit."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Recorded in the Quranic narrative of Solomon."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Iconic antagonist in Arabian Nights tales."
-        }
-      ]
-    },
-    "marid": {
-      "name": "Al-Marid",
-      "typeLabel": "Mythical Being",
-      "region": "Seas, Mountains, and Ruins",
-      "summary": "Towering giant of the Jinn renowned for raw power and defiance.",
-      "body": [
-        "Depictions span mighty builders serving Solomon to rebellious titans haunting lonely wildernesses."
-      ],
-      "sources": [
-        {
-          "title": "Islah al-Ghalat",
-          "author": "Ibn Qutaybah",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "One Thousand and One Nights",
-          "author": "Folk Tradition",
-          "year": "9th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Gigantic builders and rebels."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Subdued or defiant titans."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Symbol of untamed might."
-        }
-      ]
-    },
-    "wad_abqar": {
-      "name": "Wadi Abqar",
-      "typeLabel": "Mythical Place",
-      "region": "Najd / Tihama",
-      "summary": "Hidden valley of the Jinn muses from which poets drew extraordinary eloquence.",
-      "body": [
-        "Classical tradition traced poetic genius (abqari) to visions received in the mysterious Wadi Abqar."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "3rd Century AH"
-        },
-        {
-          "title": "Islah al-Ghalat",
-          "author": "Ibn Qutaybah",
-          "year": "3rd Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Seat of poetic Jinn companions."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Preserved in the Arabic word 'Abqari'."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Literary emblem of inspiration."
-        }
-      ]
-    },
-    "qaf": {
-      "name": "Mount Qaf",
-      "typeLabel": "Mythical Place",
-      "region": "Edges of the Earth",
-      "summary": "The emerald mountain ring enclosing the earth and home to Al-Anqa.",
-      "body": [
-        "Medieval cosmography pictured Qaf as a giant green mountain encircling the world, lending the sky its hue."
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "4th Century AH"
-        },
-        {
-          "title": "Aja'ib al-Makhluqat",
-          "author": "Al-Qazwini",
-          "year": "7th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Rim of the known world."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Cosmographical horizon."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Symbol of the unseen edge."
-        }
-      ]
-    },
-    "city_copper": {
+    "myth-city_copper": {
       "name": "City of Brass",
       "typeLabel": "Mythical Place",
       "region": "Empty Quarter / Sahara",
@@ -2443,7 +2065,7 @@
         }
       ]
     },
-    "bahr_rih": {
+    "myth-bahr_rih": {
       "name": "Sea of Wind",
       "typeLabel": "Mythical Place",
       "region": "Indian & Atlantic Oceans",
@@ -2478,42 +2100,7 @@
         }
       ]
     },
-    "val_waqwaq": {
-      "name": "Waqwaq Island",
-      "typeLabel": "Mythical Place",
-      "region": "Indian Ocean / China Sea",
-      "summary": "Remote island of wondrous trees whose human-shaped fruits cry 'Waqwaq!' in the wind.",
-      "body": [
-        "Represented the furthest eastern frontier in medieval Arabic geographical wonders."
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "4th Century AH"
-        },
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "7th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Distant mythical isles."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Maritime wonder reports."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Geography of marvels."
-        }
-      ]
-    },
-    "balqis": {
+    "myth-balqis": {
       "name": "Bilqis (Queen of Sheba)",
       "typeLabel": "Legendary Heroine",
       "region": "Sheba / Marib, Yemen",
@@ -2548,7 +2135,7 @@
         }
       ]
     },
-    "suleiman": {
+    "myth-suleiman": {
       "name": "Solomon (Sulayman)",
       "typeLabel": "Prophet-King of Wisdom",
       "region": "Jerusalem and Classical Lore",
@@ -2583,77 +2170,7 @@
         }
       ]
     },
-    "sayf": {
-      "name": "Sayf ibn Dhi Yazan",
-      "typeLabel": "Epic Hero",
-      "region": "Yemen / Himyar",
-      "summary": "Liberator of Yemen whose historic triumph grew into an enchanted folk epic.",
-      "body": [
-        "Historical Himyarite ruler transformed in popular storytelling into a hero battling sorcerers and monsters."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Sayf ibn Dhi Yazan",
-          "author": "Anonymous",
-          "year": "c. 10th Century AH"
-        },
-        {
-          "title": "Al-Iklil / Al-Ansab",
-          "author": "Al-Hamdani",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Historical liberator of Yemen."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Transition into heroic legend."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Birth of the grand folk romance."
-        }
-      ]
-    },
-    "zir_salem": {
-      "name": "Al-Zir Salim",
-      "typeLabel": "Epic Hero",
-      "region": "Najd / Taghlib",
-      "summary": "Warrior-poet of Banu Taghlib who waged the forty-year Basus War for honor and brotherhood.",
-      "body": [
-        "Central hero of the Basus War epic, torn between grief, poetry, and relentless vengeance."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Al-Zir Salim",
-          "author": "Anonymous",
-          "year": "Middle Ages"
-        },
-        {
-          "title": "Kitab al-Aghani",
-          "author": "Al-Isfahani",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Spark of the historical Basus War."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Proverbial benchmark of vengeance."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Flourishing of the oral epic."
-        }
-      ]
-    },
-    "juha": {
+    "myth-juha": {
       "name": "Juha",
       "typeLabel": "Folklore Figure",
       "region": "Across the Islamic World",
@@ -2688,7 +2205,7 @@
         }
       ]
     },
-    "abuzayd": {
+    "myth-abuzayd": {
       "name": "Abu Zayd al-Hilali",
       "typeLabel": "Epic Hero",
       "region": "Najd / Egypt / Maghreb",
@@ -2723,7 +2240,7 @@
         }
       ]
     },
-    "harut_marut": {
+    "myth-harut_marut": {
       "name": "Harut and Marut",
       "typeLabel": "Scriptural Figures",
       "region": "Babylon / Iraq",
@@ -2758,7 +2275,7 @@
         }
       ]
     },
-    "khidr": {
+    "myth-khidr": {
       "name": "Al-Khidr (The Green One)",
       "typeLabel": "Enigmatic Sage",
       "region": "Junction of the Two Seas",
@@ -2793,7 +2310,7 @@
         }
       ]
     },
-    "malik": {
+    "myth-malik": {
       "name": "Malik (Keeper of the Fire)",
       "typeLabel": "Scriptural Figure",
       "region": "Islamic Eschatological Tradition",
@@ -2824,7 +2341,7 @@
         }
       ]
     },
-    "tatayyur": {
+    "myth-tatayyur": {
       "name": "Al-Tatayyur (Ill Omens)",
       "typeLabel": "Ancient Belief",
       "region": "Arabian Peninsula",
@@ -2859,7 +2376,7 @@
         }
       ]
     },
-    "iyafa": {
+    "myth-iyafa": {
       "name": "Al-Iyafah (Bird Divination)",
       "typeLabel": "Ancient Ritual",
       "region": "Arabian Peninsula",
@@ -2894,42 +2411,7 @@
         }
       ]
     },
-    "kahana": {
-      "name": "Al-Kahanah (Soothsaying)",
-      "typeLabel": "Ancient Ritual",
-      "region": "Arabia and Iraq",
-      "summary": "Pre-Islamic oracle practice delivering cryptic judgments in rhymed prose.",
-      "body": [
-        "Kahins acted as judges and prophets in tribal disputes before Islam ended reliance on soothsayers."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibn Manzur",
-          "year": "8th Century AH"
-        },
-        {
-          "title": "Al-Mufaddaliyat",
-          "author": "Al-Mufaddal al-Dabbi",
-          "year": "2nd Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Spiritual and judicial authority."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Strictly forbidden in Islamic law."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Reduced to street fortune-telling."
-        }
-      ]
-    },
-    "istisqa": {
+    "myth-istisqa": {
       "name": "Ancient Rain Rituals",
       "typeLabel": "Ancient Ritual",
       "region": "Arabian Peninsula",
@@ -2964,7 +2446,7 @@
         }
       ]
     },
-    "anwaa": {
+    "myth-anwaa": {
       "name": "Al-Anwa' (Rain-Star Lore)",
       "typeLabel": "Astronomical Tradition",
       "region": "Arabian Peninsula",
@@ -2999,7 +2481,7 @@
         }
       ]
     },
-    "zuhal": {
+    "myth-zuhal": {
       "name": "Zuhal (Saturn, Star of Ill-Fortune)",
       "typeLabel": "Astronomical Myth",
       "region": "Arabian Sky Lore",
@@ -3034,7 +2516,7 @@
         }
       ]
     },
-    "suhayl": {
+    "myth-suhayl": {
       "name": "Suhayl (Canopus)",
       "typeLabel": "Astronomical Myth",
       "region": "Yemen and Southern Arabia",
@@ -3069,7 +2551,7 @@
         }
       ]
     },
-    "thurayya": {
+    "myth-thurayya": {
       "name": "Al-Thurayya (The Pleiades)",
       "typeLabel": "Astronomical Myth",
       "region": "Arabian Peninsula",
@@ -3104,7 +2586,7 @@
         }
       ]
     },
-    "qamar_saba": {
+    "myth-qamar_saba": {
       "name": "Moon of Sheba (Almaqah)",
       "typeLabel": "Astronomical Myth",
       "region": "Yemen / Marib",
@@ -3139,7 +2621,7 @@
         }
       ]
     },
-    "ain_zumurrud": {
+    "myth-ain_zumurrud": {
       "name": "Emerald Spring",
       "typeLabel": "Mythical Place",
       "region": "Rub' al-Khali / Great Deserts",
@@ -3174,7 +2656,7 @@
         }
       ]
     },
-    "samud": {
+    "myth-samud": {
       "name": "People of Thamud",
       "typeLabel": "Ancient Nation",
       "region": "Al-Hijr (Mada'in Salih) / Al-Ula",
@@ -3209,42 +2691,7 @@
         }
       ]
     },
-    "sad": {
-      "name": "People of Aad",
-      "typeLabel": "Ancient Nation",
-      "region": "Al-Ahqaf / Hadhramaut",
-      "summary": "Mighty builders of Al-Ahqaf who raised Iram and perished in a seven-night tempest.",
-      "body": [
-        "Addressed by Prophet Hud, Aad boasted 'Who is mightier in strength than we?' before the fierce wind laid their cities bare."
-      ],
-      "sources": [
-        {
-          "title": "The Noble Quran (Surah Hud / Al-Fajr / Al-Haqqah)",
-          "author": "Foundational Text",
-          "year": "7th Century CE"
-        },
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Legendary giants of Al-Ahqaf."
-        },
-        {
-          "era": "Early Islam",
-          "note": "Quranic lesson against hubris."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Search for Iram's lost treasures."
-        }
-      ]
-    },
-    "tuba": {
+    "myth-tuba": {
       "name": "Tubba'",
       "typeLabel": "Legendary King",
       "region": "Himyar / Yemen",
@@ -3279,7 +2726,7 @@
         }
       ]
     },
-    "sihr": {
+    "myth-sihr": {
       "name": "Sorcery (Al-Sihr)",
       "typeLabel": "Forbidden Art",
       "region": "Babylon and the Arabian Peninsula",
@@ -3316,7 +2763,7 @@
       "mythTradition": "Tales tell of knotted spells, obedient Jinn, brass vessels, and enchanted treasures.",
       "mythAnalysis": "Analytically framed in history as social persuasion and cross-cultural Mesopotamian magic lore."
     },
-    "bahr_zulumat": {
+    "myth-bahr_zulumat": {
       "name": "Sea of Darkness",
       "typeLabel": "Mythical Place",
       "region": "Atlantic Ocean / Maghreb",
@@ -3794,7 +3241,7 @@
     }
   },
   "stories": {
-    "ghul": {
+    "myth-ghul": {
       "chapters": [
         {
           "title": "Night of the Last Caravan",
@@ -3887,7 +3334,7 @@
       ],
       "decision": "Do you risk everything on a single strike against the Ghul, or retreat and lose part of your caravan?"
     },
-    "irm": {
+    "myth-irm": {
       "chapters": [
         {
           "title": "City Built in Defiance",
@@ -3979,7 +3426,7 @@
       ],
       "decision": "Will you brave the collapsing gold vaults of Iram, or escape before the sandstorm seals the city?"
     },
-    "anqa": {
+    "myth-anqa": {
       "chapters": [
         {
           "title": "Heard Of, Never Seen",
@@ -4075,7 +3522,7 @@
       ],
       "decision": "Will you scale Mount Qaf for the feather of renewal, or turn back safely empty-handed?"
     },
-    "jinn": {
+    "myth-jinn": {
       "chapters": [
         {
           "title": "Nations of Smokeless Fire",
@@ -4172,7 +3619,7 @@
       ],
       "decision": "Will you seal a pact with the Jinn for arcane power at an unknown cost, or rely solely on mortal strength?"
     },
-    "saqlaba": {
+    "myth-saqlaba": {
       "chapters": [
         {
           "title": "Watcher at the Ruins",
@@ -4263,7 +3710,7 @@
       ],
       "decision": "Do you follow the beloved voice into the canyon, or cover your ears and survive Al-Si'lah's snare?"
     },
-    "ifrit": {
+    "myth-ifrit": {
       "chapters": [
         {
           "title": "Apex of the Hierarchy",
@@ -4359,7 +3806,7 @@
       ],
       "decision": "Do you harness the Ifrit's colossal power for an impossible quest, or reseal the flask for safety?"
     },
-    "hama": {
+    "myth-hama": {
       "traits": [
         "Vengeance",
         "Grief"
@@ -4371,7 +3818,7 @@
         "Vengeance Quest Beacon"
       ]
     },
-    "nasanis": {
+    "myth-nasanis": {
       "traits": [
         "Oddity",
         "Swiftness"
@@ -4383,7 +3830,7 @@
         "Minor Creature"
       ]
     },
-    "wad_abqar": {
+    "myth-wad_abqar": {
       "traits": [
         "Mystery",
         "Inspiration"
@@ -4396,7 +3843,7 @@
         "Mystic Zone"
       ]
     },
-    "sulayk": {
+    "myth-al-sulayk": {
       "traits": [
         "Speed",
         "Resourcefulness"
@@ -4409,7 +3856,7 @@
         "Master Thief"
       ]
     },
-    "jadhima": {
+    "myth-jadhima": {
       "traits": [
         "Majesty",
         "Pride"
@@ -4422,7 +3869,7 @@
         "Tragic King"
       ]
     },
-    "qasir-ibn-saad": {
+    "myth-qasir-ibn-saad": {
       "traits": [
         "Sacrifice",
         "Cunning",
@@ -4437,7 +3884,7 @@
         "Master Tactician"
       ]
     },
-    "kulayb": {
+    "myth-kulayb": {
       "traits": [
         "Pride",
         "Dominion"
@@ -4450,7 +3897,7 @@
         "Fallen Chieftain"
       ]
     },
-    "amr-ibn-muzayqiya": {
+    "myth-amr-ibn-muzayqiya": {
       "traits": [
         "Foresight",
         "Leadership"
@@ -4463,7 +3910,7 @@
         "Exodus Leader"
       ]
     },
-    "shiqq-satih": {
+    "myth-shiqq-satih": {
       "traits": [
         "Prophecy",
         "Uncanny"
@@ -4476,7 +3923,7 @@
         "Quest Giver"
       ]
     },
-    "dhul-qarnayn": {
+    "lf-dhul-qarnayn": {
       "chaptersCount": 10,
       "totalWords": 6284,
       "estimatedReadingMinutes": 35,
@@ -4645,7 +4092,7 @@
       ],
       "decision": "Will you accept the people’s gold tribute and raise a hasty mercenary wall, or unite them in shared labor to forge an enduring composite rampart knowing even it must one day fall?"
     },
-    "sinbad": {
+    "lf-sinbad": {
       "source": "One Thousand and One Nights — Story of Sinbad the Sailor",
       "chaptersCount": 2,
       "totalWords": 658,
@@ -4681,6 +4128,77 @@
         "The Island King",
         "Ship Captain",
         "The Sea-Stallion"
+      ]
+    },
+    "myth-juha": {
+      "title": "Juha and the Moon Fallen into the Well",
+      "summary": "A beloved folk tale in which Juha spots the crescent moon shimmering inside his courtyard well and tries to rescue it with a bucket.",
+      "source": "Classical Juha & Nasreddin Folktales (Public-Domain Retelling) — Arabian & Near Eastern Folk Wit",
+      "chaptersCount": 3,
+      "totalWords": 101,
+      "estimatedReadingMinutes": 1,
+      "chapters": [
+        {
+          "title": "Moonlit Night at the Courtyard Well",
+          "evidenceLabel": "Folk Heritage",
+          "isAppendix": false,
+          "text": "One still night, Juha stepped into his courtyard to draw water from the stone well. Peering down into the dark ripples, he saw a luminous crescent gleaming in the depths and gasped that the moon itself had tumbled out of the sky."
+        },
+        {
+          "title": "The Rope and Bucket in Deep Blue Water",
+          "evidenceLabel": "Folk Heritage",
+          "isAppendix": false,
+          "text": "Determined to restore light to night travelers, he tied a sturdy rope to his wooden bucket and lowered it gently into the blue water. As he tugged upward, the rim snagged firmly beneath a jutting stone inside the shaft."
+        },
+        {
+          "title": "Returning the Moon to the Stars",
+          "evidenceLabel": "Folk Heritage",
+          "isAppendix": false,
+          "text": "Pulling with all his strength, the rope suddenly slipped free and Juha tumbled backward onto the flagstones. Looking up, he beheld the bright crescent floating serenely above the date palms and sighed in relief: \"That was exhausting, yet thank goodness I hoisted it safely back into place!\""
+        }
+      ],
+      "quotes": [
+        {
+          "text": "Alas! The moon itself has tumbled into our well, and night travelers are left in the dark.",
+          "source": "Juha and the Moon Fallen into the Well — Classical Folktales",
+          "type": "Classical Tone"
+        },
+        {
+          "text": "That was exhausting, yet thank goodness I hoisted it safely back into place!",
+          "source": "Juha and the Moon Fallen into the Well — Arabian & Near Eastern Folk Wit",
+          "type": "Folk Heritage"
+        },
+        {
+          "text": "Whoever mistakes water's reflection for reality loses the sky overhead, while one who laughs at himself escapes vanity.",
+          "source": "Arabic Popular Wisdom Tradition",
+          "type": "Folk Heritage"
+        }
+      ],
+      "motifs": [
+        "Crescent moon reflected in well water",
+        "Optical illusion and earnest certainty",
+        "Bucket snagged against well masonry",
+        "Wisdom disguised behind comic simplicity"
+      ],
+      "themes": [
+        "Appearance versus true reality",
+        "Good humor in the face of tumbles",
+        "Satire on self-appointed heroism"
+      ],
+      "cast": [
+        "Juha (Folk Wit Protagonist)",
+        "Courtyard Neighbors",
+        "The Old Stone Well"
+      ],
+      "gameHooks": [
+        "Reflection Puzzle: Moonlight on the well surface reveals a hidden symbol unreadable from above",
+        "Rope-and-Bucket Physics: Pulling recklessly snags the rim, while steady pacing keeps balance",
+        "Wit Reward: Admitting a comic mistake unlocks candid tips from courtyard neighbors"
+      ],
+      "writingHooks": [
+        "Earnest Narrator Irony: A hero convinced he saved the cosmos simply by changing his angle of view",
+        "Well as Mirror: How people search down into water for what they fear losing in the sky",
+        "Warm Opening Scene: An Abbasid courtyard beneath date palms on a quiet moonlit night"
       ]
     }
   }

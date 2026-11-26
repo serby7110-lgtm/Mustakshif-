@@ -5,8 +5,13 @@
  * Mustakshif Encyclopedia Data Models (مستكشف)
  */
 
-import mythsJson from './myths.json';
-import longFormEntriesJson from './longFormEntries.json';
+import taxonomyJson from '../../app/src/main/assets/content/taxonomy.json';
+import mythsJson from '../../app/src/main/assets/content/myths.json';
+import longFormEntriesJson from '../../app/src/main/assets/content/longform.json';
+
+export type ContentStatus = 'COMPLETE' | 'PARTIAL' | 'STRUCTURE';
+export type ContentCollection = 'MYTHS' | 'AZAMA' | 'LONGFORM';
+export type ContentAccess = 'FREE' | 'PREMIUM_TEASER' | 'PREMIUM';
 
 export type MythCategory =
   | 'gods'
@@ -52,8 +57,10 @@ export interface MythMetadata {
 export interface CategoryMetaItem {
   key: MythCategory;
   label: string;
+  shortLabel: string;
   icon: 'runner' | 'crown' | 'crystal-ball' | 'sparkles' | 'landmark' | 'flame' | 'users' | 'sword';
   tileTint: string;
+  accentHex: string;
   subLabel?: string;
   countLabel?: string;
 }
@@ -75,23 +82,146 @@ export interface MythEntry {
   approxYear?: number;
   mythTradition?: string;
   mythAnalysis?: string;
+  isAvailable?: boolean;
+  status?: ContentStatus;
+  caution?: string;
+  sensitive?: boolean;
+  wordCount?: number;
   isLongForm?: boolean;
+  isModularStory?: boolean;
+  hasDeepStory?: boolean;
   isPremium?: boolean;
   isHistorical?: boolean;
   entryType?: string;
   evidenceLabels?: string[];
   targetWords?: number;
   requiredSubscription?: string;
+  entityId?: string;
+  entityIds?: string[];
   chapters?: MythChapter[];
   metadata?: MythMetadata;
 }
 
-const baseMyths: MythEntry[] = mythsJson as unknown as MythEntry[];
+const CANONICAL_ID_ALIASES: Record<string, string> = {
+  ghul: 'myth-ghul',
+  'al-ghul': 'myth-ghul',
+  anqa: 'myth-anqa',
+  'al-anqa': 'myth-anqa',
+  irm: 'myth-irm',
+  'iram-dhat-al-imad': 'myth-irm',
+  allat: 'myth-allat',
+  'al-lat': 'myth-allat',
+  jinn: 'myth-jinn',
+  'al-jinn': 'myth-jinn',
+  aluzza: 'myth-aluzza',
+  'al-uzza': 'myth-aluzza',
+  manat: 'myth-manat',
+  hubal: 'myth-hubal',
+  wadd: 'myth-wadd',
+  suwa: 'myth-suwa',
+  yaghuth: 'myth-yaghuth',
+  yauq: 'myth-yauq',
+  nasr: 'myth-nasr',
+  saqlaba: 'myth-saqlaba',
+  'al-si-la': 'myth-saqlaba',
+  qutrub: 'myth-qutrub',
+  umm_duwais: 'myth-umm_duwais',
+  nasanis: 'myth-nasanis',
+  nasnas: 'myth-nasanis',
+  hama: 'myth-hama',
+  'al-hama': 'myth-hama',
+  ifrit: 'myth-ifrit',
+  'al-ifrit': 'myth-ifrit',
+  marid: 'myth-marid',
+  'al-marid': 'myth-marid',
+  wad_abqar: 'myth-wad_abqar',
+  'wadi-abqar': 'myth-wad_abqar',
+  qaf: 'myth-qaf',
+  'jabal-qaf': 'myth-qaf',
+  val_waqwaq: 'myth-val_waqwaq',
+  'waq-waq': 'myth-val_waqwaq',
+  zir_salem: 'myth-zir_salem',
+  'al-zeer-salem': 'myth-zir_salem',
+  sayf: 'myth-sayf',
+  'sayf-dhi-yazan': 'myth-sayf',
+  sulayk: 'myth-al-sulayk',
+  'al-sulayk': 'myth-al-sulayk',
+  jadhima: 'myth-jadhima',
+  'jadhima-al-abrash': 'myth-jadhima',
+  'shiqq-satih': 'myth-shiqq-satih',
+  'al-shiqq': 'myth-shiqq-satih',
+  'kahana-arrafa': 'myth-kahana',
+  sad: 'myth-sad',
+  'al-sada': 'myth-sad',
+  'dhul-qarnayn': 'lf-dhul-qarnayn',
+  'ibn-battuta': 'lf-ibn-battuta',
+  'az-hut': 'az-w25',
+  'az-jasad': 'az-w26',
+  'az-ghashi': 'az-w27',
+};
+
+export function resolveCanonicalId(id?: string | null): string {
+  if (!id || typeof id !== 'string') return '';
+  const trimmed = id.trim();
+  if (!trimmed) return '';
+  if (CANONICAL_ID_ALIASES[trimmed]) return CANONICAL_ID_ALIASES[trimmed];
+  if (
+    trimmed === 'sinbad' ||
+    trimmed === 'antarah' ||
+    trimmed.startsWith('myth-') ||
+    trimmed.startsWith('lf-') ||
+    trimmed.startsWith('az-') ||
+    trimmed.startsWith('civ-') ||
+    trimmed.startsWith('pd-')
+  ) {
+    return trimmed;
+  }
+  return `myth-${trimmed}`;
+}
+
+const isPlaceholderText = (text: unknown): boolean => {
+  if (typeof text !== 'string') return true;
+  const trimmed = text.trim();
+  return trimmed.length === 0 || trimmed === 'contentPending' || trimmed.includes('contentPending');
+};
+
+export function isEntryAvailable(entry: Partial<MythEntry> | null | undefined): boolean {
+  if (!entry) return false;
+  if (entry.status === 'STRUCTURE') return false;
+  if (entry.isAvailable === false && entry.status !== 'PARTIAL') return false;
+  if (entry.isModularStory || entry.id === 'sinbad' || entry.id === 'antarah') return true;
+  if (typeof entry.summary === 'string' && entry.summary.includes('contentPending')) return false;
+  if (Array.isArray(entry.chapters) && entry.chapters.length > 0) {
+    const filledChapters = entry.chapters.filter(
+      (ch) =>
+        Boolean(ch) &&
+        !ch.contentPending &&
+        !isPlaceholderText(ch.title) &&
+        Array.isArray(ch.paragraphs) &&
+        ch.paragraphs.length > 0 &&
+        !ch.paragraphs.some((p) => isPlaceholderText(p))
+    );
+    if (entry.status === 'PARTIAL') {
+      return filledChapters.length > 0;
+    }
+    return filledChapters.length === entry.chapters.length;
+  }
+  if (!Array.isArray(entry.body) || entry.body.length === 0) return false;
+  if (entry.body.some((p) => isPlaceholderText(p))) return false;
+  return true;
+}
+
+const baseMyths: MythEntry[] = (mythsJson as unknown as MythEntry[]).map((entry) => ({
+  ...entry,
+  status: entry.status ?? 'COMPLETE',
+}));
 
 interface RawLongFormJson extends Omit<MythEntry, 'category'> {
   category: string;
   categoryKey?: MythCategory;
   entryType: string;
+  isAvailable?: boolean;
+  status?: ContentStatus;
   isLongForm: boolean;
   isPremium: boolean;
   isHistorical: boolean;
@@ -99,6 +229,7 @@ interface RawLongFormJson extends Omit<MythEntry, 'category'> {
   evidenceLabels: string[];
   targetWords: number;
   chapters: MythChapter[];
+  metadata?: MythMetadata;
 }
 
 const normalizedLongFormMyths: MythEntry[] = (longFormEntriesJson as unknown as RawLongFormJson[]).map(
@@ -122,6 +253,10 @@ const normalizedLongFormMyths: MythEntry[] = (longFormEntriesJson as unknown as 
     related: entry.related || [],
     tags: entry.tags || [],
     approxYear: entry.approxYear,
+    isAvailable: entry.isAvailable,
+    status: entry.status ?? 'COMPLETE',
+    caution: entry.caution,
+    sensitive: entry.sensitive,
     isLongForm: entry.isLongForm,
     isPremium: entry.isPremium,
     isHistorical: entry.isHistorical,
@@ -129,7 +264,10 @@ const normalizedLongFormMyths: MythEntry[] = (longFormEntriesJson as unknown as 
     evidenceLabels: entry.evidenceLabels || [],
     targetWords: entry.targetWords,
     requiredSubscription: entry.requiredSubscription,
+    entityId: entry.entityId,
+    entityIds: entry.entityIds,
     chapters: entry.chapters || [],
+    metadata: entry.metadata,
   })
 );
 
@@ -141,40 +279,60 @@ for (const entry of normalizedLongFormMyths) {
   mergedMap.set(entry.id, entry);
 }
 
-export const myths: MythEntry[] = Array.from(mergedMap.values());
+export const myths: MythEntry[] = Array.from(mergedMap.values()).filter(isEntryAvailable);
 
 const countFor = (cat: MythCategory): number =>
   myths.filter((m) => m.category === cat).length;
 
-export const CATEGORY_META: Record<MythCategory, CategoryMetaItem> = {
-  creatures: { key: 'creatures', label: 'كائنات ووحوش أسطورية', icon: 'sparkles', tileTint: '#E8F1FB', subLabel: 'الغول والسعلاة والنسناس', countLabel: `${countFor('creatures')} كائناً` },
-  gods: { key: 'gods', label: 'معبودات وأرباب قديمة', icon: 'crown', tileTint: '#F2FBF7', subLabel: 'اللات والعزى وهبل', countLabel: `${countFor('gods')} أرباب` },
-  rituals: { key: 'rituals', label: 'طقوس ومعتقدات غابرة', icon: 'flame', tileTint: '#E8F1FB', subLabel: 'الاستسقاء والكهانة', countLabel: `${countFor('rituals')} طقوس` },
-  places: { key: 'places', label: 'أماكن وممالك مفقودة', icon: 'landmark', tileTint: '#F2FBF7', subLabel: 'إرم ووبار ومأرب', countLabel: `${countFor('places')} مواقع` },
-  personalities: { key: 'personalities', label: 'شخصيات وأساطير شعبية', icon: 'users', tileTint: '#E8F1FB', subLabel: 'سيف بن ذي يزن', countLabel: `${countFor('personalities')} شخصيات` },
-  heroes: { key: 'heroes', label: 'فرسان وشخصيات ملحمية', icon: 'sword', tileTint: '#ECE7F8', subLabel: 'عنترة والزير سالم', countLabel: `${countFor('heroes')} أبطال` },
-  sa3aleek: { key: 'sa3aleek', label: 'الصعاليك', icon: 'runner', tileTint: '#F2FBF7', subLabel: 'تأبط شراً والشنفرى وعروة', countLabel: `${countFor('sa3aleek')} صعاليك` },
-  kings: { key: 'kings', label: 'ملوك وملكات', icon: 'crown', tileTint: '#E8F1FB', subLabel: 'الزباء والسموأل وجذيمة', countLabel: `${countFor('kings')} ملوك` },
-  seers: { key: 'seers', label: 'عرافون وكهان', icon: 'crystal-ball', tileTint: '#ECE7F8', subLabel: 'زرقاء اليمامة وسطيح وشق', countLabel: `${countFor('seers')} عرافين` },
-};
+interface RawTaxonomyCategory {
+  key: MythCategory;
+  label: string;
+  shortLabel: string;
+  subLabel: string;
+  countSuffix: string;
+  icon: CategoryMetaItem['icon'];
+  tileTint: string;
+  accentHex: string;
+}
 
-export const CATEGORY_LABELS: Record<MythCategory, string> = {
-  gods: 'معبودات وأرباب قديمة',
-  creatures: 'كائنات ووحوش أسطورية',
-  places: 'أماكن وممالك مفقودة',
-  heroes: 'فرسان وشخصيات ملحمية',
-  rituals: 'طقوس ومعتقدات غابرة',
-  personalities: 'شخصيات وأساطير شعبية',
-  sa3aleek: 'الصعاليك',
-  kings: 'ملوك وملكات',
-  seers: 'عرافون وكهان',
-};
+const taxonomyCategories = taxonomyJson.mythCategories as unknown as RawTaxonomyCategory[];
+
+export const CATEGORY_META: Record<MythCategory, CategoryMetaItem> = taxonomyCategories.reduce(
+  (acc, item) => {
+    acc[item.key] = {
+      key: item.key,
+      label: item.label,
+      shortLabel: item.shortLabel,
+      icon: item.icon,
+      tileTint: item.tileTint,
+      accentHex: item.accentHex,
+      subLabel: item.subLabel,
+      countLabel: `${countFor(item.key)} ${item.countSuffix}`,
+    };
+    return acc;
+  },
+  {} as Record<MythCategory, CategoryMetaItem>
+);
+
+export const CATEGORY_LABELS: Record<MythCategory, string> = taxonomyCategories.reduce(
+  (acc, item) => {
+    acc[item.key] = item.label;
+    return acc;
+  },
+  {} as Record<MythCategory, string>
+);
+
+export const TAXONOMY_COLLECTIONS = taxonomyJson.collections;
 
 /**
- * Helper: Find a myth by ID
+ * Helper: Find a myth by ID (accepts canonical IDs and legacy aliases)
  */
 export function getMythById(id: string, dataset: MythEntry[] = myths): MythEntry | undefined {
-  return dataset.find((m) => m.id === id);
+  if (!id) return undefined;
+  const direct = dataset.find((m) => m.id === id);
+  if (direct) return direct;
+  const canonical = resolveCanonicalId(id);
+  return dataset.find((m) => m.id === canonical);
 }
 
 /**
@@ -189,6 +347,6 @@ export function byCategory(c: MythEntry['category'], dataset: MythEntry[] = myth
  */
 export function getRelated(entry: MythEntry, dataset: MythEntry[] = myths): MythEntry[] {
   if (!entry || !entry.related) return [];
-  const relatedSet = new Set(entry.related);
-  return dataset.filter((m) => relatedSet.has(m.id));
+  const relatedSet = new Set(entry.related.map((r) => resolveCanonicalId(r)));
+  return dataset.filter((m) => relatedSet.has(m.id) || entry.related.includes(m.id));
 }

@@ -53,12 +53,15 @@ test('5. AndroidManifest: declares <queries> for TTS_SERVICE (API 30+ package vi
   assert.ok(content.includes('android:supportsRtl="true"'), 'Must have supportsRtl="true"');
 });
 
-test('6. MythRepository: offline-first local data loader reads myths.json asset without network', () => {
+test('6. MythRepository: offline-first local data loader reads assets/content/myths.json without network', () => {
   const repoPath = path.resolve('app/src/main/java/com/mustakshif/app/data/MythRepository.kt');
   assert.ok(fs.existsSync(repoPath), 'MythRepository.kt must exist');
 
-  const assetPath = path.resolve('app/src/main/assets/myths.json');
-  assert.ok(fs.existsSync(assetPath), 'app/src/main/assets/myths.json must exist');
+  const loaderPath = path.resolve('app/src/main/java/com/sink/mustakshif/data/ContentLoader.kt');
+  assert.ok(fs.existsSync(loaderPath), 'ContentLoader.kt must exist');
+
+  const assetPath = path.resolve('app/src/main/assets/content/myths.json');
+  assert.ok(fs.existsSync(assetPath), 'app/src/main/assets/content/myths.json must exist');
 });
 
 test('7. MainActivity: stops and shuts down TTS on exit', () => {
