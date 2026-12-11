@@ -4,14 +4,24 @@
  *
  * Mustakshif Client Error Logger (مستكشف)
  * Captures global window errors, unhandled promise rejections, and React ErrorBoundary crashes,
- * persisting the latest 50 entries in localStorage with file, line, timestamp, language, and viewport size.
+ * ignoring @vite/client HMR noise, grouping identical errors with count and first/last timestamps,
+ * tagging every entry with the build/app version, and persisting up to 50 entries in localStorage.
  */
 
 export const ERROR_LOG_STORAGE_KEY = 'mustakshif_error_logs_v1';
+export const ERROR_LOG_RESET_VERSION_KEY = 'mustakshif_error_logs_reset_v2';
 export const MAX_ERROR_LOGS = 50;
 export const ERROR_LOG_EVENT = 'mustakshif:error-logged';
+export const OLD_ERROR_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 export type ErrorLogSource = 'window.error' | 'unhandledrejection' | 'errorBoundary' | 'manual';
+
+export const ERROR_LOG_SOURCE_SLOTS: readonly ErrorLogSource[] = [
+  'window.error',
+  'unhandledrejection',
+  'errorBoundary',
+  'manual',
+] as const;
 
 export interface ErrorLogEntry {
   id: string;
@@ -20,6 +30,10 @@ export interface ErrorLogEntry {
   line: number | null;
   column?: number | null;
   timestamp: string;
+  firstTimestamp: string;
+  lastTimestamp: string;
+  count: number;
+  appVersion: string;
   lang: string;
   screenSize: string;
   source: ErrorLogSource;
@@ -36,6 +50,49 @@ export interface RecordErrorInput {
   lang?: string;
   screenSize?: string;
   timestamp?: string;
+  appVersion?: string;
+}
+
+export function getAppBuildId(): string {
+  try {
+    if (typeof __APP_BUILD_ID__ === 'string' && __APP_BUILD_ID__.trim()) {
+      return __APP_BUILD_ID__.trim();
+    }
+  } catch {
+    // Fallback when running in Node/tsx unit tests outside Vite define replacement
+  }
+  try {
+    if (typeof __APP_VERSION__ === 'string' && __APP_VERSION__.trim()) {
+      return __APP_VERSION__.trim();
+    }
+  } catch {
+    // Ignore
+  }
+  return 'dev-local';
+}
+
+export function shouldIgnoreError(input: {
+  message?: string | null;
+  file?: string | null;
+  stack?: string | null;
+}): boolean {
+  const message = (input.message || '').trim();
+  const file = (input.file || '').trim();
+  const stack = (input.stack || '').trim();
+
+  if (/@vite\/client/i.test(file) || /@vite\/client/i.test(stack)) {
+    return true;
+  }
+
+  if (/WebSocket closed without opened/i.test(message)) {
+    return true;
+  }
+
+  if (/\[vite\]\s*(?:failed to connect|connecting|server connection lost)/i.test(message)) {
+    return true;
+  }
+
+  return false;
 }
 
 function getLocalStorageSafe(): Storage | null {
@@ -113,13 +170,27 @@ function sanitizeEntry(raw: unknown): ErrorLogEntry | null {
   const message = typeof obj.message === 'string' ? obj.message : '';
   if (!message) return null;
 
+  const fallbackTs = typeof obj.timestamp === 'string' && obj.timestamp ? obj.timestamp : new Date().toISOString();
+  const firstTimestamp =
+    typeof obj.firstTimestamp === 'string' && obj.firstTimestamp ? obj.firstTimestamp : fallbackTs;
+  const lastTimestamp =
+    typeof obj.lastTimestamp === 'string' && obj.lastTimestamp ? obj.lastTimestamp : fallbackTs;
+  const count =
+    typeof obj.count === 'number' && Number.isFinite(obj.count) && obj.count >= 1
+      ? Math.floor(obj.count)
+      : 1;
+
   return {
     id: typeof obj.id === 'string' && obj.id ? obj.id : `err_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     message,
     file: typeof obj.file === 'string' ? obj.file : '',
     line: typeof obj.line === 'number' && Number.isFinite(obj.line) ? obj.line : null,
     column: typeof obj.column === 'number' && Number.isFinite(obj.column) ? obj.column : null,
-    timestamp: typeof obj.timestamp === 'string' && obj.timestamp ? obj.timestamp : new Date().toISOString(),
+    timestamp: lastTimestamp,
+    firstTimestamp,
+    lastTimestamp,
+    count,
+    appVersion: typeof obj.appVersion === 'string' && obj.appVersion.trim() ? obj.appVersion.trim() : 'legacy',
     lang: typeof obj.lang === 'string' && obj.lang ? obj.lang : 'ar',
     screenSize: typeof obj.screenSize === 'string' && obj.screenSize ? obj.screenSize : '0x0',
     source:
@@ -131,6 +202,35 @@ function sanitizeEntry(raw: unknown): ErrorLogEntry | null {
         : 'manual',
     stack: typeof obj.stack === 'string' && obj.stack ? obj.stack : undefined,
   };
+}
+
+function normalizeFileForGroup(file: string): string {
+  return file.trim().replace(/[?&](?:t|v)=\d+/g, '').replace(/\?$/, '');
+}
+
+function getErrorFingerprint(entry: Pick<ErrorLogEntry, 'message' | 'file' | 'line' | 'column'>): string {
+  return [
+    entry.message.trim(),
+    normalizeFileForGroup(entry.file),
+    entry.line ?? '',
+    entry.column ?? '',
+  ].join('::');
+}
+
+function pickEarlierIso(a: string, b: string): string {
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  if (Number.isNaN(ta)) return b;
+  if (Number.isNaN(tb)) return a;
+  return ta <= tb ? a : b;
+}
+
+function pickLaterIso(a: string, b: string): string {
+  const ta = Date.parse(a);
+  const tb = Date.parse(b);
+  if (Number.isNaN(ta)) return b;
+  if (Number.isNaN(tb)) return a;
+  return ta >= tb ? a : b;
 }
 
 export function getErrorLogs(): ErrorLogEntry[] {
@@ -161,12 +261,28 @@ function emitLogUpdate(entry?: ErrorLogEntry): void {
   }
 }
 
-export function recordError(input: RecordErrorInput): ErrorLogEntry {
+export function recordError(input: RecordErrorInput): ErrorLogEntry | null {
   const parsedStack = parseStackLocation(input.stack);
+  const resolvedMessage = (input.message || 'Unknown error').trim() || 'Unknown error';
+  const resolvedFile = (input.file ?? parsedStack.file ?? '').trim();
+
+  if (
+    shouldIgnoreError({
+      message: resolvedMessage,
+      file: resolvedFile,
+      stack: input.stack,
+    })
+  ) {
+    return null;
+  }
+
+  const occurrenceTs = input.timestamp || new Date().toISOString();
+  const buildId = (input.appVersion || getAppBuildId()).trim() || 'dev-local';
+
   const entry: ErrorLogEntry = {
     id: `err_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    message: (input.message || 'Unknown error').trim() || 'Unknown error',
-    file: (input.file ?? parsedStack.file ?? '').trim(),
+    message: resolvedMessage,
+    file: resolvedFile,
     line:
       typeof input.line === 'number' && Number.isFinite(input.line) && input.line > 0
         ? input.line
@@ -175,26 +291,145 @@ export function recordError(input: RecordErrorInput): ErrorLogEntry {
       typeof input.column === 'number' && Number.isFinite(input.column) && input.column > 0
         ? input.column
         : parsedStack.column,
-    timestamp: input.timestamp || new Date().toISOString(),
+    timestamp: occurrenceTs,
+    firstTimestamp: occurrenceTs,
+    lastTimestamp: occurrenceTs,
+    count: 1,
+    appVersion: buildId,
     lang: input.lang || getCurrentLangSafe(),
     screenSize: input.screenSize || getScreenSizeSafe(),
     source: input.source || 'manual',
     stack: input.stack ? input.stack.slice(0, 2000) : undefined,
   };
 
+  let persistedEntry = entry;
   const ls = getLocalStorageSafe();
   if (ls) {
     try {
       const existing = getErrorLogs();
-      const next = [entry, ...existing].slice(0, MAX_ERROR_LOGS);
+      const fingerprint = getErrorFingerprint(entry);
+      const matchIndex = existing.findIndex((item) => getErrorFingerprint(item) === fingerprint);
+
+      let next: ErrorLogEntry[];
+      if (matchIndex >= 0) {
+        const matched = existing[matchIndex];
+        const firstTimestamp = pickEarlierIso(matched.firstTimestamp || matched.timestamp, entry.firstTimestamp);
+        const lastTimestamp = pickLaterIso(matched.lastTimestamp || matched.timestamp, entry.lastTimestamp);
+        persistedEntry = {
+          ...matched,
+          count: (matched.count || 1) + 1,
+          firstTimestamp,
+          lastTimestamp,
+          timestamp: lastTimestamp,
+          appVersion: entry.appVersion,
+          lang: entry.lang,
+          screenSize: entry.screenSize,
+          source: entry.source,
+          stack: entry.stack || matched.stack,
+        };
+        const remaining = existing.filter((_, idx) => idx !== matchIndex);
+        next = [persistedEntry, ...remaining].slice(0, MAX_ERROR_LOGS);
+      } else {
+        next = [entry, ...existing].slice(0, MAX_ERROR_LOGS);
+      }
+
       ls.setItem(ERROR_LOG_STORAGE_KEY, JSON.stringify(next));
     } catch (err) {
       console.warn('[logger] Failed to persist error log:', err);
     }
   }
 
-  emitLogUpdate(entry);
-  return entry;
+  emitLogUpdate(persistedEntry);
+  return persistedEntry;
+}
+
+export interface ClearOldErrorsOptions {
+  currentVersion?: string;
+  maxAgeMs?: number;
+  nowMs?: number;
+}
+
+export function isOldErrorEntry(entry: ErrorLogEntry, options?: ClearOldErrorsOptions): boolean {
+  const currentVersion = (options?.currentVersion ?? getAppBuildId()).trim();
+  const maxAgeMs = options?.maxAgeMs ?? OLD_ERROR_MAX_AGE_MS;
+  const nowMs = options?.nowMs ?? Date.now();
+
+  if (entry.appVersion !== currentVersion) {
+    return true;
+  }
+
+  const tsMs = Date.parse(entry.lastTimestamp || entry.timestamp);
+  if (Number.isNaN(tsMs)) {
+    return true;
+  }
+
+  return nowMs - tsMs > maxAgeMs;
+}
+
+export function clearOldErrorLogs(options?: ClearOldErrorsOptions): {
+  removedCount: number;
+  remaining: ErrorLogEntry[];
+} {
+  const existing = getErrorLogs();
+  if (existing.length === 0) {
+    return { removedCount: 0, remaining: [] };
+  }
+
+  const remaining = existing.filter((entry) => !isOldErrorEntry(entry, options));
+  const removedCount = existing.length - remaining.length;
+
+  const ls = getLocalStorageSafe();
+  if (ls && removedCount > 0) {
+    try {
+      if (remaining.length === 0) {
+        ls.removeItem(ERROR_LOG_STORAGE_KEY);
+      } else {
+        ls.setItem(ERROR_LOG_STORAGE_KEY, JSON.stringify(remaining));
+      }
+    } catch (err) {
+      console.warn('[logger] Failed to clear old error logs:', err);
+    }
+    emitLogUpdate();
+  }
+
+  return { removedCount, remaining };
+}
+
+export function categorizeErrorLogsIntoSlots(
+  logs: readonly ErrorLogEntry[]
+): Record<ErrorLogSource, ErrorLogEntry[]> {
+  const slots: Record<ErrorLogSource, ErrorLogEntry[]> = {
+    'window.error': [],
+    unhandledrejection: [],
+    errorBoundary: [],
+    manual: [],
+  };
+  for (const entry of logs) {
+    if (entry.source in slots) {
+      slots[entry.source].push(entry);
+    } else {
+      slots.manual.push(entry);
+    }
+  }
+  return slots;
+}
+
+export function resetLegacyErrorLogsIfNeeded(): boolean {
+  const ls = getLocalStorageSafe();
+  if (!ls) return false;
+
+  try {
+    if (ls.getItem(ERROR_LOG_RESET_VERSION_KEY) === '1') {
+      return false;
+    }
+    ls.removeItem(ERROR_LOG_STORAGE_KEY);
+    ls.setItem(ERROR_LOG_RESET_VERSION_KEY, '1');
+    emitLogUpdate();
+    return true;
+  } catch (err) {
+    console.warn('[logger] Failed to reset legacy error logs:', err);
+    return false;
+  }
 }
 
 export function clearErrorLogs(): void {
@@ -218,11 +453,17 @@ export function formatErrorLogsForCopy(logs?: ErrorLogEntry[]): string {
       const location = entry.file
         ? `${entry.file}${entry.line != null ? `:${entry.line}${entry.column != null ? `:${entry.column}` : ''}` : ''}`
         : '—';
+      const countPart = entry.count > 1 ? ` (x${entry.count})` : '';
+      const timeRangePart =
+        entry.count > 1 && entry.firstTimestamp !== entry.lastTimestamp
+          ? `First: ${entry.firstTimestamp} | Last: ${entry.lastTimestamp}`
+          : null;
       return [
-        `#${idx + 1} [${entry.source}] ${entry.timestamp}`,
+        `#${idx + 1} [${entry.source}]${countPart} ${entry.timestamp}`,
         `Message: ${entry.message}`,
         `Location: ${location}`,
-        `Lang: ${entry.lang} | Screen: ${entry.screenSize}`,
+        timeRangePart,
+        `Build: ${entry.appVersion} | Lang: ${entry.lang} | Screen: ${entry.screenSize}`,
         entry.stack ? `Stack:\n${entry.stack}` : null,
       ]
         .filter(Boolean)
@@ -310,6 +551,7 @@ function handleUnhandledRejection(event: Event): void {
 }
 
 export function initErrorLogger(): void {
+  resetLegacyErrorLogsIfNeeded();
   if (isInitialized || typeof window === 'undefined' || typeof window.addEventListener !== 'function') {
     return;
   }

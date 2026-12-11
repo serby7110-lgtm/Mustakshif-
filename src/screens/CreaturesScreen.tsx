@@ -23,6 +23,7 @@ import {
 import { Card } from '../components/primitives/Card';
 import { EntityMedia } from '../components/primitives/EntityMedia';
 import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
 import { storage } from '../data/storage';
@@ -132,6 +133,51 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
     return getRelatedEntitiesAcrossCultures(selectedCreature.entityId ?? selectedCreature.id);
   }, [selectedCreature]);
 
+  const creatureGalleryItems = useMemo<ImageViewerItem[]>(() => {
+    if (!selectedCreature) return [];
+    return dedupeGalleryItems([
+      selectedCreature.image
+        ? {
+            id: selectedCreature.entityId ?? selectedCreature.id,
+            src: selectedCreature.image,
+            caption: selectedCreature.name[lang] || selectedCreature.name.ar,
+          }
+        : null,
+      ...selectedLinkedStories.map((story) =>
+        story.image
+          ? {
+              id: story.id,
+              src: story.image,
+              caption: story.title[lang] || story.title.ar,
+            }
+          : null
+      ),
+      ...relatedEntitiesAcrossCultures.map((rel) =>
+        rel.image
+          ? {
+              id: rel.id,
+              src: rel.image,
+              caption: getEntityDisplayName(rel, lang),
+            }
+          : null
+      ),
+    ]);
+  }, [selectedCreature, selectedLinkedStories, relatedEntitiesAcrossCultures, lang]);
+
+  const directoryGalleryItems = useMemo<ImageViewerItem[]>(() => {
+    return dedupeGalleryItems(
+      filteredList.map((creature) =>
+        creature.image
+          ? {
+              id: creature.entityId ?? creature.id,
+              src: creature.image,
+              caption: creature.name[lang] || creature.name.ar,
+            }
+          : null
+      )
+    );
+  }, [filteredList, lang]);
+
   const mapKindToEntityType = (kind: CreatureKind): EntityType => {
     if (kind === 'deity') return 'deity';
     return 'creature';
@@ -217,16 +263,18 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
               <EntityMedia
                 src={selectedCreature.image}
                 alt={selectedCreature.name[lang] || selectedCreature.name.ar}
+                entityId={selectedCreature.entityId ?? selectedCreature.id}
                 entityType={getEntityById(selectedCreature.entityId ?? selectedCreature.id)?.type ?? mapKindToEntityType(selectedCreature.kind)}
                 className="w-full h-full object-cover"
                 loading="lazy"
+                galleryItems={creatureGalleryItems}
                 onLoad={(e) => {
                   const img = e.currentTarget;
                   setIsPortraitHero(img.naturalHeight > img.naturalWidth);
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-              <div className="absolute bottom-3 inset-x-4 flex items-center justify-between gap-2 text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 inset-x-4 flex items-center justify-between gap-2 text-white pointer-events-none">
                 <span
                   style={{
                     backgroundColor: isDark
@@ -296,11 +344,18 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
               {selectedLinkedStories.map((story) => {
                 const isLocked = Boolean(story.isPremium) && !storage.hasPremiumMonthly();
                 return (
-                <button
+                <div
                   key={story.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   data-testid={`creature-linked-story-${story.id}`}
                   onClick={() => handleOpenStory(story.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenStory(story.id);
+                    }
+                  }}
                   style={{
                     backgroundColor: tokens.card,
                     borderColor: tokens.border,
@@ -314,8 +369,11 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                     <LockedHeroImage
                       src={story.image}
                       alt={story.title[lang] || story.title.ar}
+                      entityId={story.id}
                       isLocked={isLocked}
                       compact
+                      loading="lazy"
+                      galleryItems={creatureGalleryItems}
                     />
                   </div>
                   <div className="flex-1 min-w-0">
@@ -339,7 +397,7 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                     </p>
                   </div>
                   <ChevronLeft size={16} style={{ color: tokens.deepAccent }} className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'} />
-                </button>
+                </div>
                 );
               })}
             </div>
@@ -369,17 +427,25 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                     ? getCultureLabel(relEntity.cultures[0], lang)
                     : '';
                   return (
-                    <button
+                    <div
                       key={relEntity.id}
-                      type="button"
+                      role={canNavigate ? 'button' : undefined}
+                      tabIndex={canNavigate ? 0 : undefined}
                       data-testid={`related-entity-${relEntity.id}`}
-                      disabled={!canNavigate}
                       onClick={() => canNavigate && handleOpenRelatedEntity(relEntity)}
+                      onKeyDown={(e) => {
+                        if (canNavigate && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
+                          handleOpenRelatedEntity(relEntity);
+                        }
+                      }}
                       style={{
                         backgroundColor: tokens.card,
                         borderColor: tokens.border,
                       }}
-                      className="p-2.5 rounded-2xl border shadow-xs flex items-center gap-3 text-start cursor-pointer hover:border-[#7FD1AE] disabled:opacity-80 disabled:cursor-default transition-all min-h-[64px]"
+                      className={`p-2.5 rounded-2xl border shadow-xs flex items-center gap-3 text-start transition-all min-h-[64px] ${
+                        canNavigate ? 'cursor-pointer hover:border-[#7FD1AE]' : 'opacity-80 cursor-default'
+                      }`}
                     >
                       <div
                         style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
@@ -388,9 +454,11 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                         <EntityMedia
                           src={relEntity.image}
                           alt={getEntityDisplayName(relEntity, lang)}
+                          entityId={relEntity.id}
                           entityType={relEntity.type}
                           compact
                           loading="lazy"
+                          galleryItems={creatureGalleryItems}
                         />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -411,7 +479,7 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                           className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'}
                         />
                       )}
-                    </button>
+                    </div>
                   );
                 })}
               </div>
@@ -487,11 +555,18 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                 const linkedCount = getStoriesForCreature(creature, CONTENT_CATALOG).length;
 
                 return (
-                  <button
+                  <div
                     key={creature.id}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
                     data-testid={`creature-card-${creature.id}`}
                     onClick={() => setSelectedCreature(creature)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedCreature(creature);
+                      }
+                    }}
                     style={{
                       backgroundColor: tokens.card,
                       borderColor: tokens.border,
@@ -505,10 +580,12 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                       <EntityMedia
                         src={creature.image}
                         alt={creature.name[lang] || creature.name.ar}
+                        entityId={creature.entityId ?? creature.id}
                         entityType={getEntityById(creature.entityId ?? creature.id)?.type ?? mapKindToEntityType(creature.kind)}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         compact
                         loading="lazy"
+                        galleryItems={directoryGalleryItems}
                       />
                     </div>
                     <div className="flex-1 min-w-0 space-y-1">
@@ -544,7 +621,7 @@ export const CreaturesScreen: React.FC<CreaturesScreenProps> = ({
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>

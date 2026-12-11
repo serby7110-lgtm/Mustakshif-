@@ -132,6 +132,27 @@ object AnalyticsManager {
         }
     }
 
+    fun logCopyStory(entryId: String, words: Int) {
+        logCustomEvent("copy_story") {
+            putString("entry_id", entryId)
+            putInt("words", words)
+        }
+    }
+
+    fun logCopyChapter(entryId: String, chapterIndex: Int, words: Int) {
+        logCustomEvent("copy_chapter") {
+            putString("entry_id", entryId)
+            putInt("chapter_index", chapterIndex)
+            putInt("words", words)
+        }
+    }
+
+    fun logCopyEntry(entryId: String) {
+        logCustomEvent("copy_entry") {
+            putString("entry_id", entryId)
+        }
+    }
+
     fun logMapPinOpen(mythId: String) {
         logCustomEvent("map_pin_open") {
             putString("myth_id", mythId)

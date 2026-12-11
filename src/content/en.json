@@ -451,28 +451,6 @@
         }
       ]
     },
-    "myth-dhu-al-khalasa": {
-      "name": "Dhu al-Khalasa",
-      "typeLabel": "The Yemeni Kaaba",
-      "region": "Tabalah in Asir and Southern Hijaz",
-      "summary": "A carved white quartz shrine crowned with gold, revered by tribes between Mecca and Yemen.",
-      "body": [
-        "Built by the tribes of Khath'am, Bajilah, and Daws as a pilgrimage shrine famously nicknamed 'the Yemeni Kaaba'."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibn Manzur",
-          "year": "711 AH / 1311 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Pilgrims circled the shrine bearing golden gifts."
-        }
-      ]
-    },
     "myth-saqlaba": {
       "name": "Al-Si'lah",
       "typeLabel": "Mythical Creature",
@@ -505,28 +483,6 @@
         {
           "era": "Abbasid Era",
           "note": "Featured in marvel tales."
-        }
-      ]
-    },
-    "myth-al-rukh": {
-      "name": "The Roc (Al-Rukh)",
-      "typeLabel": "Colossal Mythical Bird",
-      "region": "Far Eastern Seas and the Indian Ocean",
-      "summary": "A gigantic mythical bird capable of lifting elephants, whose egg resembles a great dome.",
-      "body": [
-        "Immortalized in the Voyages of Sinbad and One Thousand and One Nights as nesting on uncharted islands of the Indian Ocean."
-      ],
-      "sources": [
-        {
-          "title": "One Thousand and One Nights",
-          "author": "Arabic Folk Tradition",
-          "year": "Abbasid Era"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Abbasid Era",
-          "note": "Recounted by Arab mariners in Basra and Oman."
         }
       ]
     },
@@ -730,50 +686,6 @@
         }
       ]
     },
-    "myth-dabbat-al-ard": {
-      "name": "Dabbat al-Ard (The Beast of the Earth)",
-      "typeLabel": "Eschatological Creature",
-      "region": "Ajyad in Mecca and Tihama",
-      "summary": "A wondrous creature of the End Times bearing the staff of Moses and the seal of Solomon.",
-      "body": [
-        "Described in classical lore as speaking plainly to humankind and distinguishing believers from disbelievers as a major eschatological sign."
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "346 AH / 957 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Early Islam",
-          "note": "Recorded among the major signs of the Hour in Islamic tradition."
-        }
-      ]
-    },
-    "myth-faluk-snake": {
-      "name": "Faluk (The Cosmic Serpent)",
-      "typeLabel": "Mythical Cosmic Serpent",
-      "region": "Abyssal Oceans Beneath the Earth",
-      "summary": "A colossal cosmic serpent lying in the lowest seas beneath the seven earths in medieval cosmography.",
-      "body": [
-        "A cosmographic motif appearing in medieval wonder books and prophetic tales symbolizing vast hidden depths."
-      ],
-      "sources": [
-        {
-          "title": "Bada'i al-Zuhur",
-          "author": "Ibn Iyas",
-          "year": "930 AH / 1524 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Abbasid Era",
-          "note": "Circulated in cosmographical wonder literature."
-        }
-      ]
-    },
     "myth-val_waqwaq": {
       "name": "Waqwaq Island",
       "typeLabel": "Mythical Place",
@@ -844,28 +756,6 @@
         }
       ]
     },
-    "myth-well-of-barhout": {
-      "name": "Well of Barhout",
-      "typeLabel": "Abyss of Haunted Winds",
-      "region": "Al-Mahrah and Hadhramaut, Yemen",
-      "summary": "A deep limestone sinkhole in Hadhramaut shrouded in sulfurous legends and eerie subterranean sounds.",
-      "body": [
-        "Shunned in old traveler accounts as a dark abyss echoing with strange nocturnal sounds and legends of imprisoned spirits."
-      ],
-      "sources": [
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "626 AH / 1229 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Feared in southern Arabian folklore as a forbidding pit."
-        }
-      ]
-    },
     "myth-wad_abqar": {
       "name": "Wadi Abqar",
       "typeLabel": "Mythical Place",
@@ -898,94 +788,6 @@
         {
           "era": "Abbasid Era",
           "note": "Literary emblem of inspiration."
-        }
-      ]
-    },
-    "myth-marib-dam": {
-      "name": "Great Dam of Marib",
-      "typeLabel": "Cradle of Sabaean Engineering",
-      "region": "Marib, Yemen",
-      "summary": "The engineering marvel of ancient Sheba, whose breach became immortalized in the Flood of Al-Arim.",
-      "body": [
-        "The lifeblood of the Sabaean Kingdom whose final collapse triggered the Great Flood (Sayl al-Arim) and dispersed Yemeni tribes across Arabia."
-      ],
-      "sources": [
-        {
-          "title": "Tarikh al-Tabari",
-          "author": "Al-Tabari",
-          "year": "310 AH / 923 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Gave rise to the proverb: 'Scattered like the hands of Sheba.'"
-        }
-      ]
-    },
-    "myth-ghumdan-palace": {
-      "name": "Ghumdan Palace",
-      "typeLabel": "Ancient Skyscraper of Sanaa",
-      "region": "Old Sanaa, Yemen",
-      "summary": "A legendary twenty-story Sabaean-Himyarite citadel topped with translucent alabaster and brass lions.",
-      "body": [
-        "Celebrated by historians like Al-Hamdani as a multi-story marvel whose rooftop translucent stone let occupants watch birds soar overhead."
-      ],
-      "sources": [
-        {
-          "title": "Al-Iklil",
-          "author": "Al-Hamdani",
-          "year": "334 AH / 945 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Praised by Yemeni kings as the pinnacle of ancient Arabian architecture."
-        }
-      ]
-    },
-    "myth-jabal-al-dukhan": {
-      "name": "Mountain of Smoke",
-      "typeLabel": "Volcanic Ridge of Legends",
-      "region": "Volcanic Fields (Harrat) of Hijaz",
-      "summary": "A smoking ridge whose vents inspired Bedouin tales of hidden treasure guardians and subterranean fire.",
-      "body": [
-        "Travelers linked volcanic fumaroles in the Hijaz harrat to legends of Jinn guarding subterranean flames."
-      ],
-      "sources": [
-        {
-          "title": "Sifat Jazirat al-Arab",
-          "author": "Al-Hamdani",
-          "year": "334 AH / 945 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Caravans avoided its smoking craters after dusk."
-        }
-      ]
-    },
-    "myth-rub-al-khali": {
-      "name": "Rub' al-Khali (The Empty Quarter)",
-      "typeLabel": "Sea of Shifting Sands",
-      "region": "Southern Arabian Peninsula",
-      "summary": "The vast sand sea shrouding lost trade roads, legends of Aad, and forgotten desert oases.",
-      "body": [
-        "Home to legends of buried golden cities and ancient giants, long regarded as the most formidable wilderness in Arabia."
-      ],
-      "sources": [
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "626 AH / 1229 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Known in folklore as the domain of desert spirits."
         }
       ]
     },
@@ -1047,28 +849,6 @@
         {
           "era": "Abbasid Era",
           "note": "Expansion of the grand Sirat Antarah epic."
-        }
-      ]
-    },
-    "myth-luqman-eagles": {
-      "name": "Luqman of Aad and the Seven Eagles",
-      "typeLabel": "Legendary Sage of Longevity",
-      "region": "Al-Ahqaf and Borders of Hijaz",
-      "summary": "The ancient sage of Aad granted the lifespan of seven successive eagles, ending with his last eagle, Lubad.",
-      "body": [
-        "Legend tells Luqman lived across the lifespans of seven eagles until the death of the seventh, Lubad—coining the proverb: 'Eternity grew long for Lubad.'"
-      ],
-      "sources": [
-        {
-          "title": "Muruj al-Dhahab",
-          "author": "Al-Mas'udi",
-          "year": "346 AH / 957 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Invoked in verses by Tarafah and Al-Nabighah al-Dhubyani."
         }
       ]
     },
@@ -1262,28 +1042,6 @@
       "mythTradition": "Renowned across Arabia as an unerring desert pathfinder who outran mounted pursuers.",
       "mythAnalysis": "Reflects Bedouin mastery of desert geography, star navigation, and concealed water sources."
     },
-    "myth-al-harith-zalim": {
-      "name": "Al-Harith ibn Dhalim al-Murri",
-      "typeLabel": "Legendary Daredevil Warrior",
-      "region": "Territories of Banu Murrah and Ghatafan, Najd",
-      "summary": "A daring pre-Islamic warrior who defied kings, immortalized in the proverb: 'More audacious than Al-Harith ibn Dhalim.'",
-      "body": [
-        "After slaying Khalid ibn Ja'far ibn Kilab, he evaded royal armies across tribal lands with legendary audacity."
-      ],
-      "sources": [
-        {
-          "title": "Majma' al-Amthal",
-          "author": "Al-Maydani",
-          "year": "518 AH / 1124 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Famed for defying King al-Nu'man ibn al-Mundhir."
-        }
-      ]
-    },
     "myth-jadhima": {
       "name": "Jadhima al-Abrash",
       "typeLabel": "Legendary King of Al-Hirah",
@@ -1404,72 +1162,6 @@
       "mythTradition": "Heeding the omen of a blind rat gnawing Marib Dam, he sold his lands and guided Azd to safety.",
       "mythAnalysis": "Preserves collective historical memory of South Arabian migrations following the late-antique decline of Marib Dam."
     },
-    "myth-nar-sal": {
-      "name": "Rain-Seeking Fire of Sila'",
-      "typeLabel": "Ancient Rain Ritual",
-      "region": "Mountains of Hijaz and Najd",
-      "summary": "A pre-Islamic drought ritual in which tribesmen tied dry scrub to cattle tails and drove them ablaze up mountainsides.",
-      "body": [
-        "The rising flames were meant to mirror lightning flashes in the hope of inducing rainstorms during severe droughts."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "255 AH / 868 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Practiced by Hijazi and Najdi tribes in barren years."
-        }
-      ]
-    },
-    "myth-atirah-rajab": {
-      "name": "Atirah of Rajab",
-      "typeLabel": "Votive Sacrifice Ritual",
-      "region": "Hijaz and Al-Yamama",
-      "summary": "An annual sacred sacrifice offered by households during the first days of the sacred month of Rajab.",
-      "body": [
-        "Also linked with the Fara' (firstling sacrifice), later superseded in Islam by the prophetic dictum: 'No Fara' and no Atirah.'"
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Asnam",
-          "author": "Hisham ibn al-Kalbi",
-          "year": "204 AH / 819 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Observed until abolished in early Islam."
-        }
-      ]
-    },
-    "myth-baheera-saaiba": {
-      "name": "Bahirah, Sa'ibah, and Wasilah",
-      "typeLabel": "Livestock Consecration Taboos",
-      "region": "Mecca and Lands of Khuza'ah & Kinanah",
-      "summary": "Pre-Islamic taboos dedicating marked she-camels and sheep to idols, forbidding riding or milking them.",
-      "body": [
-        "Attributed in tradition to Amr ibn Luhayy, granting consecrated animals inviolable status tied to temple custodians."
-      ],
-      "sources": [
-        {
-          "title": "Tafsir al-Tabari",
-          "author": "Al-Tabari",
-          "year": "310 AH / 923 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Demonstrated priestly influence over pastoral customs."
-        }
-      ]
-    },
     "myth-kahana": {
       "name": "Al-Kahanah (Soothsaying)",
       "typeLabel": "Ancient Ritual",
@@ -1502,50 +1194,6 @@
         {
           "era": "Abbasid Era",
           "note": "Reduced to street fortune-telling."
-        }
-      ]
-    },
-    "myth-istisam-al-azlam": {
-      "name": "Divination by Arrows (Azlam)",
-      "typeLabel": "Casting Lots Before Hubal",
-      "region": "The Kaaba, Mecca",
-      "summary": "Drawing marked headless arrows inscribed 'Commanded,' 'Forbidden,' or 'Blank' before major decisions.",
-      "body": [
-        "Consulted in marriage, travel, and lineage disputes before Hubal, most famously in the ransom of Abd Allah ibn Abd al-Muttalib."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Ibn Ishaq",
-          "author": "Muhammad ibn Ishaq",
-          "year": "151 AH / 768 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Used to decide Abd al-Muttalib's vow of one hundred camels."
-        }
-      ]
-    },
-    "myth-qasam-al-khalf": {
-      "name": "Hilf al-Fudul & Oath Rituals",
-      "typeLabel": "Sacred Pact & Tribal Oaths",
-      "region": "House of Ibn Jud'an, Mecca",
-      "summary": "Chivalric pacts sealed with musk and Zamzam water pledging protection for any wronged stranger in Mecca.",
-      "body": [
-        "Noble clans of Quraysh pledged in the House of Abd Allah ibn Jud'an to defend the oppressed, an oath praised in Islam."
-      ],
-      "sources": [
-        {
-          "title": "Al-Rawd al-Unuf",
-          "author": "Al-Suhayli",
-          "year": "581 AH / 1185 CE"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Pre-Islamic Era",
-          "note": "Celebrated as the noblest alliance forged in pre-Islamic Mecca."
         }
       ]
     },
@@ -1701,95 +1349,6 @@
             "Designed for storytellers and researchers drawing inspiration from Dhul-Qarnayn while respecting textual ethics:",
             "Structural & Narrative Pillars:\n1) Shared-Labor Civic Pact: Refuse tribute gold; communities build defense together through shared effort rather than buying protection.\n2) Dual-Denial Engineering: Balance Rampart Height (anti-scaling) with Core Alloy Density (anti-tunneling).\n3) 40-Day Seasonal Urgency: Coordinate firewood, iron blocks, bellows teams, and molten copper crucibles before the pass opens.\n4) Interpreter & Language Barrier: Decode partial signs through a mediator without fatal misunderstandings.\n5) Horizon-of-Sight Perspective: Render exploration strictly from the traveler's vantage point, keeping the pass marked with an honest question mark.\n6) Finite Sanctuary Humility: Recognize that every human shield is temporary mercy rather than an eternal monument."
           ]
-        }
-      ]
-    },
-    "lf-sinbad": {
-      "name": "Sinbad the Sailor",
-      "typeLabel": "Literary Hero",
-      "entryType": "Literary Hero",
-      "region": "Basra, the Indian Seas, and Serendib (Sri Lanka)",
-      "summary": "The famed mariner of One Thousand and One Nights who braved seven unforgettable voyages across the Indian Ocean.",
-      "body": [
-        "The Voyages of Sinbad mark the pinnacle of Abbasid maritime literature, fusing real merchant routes from Basra and Siraf with Eastern marvels.",
-        "This seven-part study unfolds each voyage, beginning with the deceptive green island that turned out to be the back of a sleeping whale."
-      ],
-      "sources": [
-        {
-          "title": "One Thousand and One Nights — Nights 536–566",
-          "author": "Arabic Narrative Tradition",
-          "year": "Abbasid–Mamluk Era"
-        },
-        {
-          "title": "Akhbar al-Sin wa al-Hind",
-          "author": "Sulayman the Merchant & Abu Zayd al-Sirafi",
-          "year": "3rd–4th Century AH"
-        },
-        {
-          "title": "Aja'ib al-Hind",
-          "author": "Buzurg ibn Shahriyar",
-          "year": "4th Century AH"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Abbasid Era",
-          "note": "Compilation of Indian Ocean sailors' tales into the seven-voyage cycle."
-        },
-        {
-          "era": "Abbasid Era",
-          "note": "Integration into One Thousand and One Nights as the archetype of the merchant adventurer."
-        }
-      ],
-      "evidenceLabels": [
-        "Literary Fiction"
-      ],
-      "chapters": [
-        {
-          "id": "sinbad-v1",
-          "title": "Voyage I: The Moving Whale Island and the Kingdom of Mihrajan",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": [
-            "Sinbad the Sailor opens his tale to Sinbad the Porter not by boasting of gold, but by recounting his first great mistake at sea: anchoring beside a lush green island that quivered and plunged beneath the waves the moment sailors lit their cooking fires—for it was no island, but a sleeping leviathan overgrown with sand and trees.",
-            "Clinging alone to a wooden trough, Sinbad drifts ashore in the Kingdom of al-Mihrajan, where Arabian Nights imagination weaves authentic Indian Ocean spice trade with royal sea-stables and island wonders.",
-            "This free opening chapter establishes the recurring rhythm of all seven voyages: deceptive calm, separation at sea, survival by wit, and triumphant return—only for the sea to call again."
-          ]
-        },
-        {
-          "id": "sinbad-v2",
-          "title": "Voyage II: The Valley of Diamonds and the Talons of the Roc",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v3",
-          "title": "Voyage III: The Isle of Apes and the Black Giant's Keep",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v4",
-          "title": "Voyage IV: The Strange Feast and the Pit of the Living and Dead",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v5",
-          "title": "Voyage V: The Old Man of the Sea and the Coconut Isle",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v6",
-          "title": "Voyage VI: The Subterranean River and the King of Serendib's Letter",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v7",
-          "title": "Voyage VII: The Elephant Graveyard and Final Homecoming",
-          "evidenceLabel": "Literary Fiction",
-          "paragraphs": []
         }
       ]
     },
@@ -2797,6 +2356,1280 @@
           "note": "Geography of oceanic limits."
         }
       ]
+    },
+    "lf-sinbad": {
+      "name": "Sinbad the Sailor",
+      "typeLabel": "Literary Hero",
+      "entryType": "Literary Hero",
+      "region": "Basra, the Indian Seas, and Serendib (Sri Lanka)",
+      "summary": "The famed mariner of One Thousand and One Nights who braved seven unforgettable voyages across the Indian Ocean.",
+      "body": [
+        "The Voyages of Sinbad mark the pinnacle of Abbasid maritime literature, fusing real merchant routes from Basra and Siraf with Eastern marvels.",
+        "This seven-part study unfolds each voyage, beginning with the deceptive green island that turned out to be the back of a sleeping whale."
+      ],
+      "sources": [
+        {
+          "title": "One Thousand and One Nights — Nights 536–566",
+          "author": "Arabic Narrative Tradition",
+          "year": "Abbasid–Mamluk Era"
+        },
+        {
+          "title": "Akhbar al-Sin wa al-Hind",
+          "author": "Sulayman the Merchant & Abu Zayd al-Sirafi",
+          "year": "3rd–4th Century AH"
+        },
+        {
+          "title": "Aja'ib al-Hind",
+          "author": "Buzurg ibn Shahriyar",
+          "year": "4th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Abbasid Era",
+          "note": "Compilation of Indian Ocean sailors' tales into the seven-voyage cycle."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Integration into One Thousand and One Nights as the archetype of the merchant adventurer."
+        }
+      ],
+      "evidenceLabels": [
+        "Literary Fiction"
+      ],
+      "chapters": [
+        {
+          "id": "sinbad-v1",
+          "title": "Voyage I: The Moving Whale Island and the Kingdom of Mihrajan",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": [
+            "Sinbad the Sailor opens his tale to Sinbad the Porter not by boasting of gold, but by recounting his first great mistake at sea: anchoring beside a lush green island that quivered and plunged beneath the waves the moment sailors lit their cooking fires—for it was no island, but a sleeping leviathan overgrown with sand and trees.",
+            "Clinging alone to a wooden trough, Sinbad drifts ashore in the Kingdom of al-Mihrajan, where Arabian Nights imagination weaves authentic Indian Ocean spice trade with royal sea-stables and island wonders.",
+            "This free opening chapter establishes the recurring rhythm of all seven voyages: deceptive calm, separation at sea, survival by wit, and triumphant return—only for the sea to call again."
+          ]
+        },
+        {
+          "id": "sinbad-v2",
+          "title": "Voyage II: The Valley of Diamonds and the Talons of the Roc",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v3",
+          "title": "Voyage III: The Isle of Apes and the Black Giant's Keep",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v4",
+          "title": "Voyage IV: The Strange Feast and the Pit of the Living and Dead",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v5",
+          "title": "Voyage V: The Old Man of the Sea and the Coconut Isle",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v6",
+          "title": "Voyage VI: The Subterranean River and the King of Serendib's Letter",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v7",
+          "title": "Voyage VII: The Elephant Graveyard and Final Homecoming",
+          "evidenceLabel": "Literary Fiction",
+          "paragraphs": []
+        }
+      ]
+    },
+    "myth-al-harith-zalim": {
+      "name": "Al-Harith ibn Dhalim al-Murri",
+      "typeLabel": "Legendary Daredevil Warrior",
+      "region": "Territories of Banu Murrah and Ghatafan, Najd",
+      "summary": "A daring pre-Islamic warrior who defied kings, immortalized in the proverb: 'More audacious than Al-Harith ibn Dhalim.'",
+      "body": [
+        "After slaying Khalid ibn Ja'far ibn Kilab, he evaded royal armies across tribal lands with legendary audacity."
+      ],
+      "sources": [
+        {
+          "title": "Majma' al-Amthal",
+          "author": "Al-Maydani",
+          "year": "518 AH / 1124 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Famed for defying King al-Nu'man ibn al-Mundhir."
+        }
+      ]
+    },
+    "myth-al-rukh": {
+      "name": "The Roc (Al-Rukh)",
+      "typeLabel": "Colossal Mythical Bird",
+      "region": "Far Eastern Seas and the Indian Ocean",
+      "summary": "A gigantic mythical bird capable of lifting elephants, whose egg resembles a great dome.",
+      "body": [
+        "Immortalized in the Voyages of Sinbad and One Thousand and One Nights as nesting on uncharted islands of the Indian Ocean."
+      ],
+      "sources": [
+        {
+          "title": "One Thousand and One Nights",
+          "author": "Arabic Folk Tradition",
+          "year": "Abbasid Era"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Abbasid Era",
+          "note": "Recounted by Arab mariners in Basra and Oman."
+        }
+      ]
+    },
+    "myth-atirah-rajab": {
+      "name": "Atirah of Rajab",
+      "typeLabel": "Votive Sacrifice Ritual",
+      "region": "Hijaz and Al-Yamama",
+      "summary": "An annual sacred sacrifice offered by households during the first days of the sacred month of Rajab.",
+      "body": [
+        "Also linked with the Fara' (firstling sacrifice), later superseded in Islam by the prophetic dictum: 'No Fara' and no Atirah.'"
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Asnam",
+          "author": "Hisham ibn al-Kalbi",
+          "year": "204 AH / 819 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Observed until abolished in early Islam."
+        }
+      ]
+    },
+    "myth-baheera-saaiba": {
+      "name": "Bahirah, Sa'ibah, and Wasilah",
+      "typeLabel": "Livestock Consecration Taboos",
+      "region": "Mecca and Lands of Khuza'ah & Kinanah",
+      "summary": "Pre-Islamic taboos dedicating marked she-camels and sheep to idols, forbidding riding or milking them.",
+      "body": [
+        "Attributed in tradition to Amr ibn Luhayy, granting consecrated animals inviolable status tied to temple custodians."
+      ],
+      "sources": [
+        {
+          "title": "Tafsir al-Tabari",
+          "author": "Al-Tabari",
+          "year": "310 AH / 923 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Demonstrated priestly influence over pastoral customs."
+        }
+      ]
+    },
+    "myth-dabbat-al-ard": {
+      "name": "Dabbat al-Ard (The Beast of the Earth)",
+      "typeLabel": "Eschatological Creature",
+      "region": "Ajyad in Mecca and Tihama",
+      "summary": "A wondrous creature of the End Times bearing the staff of Moses and the seal of Solomon.",
+      "body": [
+        "Described in classical lore as speaking plainly to humankind and distinguishing believers from disbelievers as a major eschatological sign."
+      ],
+      "sources": [
+        {
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "346 AH / 957 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "Recorded among the major signs of the Hour in Islamic tradition."
+        }
+      ]
+    },
+    "myth-dhu-al-khalasa": {
+      "name": "Dhu al-Khalasa",
+      "typeLabel": "The Yemeni Kaaba",
+      "region": "Tabalah in Asir and Southern Hijaz",
+      "summary": "A carved white quartz shrine crowned with gold, revered by tribes between Mecca and Yemen.",
+      "body": [
+        "Built by the tribes of Khath'am, Bajilah, and Daws as a pilgrimage shrine famously nicknamed 'the Yemeni Kaaba'."
+      ],
+      "sources": [
+        {
+          "title": "Lisan al-Arab",
+          "author": "Ibn Manzur",
+          "year": "711 AH / 1311 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Pilgrims circled the shrine bearing golden gifts."
+        }
+      ]
+    },
+    "myth-faluk-snake": {
+      "name": "Faluk (The Cosmic Serpent)",
+      "typeLabel": "Mythical Cosmic Serpent",
+      "region": "Abyssal Oceans Beneath the Earth",
+      "summary": "A colossal cosmic serpent lying in the lowest seas beneath the seven earths in medieval cosmography.",
+      "body": [
+        "A cosmographic motif appearing in medieval wonder books and prophetic tales symbolizing vast hidden depths."
+      ],
+      "sources": [
+        {
+          "title": "Bada'i al-Zuhur",
+          "author": "Ibn Iyas",
+          "year": "930 AH / 1524 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Abbasid Era",
+          "note": "Circulated in cosmographical wonder literature."
+        }
+      ]
+    },
+    "myth-ghumdan-palace": {
+      "name": "Ghumdan Palace",
+      "typeLabel": "Ancient Skyscraper of Sanaa",
+      "region": "Old Sanaa, Yemen",
+      "summary": "A legendary twenty-story Sabaean-Himyarite citadel topped with translucent alabaster and brass lions.",
+      "body": [
+        "Celebrated by historians like Al-Hamdani as a multi-story marvel whose rooftop translucent stone let occupants watch birds soar overhead."
+      ],
+      "sources": [
+        {
+          "title": "Al-Iklil",
+          "author": "Al-Hamdani",
+          "year": "334 AH / 945 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Praised by Yemeni kings as the pinnacle of ancient Arabian architecture."
+        }
+      ]
+    },
+    "myth-istisam-al-azlam": {
+      "name": "Divination by Arrows (Azlam)",
+      "typeLabel": "Casting Lots Before Hubal",
+      "region": "The Kaaba, Mecca",
+      "summary": "Drawing marked headless arrows inscribed 'Commanded,' 'Forbidden,' or 'Blank' before major decisions.",
+      "body": [
+        "Consulted in marriage, travel, and lineage disputes before Hubal, most famously in the ransom of Abd Allah ibn Abd al-Muttalib."
+      ],
+      "sources": [
+        {
+          "title": "Sirat Ibn Ishaq",
+          "author": "Muhammad ibn Ishaq",
+          "year": "151 AH / 768 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Used to decide Abd al-Muttalib's vow of one hundred camels."
+        }
+      ]
+    },
+    "myth-jabal-al-dukhan": {
+      "name": "Mountain of Smoke",
+      "typeLabel": "Volcanic Ridge of Legends",
+      "region": "Volcanic Fields (Harrat) of Hijaz",
+      "summary": "A smoking ridge whose vents inspired Bedouin tales of hidden treasure guardians and subterranean fire.",
+      "body": [
+        "Travelers linked volcanic fumaroles in the Hijaz harrat to legends of Jinn guarding subterranean flames."
+      ],
+      "sources": [
+        {
+          "title": "Sifat Jazirat al-Arab",
+          "author": "Al-Hamdani",
+          "year": "334 AH / 945 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Caravans avoided its smoking craters after dusk."
+        }
+      ]
+    },
+    "myth-luqman-eagles": {
+      "name": "Luqman of Aad and the Seven Eagles",
+      "typeLabel": "Legendary Sage of Longevity",
+      "region": "Al-Ahqaf and Borders of Hijaz",
+      "summary": "The ancient sage of Aad granted the lifespan of seven successive eagles, ending with his last eagle, Lubad.",
+      "body": [
+        "Legend tells Luqman lived across the lifespans of seven eagles until the death of the seventh, Lubad—coining the proverb: 'Eternity grew long for Lubad.'"
+      ],
+      "sources": [
+        {
+          "title": "Muruj al-Dhahab",
+          "author": "Al-Mas'udi",
+          "year": "346 AH / 957 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Invoked in verses by Tarafah and Al-Nabighah al-Dhubyani."
+        }
+      ]
+    },
+    "myth-marib-dam": {
+      "name": "Great Dam of Marib",
+      "typeLabel": "Cradle of Sabaean Engineering",
+      "region": "Marib, Yemen",
+      "summary": "The engineering marvel of ancient Sheba, whose breach became immortalized in the Flood of Al-Arim.",
+      "body": [
+        "The lifeblood of the Sabaean Kingdom whose final collapse triggered the Great Flood (Sayl al-Arim) and dispersed Yemeni tribes across Arabia."
+      ],
+      "sources": [
+        {
+          "title": "Tarikh al-Tabari",
+          "author": "Al-Tabari",
+          "year": "310 AH / 923 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Gave rise to the proverb: 'Scattered like the hands of Sheba.'"
+        }
+      ]
+    },
+    "myth-nar-sal": {
+      "name": "Rain-Seeking Fire of Sila'",
+      "typeLabel": "Ancient Rain Ritual",
+      "region": "Mountains of Hijaz and Najd",
+      "summary": "A pre-Islamic drought ritual in which tribesmen tied dry scrub to cattle tails and drove them ablaze up mountainsides.",
+      "body": [
+        "The rising flames were meant to mirror lightning flashes in the hope of inducing rainstorms during severe droughts."
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Hayawan",
+          "author": "Al-Jahiz",
+          "year": "255 AH / 868 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Practiced by Hijazi and Najdi tribes in barren years."
+        }
+      ]
+    },
+    "myth-qasam-al-khalf": {
+      "name": "Hilf al-Fudul & Oath Rituals",
+      "typeLabel": "Sacred Pact & Tribal Oaths",
+      "region": "House of Ibn Jud'an, Mecca",
+      "summary": "Chivalric pacts sealed with musk and Zamzam water pledging protection for any wronged stranger in Mecca.",
+      "body": [
+        "Noble clans of Quraysh pledged in the House of Abd Allah ibn Jud'an to defend the oppressed, an oath praised in Islam."
+      ],
+      "sources": [
+        {
+          "title": "Al-Rawd al-Unuf",
+          "author": "Al-Suhayli",
+          "year": "581 AH / 1185 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Celebrated as the noblest alliance forged in pre-Islamic Mecca."
+        }
+      ]
+    },
+    "myth-rub-al-khali": {
+      "name": "Rub' al-Khali (The Empty Quarter)",
+      "typeLabel": "Sea of Shifting Sands",
+      "region": "Southern Arabian Peninsula",
+      "summary": "The vast sand sea shrouding lost trade roads, legends of Aad, and forgotten desert oases.",
+      "body": [
+        "Home to legends of buried golden cities and ancient giants, long regarded as the most formidable wilderness in Arabia."
+      ],
+      "sources": [
+        {
+          "title": "Mu'jam al-Buldan",
+          "author": "Yaqut al-Hamawi",
+          "year": "626 AH / 1229 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Known in folklore as the domain of desert spirits."
+        }
+      ]
+    },
+    "myth-well-of-barhout": {
+      "name": "Well of Barhout",
+      "typeLabel": "Abyss of Haunted Winds",
+      "region": "Al-Mahrah and Hadhramaut, Yemen",
+      "summary": "A deep limestone sinkhole in Hadhramaut shrouded in sulfurous legends and eerie subterranean sounds.",
+      "body": [
+        "Shunned in old traveler accounts as a dark abyss echoing with strange nocturnal sounds and legends of imprisoned spirits."
+      ],
+      "sources": [
+        {
+          "title": "Mu'jam al-Buldan",
+          "author": "Yaqut al-Hamawi",
+          "year": "626 AH / 1229 CE"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Feared in southern Arabian folklore as a forbidding pit."
+        }
+      ]
+    },
+    "myth-khanafir-al-himyari": {
+      "name": "Khanafir al-Himyari",
+      "typeLabel": "Yemeni Seer of Himyar",
+      "period": "Late Pre-Islamic & Early Islamic Era",
+      "region": "Land of Himyar — Yemen",
+      "summary": "A Yemeni seer of the Himyar tribe cited in classical Arabic literature and Dala’il works among soothsayers whose practice ceased with the advent of Islam. Sources relate that his unseen companion visited him one night, announced its own silence, and reported the emergence of a prophet in Makkah. Following this event, Khanafir abandoned divination and embraced Islam.",
+      "body": [
+        "Khanafir al-Himyari was known across the lands of Himyar in Yemen for rhymed divination and reading omens before the Prophetic mission began.",
+        "Literary and biographical accounts mention that his invisible companion suddenly fell silent at the dawn of revelation, declaring that heaven had been guarded from eavesdropping, whereupon Khanafir traveled to verify the news and entered Islam."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khanafir al-Himyari was known across the lands of Himyar in Yemen for rhymed divination and reading omens before the Prophetic mission began."
+        },
+        {
+          "type": "p",
+          "text": "Literary and biographical accounts mention that his invisible companion suddenly fell silent at the dawn of revelation, declaring that heaven had been guarded from eavesdropping, whereupon Khanafir traveled to verify the news and entered Islam."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Classical works vary on his exact name and lineage (Khanafir ibn al-Taw’am vs. Janafir), as well as the wording of the verses attributed to his companion and the exact timing of his conversion."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Dala’il al-Nubuwwa",
+          "author": "Abu Nu’aym al-Isfahani",
+          "year": "5th Century AH"
+        },
+        {
+          "title": "Al-Kamil fi al-Tarikh",
+          "author": "Ibn al-Athir",
+          "year": "7th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Reputed seer and arbiter among Himyar in Yemen."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Departure of his companion and his acceptance of Islam."
+        }
+      ]
+    },
+    "myth-al-afa-al-jurhumi": {
+      "name": "Al-Af'a al-Jurhumi",
+      "typeLabel": "Arbiter of the Arabs & Seer of Najran",
+      "period": "Early Pre-Islamic Era",
+      "region": "Najran — Southern Arabia",
+      "summary": "One of the earliest sages and seers of Najran, remembered in the Arabic proverb \"Wiser than Al-Af’a al-Jurhumi.\" Proverb collections recount how the four sons of Nizar ibn Ma’add—Mudar, Rabi’a, Iyad, and Anmar—came to him to resolve their father’s symbolic will. Through sharp observation of tracks along the road and subtle intuition, he interpreted each son’s share with lasting renown.",
+      "body": [
+        "Arabs in pre-Islamic times traveled to Al-Af’a al-Jurhumi in Najran to settle intricate disputes, valuing his blend of physiognomy (firasa), divination, and judicial insight.",
+        "His best-known report tells of the four sons of Nizar presenting a riddle-like bequest: he tested their powers of deduction over a stray camel they had never seen before deciphering their father’s symbols and assigning their rightful shares."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Arabs in pre-Islamic times traveled to Al-Af’a al-Jurhumi in Najran to settle intricate disputes, valuing his blend of physiognomy (firasa), divination, and judicial insight."
+        },
+        {
+          "type": "p",
+          "text": "His best-known report tells of the four sons of Nizar presenting a riddle-like bequest: he tested their powers of deduction over a stray camel they had never seen before deciphering their father’s symbols and assigning their rightful shares."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Genealogists and proverb compilers differ over his full personal name and tribal origin—some tracing him to Jurhum as al-Af’a ibn al-Husayn and others to Madh’hij—while specific lines of the camel test vary across collections."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Majma al-Amthal",
+          "author": "Al-Maydani",
+          "year": "6th Century AH"
+        },
+        {
+          "title": "Al-Bayan wa al-Tabyin",
+          "author": "Al-Jahiz",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Renowned judge and seer in Najran."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Preservation of the Nizar inheritance parable in adab and proverb books."
+        }
+      ]
+    },
+    "myth-arraf-al-yamama": {
+      "name": "Arraf al-Yamama",
+      "typeLabel": "Traditional Seer-Healer of al-Yamama",
+      "period": "Pre-Islamic & Early Islamic Era",
+      "region": "Al-Yamama — Central Arabia",
+      "summary": "Celebrated seer and traditional healer of central Arabia whose name became synonymous with diagnosing hidden emotional and physical ailments. The Udhri poet Urwa ibn Hizam immortalized him beside Arraf Najd when lamenting that no human art could cure his longing for Afra. Classical literary anthologies describe families bringing distressed sufferers to him in al-Yamama for insight and remedy.",
+      "body": [
+        "In classical Arabic usage, an \"arraf\" combined tracking, physiognomy, and intuitive insight to uncover the hidden cause of a sickness or a lost object, and the seer of al-Yamama stood foremost in that art.",
+        "In literary memory, his figure marks the outer boundary of earthly healing—where even the celebrated seers of al-Yamama and Najd admit helplessness before deep grief and longing."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In classical Arabic usage, an \"arraf\" combined tracking, physiognomy, and intuitive insight to uncover the hidden cause of a sickness or a lost object, and the seer of al-Yamama stood foremost in that art."
+        },
+        {
+          "type": "p",
+          "text": "In literary memory, his figure marks the outer boundary of earthly healing—where even the celebrated seers of al-Yamama and Najd admit helplessness before deep grief and longing."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Literary commentators disagree on his given name—some identify him as Rabah ibn Ajala or Rabah ibn Kuhayla while others transmit only the title—and poetry anthologies also record differing attributions of the famous paired verses."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Shi’r wa al-Shu’ara",
+          "author": "Ibn Qutayba",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Sharh Diwan al-Hamasa",
+          "author": "Al-Khatib al-Tibrizi",
+          "year": "5th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Origins of the seer-healer tradition in al-Yamama."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Immortalized in Udhri love poetry and literary compendia."
+        }
+      ]
+    },
+    "myth-arraf-najd": {
+      "name": "Arraf Najd",
+      "typeLabel": "Poetic Seer-Healer of Najd",
+      "period": "Pre-Islamic & Early Islamic Era",
+      "region": "Najd — Central Arabia",
+      "summary": "The desert counterpart of Arraf al-Yamama in classical Arabic poetry, embodying the wise highland seer sought when ordinary remedies fail. Literary works preserve his name alongside Arraf al-Yamama in verses mourning unrequited love and incurable sorrow. Beyond his fame in poetry, however, no single uniform historical biography survives.",
+      "body": [
+        "In classical literary imagination, Arraf Najd represents the pastoral highland sage accustomed to reading desert signs, moods, and unexplained maladies.",
+        "Because sources offer no independent life chronicle beyond poetic citations, he endures primarily as a paired literary archetype of intuition and healing in the Najdi desert tradition."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In classical literary imagination, Arraf Najd represents the pastoral highland sage accustomed to reading desert signs, moods, and unexplained maladies."
+        },
+        {
+          "type": "p",
+          "text": "Because sources offer no independent life chronicle beyond poetic citations, he endures primarily as a paired literary archetype of intuition and healing in the Najdi desert tradition."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Commentators on classical poetry note that sources differ on whether Arraf Najd was a specific unnamed healer-seer of Najd or a poetic complement paired with Arraf al-Yamama."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Sharh Diwan al-Hamasa",
+          "author": "Al-Khatib al-Tibrizi",
+          "year": "5th Century AH"
+        },
+        {
+          "title": "Lisan al-Arab",
+          "author": "Ibn Manzur",
+          "year": "8th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Desert tradition of Najdi intuitive healers and trackers."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Preserved in literary commentaries on Udhri verse."
+        }
+      ]
+    },
+    "myth-sawad-ibn-qarib": {
+      "name": "Sawad ibn Qarib al-Azdi al-Dawsi (RA)",
+      "typeLabel": "Noble Companion Reported to Have Left Divination for Islam",
+      "period": "Late Pre-Islamic Era & Age of the Companions",
+      "region": "Al-Sarat & Tihama (Azd Daws)",
+      "summary": "A noble Companion of Azd Daws mentioned in major biographical dictionaries of the Companions (al-Isti’ab, Usd al-Ghaba, and al-Isaba). Sources report that he practiced divination before Islam until an unseen companion alerted him in his sleep to the mission of the Prophet in Makkah. Responding immediately, Sawad ibn Qarib (may Allah be pleased with him) journeyed to embrace Islam and remained steadfast upon the Quran.",
+      "body": [
+        "Biographical works on the Companions report that Sawad ibn Qarib al-Azdi al-Dawsi (may Allah be pleased with him) lived in the Sarat and Tihama regions before Islam and was known among his people as a kahin.",
+        "Classical accounts state that his unseen companion roused him by night to announce a messenger from the lineage of Lu’ayy ibn Ghalib calling to salvation, whereupon Sawad set out, embraced Islam firmly, and later told Caliph Umar ibn al-Khattab (may Allah be pleased with him) that he never returned to divination once Allah honored him with the Quran."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Biographical works on the Companions report that Sawad ibn Qarib al-Azdi al-Dawsi (may Allah be pleased with him) lived in the Sarat and Tihama regions before Islam and was known among his people as a kahin."
+        },
+        {
+          "type": "p",
+          "text": "Classical accounts state that his unseen companion roused him by night to announce a messenger from the lineage of Lu’ayy ibn Ghalib calling to salvation, whereupon Sawad set out, embraced Islam firmly, and later told Caliph Umar ibn al-Khattab (may Allah be pleased with him) that he never returned to divination once Allah honored him with the Quran."
+        },
+        {
+          "type": "note",
+          "text": "Scholarly verse note: The verses associated with this account are transmitted in the classical biographical dictionaries of the Companions (al-Isti’ab, Usd al-Ghaba, and al-Isaba); unverified poetic texts are intentionally omitted here and referred to those works."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Chains of transmission vary slightly regarding whether his lineage is traced specifically as al-Dawsi or al-Sadusi al-Azdi, the number of nights the summons repeated, and minor wording differences in his later conversation with Umar ibn al-Khattab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Isti’ab fi Ma’rifat al-Ashab",
+          "author": "Ibn Abd al-Barr",
+          "year": "5th Century AH"
+        },
+        {
+          "title": "Usd al-Ghaba fi Ma’rifat al-Sahaba",
+          "author": "Ibn al-Athir",
+          "year": "7th Century AH"
+        },
+        {
+          "title": "Al-Isaba fi Tamyiz al-Sahaba",
+          "author": "Ibn Hajar al-Asqalani",
+          "year": "9th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Early renown in the Sarat region prior to the Prophetic mission."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Embraced Islam, renounced divination, and lived through the Rightly Guided Caliphate."
+        }
+      ]
+    },
+    "myth-sajah-bint-al-harith": {
+      "name": "Sajah bint al-Harith",
+      "typeLabel": "Historical Figure of the Ridda Period",
+      "period": "Wars of Apostasy (11–12 AH)",
+      "region": "Upper Mesopotamia, Tamim Lands & al-Yamama",
+      "summary": "A historical figure who emerged during the turmoil following the passing of the Prophet, claiming prophecy and marching from Upper Mesopotamia toward al-Yamama at the head of tribal contingents. Chronicles record that she met Musaylima ibn Habib in al-Yamama and concluded a truce before returning north. Later historical accounts report that she abandoned her claim and accepted Islam in Basra.",
+      "body": [
+        "Sajah bint al-Harith rose during the events of 11 AH, gathering supporters from branches of Banu Tamim, Bakr, and Taghlib and advancing across northern Arabia toward al-Yamama.",
+        "Outside al-Yamama she negotiated a settlement with Musaylima ibn Habib and subsequently withdrew back northward; after the Ridda campaigns subsided, biographical dictionaries note reports of her settling in Basra and entering Islam."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sajah bint al-Harith rose during the events of 11 AH, gathering supporters from branches of Banu Tamim, Bakr, and Taghlib and advancing across northern Arabia toward al-Yamama."
+        },
+        {
+          "type": "p",
+          "text": "Outside al-Yamama she negotiated a settlement with Musaylima ibn Habib and subsequently withdrew back northward; after the Ridda campaigns subsided, biographical dictionaries note reports of her settling in Basra and entering Islam."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Classical sources differ on her exact tribal affiliation—most trace her paternal line to Banu Yarbu of Tamim while linking her upbringing and maternal ties to Christian Arab groups of Banu Taghlib—as well as on the terms of her truce with Musaylima and the precise place and timing of her later conversion to Islam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh al-Rusul wa al-Muluk",
+          "author": "Muhammad ibn Jarir al-Tabari",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Kamil fi al-Tarikh",
+          "author": "Ibn al-Athir",
+          "year": "7th Century AH"
+        },
+        {
+          "title": "Al-Isaba fi Tamyiz al-Sahaba",
+          "author": "Ibn Hajar al-Asqalani",
+          "year": "9th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "March toward al-Yamama in 11 AH, truce with Musaylima, and later acceptance of Islam."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Preservation of Ridda chronicles by al-Tabari and later historians."
+        }
+      ]
+    },
+    "myth-fatima-bint-murr": {
+      "name": "Fatima bint Murr al-Khath'amiyya",
+      "typeLabel": "Woman of Knowledge Cited in the Sirah",
+      "period": "Shortly Before the Year of the Elephant (Makkah)",
+      "region": "Makkah & Lands of Khath'am",
+      "summary": "A woman of the Khath’am tribe recorded in early Sirah works in connection with Abd Allah ibn Abd al-Muttalib prior to his marriage to Amina bint Wahb in Makkah. Reports state that she had studied earlier scriptures and perceived a distinct radiance upon Abd Allah’s brow, proposing marriage out of hope for that promised lineage. After his marriage to Amina, she remarked that the radiance had passed.",
+      "body": [
+        "Early Sirah works—including Ibn Hisham, Ibn Sa’d’s Tabaqat, and al-Tabari—record the report of Fatima bint Murr al-Khath’amiyya when Abd Allah ibn Abd al-Muttalib passed through Makkah with his father.",
+        "According to the chronicles, she recognized a light in his face from what she had read in earlier books and offered marriage, which he declined; when she saw him again after his marriage to Amina bint Wahb, she noted that the sign she had seen was no longer present."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Early Sirah works—including Ibn Hisham, Ibn Sa’d’s Tabaqat, and al-Tabari—record the report of Fatima bint Murr al-Khath’amiyya when Abd Allah ibn Abd al-Muttalib passed through Makkah with his father."
+        },
+        {
+          "type": "p",
+          "text": "According to the chronicles, she recognized a light in his face from what she had read in earlier books and offered marriage, which he declined; when she saw him again after his marriage to Amina bint Wahb, she noted that the sign she had seen was no longer present."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Sirah authorities differ on the woman’s exact name and tribe; while Ibn Ishaq and Ibn Hisham identify her as Fatima bint Murr al-Khath’amiyya, parallel reports in al-Tabari and Ibn Sa’d transmit names such as Umm Qital bint Nawfal al-Asadiyya or Layla al-Adawiyya."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Sirah al-Nabawiyya",
+          "author": "Ibn Hisham",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Al-Tabaqat al-Kubra",
+          "author": "Muhammad ibn Sa’d",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Tarikh al-Rusul wa al-Muluk",
+          "author": "Muhammad ibn Jarir al-Tabari",
+          "year": "4th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Account placed in Makkah prior to the Year of the Elephant."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Recorded in foundational Sirah and historical compendia."
+        }
+      ]
+    },
+    "myth-musaylima-ibn-habib": {
+      "name": "Musaylima ibn Habib",
+      "typeLabel": "Claimant to Prophecy in al-Yamama",
+      "period": "Late Prophetic Era & Ridda Wars (10–12 AH)",
+      "region": "Al-Yamama — Lands of Banu Hanifa",
+      "summary": "One of the principal claimants to prophecy in central Arabia, emerging among Banu Hanifa in al-Yamama at the close of the Prophetic era. Rallying tribal solidarity after 11 AH and entering a temporary accord with Sajah bint al-Harith, he resisted early expeditionary forces. His movement ended when Khalid ibn al-Walid led the campaign that defeated his forces at the Battle of Aqraba in 12 AH.",
+      "body": [
+        "Musaylima ibn Habib accompanied a Banu Hanifa delegation to Madinah in the Year of Delegations before returning to al-Yamama and declaring himself a partner in prophecy through rhymed utterances.",
+        "Bolstered by regional loyalty in Hajr and al-Yamama, his faction repelled initial expeditions until Khalid ibn al-Walid marched with a large army, resulting in the decisive battle at Aqraba where Musaylima fell."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Musaylima ibn Habib accompanied a Banu Hanifa delegation to Madinah in the Year of Delegations before returning to al-Yamama and declaring himself a partner in prophecy through rhymed utterances."
+        },
+        {
+          "type": "p",
+          "text": "Bolstered by regional loyalty in Hajr and al-Yamama, his faction repelled initial expeditions until Khalid ibn al-Walid marched with a large army, resulting in the decisive battle at Aqraba where Musaylima fell."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Chronicles vary on his exact role during the delegation of Banu Hanifa, his earlier personal name (Thumama, Harun, or Musaylima), and casualty estimates at Aqraba; historians also note that fragments attributed to him survive only in scattered historical reports."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh al-Rusul wa al-Muluk",
+          "author": "Muhammad ibn Jarir al-Tabari",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Sirah al-Nabawiyya",
+          "author": "Ibn Hisham",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Al-Kamil fi al-Tarikh",
+          "author": "Ibn al-Athir",
+          "year": "7th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "Claim in al-Yamama and defeat at the Battle of Aqraba in 12 AH."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Detailed in major Maghazi and universal history chronicles."
+        }
+      ]
+    },
+    "myth-tulayha-ibn-khuwaylid": {
+      "name": "Tulayha ibn Khuwaylid al-Asadi",
+      "typeLabel": "Banu Asad Leader Who Later Returned to Islam",
+      "period": "Ridda Wars & Early Conquests (11–21 AH)",
+      "region": "Samira & Buzakha — Najd (Banu Asad)",
+      "summary": "A prominent chieftain and warrior of Banu Asad who claimed prophecy in Najd during the late Prophetic period and the Wars of Apostasy. Forming a coalition with Ghatafan and neighboring tribes, he was defeated by Khalid ibn al-Walid at Buzakha in 11 AH and fled north. He later repented sincerely, returned to Islam, and fought honorably in the Iraqi campaigns including al-Qadisiyyah and Nahawand.",
+      "body": [
+        "Tulayha ibn Khuwaylid held high standing in Banu Asad before using traditional kahin-style rhymed speech to rally allies from Ghatafan and parts of the desert tribes at the start of Abu Bakr’s caliphate.",
+        "Following his defeat at Buzakha, Tulayha fled to Syria before sincerely repenting, returning to Madinah and Makkah during the caliphate of Umar ibn al-Khattab, and serving prominently in the Islamic conquests until his death at Nahawand."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tulayha ibn Khuwaylid held high standing in Banu Asad before using traditional kahin-style rhymed speech to rally allies from Ghatafan and parts of the desert tribes at the start of Abu Bakr’s caliphate."
+        },
+        {
+          "type": "p",
+          "text": "Following his defeat at Buzakha, Tulayha fled to Syria before sincerely repenting, returning to Madinah and Makkah during the caliphate of Umar ibn al-Khattab, and serving prominently in the Islamic conquests until his death at Nahawand."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Historians differ on whether his claim began during the Prophet’s final illness or shortly thereafter, and whether his formal repentance occurred late in Abu Bakr’s caliphate or at the start of Umar’s rule; biographical scholars affirm the sincerity of his return to Islam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh al-Rusul wa al-Muluk",
+          "author": "Muhammad ibn Jarir al-Tabari",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Isaba fi Tamyiz al-Sahaba",
+          "author": "Ibn Hajar al-Asqalani",
+          "year": "9th Century AH"
+        },
+        {
+          "title": "Al-Bidaya wa al-Nihaya",
+          "author": "Ibn Kathir",
+          "year": "8th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "Battle of Buzakha in 11 AH, subsequent repentance, and participation in the Iraqi conquests."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Documented in Ridda histories and biographical dictionaries."
+        }
+      ]
+    },
+    "myth-al-aswad-al-ansi": {
+      "name": "Al-Aswad al-Ansi",
+      "typeLabel": "Claimant to Prophecy in Yemen",
+      "period": "10–11 AH",
+      "region": "Sanaa & Najran — Yemen",
+      "summary": "Abhala ibn Ka’b al-Ansi, known in historical sources as al-Aswad al-Ansi and Dhu al-Khimar, led a swift uprising in Yemen during late 10 AH. Drawing support from segments of Madh’hij, he seized Najran, Sanaa, and several districts before local loyalist leaders mobilized against him. His brief rule ended with his assassination in Sanaa shortly before the Prophet’s passing.",
+      "body": [
+        "Appearing in Yemen during the closing months of 10 AH, al-Aswad al-Ansi earned the epithet Dhu al-Khimar (\"the veiled one\") for concealing his face and delivering enigmatic rhymed pronouncements.",
+        "With a sizable armed following he quickly captured Najran and Sanaa, yet a coalition led in Sanaa by Fayruz al-Daylami and Qays ibn Makshuh swiftly overthrew him, restoring order in the region."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Appearing in Yemen during the closing months of 10 AH, al-Aswad al-Ansi earned the epithet Dhu al-Khimar (\"the veiled one\") for concealing his face and delivering enigmatic rhymed pronouncements."
+        },
+        {
+          "type": "p",
+          "text": "With a sizable armed following he quickly captured Najran and Sanaa, yet a coalition led in Sanaa by Fayruz al-Daylami and Qays ibn Makshuh swiftly overthrew him, restoring order in the region."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Chronicles report differing durations for his rule in Sanaa—between three and four months—and vary slightly on the specific roles of Fayruz al-Daylami, Qays ibn Makshuh, and participating Yemeni tribes."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh al-Rusul wa al-Muluk",
+          "author": "Muhammad ibn Jarir al-Tabari",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Futuh al-Buldan",
+          "author": "Al-Baladhuri",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Al-Kamil fi al-Tarikh",
+          "author": "Ibn al-Athir",
+          "year": "7th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "Uprising in Najran and Sanaa and overthrow in 11 AH."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Recorded in early conquest works and universal histories."
+        }
+      ]
+    },
+    "myth-amr-ibn-barraq": {
+      "name": "Amr ibn Barraq al-Hamdani",
+      "typeLabel": "Pre-Islamic Hamdani Runner and Poet",
+      "period": "Pre-Islamic Era — circa 6th century CE (approximate)",
+      "region": "Hamdani lands in Yemen & approaches of Hijaz (approximate)",
+      "summary": "A pre-Islamic poet and swift runner of Hamdan remembered in classical literary compendia among Arabia’s fastest desert runners. Literary accounts frequently associate his name with Ta’abbata Sharran and al-Shanfara in mountain and valley chases between Yemen and the Hijaz. Classical sources emphasize his agility across steep ravines and his ability to outrun mounted pursuers.",
+      "body": [
+        "Literary and biographical works relate that Amr ibn Barraq al-Hamdani hailed from Yemen and traversed the valleys of al-Sarat and the borders of the Hijaz, earning renown for running prowess compared to swift steeds in rugged passes.",
+        "Compendia such as al-Aghani and Khizanat al-Adab link him to accounts alongside Ta’abbata Sharran and al-Shanfara, though narrators differ on event order and exact names and places."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Literary and biographical works relate that Amr ibn Barraq al-Hamdani hailed from Yemen and traversed the valleys of al-Sarat and the borders of the Hijaz, earning renown for running prowess compared to swift steeds in rugged passes."
+        },
+        {
+          "type": "p",
+          "text": "Compendia such as al-Aghani and Khizanat al-Adab link him to accounts alongside Ta’abbata Sharran and al-Shanfara, though narrators differ on event order and exact names and places."
+        },
+        {
+          "type": "note",
+          "text": "Source note: Narrations vary on his precise sub-clan within Hamdan and his exact chronology. Unverified verses attributed to him are omitted here and referred to al-Aghani, Khizanat al-Adab, and al-A’lam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abd al-Qadir al-Baghdadi",
+          "year": "11th Century AH"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khayr al-Din al-Zirikli",
+          "year": "14th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Renowned among desert runners in Hamdan and the Hijaz fringes according to literary accounts (approximate)."
+        }
+      ]
+    },
+    "myth-abu-khirash-al-hudhali": {
+      "name": "Abu Khirash al-Hudhali (Khuwaylid ibn Murra)",
+      "typeLabel": "Mukhadram Hudhali Poet and Runner",
+      "period": "Late Pre-Islamic & Early Islamic Era — died during the caliphate of Umar ibn al-Khattab (approximate)",
+      "region": "Hudhayl territory in Hijaz and al-Sarat (approximate)",
+      "summary": "Khuwaylid ibn Murra al-Hudhali, known as Abu Khirash, was a celebrated poet and swift runner of Hudhayl who lived through the late pre-Islamic era and embraced Islam. Classical anthologies preserve his poetry on endurance, hospitality to guests, and family elegies. Sources report that he died during the caliphate of Umar ibn al-Khattab (may Allah be pleased with him) from a viper bite suffered while going out barefoot at night to bring water for a guest.",
+      "body": [
+        "Abu Khirash al-Hudhali gained renown as a swift runner and poet before Islam, later embraced Islam, and remained in Hudhayl territory in the Hijaz, remembered for poems mourning his brother Urwa ibn Murra and praising steadfastness in hardship.",
+        "Biographical and literary works recount that when a guest arrived by night, he went out barefoot in the dark to fetch water, was bitten by a serpent on the way, and delivered the water to his guest before passing away during the caliphate of Umar ibn al-Khattab (may Allah be pleased with him)."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Abu Khirash al-Hudhali gained renown as a swift runner and poet before Islam, later embraced Islam, and remained in Hudhayl territory in the Hijaz, remembered for poems mourning his brother Urwa ibn Murra and praising steadfastness in hardship."
+        },
+        {
+          "type": "p",
+          "text": "Biographical and literary works recount that when a guest arrived by night, he went out barefoot in the dark to fetch water, was bitten by a serpent on the way, and delivered the water to his guest before passing away during the caliphate of Umar ibn al-Khattab (may Allah be pleased with him)."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources on classification: Ibn Hajar al-Asqalani placed him in al-Isaba fi Tamyiz al-Sahaba under Category 3 (al-Mukhadramun who lived in both Jahiliyya and Islam without confirmed direct Companionship), whereas some earlier compendia include him in broader Companion notices; therefore direct Suhba is not asserted definitively here and remains flagged for scholarly review."
+        },
+        {
+          "type": "note",
+          "text": "Poetry note: Unverified verses are omitted here; refer to Sharh Ash’ar al-Hudhaliyyin, al-Aghani, and al-Isaba for verified texts."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Isaba fi Tamyiz al-Sahaba",
+          "author": "Ibn Hajar al-Asqalani",
+          "year": "9th Century AH"
+        },
+        {
+          "title": "Sharh Ash’ar al-Hudhaliyyin",
+          "author": "Abu Sa’id al-Sukkari",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Shi’r wa-l-Shu’ara",
+          "author": "Ibn Qutayba",
+          "year": "3rd Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Early renown in Hudhayl for desert running and poetry before Islam (approximate)."
+        },
+        {
+          "era": "Early Islam",
+          "note": "Embraced Islam and lived into the caliphate of Umar ibn al-Khattab (RA), where accounts report his death after serving a guest."
+        }
+      ]
+    },
+    "myth-malik-ibn-al-rayb": {
+      "name": "Malik ibn al-Rayb al-Tamimi",
+      "typeLabel": "Early Umayyad Tamimi Poet Known for His Self-Elegy",
+      "period": "Early Islam & Early Umayyad Era — mid-1st century AH (approximate)",
+      "region": "Banu Tamim desert in Najd & the road to Khurasan (approximate)",
+      "summary": "A documented historical poet of Banu Mazin (Banu Tamim) from the early Umayyad period who spent his early years as a desert outlaw in Najd. He later left outlaw life after being recruited by Governor Sa’id ibn Uthman ibn Affan to join the eastern expedition toward Khurasan. Falling mortally ill far from home, he composed his celebrated self-elegy in the rhyme of ya, preserved across major classical anthologies.",
+      "body": [
+        "Historical and literary sources record that Malik ibn al-Rayb al-Mazini al-Tamimi roamed the Najd desert with a band of companions in his youth before Sa’id ibn Uthman ibn Affan summoned him during the early Umayyad era.",
+        "Joining the frontier campaign toward Khurasan, he fell fatally ill far from his Tamimi pastures around al-Ghada, where sources preserve his poignant self-elegy reflecting on exile, family, and the Najd desert."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Historical and literary sources record that Malik ibn al-Rayb al-Mazini al-Tamimi roamed the Najd desert with a band of companions in his youth before Sa’id ibn Uthman ibn Affan summoned him during the early Umayyad era."
+        },
+        {
+          "type": "p",
+          "text": "Joining the frontier campaign toward Khurasan, he fell fatally ill far from his Tamimi pastures around al-Ghada, where sources preserve his poignant self-elegy reflecting on exile, family, and the Najd desert."
+        },
+        {
+          "type": "note",
+          "text": "Literary accounts differ on the immediate cause of his death on the road to Khurasan or Merv (illness, a viper bite inside his boot, or an old frontier wound) and on the exact line count of his elegy. Unverified verses are omitted here and referred to al-Shi’r wa-l-Shu’ara, al-Aghani, and Khizanat al-Adab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Shi’r wa-l-Shu’ara",
+          "author": "Ibn Qutayba",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abd al-Qadir al-Baghdadi",
+          "year": "11th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Early Islam",
+          "note": "Youth in the Najd desert and enlistment with Sa’id ibn Uthman toward Khurasan in the early Umayyad era (~55–60 AH, approximate)."
+        },
+        {
+          "era": "Abbasid Era",
+          "note": "Canonization of his self-elegy and biography in literary anthologies by Ibn Qutayba, al-Isfahani, and al-Baghdadi."
+        }
+      ]
+    },
+    "myth-hajiz-al-azdi": {
+      "name": "Hajiz al-Azdi",
+      "typeLabel": "Pre-Islamic Azdi Runner and Poet (Few Sources)",
+      "period": "Pre-Islamic Era — circa 6th century CE (approximate)",
+      "region": "Al-Sarat Mountains and Tihama (approximate)",
+      "summary": "A pre-Islamic runner and poet of Azd listed in classical literary dictionaries among swift mountain runners of the Sarat and Tihama ranges. Later compilers grouped his reputation alongside al-Shanfara and Ta’abbata Sharran for foot speed and mountain agility. Surviving reports and poetic fragments remain brief and scattered across biographical sources.",
+      "body": [
+        "Historians of Arabic literature name Hajiz ibn Awf al-Azdi among the pre-Islamic mountain runners of al-Sarat known for traversing steep terrain rapidly on foot.",
+        "Remaining notices are limited to short anecdotes and brief poetic fragments describing mountain escapes without an extended surviving biography."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Historians of Arabic literature name Hajiz ibn Awf al-Azdi among the pre-Islamic mountain runners of al-Sarat known for traversing steep terrain rapidly on foot."
+        },
+        {
+          "type": "p",
+          "text": "Remaining notices are limited to short anecdotes and brief poetic fragments describing mountain escapes without an extended surviving biography."
+        },
+        {
+          "type": "note",
+          "text": "Few sources: Surviving biographical records and verses for Hajiz al-Azdi are sparse and fragmentary in classical literature, with no exact birth or death dates preserved."
+        },
+        {
+          "type": "note",
+          "text": "Poetry note: Unverified attributed lines are omitted here; consult al-Aghani, al-Mu’talif wa-l-Mukhtalif by al-Amidi, and al-A’lam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-Mu’talif wa-l-Mukhtalif",
+          "author": "Al-Amidi",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khayr al-Din al-Zirikli",
+          "year": "14th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Mentioned among Azdi mountain runners in al-Sarat and Tihama in fragmentary literary notices (approximate)."
+        }
+      ]
+    },
+    "myth-qays-ibn-al-haddadiyya": {
+      "name": "Qays ibn al-Haddadiyya al-Khuza'i",
+      "typeLabel": "Khuza'i Sa'luk Poet and Outlaw Raider",
+      "period": "Pre-Islamic Era — late 6th century CE (approximate)",
+      "region": "Outskirts of Makkah, Hijaz, and Tihama (approximate)",
+      "summary": "Qays ibn Munqidh al-Khuza’i, known by his mother al-Haddadiyya, was a pre-Islamic poet of Khuza’a classified among the sa’alik raiders active around the Hijaz. Classical literary sources report that his tribe publicly disowned responsibility for his actions at the Ukaz market in a formal ritual of tribal repudiation (khal’). His surviving reputation pairs solitary raiding accounts with refined love poetry preserved in classical anthologies.",
+      "body": [
+        "In al-Aghani, Qays ibn al-Haddadiyya al-Khuza’i is described as a bold rider and poet whose tribe formally proclaimed its disavowal of him at the seasonal fair of Ukaz to avoid blood-wit liabilities.",
+        "Afterward he moved through the passes of the Hijaz and Tihama; classical reports vary regarding the place and circumstances of his death, while literary collections preserve love verses attributed to him."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In al-Aghani, Qays ibn al-Haddadiyya al-Khuza’i is described as a bold rider and poet whose tribe formally proclaimed its disavowal of him at the seasonal fair of Ukaz to avoid blood-wit liabilities."
+        },
+        {
+          "type": "p",
+          "text": "Afterward he moved through the passes of the Hijaz and Tihama; classical reports vary regarding the place and circumstances of his death, while literary collections preserve love verses attributed to him."
+        },
+        {
+          "type": "note",
+          "text": "Differs between sources: Classical works vary on details of his full genealogy, the proclamation of khal’ at Ukaz, and the location of his death in late pre-Islamic times. Unverified verses are omitted here and referred to al-Aghani and Khizanat al-Adab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abd al-Qadir al-Baghdadi",
+          "year": "11th Century AH"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khayr al-Din al-Zirikli",
+          "year": "14th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Accounts of his disavowal at Ukaz and movement across Hijaz and Tihama in late pre-Islamic times (approximate)."
+        }
+      ]
+    },
+    "myth-sakhr-al-ghayy-al-hudhali": {
+      "name": "Sakhr al-Ghayy al-Hudhali",
+      "typeLabel": "Pre-Islamic Hudhali Poet & Mountain Raider (Needs Review)",
+      "period": "Pre-Islamic Era — late 6th century CE (approximate)",
+      "summary": "Sakhr ibn Abd Allah al-Hudhali, nicknamed Sakhr al-Ghayy, was a pre-Islamic poet of Banu Khuna’a (Hudhayl) whose verse and mountain raid narratives survive in Sharh Ash’ar al-Hudhaliyyin and al-Aghani. Classical sources record his exploits in Hijaz passes and his poignant elegy for his son Talid. Literary historians note ambiguity over classifying him strictly as a social sa’luk versus a tribal Hudhali raider, requiring editorial review.",
+      "body": [
+        "Al-Sukkari in Sharh Ash’ar al-Hudhaliyyin and al-Isfahani in al-Aghani preserve several accounts and poems of Sakhr al-Ghayy al-Hudhali in the valleys of the Hijaz during the late pre-Islamic era.",
+        "His attributed poetry vividly portrays mountain passes, weapons, and desert storms, though scholars debate whether he belongs strictly with disowned sa’alik outlaws or among Hudhayl’s tribal raiders."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Al-Sukkari in Sharh Ash’ar al-Hudhaliyyin and al-Isfahani in al-Aghani preserve several accounts and poems of Sakhr al-Ghayy al-Hudhali in the valleys of the Hijaz during the late pre-Islamic era."
+        },
+        {
+          "type": "p",
+          "text": "His attributed poetry vividly portrays mountain passes, weapons, and desert storms, though scholars debate whether he belongs strictly with disowned sa’alik outlaws or among Hudhayl’s tribal raiders."
+        },
+        {
+          "type": "note",
+          "text": "Needs review: This entry requires scholarly review regarding his classification between social Sa’alik outlaws and Hudhali tribal raiders, the origin of his epithet, and differing reports of his death. Unverified verses are omitted here and referred to Sharh Ash’ar al-Hudhaliyyin and al-Aghani."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Sharh Ash’ar al-Hudhaliyyin",
+          "author": "Abu Sa’id al-Sukkari",
+          "year": "3rd Century AH"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "4th Century AH"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abd al-Qadir al-Baghdadi",
+          "year": "11th Century AH"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Pre-Islamic Era",
+          "note": "Poetic activity and mountain accounts in Hudhayl territory during late pre-Islamic times (approximate)."
+        }
+      ],
+      "region": "Hudhayl territory in Hijaz and al-Sarat (approximate)"
     }
   },
   "civilizations": {

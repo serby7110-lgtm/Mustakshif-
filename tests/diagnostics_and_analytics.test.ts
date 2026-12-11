@@ -28,14 +28,16 @@ test('3. Diagnostic Mode: External unpinned CDN Eruda removed; local /debug Debu
   assert.ok(appCode.includes("'/debug'") && appCode.includes('DebugScreen'), 'App must provide local /debug DebugScreen');
 });
 
-test('4. Service Worker: Cache name is configured and cleans old caches on activate', () => {
+test('4. Service Worker: Cache name is versioned and cleans old caches on activate', () => {
   const swPublic = fs.readFileSync(path.resolve('public', 'sw.js'), 'utf8');
-  assert.ok(swPublic.includes('const CACHE = "pwabuilder-page"'), 'public/sw.js must contain cache name pwabuilder-page');
+  assert.ok(swPublic.includes('SW_CACHE_VERSION'), 'public/sw.js must define SW_CACHE_VERSION');
+  assert.ok(swPublic.includes('pwabuilder-page-'), 'public/sw.js must use versioned pwabuilder-page cache name');
   assert.ok(swPublic.includes('const offlineFallbackPage = "/offline.html"'), 'public/sw.js must configure /offline.html');
   assert.ok(swPublic.includes('caches.delete'), 'public/sw.js must delete stale caches');
 
   const swRoot = fs.readFileSync(path.resolve('sw.js'), 'utf8');
-  assert.ok(swRoot.includes('const CACHE = "pwabuilder-page"'), 'root sw.js must contain cache name pwabuilder-page');
+  assert.ok(swRoot.includes('SW_CACHE_VERSION'), 'root sw.js must define SW_CACHE_VERSION');
+  assert.ok(swRoot.includes('pwabuilder-page-'), 'root sw.js must use versioned pwabuilder-page cache name');
   assert.ok(swRoot.includes('const offlineFallbackPage = "/offline.html"'), 'root sw.js must configure /offline.html');
   assert.ok(swRoot.includes('caches.delete'), 'root sw.js must delete stale caches');
 });

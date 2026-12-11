@@ -24,11 +24,23 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'serby7110@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
     // --- Validation Blueprints ---
+
+    function isValidAudioManifest(data) {
+      return data.keys().hasAll(['chapters'])
+        && data.keys().hasOnly(['chapters'])
+        && data.chapters is map;
+    }
 
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll(['uid', 'email', 'createdAt'])
@@ -109,6 +121,18 @@ service cloud.firestore {
           && incoming().createdAt == existing().createdAt;
         allow delete: if isOwner(userId) && isValidId(noteId);
       }
+    }
+
+    // 5. Public neural audio manifest metadata (admin writes only)
+    match /audioManifest/{storyId} {
+      allow get, list: if true;
+      allow create, update: if isAdmin() && isValidId(storyId) && isValidAudioManifest(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // 6. Server-only subscription entitlements
+    match /subscriptions/{tokenId} {
+      allow read, write: if false;
     }
   }
 }

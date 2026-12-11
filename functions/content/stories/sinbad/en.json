@@ -1,0 +1,40 @@
+{
+  "id": "sinbad",
+  "language": "en",
+  "chapters": {
+    "prologue": {
+      "title": "Frame Tale: Sinbad the Porter and Sinbad the Sailor",
+      "content": [
+        {
+          "type": "p",
+          "text": "In Baghdad during the reign of Harun al-Rashid, a poor porter named Sinbad carried heavy loads through blazing markets from dawn till dusk for barely a loaf of bread. Resting outside a grand mansion cooled with rosewater and music, he sighed toward heaven and asked why fortunes were divided so unevenly between him and the mansion’s owner."
+        },
+        {
+          "type": "p",
+          "text": "The master of the house—also named Sinbad, a merchant who had crossed the seven seas—overheard him, invited him to the seat of honor, and served a feast. He explained that his wealth came neither from inheritance nor ease, but from seven harrowing voyages whose perils could turn hair white. He struck a daily pact with the porter: attend each day to hear one voyage in full, and receive one hundred gold dinars for your patience."
+        },
+        {
+          "type": "p",
+          "text": "Thus storytelling becomes currency: every night the merchant begins “Know, my brother…,” trading hard-won survival lessons across the open sea for attentive listening."
+        }
+      ]
+    },
+    "voyage-1": {
+      "title": "The First Voyage: Whale Island, the King, and the Sea",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad began: Having squandered my late father’s fortune in youth, I sold my remaining belongings, bought merchandise, and sailed from Basra across distant islands. One day we anchored beside an idyllic green island full of fruit trees and fresh streams. Sailors went ashore to feast and lit a cooking fire—whereupon the entire island trembled and plunged beneath the waves! What seemed solid earth was in truth a colossal sleeping whale covered over centuries with sand and greenery."
+        },
+        {
+          "type": "p",
+          "text": "Cast into the sea as the ship fled, I clung to a large wooden washtub from the deck and drifted two days and a night until waves washed me onto a high island. There I met the king’s grooms watching royal mares beside the surf and helped drive off a mythical sea-stallion emerging from the deep. Impressed by my quickness, the king appointed me harbormaster and harbor scribe."
+        },
+        {
+          "type": "p",
+          "text": "One day my own lost merchant ship docked at port. Proving the marks upon my cargo bales, I reclaimed my goods, traded profitably, and sailed home to Baghdad richer than before—remembering the two core laws of survival: never trust land whose nature you do not know, and hold fast to whatever simple timber floats when the grand ship sails away. Tomorrow awaits the second voyage: the giant Rukh bird and the Valley of Diamonds."
+        }
+      ]
+    }
+  }
+}

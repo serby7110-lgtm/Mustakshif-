@@ -4,13 +4,21 @@
  *
  * Mustakshif ErrorBoundary Component (مستكشف)
  * Catches rendering errors in the application & screens and shows friendly fallback:
- * "حدث خطأ — أعد التحميل"
+ * - For React hook / stale-bundle errors ("useState", "useRef", "Invalid hook call", "dispatcher"),
+ *   immediately displays the friendly recovery screen with a "Reload" button that unregisters
+ *   service workers, clears all caches, and reloads the page cleanly.
  */
 
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { RotateCcw, AlertTriangle } from 'lucide-react';
+import { RotateCcw, RefreshCw, AlertTriangle } from 'lucide-react';
 import i18n from '../../i18n';
 import { recordError } from '../../logger';
+import {
+  isHookOrDispatcherError,
+  unregisterServiceWorkersAndClearCaches,
+} from '../../utils/cacheRecovery';
+
+export { isHookOrDispatcherError };
 
 export interface ErrorBoundaryProps {
   children: ReactNode;
@@ -21,6 +29,7 @@ export interface ErrorBoundaryProps {
 interface ErrorBoundaryState {
   hasError: boolean;
   error?: Error;
+  isReloading: boolean;
 }
 
 function safeT(key: string, fallback: string): string {
@@ -40,11 +49,11 @@ function safeT(key: string, fallback: string): string {
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { hasError: false, isReloading: false };
   }
 
-  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { hasError: true, error };
+  static getDerivedStateFromError(error: Error): Partial<ErrorBoundaryState> {
+    return { hasError: true, error, isReloading: false };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
@@ -56,38 +65,21 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       stack: combinedStack || undefined,
       source: 'errorBoundary',
     });
-
-    const isStaleChunkOrHookMismatch =
-      /Cannot read properties of null \(reading '(?:useState|useEffect|useRef|useMemo|useCallback|useContext|useReducer)'\)|Invalid hook call|Failed to fetch dynamically imported module|Importing a module script failed/i.test(
-        msg
-      );
-
-    if (isStaleChunkOrHookMismatch && typeof window !== 'undefined') {
-      try {
-        const lastReload = Number(sessionStorage.getItem('mustakshif_chunk_reload_ts') || '0');
-        if (!Number.isFinite(lastReload) || Date.now() - lastReload > 15000) {
-          sessionStorage.setItem('mustakshif_chunk_reload_ts', String(Date.now()));
-          const win = window;
-          if (typeof win.caches !== 'undefined') {
-            win.caches.delete('mustakshif-runtime-v1').catch(() => {}).finally(() => {
-              win.location.reload();
-            });
-            return;
-          }
-          win.location.reload();
-        }
-      } catch {
-        // Ignore storage errors and show ErrorBoundary fallback
-      }
-    }
   }
 
   handleReset = (): void => {
-    this.setState({ hasError: false, error: undefined });
+    this.setState({ hasError: false, error: undefined, isReloading: false });
     this.props.onReset?.();
   };
 
-  handleReload = (): void => {
+  handleReload = async (): Promise<void> => {
+    if (this.state.isReloading) return;
+    this.setState({ isReloading: true });
+    try {
+      await unregisterServiceWorkersAndClearCaches();
+    } catch {
+      // Proceed to reload even if cache cleanup throws
+    }
     if (typeof window !== 'undefined') {
       window.location.reload();
     }
@@ -100,15 +92,28 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           ? document.documentElement.dir || i18n.dir() || 'rtl'
           : i18n.dir() || 'rtl';
 
+      const errorMessage = this.state.error?.message || '';
+      const isHookMismatch = isHookOrDispatcherError(errorMessage);
+      const isDuplicateReactMsg = errorMessage.includes("reading 'useState'");
+
       const titleText = safeT('common.errorBoundaryTitle', 'حدث خطأ — أعد التحميل');
       const descText =
         this.props.fallbackMessage ||
-        safeT(
-          'debug.friendlyDesc',
-          'نعتذر عن هذا الخلل غير المتوقع. تم تسجيل تفاصيل الخطأ محلياً ويمكنك إعادة المحاولة أو تحديث التطبيق.'
-        );
+        (isHookMismatch
+          ? safeT(
+              'common.hookErrorDesc',
+              'يبدو أن ملفات التطبيق المخزنة مؤقتاً بحاجة إلى تحديث. اضغط على «إعادة التحميل» لمسح الذاكرة المؤقتة وفتح النسخة الأحدث.'
+            )
+          : safeT(
+              'debug.friendlyDesc',
+              'نعتذر عن هذا الخلل غير المتوقع. تم تسجيل تفاصيل الخطأ محلياً ويمكنك إعادة المحاولة أو تحديث التطبيق.'
+            ));
       const retryText = safeT('common.retry', 'إعادة المحاولة');
-      const reloadText = safeT('common.reloadPage', 'إعادة تحميل التطبيق');
+      const reloadText = this.state.isReloading
+        ? safeT('common.reloading', 'جاري مسح الذاكرة المؤقتة وإعادة التحميل...')
+        : isHookMismatch
+        ? safeT('common.reload', 'إعادة التحميل')
+        : safeT('common.reloadPage', 'إعادة تحميل التطبيق');
 
       return (
         <div
@@ -116,6 +121,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           role="alert"
           aria-live="assertive"
           data-testid="error-boundary-fallback"
+          data-hook-error={isHookMismatch ? 'true' : 'false'}
           className="min-h-[300px] w-full flex flex-col items-center justify-center p-6 text-center select-none"
         >
           <div className="max-w-md w-full bg-white dark:bg-[#12332D] border border-red-200 dark:border-red-900/50 rounded-3xl p-6 shadow-md space-y-4">
@@ -131,32 +137,53 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               {descText}
             </p>
 
-            {this.state.error?.message?.includes("reading 'useState'") && (
+            {(isDuplicateReactMsg || isHookMismatch) && (
               <p
                 data-testid="duplicate-react-hint"
                 dir="ltr"
-                className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3 py-2"
+                className="font-mono text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 rounded-xl px-3 py-2 break-words"
               >
-                Probably duplicate React copies
+                {isDuplicateReactMsg
+                  ? 'Probably duplicate React copies'
+                  : errorMessage}
               </p>
             )}
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <button
-                type="button"
-                onClick={this.handleReset}
-                className="px-5 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 cursor-pointer min-h-[44px] min-w-[44px]"
-              >
-                <RotateCcw size={14} />
-                <span>{retryText}</span>
-              </button>
-              <button
-                type="button"
-                onClick={this.handleReload}
-                className="px-5 py-2.5 rounded-xl border border-[#0E5C4D]/30 dark:border-[#7FD1AE]/30 text-[#0E5C4D] dark:text-[#7FD1AE] font-bold text-xs shadow-xs hover:opacity-90 cursor-pointer min-h-[44px] min-w-[44px]"
-              >
-                {reloadText}
-              </button>
+              {isHookMismatch ? (
+                <button
+                  type="button"
+                  onClick={() => void this.handleReload()}
+                  disabled={this.state.isReloading}
+                  data-testid="error-boundary-reload-btn"
+                  className="px-6 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-2 shadow-sm hover:opacity-90 disabled:opacity-60 cursor-pointer min-h-[44px] min-w-[44px]"
+                >
+                  <RefreshCw size={15} className={this.state.isReloading ? 'animate-spin' : ''} />
+                  <span>{reloadText}</span>
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={this.handleReset}
+                    data-testid="error-boundary-retry-btn"
+                    className="px-5 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 cursor-pointer min-h-[44px] min-w-[44px]"
+                  >
+                    <RotateCcw size={14} />
+                    <span>{retryText}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void this.handleReload()}
+                    disabled={this.state.isReloading}
+                    data-testid="error-boundary-reload-btn"
+                    className="px-5 py-2.5 rounded-xl border border-[#0E5C4D]/30 dark:border-[#7FD1AE]/30 text-[#0E5C4D] dark:text-[#7FD1AE] font-bold text-xs flex items-center gap-1.5 shadow-xs hover:opacity-90 disabled:opacity-60 cursor-pointer min-h-[44px] min-w-[44px]"
+                  >
+                    <RefreshCw size={14} className={this.state.isReloading ? 'animate-spin' : ''} />
+                    <span>{reloadText}</span>
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

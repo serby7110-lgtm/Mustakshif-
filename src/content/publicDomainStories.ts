@@ -9,8 +9,9 @@
  */
 
 import type { ContentItem } from './catalogTypes';
+import { resolveStoryCoverImage } from './storyCovers';
 
-export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
+const RAW_PUBLIC_DOMAIN_STORIES: ContentItem[] = [
   {
     id: 'pd-cedar-forest',
     type: 'myth',
@@ -75,7 +76,7 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '2100 BCE',
     },
-    image: '/images/entities/humbaba.webp',
+    image: '/images/stories/pd-cedar-forest.webp',
     entityIds: ['humbaba', 'anqa'],
     creatureIds: ['being-humbaba', 'being-anqa'],
     legacyCategory: 'places',
@@ -145,7 +146,7 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '850 CE',
     },
-    image: '/images/entities/seven-spheres.webp',
+    image: '/images/stories/pd-celestial-spheres.webp',
     entityIds: ['seven-spheres', 'celestial-spheres-keeper', 'kinnari'],
     creatureIds: ['being-malik', 'being-kinnari'],
     legacyCategory: 'places',
@@ -215,7 +216,7 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '1500 CE',
     },
-    image: '/images/entities/dewi-sri.webp',
+    image: '/images/stories/pd-dewi-sri.webp',
     entityIds: ['dewi-sri', 'water-naga'],
     creatureIds: ['being-dewi-sri', 'being-naga-air'],
     legacyCategory: 'gods',
@@ -285,10 +286,15 @@ export const PUBLIC_DOMAIN_STORIES: ContentItem[] = [
       },
       year: '1600 CE',
     },
-    image: '/images/entities/kinnari.webp',
+    image: '/images/stories/pd-manohara-kinnari.webp',
     entityIds: ['kinnari', 'anqa'],
     creatureIds: ['being-kinnari', 'being-anqa'],
     legacyCategory: 'creatures',
     isPublicDomain: true,
   },
 ];
+
+export const PUBLIC_DOMAIN_STORIES: ContentItem[] = RAW_PUBLIC_DOMAIN_STORIES.map((story) => ({
+  ...story,
+  image: resolveStoryCoverImage(story.id, story.image),
+}));

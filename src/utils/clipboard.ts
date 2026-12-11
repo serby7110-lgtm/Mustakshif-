@@ -47,3 +47,18 @@ export async function copyTextSafely(text: string): Promise<boolean> {
 
   return false;
 }
+
+export async function copyFormattedTextAsync(
+  buildText: () => string | Promise<string>
+): Promise<{ ok: boolean; text: string }> {
+  try {
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+    const text = await buildText();
+    if (!text) return { ok: false, text: '' };
+    const ok = await copyTextSafely(text);
+    return { ok, text };
+  } catch (err) {
+    console.warn('[Clipboard] copyFormattedTextAsync failed:', err);
+    return { ok: false, text: '' };
+  }
+}

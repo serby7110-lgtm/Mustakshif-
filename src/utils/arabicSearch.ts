@@ -65,8 +65,32 @@ export interface PrebuiltSearchItem {
   normRegion: string;
   normTags: string[];
   latinName: string;
+  rawBodyTexts: string[];
   normBody: string[];
   isRestricted: boolean;
+}
+
+function collectSearchableBodyTexts(entry?: MythEntry | null): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  const pushText = (txt?: string | null) => {
+    if (typeof txt !== 'string') return;
+    const trimmed = txt.trim();
+    if (!trimmed || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    out.push(trimmed);
+  };
+  if (Array.isArray(entry?.body)) {
+    for (const p of entry.body) pushText(p);
+  }
+  if (Array.isArray(entry?.blocks)) {
+    for (const blk of entry.blocks) {
+      if (!blk) continue;
+      if (blk.text) pushText(blk.text);
+      if (Array.isArray(blk.lines)) pushText(blk.lines.filter(Boolean).join(' '));
+    }
+  }
+  return out;
 }
 
 let _prebuiltIndex: PrebuiltSearchItem[] | null = null;
@@ -79,6 +103,7 @@ export function buildSearchIndex(entries: MythEntry[] = []): PrebuiltSearchItem[
   _prebuiltEntriesRef = safeEntries;
   _prebuiltIndex = safeEntries.map((entry) => {
     const isRestricted = Boolean(entry.sensitive || (typeof entry.caution === 'string' && entry.caution.trim().length > 0));
+    const rawBodyTexts = isRestricted ? [] : collectSearchableBodyTexts(entry);
     return {
       entry,
       normName: normalizeArabic(entry?.name ?? ''),
@@ -87,7 +112,8 @@ export function buildSearchIndex(entries: MythEntry[] = []): PrebuiltSearchItem[
       normRegion: normalizeArabic(entry?.region ?? ''),
       normTags: (Array.isArray(entry?.tags) ? entry.tags : []).map((t) => normalizeArabic(t)),
       latinName: (entry?.latinName ?? '').toLowerCase(),
-      normBody: isRestricted ? [] : (Array.isArray(entry?.body) ? entry.body : []).map((p) => normalizeArabic(p)),
+      rawBodyTexts,
+      normBody: rawBodyTexts.map((p) => normalizeArabic(p)),
       isRestricted,
     };
   });
@@ -119,7 +145,7 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
   const results: SearchMatch[] = [];
 
   for (const item of index) {
-    const { entry, normName, bareName, normSummary, normRegion, normTags, latinName, normBody, isRestricted } = item;
+    const { entry, normName, bareName, normSummary, normRegion, normTags, latinName, rawBodyTexts, normBody, isRestricted } = item;
 
     let score = 0;
     let matchedField: SearchMatch['matchedField'] = 'name';
@@ -158,7 +184,7 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
       }
     }
 
-    // 5. Body paragraphs match using pre-normalized normBody (excluded for sensitive/caution items)
+    // 5. Body paragraphs + structured blocks (incl. note blocks) match
     if (!isRestricted) {
       for (let i = 0; i < normBody.length; i++) {
         const normParagraph = normBody[i];
@@ -166,7 +192,7 @@ export function searchEntries(entries: MythEntry[] = [], rawQuery: string = ''):
           score += 15;
           if (!snippet) {
             matchedField = 'body';
-            const paragraph = (Array.isArray(entry?.body) ? entry.body[i] : '') ?? '';
+            const paragraph = rawBodyTexts[i] ?? '';
             const idx = normParagraph.indexOf(normQuery !== '' ? normQuery : bareQuery);
             const start = Math.max(0, idx - 40);
             const end = Math.min(paragraph.length, idx + 80);

@@ -5,13 +5,13 @@
  * Mustakshif Firebase Client Integration (Analytics only — zero Authentication / zero OAuth)
  */
 
-import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
+import { initializeApp, getApps, FirebaseApp } from '@firebase/app';
 import {
   getAnalytics,
   isSupported as isAnalyticsSupported,
   logEvent as firebaseLogEvent,
   Analytics,
-} from 'firebase/analytics';
+} from '@firebase/analytics';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 let appInstance: FirebaseApp | null = null;
@@ -25,7 +25,10 @@ export type MustakshifAnalyticsEvent =
   | 'subscribe_success'
   | 'restore_purchases'
   | 'manage_subscription'
-  | 'tip_purchase';
+  | 'tip_purchase'
+  | 'copy_story'
+  | 'copy_chapter'
+  | 'copy_entry';
 
 export function getFirebaseApp(): FirebaseApp {
   if (!appInstance) {

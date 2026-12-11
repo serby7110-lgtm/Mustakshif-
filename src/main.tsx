@@ -23,8 +23,26 @@ if (import.meta.env?.DEV) {
       `- Entity registry: ${report.summary.totalEntities} entities, ${report.summary.totalStoriesChecked} stories checked`,
     'color: #0E5C4D; font-weight: bold;'
   );
-  if (report.hasErrors || report.entitiesWithoutImage.length > 0) {
-    console.warn('[Mustakshif Entity Validation]', report);
+  if (report.hasErrors || report.hasWarnings) {
+    console.warn('[Mustakshif Content Validator]', {
+      hasErrors: report.hasErrors,
+      hasWarnings: report.hasWarnings,
+      summary: report.summary,
+      duplicateEntityIds: report.duplicateEntityIds,
+      redirectCollisions: report.redirectCollisions,
+      duplicateNameAliases: report.duplicateNameAliases,
+      duplicateImages: report.duplicateImages,
+      missingImageFiles: report.missingImageFiles,
+      missingFullImageFilesCount: report.missingFullImageFiles.length,
+      missingStoryEntityIds: report.missingStoryEntityIds,
+      missingTranslationKeys: report.missingTranslationKeys,
+      nearIdenticalTexts: report.nearIdenticalTexts,
+      unreplacedKeys: report.unreplacedKeys,
+      glossaryMismatches: report.glossaryMismatches,
+      storyTranslationWarnings: report.storyTranslationWarnings,
+      duplicateStorySections: report.duplicateStorySections,
+      entitiesWithoutImage: report.entitiesWithoutImage.map((e) => e.id),
+    });
   }
 }
 

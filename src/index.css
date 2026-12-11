@@ -280,3 +280,82 @@ html[lang="id"] .reader-body-text:not([lang="ar"]) {
   border: none;
 }
 
+/* =====================================================================
+ * Story Reader Comfortable Long-Reading Styles (AR / EN / ID / TH)
+ * ===================================================================== */
+.story-reader-measure {
+  width: 100%;
+  max-width: 38em;
+  margin-inline: auto;
+  padding-inline: 18px;
+}
+
+@media (min-width: 640px) {
+  .story-reader-measure {
+    padding-inline: 28px;
+  }
+}
+
+.story-reader-prose {
+  font-family: var(--story-font-family, 'Noto Naskh Arabic', 'Amiri', serif);
+  font-size: var(--story-font-size, 20px);
+  line-height: var(--story-line-height, 2);
+  text-align: start;
+  word-break: normal;
+  line-break: auto;
+}
+
+.story-reader-prose[lang="ar"] {
+  text-align: start;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.story-reader-prose[lang="en"],
+.story-reader-prose[lang="id"] {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.story-reader-prose[lang="th"] {
+  word-break: normal;
+  line-break: auto;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.story-reader-paragraph {
+  margin-bottom: 0.9em;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.story-reader-paragraph[data-story-opening="drop-cap"] .story-reader-p-text::first-letter {
+  float: inline-start;
+  font-family: 'EB Garamond', 'Merriweather', Georgia, serif;
+  font-size: 2.8em;
+  line-height: 0.84;
+  font-weight: 700;
+  padding-inline-end: 0.14em;
+  padding-top: 0.06em;
+  color: var(--story-accent, currentColor);
+}
+
+.story-reader-paragraph[data-story-opening="first-line"] .story-reader-p-text::first-line {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--story-accent, currentColor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, body, main {
+    scroll-behavior: auto;
+  }
+  .story-reader-chrome,
+  .story-reader-surface,
+  .story-reader-prose * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

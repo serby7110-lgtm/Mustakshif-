@@ -2,42 +2,67 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Structured Lazy-Loaded Story Reader (مستكشف)
- * Reads modular stories (e.g., Sinbad) from src/content/stories/<id>/*.json
- * with dynamic chunk loading, per-chapter & per-paragraph progress persistence,
- * Continue Reading jump, font-size & night mode controls, RTL Arabic fallback
- * handling, verse & scene-break rendering, Web Speech queue highlights, and
- * chapter entity cards with cross-cultural links.
+ * Comfortable Long-Reading Story Reader (مستكشف)
+ * Multilingual (ar, en, id, th) & RTL/LTR aware reader with:
+ * - "Aa" Reading Settings Sheet (5 font sizes, Comfortable/Relaxed line height,
+ *   Arabic Naskh/Sans font, Light/Sepia/Dark themes, Keep-screen-on Wake Lock)
+ * - Thin top progress bar + "x% of chapter" live readout & resume-position banner
+ * - Tap-to-toggle Focus Mode (hides top & bottom reader chrome cleanly)
+ * - Calm ~38em reading measure centered on desktop with 18px mobile side padding
+ * - Chapter header with number, title, thin ornamental divider, reading time
+ * - Shared StoryBlockRenderer for p, verse, quran, note (collapsed default), break
+ * - Persisted collapsible folklore disclaimer banner
+ * - Long-press paragraph menu (Bookmark, Copy with source, Share, Listen from here)
+ * - End-of-chapter Prev/Next navigation & accessible Chapter List with lock CTA
  */
 
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   BookOpen,
+  Bookmark,
+  BookmarkCheck,
+  Check,
+  CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
+  Copy,
+  Headphones,
+  Info,
   Languages,
+  List,
   Lock,
-  Moon,
-  Sun,
-  Play,
-  BookmarkCheck,
-  Sparkles,
-  CheckCircle2,
   RotateCcw,
+  Share2,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import { Card } from '../primitives/Card';
 import { EntityMedia } from '../primitives/EntityMedia';
-import { useTheme } from '../../theme/ThemeContext';
 import { useI18n } from '../../i18n/i18n';
 import type { AppLang } from '../../i18n';
-import { storage, LongFormResumeState } from '../../data/storage';
+import {
+  READER_SETTINGS_EVENT,
+  storage,
+  type LongFormResumeState,
+  type ReaderSettings,
+} from '../../data/storage';
 import {
   loadModularStory,
-  ResolvedModularStory,
-  ResolvedStoryChapter,
+  type ResolvedModularStory,
+  type ResolvedStoryChapter,
 } from '../../content/storyLoader';
-import { buildStorySpeechQueue, type StorySpeechQueue } from '../../content/storyParser';
+import { setActiveStoryChapterAvailability } from '../../content/chapterLangState';
+import {
+  buildStorySpeechQueue,
+  resolveChapterIllustrations,
+  type StoryBlock,
+  type StoryChapterIllustration,
+  type StoryPartId,
+  type StorySpeechQueue,
+  type StorySpeechQueueItem,
+} from '../../content/storyParser';
 import {
   getEntitiesForStory,
   getEntityDisplayName,
@@ -51,6 +76,29 @@ import {
   restorePremiumPurchases,
 } from '../../services/subscription';
 import type { SpeechReaderState } from '../../hooks/useSpeechReader';
+import { copyFormattedTextAsync, copyTextSafely } from '../../utils/clipboard';
+import {
+  formatChapterCopyText,
+  formatStoryBlocksPlainText,
+  countCopyWords,
+} from '../../utils/copyTemplates';
+import { logAnalyticsEvent } from '../../lib/firebase';
+import { dedupeGalleryItems, type ImageViewerItem } from '../../utils/imageViewerUtils';
+import { FONT_SETTINGS_EVENT } from '../../utils/typography';
+import { formatReadingTime } from '../../utils/readingTime';
+import {
+  READER_THEMES,
+  clampChapterPercent,
+  estimateChapterReadingMinutes,
+  getStoryReaderTypography,
+} from '../../utils/readerSettings';
+import { StoryBlockRenderer } from './StoryBlockRenderer';
+import { ReaderSettingsSheet } from './ReaderSettingsSheet';
+
+interface WakeLockSentinelLike {
+  released?: boolean;
+  release?: () => Promise<void>;
+}
 
 export interface StructuredStoryReaderProps {
   storyId: string;
@@ -64,14 +112,58 @@ export interface StructuredStoryReaderProps {
   bodyTextSizeClass: string;
   initialChapterIndex?: number;
   initialParagraphIndex?: number;
+  initialPartId?: StoryPartId;
   onOpenSubscription?: () => void;
   onPremiumChange?: (active: boolean) => void;
   onEntityClick?: (entity: EntityRecord) => void;
   onToast?: (msg: string) => void;
+  onFocusModeChange?: (focused: boolean) => void;
   ttsState: SpeechReaderState;
   ttsCurrentIndex: number;
-  onPlaySpeechQueue: (queue: string[], startIndex: number, speechLangOverride?: AppLang) => void;
-  onActiveChapterSync?: (chapter: ResolvedStoryChapter | null, speechQueue: StorySpeechQueue, speechLangOverride?: AppLang) => void;
+  ttsActiveBlockIndex?: number;
+  followAlong?: boolean;
+  chapterPlayerBar?: React.ReactNode;
+  onStartFromBlock?: (blockIndex: number) => void;
+  onManualChapterChange?: () => void;
+  onPlaySpeechQueue: (
+    queue: StorySpeechQueueItem[] | string[],
+    startIndex: number,
+    speechLangOverride?: AppLang,
+    onChapterComplete?: () => void
+  ) => void;
+  onActiveChapterSync?: (
+    chapter: ResolvedStoryChapter | null,
+    speechQueue: StorySpeechQueue,
+    speechLangOverride?: AppLang,
+    chapterIdx?: number,
+    onChapterComplete?: () => void,
+    activePartState?: {
+      id: StoryPartId;
+      label: string;
+      hasTwoParts: boolean;
+      switchPart: (partId: StoryPartId) => void;
+    }
+  ) => void;
+  storyGalleryItems?: ImageViewerItem[];
+}
+
+function getBlockPlainCopyText(block: StoryBlock): string {
+  if (!block) return '';
+  if (block.type === 'quran') {
+    const body = (block.lines || []).join('\n');
+    const src = block.source ? ` (${block.source})` : '';
+    return body ? `﴿${body}﴾${src}` : '';
+  }
+  if (block.type === 'verse') {
+    return (block.lines || []).join('\n');
+  }
+  if (block.type === 'note') {
+    return block.text ?? '';
+  }
+  if (block.type === 'p') {
+    return block.text ?? '';
+  }
+  return '';
 }
 
 export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
@@ -80,25 +172,43 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
   lang,
   effectivePremium,
   subDetails,
-  bodyTextSizeClass,
   initialChapterIndex,
   initialParagraphIndex,
+  initialPartId,
   onOpenSubscription,
   onPremiumChange,
   onEntityClick,
   onToast,
+  onFocusModeChange,
   ttsState,
   ttsCurrentIndex,
+  ttsActiveBlockIndex,
+  followAlong = true,
+  chapterPlayerBar,
+  onStartFromBlock,
+  onManualChapterChange,
   onPlaySpeechQueue,
   onActiveChapterSync,
+  storyGalleryItems = [],
 }) => {
-  const { tokens, isDark, toggleTheme } = useTheme();
   const { t, dir } = useI18n();
+
+  const [readerSettings, setReaderSettings] = useState<ReaderSettings>(() =>
+    storage.getReaderSettings()
+  );
+  const [isSettingsOpen, setIsSettingsOpen] = useState<boolean>(false);
+  const [isChaptersOpen, setIsChaptersOpen] = useState<boolean>(false);
+  const [focusMode, setFocusMode] = useState<boolean>(false);
+  const [wakeLockActive, setWakeLockActive] = useState<boolean>(false);
 
   const [storyData, setStoryData] = useState<ResolvedModularStory | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [activeChapterIdx, setActiveChapterIdx] = useState<number>(() => {
-    if (typeof initialChapterIndex === 'number' && Number.isFinite(initialChapterIndex) && initialChapterIndex >= 0) {
+    if (
+      typeof initialChapterIndex === 'number' &&
+      Number.isFinite(initialChapterIndex) &&
+      initialChapterIndex >= 0
+    ) {
       return initialChapterIndex;
     }
     const savedResume = storage.getLongFormResumeState(storyId);
@@ -108,19 +218,139 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
     return 0;
   });
 
+  const [activePartId, setActivePartId] = useState<StoryPartId>(() => {
+    if (initialPartId === 'emotional' || initialPartId === 'sira') {
+      return initialPartId;
+    }
+    const savedPart = storage.getStoryActivePart(storyId);
+    if (savedPart) return savedPart;
+    const savedResume = storage.getLongFormResumeState(storyId);
+    if (savedResume?.lastPartId) return savedResume.lastPartId;
+    return 'emotional';
+  });
+  const [dismissedEmotionalBannerChapters, setDismissedEmotionalBannerChapters] = useState<
+    Record<string, boolean>
+  >({});
+
   const [resumeState, setResumeState] = useState<LongFormResumeState | null>(() =>
     storage.getLongFormResumeState(storyId)
   );
   const [savedParagraphIdx, setSavedParagraphIdx] = useState<number>(0);
+  const [chapterPercent, setChapterPercent] = useState<number>(0);
   const [pendingScrollParagraph, setPendingScrollParagraph] = useState<number | null>(() =>
-    typeof initialParagraphIndex === 'number' && Number.isFinite(initialParagraphIndex) && initialParagraphIndex >= 0
+    typeof initialParagraphIndex === 'number' &&
+    Number.isFinite(initialParagraphIndex) &&
+    initialParagraphIndex >= 0
       ? initialParagraphIndex
       : null
   );
   const [expandedEntityId, setExpandedEntityId] = useState<string | null>(null);
+  const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
+  const [paragraphMenu, setParagraphMenu] = useState<{
+    blockIndex: number;
+    x: number;
+    y: number;
+  } | null>(null);
 
+  const copyTimerRef = useRef<number | null>(null);
+  const longPressTimerRef = useRef<number | null>(null);
+  const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
   const blockRefs = useRef<Record<number, HTMLElement | null>>({});
   const chapterContainerRef = useRef<HTMLDivElement | null>(null);
+  const proseSurfaceRef = useRef<HTMLDivElement | null>(null);
+  const lastAutoScrolledBlockRef = useRef<number>(-1);
+  const pendingAutoPlayChapterIdxRef = useRef<number | null>(null);
+  const wakeLockSentinelRef = useRef<WakeLockSentinelLike | null>(null);
+
+  const wakeLockSupported =
+    typeof navigator !== 'undefined' &&
+    'wakeLock' in navigator &&
+    typeof (navigator as unknown as { wakeLock?: { request?: unknown } }).wakeLock?.request ===
+      'function';
+
+  // Keep reader settings synchronized with storage & ArticleScreen's A-/A+ controls
+  useEffect(() => {
+    const syncAll = () => {
+      setReaderSettings(storage.getReaderSettings());
+    };
+    window.addEventListener(READER_SETTINGS_EVENT, syncAll);
+    window.addEventListener(FONT_SETTINGS_EVENT, syncAll);
+    return () => {
+      window.removeEventListener(READER_SETTINGS_EVENT, syncAll);
+      window.removeEventListener(FONT_SETTINGS_EVENT, syncAll);
+    };
+  }, []);
+
+  const updateReaderSettings = useCallback((partial: Partial<ReaderSettings>) => {
+    const next = storage.setReaderSettings(partial);
+    setReaderSettings(next);
+  }, []);
+
+  // Wake Lock API management for "Keep screen on"
+  useEffect(() => {
+    let cancelled = false;
+
+    const releaseLock = async () => {
+      const current = wakeLockSentinelRef.current;
+      wakeLockSentinelRef.current = null;
+      if (current && typeof current.release === 'function' && !current.released) {
+        try {
+          await current.release();
+        } catch {
+          // Safe ignore on release
+        }
+      }
+      if (!cancelled) setWakeLockActive(false);
+    };
+
+    const requestLock = async () => {
+      if (!readerSettings.keepScreenOn || !wakeLockSupported) {
+        await releaseLock();
+        return;
+      }
+      try {
+        const nav = navigator as unknown as {
+          wakeLock: { request: (type: 'screen') => Promise<WakeLockSentinelLike> };
+        };
+        const sentinel = await nav.wakeLock.request('screen');
+        if (cancelled) {
+          await sentinel?.release?.();
+          return;
+        }
+        wakeLockSentinelRef.current = sentinel;
+        setWakeLockActive(true);
+      } catch {
+        if (!cancelled) setWakeLockActive(false);
+      }
+    };
+
+    void requestLock();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && readerSettings.keepScreenOn) {
+        void requestLock();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', handleVisibility);
+      void releaseLock();
+    };
+  }, [readerSettings.keepScreenOn, wakeLockSupported]);
+
+  useEffect(() => {
+    onFocusModeChange?.(focusMode);
+  }, [focusMode, onFocusModeChange]);
+
+  useEffect(() => {
+    return () => {
+      onFocusModeChange?.(false);
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+      if (longPressTimerRef.current !== null) clearTimeout(longPressTimerRef.current);
+    };
+  }, [onFocusModeChange]);
 
   // Lazy-load story files only when reader mounts or storyId / lang changes
   useEffect(() => {
@@ -143,54 +373,218 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
     };
   }, [storyId, lang]);
 
-  // Clamp chapter index once story chapters resolve
   const chapters = storyData?.chapters ?? [];
   const safeChapterIdx =
     chapters.length > 0 ? Math.max(0, Math.min(chapters.length - 1, activeChapterIdx)) : 0;
   const activeChapter = chapters[safeChapterIdx] ?? null;
+  const activeChapterParts = activeChapter?.parts ?? [];
+  const hasTwoParts = activeChapterParts.length > 1;
+  const activePart = useMemo(() => {
+    if (!activeChapterParts || activeChapterParts.length === 0) return null;
+    return activeChapterParts.find((p) => p.id === activePartId) ?? activeChapterParts[0];
+  }, [activeChapterParts, activePartId]);
 
-  // Sync saved paragraph index for the active chapter
+  const effectiveContent = activePart ? activePart.content : activeChapter?.content ?? [];
+  const effectiveTextDirection = activePart
+    ? activePart.textDirection
+    : activeChapter?.textDirection ?? 'rtl';
+  const effectiveIsArabicFallback = activePart
+    ? activePart.isArabicFallback
+    : Boolean(activeChapter?.isArabicFallback);
+  const effectiveIsMissingContent = activePart
+    ? activePart.isMissingContent
+    : Boolean(activeChapter?.isMissingContent);
+  const partStorageKey = activeChapter
+    ? activePart
+      ? `${activeChapter.descriptor.id}::${activePart.id}`
+      : activeChapter.descriptor.id
+    : '';
+
+  const activeChapterIllustrations = useMemo(
+    () =>
+      resolveChapterIllustrations(
+        storyData?.meta,
+        activeChapter?.descriptor.id,
+        activeChapter?.title
+      ),
+    [storyData?.meta, activeChapter?.descriptor.id, activeChapter?.title]
+  );
+
+  // Sync saved paragraph index & progress percentage when chapter or active part changes
   useEffect(() => {
-    if (!activeChapter) return;
-    const storedPara = storage.getStoryParagraphIndex(storyId, activeChapter.descriptor.id);
+    if (!activeChapter || !partStorageKey) return;
+    const storedPara = storage.getStoryParagraphIndex(storyId, partStorageKey);
     setSavedParagraphIdx(storedPara);
+    const chProgressMap = storage.getLongFormChapterProgressMap();
+    const savedPct = chProgressMap[`${storyId}:${partStorageKey}`];
+    if (typeof savedPct === 'number' && savedPct > 0) {
+      setChapterPercent(clampChapterPercent(savedPct));
+    } else if (storedPara > 0 && effectiveContent.length > 0) {
+      setChapterPercent(
+        clampChapterPercent(((storedPara + 1) / effectiveContent.length) * 100)
+      );
+    } else {
+      setChapterPercent(0);
+    }
+  }, [storyId, activeChapter, partStorageKey, effectiveContent.length]);
+
+  // Publish per-language translation availability for the active chapter to AppShell switcher
+  useEffect(() => {
+    if (storyId && activeChapter?.descriptor.id) {
+      setActiveStoryChapterAvailability(storyId, activeChapter.descriptor.id);
+    }
   }, [storyId, activeChapter?.descriptor.id]);
 
-  // Sync external initialChapterIndex
   useEffect(() => {
-    if (typeof initialChapterIndex === 'number' && Number.isFinite(initialChapterIndex) && initialChapterIndex >= 0) {
+    return () => {
+      setActiveStoryChapterAvailability(null, null);
+    };
+  }, []);
+
+  // Sync external initialChapterIndex and initialPartId
+  useEffect(() => {
+    if (
+      typeof initialChapterIndex === 'number' &&
+      Number.isFinite(initialChapterIndex) &&
+      initialChapterIndex >= 0
+    ) {
       setActiveChapterIdx(initialChapterIndex);
       if (typeof initialParagraphIndex === 'number' && initialParagraphIndex >= 0) {
         setPendingScrollParagraph(initialParagraphIndex);
       }
     }
-  }, [initialChapterIndex, initialParagraphIndex]);
+    if (initialPartId === 'emotional' || initialPartId === 'sira') {
+      setActivePartId(initialPartId);
+      storage.setStoryActivePart(storyId, initialPartId);
+    }
+  }, [storyId, initialChapterIndex, initialParagraphIndex, initialPartId]);
 
-  // Build paragraph-by-paragraph TTS queue skipping `{ type: 'break' }`
+  const switchPartProgrammatic = useCallback(
+    (nextPartId: StoryPartId) => {
+      setActivePartId(nextPartId);
+      storage.setStoryActivePart(storyId, nextPartId);
+    },
+    [storyId]
+  );
+
+  // Build paragraph-by-paragraph TTS queue skipping `{ type: 'quran' }`, pausing at `{ type: 'break' }`, and respecting readNotesInTts
   const speechQueue = useMemo(() => {
     if (!activeChapter || (!activeChapter.descriptor.free && !effectivePremium)) {
-      return { queue: [], queueToBlockIndex: [], blockToQueueIndex: {} };
+      return {
+        queue: [],
+        items: [],
+        queueToBlockIndex: [],
+        blockToQueueIndex: {},
+        skippedQuranBlockIndices: [],
+      };
     }
-    return buildStorySpeechQueue(activeChapter.content, activeChapter.title);
-  }, [activeChapter, effectivePremium]);
+    return buildStorySpeechQueue(effectiveContent, activeChapter.title, {
+      includeNotes: readerSettings.readNotesInTts,
+    });
+  }, [activeChapter, effectiveContent, effectivePremium, readerSettings.readNotesInTts]);
 
-  const effectiveSpeechLang: AppLang = activeChapter?.isArabicFallback ? 'ar' : lang;
+  const effectiveSpeechLang: AppLang = effectiveIsArabicFallback ? 'ar' : lang;
+
+  const syncedChapterForParent = useMemo<ResolvedStoryChapter | null>(() => {
+    if (!activeChapter) return null;
+    return {
+      ...activeChapter,
+      content: effectiveContent,
+      textDirection: effectiveTextDirection,
+      isArabicFallback: effectiveIsArabicFallback,
+      isMissingContent: effectiveIsMissingContent,
+    };
+  }, [
+    activeChapter,
+    effectiveContent,
+    effectiveTextDirection,
+    effectiveIsArabicFallback,
+    effectiveIsMissingContent,
+  ]);
+
+  const handleChapterCompletePlayback = useCallback(() => {
+    const nextIdx = safeChapterIdx + 1;
+    if (nextIdx >= chapters.length) return;
+    const nextCh = chapters[nextIdx];
+    const nextMissing =
+      nextCh?.parts && nextCh.parts.length > 0
+        ? (nextCh.parts.find((p) => p.id === activePartId) ?? nextCh.parts[0]).isMissingContent
+        : nextCh?.isMissingContent;
+    if (!nextCh || (!nextCh.descriptor.free && !effectivePremium) || nextMissing) {
+      return;
+    }
+    pendingAutoPlayChapterIdxRef.current = nextIdx;
+    setActiveChapterIdx(nextIdx);
+    setPendingScrollParagraph(0);
+  }, [safeChapterIdx, chapters, effectivePremium, activePartId]);
 
   useEffect(() => {
-    onActiveChapterSync?.(activeChapter, speechQueue, effectiveSpeechLang);
-  }, [activeChapter, speechQueue, effectiveSpeechLang, onActiveChapterSync]);
+    const activePartState = activePart
+      ? {
+          id: activePart.id,
+          label: activePart.label,
+          hasTwoParts,
+          switchPart: switchPartProgrammatic,
+        }
+      : undefined;
+    onActiveChapterSync?.(
+      syncedChapterForParent,
+      speechQueue,
+      effectiveSpeechLang,
+      safeChapterIdx,
+      handleChapterCompletePlayback,
+      activePartState
+    );
+  }, [
+    syncedChapterForParent,
+    speechQueue,
+    effectiveSpeechLang,
+    safeChapterIdx,
+    handleChapterCompletePlayback,
+    onActiveChapterSync,
+    activePart,
+    hasTwoParts,
+    switchPartProgrammatic,
+  ]);
 
-  const activeTtsBlockIndex =
-    ttsState !== 'idle' && ttsCurrentIndex >= 0 && ttsCurrentIndex < speechQueue.queueToBlockIndex.length
+  useEffect(() => {
+    if (pendingAutoPlayChapterIdxRef.current !== safeChapterIdx) return;
+    if (!activeChapter || speechQueue.items.length === 0) return;
+    pendingAutoPlayChapterIdxRef.current = null;
+    onPlaySpeechQueue(
+      speechQueue.items,
+      0,
+      effectiveSpeechLang,
+      handleChapterCompletePlayback
+    );
+  }, [
+    safeChapterIdx,
+    activeChapter,
+    speechQueue,
+    effectiveSpeechLang,
+    handleChapterCompletePlayback,
+    onPlaySpeechQueue,
+  ]);
+
+  const derivedTtsBlockIndex =
+    ttsState !== 'idle' &&
+    ttsCurrentIndex >= 0 &&
+    ttsCurrentIndex < speechQueue.queueToBlockIndex.length
       ? speechQueue.queueToBlockIndex[ttsCurrentIndex]
       : -1;
+  const activeTtsBlockIndex =
+    ttsState !== 'idle' && typeof ttsActiveBlockIndex === 'number' && ttsActiveBlockIndex >= 0
+      ? ttsActiveBlockIndex
+      : derivedTtsBlockIndex;
 
-  // Scroll to a specific paragraph index inside the active chapter
   const scrollToParagraph = useCallback((paraIdx: number) => {
     const el = blockRefs.current[paraIdx];
     if (el && typeof el.scrollIntoView === 'function') {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else if (chapterContainerRef.current && typeof chapterContainerRef.current.scrollIntoView === 'function') {
+    } else if (
+      chapterContainerRef.current &&
+      typeof chapterContainerRef.current.scrollIntoView === 'function'
+    ) {
       chapterContainerRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }, []);
@@ -206,16 +600,17 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
 
   const persistChapterAndParagraph = useCallback(
     (paragraphIdx: number) => {
-      if (!activeChapter) return;
-      const totalBlocks = Math.max(1, activeChapter.content.length);
-      const pct = Math.min(100, Math.max(5, Math.round(((paragraphIdx + 1) / totalBlocks) * 100)));
+      if (!activeChapter || !partStorageKey) return;
+      const totalBlocks = Math.max(1, effectiveContent.length);
+      const pct = clampChapterPercent(((paragraphIdx + 1) / totalBlocks) * 100);
       storage.setLongFormChapterProgress(
         storyId,
-        activeChapter.descriptor.id,
+        partStorageKey,
         safeChapterIdx,
         activeChapter.title,
         pct,
-        paragraphIdx
+        paragraphIdx,
+        activePart?.id
       );
       storage.markChapterRead(`${storyId}_${safeChapterIdx}`);
       storage.setMythProgress(storyId, pct);
@@ -226,55 +621,119 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
         chapterTitle: activeChapter.title,
         progressPercent: pct,
         paragraphIndex: paragraphIdx,
+        lastPartId: activePart?.id,
         timestamp: Date.now(),
       });
       setSavedParagraphIdx(paragraphIdx);
+      setChapterPercent((prev) => Math.max(prev, pct));
       setResumeState(storage.getLongFormResumeState(storyId));
     },
-    [activeChapter, safeChapterIdx, storyId, storyTitle]
+    [activeChapter, activePart?.id, effectiveContent.length, partStorageKey, safeChapterIdx, storyId, storyTitle]
   );
 
-  // Track visible paragraph automatically as the user reads
+  // Follow-along TTS scroll
   useEffect(() => {
-    if (!activeChapter || activeChapter.isMissingContent) return;
-    if (!activeChapter.descriptor.free && !effectivePremium) return;
-    if (typeof IntersectionObserver === 'undefined') return;
+    if (ttsState !== 'playing') {
+      if (ttsState === 'idle') {
+        lastAutoScrolledBlockRef.current = -1;
+      }
+      return;
+    }
+    if (activeTtsBlockIndex < 0) return;
+    if (lastAutoScrolledBlockRef.current !== activeTtsBlockIndex) {
+      lastAutoScrolledBlockRef.current = activeTtsBlockIndex;
+      if (followAlong) {
+        scrollToParagraph(activeTtsBlockIndex);
+      }
+      persistChapterAndParagraph(activeTtsBlockIndex);
+    }
+  }, [ttsState, activeTtsBlockIndex, followAlong, scrollToParagraph, persistChapterAndParagraph]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let bestIdx = -1;
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const rawIdx = (entry.target as HTMLElement).dataset.blockIndex;
-            const parsed = rawIdx ? Number.parseInt(rawIdx, 10) : Number.NaN;
-            if (Number.isFinite(parsed) && parsed > bestIdx) {
-              bestIdx = parsed;
+  // Live chapter reading percentage via scroll + visible block observer
+  useEffect(() => {
+    if (!activeChapter || effectiveIsMissingContent) return;
+    if (!activeChapter.descriptor.free && !effectivePremium) return;
+
+    const updateFromScroll = () => {
+      const container = proseSurfaceRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight || 800;
+      const totalDist = Math.max(1, rect.height - viewportH * 0.45);
+      const traveled = Math.max(0, viewportH * 0.55 - rect.top);
+      const pct = clampChapterPercent((traveled / totalDist) * 100);
+      setChapterPercent(pct);
+    };
+
+    const mainEl = document.querySelector('main');
+    window.addEventListener('scroll', updateFromScroll, { passive: true });
+    if (mainEl) mainEl.addEventListener('scroll', updateFromScroll, { passive: true });
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          let bestIdx = -1;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const rawIdx = (entry.target as HTMLElement).dataset.blockIndex;
+              const parsed = rawIdx ? Number.parseInt(rawIdx, 10) : Number.NaN;
+              if (Number.isFinite(parsed) && parsed > bestIdx) {
+                bestIdx = parsed;
+              }
             }
           }
-        }
-        if (bestIdx >= 0) {
-          persistChapterAndParagraph(bestIdx);
-        }
-      },
-      { threshold: 0.45, rootMargin: '-15% 0px -35% 0px' }
-    );
+          if (bestIdx >= 0) {
+            persistChapterAndParagraph(bestIdx);
+          }
+        },
+        { threshold: 0.45, rootMargin: '-15% 0px -35% 0px' }
+      );
+      Object.values(blockRefs.current).forEach((el) => {
+        if (el) observer?.observe(el);
+      });
+    }
 
-    Object.values(blockRefs.current).forEach((el) => {
-      if (el) observer.observe(el);
-    });
+    return () => {
+      window.removeEventListener('scroll', updateFromScroll);
+      if (mainEl) mainEl.removeEventListener('scroll', updateFromScroll);
+      observer?.disconnect();
+    };
+  }, [activeChapter, effectiveIsMissingContent, effectivePremium, persistChapterAndParagraph]);
 
-    return () => observer.disconnect();
-  }, [activeChapter, effectivePremium, persistChapterAndParagraph]);
-
-  const handleSelectChapter = (idx: number) => {
+  const handleSelectChapter = (idx: number, overridePartId?: StoryPartId) => {
     if (idx < 0 || idx >= chapters.length) return;
     const ch = chapters[idx];
+    const targetPartId = overridePartId ?? activePartId;
+    if (idx !== safeChapterIdx || (overridePartId && overridePartId !== activePartId)) {
+      onManualChapterChange?.();
+    }
+    setParagraphMenu(null);
+    setIsChaptersOpen(false);
     setActiveChapterIdx(idx);
-    const savedPara = storage.getStoryParagraphIndex(storyId, ch.descriptor.id);
+    const targetPart =
+      ch?.parts && ch.parts.length > 0
+        ? ch.parts.find((p) => p.id === targetPartId) ?? ch.parts[0]
+        : null;
+    if (overridePartId && targetPart) {
+      setActivePartId(targetPart.id);
+      storage.setStoryActivePart(storyId, targetPart.id);
+    }
+    const targetStorageKey = targetPart ? `${ch.descriptor.id}::${targetPart.id}` : ch.descriptor.id;
+    const targetContent = targetPart ? targetPart.content : ch.content;
+    const savedPara = storage.getStoryParagraphIndex(storyId, targetStorageKey);
     setPendingScrollParagraph(savedPara > 0 ? savedPara : 0);
     if (ch && (ch.descriptor.free || effectivePremium)) {
-      const pct = Math.max(5, Math.round(((savedPara + 1) / Math.max(1, ch.content.length)) * 100));
-      storage.setLongFormChapterProgress(storyId, ch.descriptor.id, idx, ch.title, pct, savedPara);
+      const pct = clampChapterPercent(((savedPara + 1) / Math.max(1, targetContent.length)) * 100);
+      storage.setLongFormChapterProgress(
+        storyId,
+        targetStorageKey,
+        idx,
+        ch.title,
+        pct,
+        savedPara,
+        targetPart?.id
+      );
       storage.setLastReadChapter({
         mythId: storyId,
         mythName: storyTitle,
@@ -282,6 +741,46 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
         chapterTitle: ch.title,
         progressPercent: pct,
         paragraphIndex: savedPara,
+        lastPartId: targetPart?.id,
+        timestamp: Date.now(),
+      });
+      setResumeState(storage.getLongFormResumeState(storyId));
+    }
+  };
+
+  const handleSelectPart = (nextPartId: StoryPartId) => {
+    if (!activeChapter || !hasTwoParts) return;
+    if (nextPartId === (activePart?.id ?? activePartId)) return;
+    onManualChapterChange?.();
+    setParagraphMenu(null);
+    setActivePartId(nextPartId);
+    storage.setStoryActivePart(storyId, nextPartId);
+    const nextPart = activeChapterParts.find((p) => p.id === nextPartId) ?? activeChapterParts[0];
+    if (!nextPart) return;
+    const nextStorageKey = `${activeChapter.descriptor.id}::${nextPart.id}`;
+    const savedPara = storage.getStoryParagraphIndex(storyId, nextStorageKey);
+    setPendingScrollParagraph(savedPara > 0 ? savedPara : 0);
+    if (activeChapter.descriptor.free || effectivePremium) {
+      const pct = clampChapterPercent(
+        ((savedPara + 1) / Math.max(1, nextPart.content.length)) * 100
+      );
+      storage.setLongFormChapterProgress(
+        storyId,
+        nextStorageKey,
+        safeChapterIdx,
+        activeChapter.title,
+        pct,
+        savedPara,
+        nextPart.id
+      );
+      storage.setLastReadChapter({
+        mythId: storyId,
+        mythName: storyTitle,
+        chapterIndex: safeChapterIdx,
+        chapterTitle: activeChapter.title,
+        progressPercent: pct,
+        paragraphIndex: savedPara,
+        lastPartId: nextPart.id,
         timestamp: Date.now(),
       });
       setResumeState(storage.getLongFormResumeState(storyId));
@@ -293,6 +792,10 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
     if (!latest) return;
     const targetChapterIdx = Math.max(0, Math.min(chapters.length - 1, latest.lastChapterIndex));
     const targetParaIdx = Math.max(0, latest.lastParagraphIndex ?? 0);
+    if (latest.lastPartId === 'emotional' || latest.lastPartId === 'sira') {
+      setActivePartId(latest.lastPartId);
+      storage.setStoryActivePart(storyId, latest.lastPartId);
+    }
     setActiveChapterIdx(targetChapterIdx);
     setPendingScrollParagraph(targetParaIdx);
     if (targetChapterIdx === safeChapterIdx) {
@@ -321,21 +824,91 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
     onPremiumChange?.(storage.hasPremiumMonthly());
   };
 
+  const clearLongPress = useCallback(() => {
+    if (longPressTimerRef.current !== null) {
+      clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+    pressOriginRef.current = null;
+  }, []);
+
+  const openParagraphMenuAt = useCallback((blockIdx: number, clientX: number, clientY: number) => {
+    setParagraphMenu({
+      blockIndex: blockIdx,
+      x: clientX,
+      y: clientY,
+    });
+  }, []);
+
+  const makeLongPressHandlers = useCallback(
+    (blockIdx: number) => ({
+      onPointerDown: (e: React.PointerEvent) => {
+        if (e.button === 2) return;
+        clearLongPress();
+        pressOriginRef.current = { x: e.clientX, y: e.clientY };
+        const x = e.clientX;
+        const y = e.clientY;
+        longPressTimerRef.current = window.setTimeout(() => {
+          openParagraphMenuAt(blockIdx, x, y);
+          longPressTimerRef.current = null;
+        }, 480);
+      },
+      onPointerMove: (e: React.PointerEvent) => {
+        if (!pressOriginRef.current || longPressTimerRef.current === null) return;
+        const dx = Math.abs(e.clientX - pressOriginRef.current.x);
+        const dy = Math.abs(e.clientY - pressOriginRef.current.y);
+        if (dx > 10 || dy > 10) {
+          clearLongPress();
+        }
+      },
+      onPointerUp: () => clearLongPress(),
+      onPointerCancel: () => clearLongPress(),
+      onContextMenu: (e: React.MouseEvent) => {
+        e.preventDefault();
+        clearLongPress();
+        openParagraphMenuAt(blockIdx, e.clientX, e.clientY);
+      },
+    }),
+    [clearLongPress, openParagraphMenuAt]
+  );
+
+  // Tap middle of reading surface toggles Focus Mode cleanly without interfering with controls or selection
+  const handleProseSurfaceTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (!target) return;
+    if (
+      target.closest(
+        'button, a, input, select, textarea, [role="button"], [data-testid^="story-note-"]'
+      )
+    ) {
+      return;
+    }
+    const sel = typeof window !== 'undefined' ? window.getSelection()?.toString().trim() : '';
+    if (sel && sel.length > 0) return;
+
+    setFocusMode((prev) => !prev);
+  };
+
+  const activeThemeTokens = READER_THEMES[readerSettings.theme];
+
   if (isLoading) {
     return (
       <Card
         data-testid="structured-story-loading"
         variant="white"
         elevation="card"
-        className="p-6 rounded-[22px] space-y-3 text-center"
+        className="p-6 rounded-[22px] space-y-3 text-center mx-4"
       >
         <div
-          style={{ backgroundColor: tokens.surface, color: tokens.deepAccent }}
+          style={{
+            backgroundColor: activeThemeTokens.surface,
+            color: activeThemeTokens.accent,
+          }}
           className="w-11 h-11 rounded-2xl mx-auto flex items-center justify-center animate-pulse"
         >
           <BookOpen size={20} />
         </div>
-        <p style={{ color: tokens.textSecondary }} className="text-xs font-bold font-['Cairo',sans-serif]">
+        <p style={{ color: activeThemeTokens.textSecondary }} className="text-xs font-bold">
           {t('story.loading')}
         </p>
       </Card>
@@ -346,73 +919,298 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
     return null;
   }
 
+  const contentLang: AppLang = effectiveIsArabicFallback ? 'ar' : lang;
+  const typography = getStoryReaderTypography(
+    contentLang,
+    readerSettings.fontSize,
+    readerSettings.lineHeight,
+    readerSettings.arabicFont
+  );
   const isChapterLocked = !activeChapter.descriptor.free && !effectivePremium;
+  const firstParagraphIdx = effectiveContent.findIndex((blk) => blk?.type === 'p');
+  const chapterMinutes = estimateChapterReadingMinutes(effectiveContent, contentLang);
+
+  const handleCopyActiveChapter = async () => {
+    if (isChapterLocked || effectiveIsMissingContent) return;
+    const chapterId = activeChapter.descriptor.id;
+    let copiedWords = 0;
+    const ok = await copyFormattedTextAsync(() => {
+      const chapterText = formatStoryBlocksPlainText(effectiveContent);
+      copiedWords = countCopyWords(chapterText);
+      return formatChapterCopyText({
+        chapterIndex: safeChapterIdx,
+        title: activePart ? `${activeChapter.title} — ${activePart.label}` : activeChapter.title,
+        text: chapterText,
+        evidenceLabel: storyData.meta.evidenceLabels?.[0] || 'تراث مروي',
+      });
+    });
+
+    if (ok) {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+      setCopiedChapterId(chapterId);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedChapterId(null);
+        copyTimerRef.current = null;
+      }, 2000);
+      onToast?.(t('article.copiedChapterToast'));
+      logAnalyticsEvent('copy_chapter', {
+        entry_id: storyId,
+        chapter_index: safeChapterIdx,
+        words: copiedWords,
+      });
+    } else {
+      onToast?.(t('article.copyErrorToast'));
+    }
+  };
+
+  const handleCopyBlockWithSource = async (blockIdx: number) => {
+    const block = effectiveContent[blockIdx];
+    const plain = getBlockPlainCopyText(block);
+    if (!plain) return;
+    const sourceLine = `${storyTitle} — ${activeChapter.title}`;
+    const payload = `${plain}\n\n— ${sourceLine}`;
+    const ok = await copyTextSafely(payload);
+    if (ok) {
+      onToast?.(t('readerMenu.copiedWithSourceToast'));
+    } else {
+      onToast?.(t('common.copyError'));
+    }
+  };
+
+  const handleShareBlock = async (blockIdx: number) => {
+    const block = effectiveContent[blockIdx];
+    const plain = getBlockPlainCopyText(block);
+    if (!plain) return;
+    const sourceLine = `${storyTitle} — ${activeChapter.title}`;
+    const shareText = `${plain}\n\n— ${sourceLine}`;
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: sourceLine,
+          text: shareText,
+        });
+        return;
+      } catch (err) {
+        if ((err as { name?: string })?.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyTextSafely(shareText);
+    onToast?.(ok ? t('readerMenu.copiedWithSourceToast') : t('common.copyError'));
+  };
+
+  const handleListenFromBlock = (blockIdx: number) => {
+    persistChapterAndParagraph(blockIdx);
+    if (onStartFromBlock) {
+      onStartFromBlock(blockIdx);
+      return;
+    }
+    const qIndex = speechQueue.blockToQueueIndex[blockIdx];
+    if (typeof qIndex === 'number') {
+      onPlaySpeechQueue(
+        speechQueue.items,
+        qIndex,
+        effectiveSpeechLang,
+        handleChapterCompletePlayback
+      );
+    } else {
+      onToast?.(t('story.paragraphSaved'));
+    }
+  };
+
   const hasResumeCard = Boolean(
     resumeState &&
       (resumeState.lastChapterIndex > 0 || (resumeState.lastParagraphIndex ?? 0) > 0)
   );
   const expandedRelated = expandedEntityId ? getRelatedEntitiesAcrossCultures(expandedEntityId) : [];
+  const noticeText = storyData.meta.notice?.[lang] || storyData.meta.notice?.ar;
+  const chapterProgressMap = storage.getLongFormChapterProgressMap();
 
   return (
     <section
       data-testid="structured-story-reader"
+      data-reader-theme={readerSettings.theme}
+      data-focus-mode={focusMode ? 'true' : 'false'}
       aria-label={t('story.chapterList')}
-      className="space-y-4 pt-1"
+      style={{
+        backgroundColor: activeThemeTokens.bg,
+        color: activeThemeTokens.textPrimary,
+      }}
+      className="story-reader-surface rounded-[24px] sm:rounded-[28px] overflow-x-clip transition-colors"
     >
-      {/* 1. Reader Toolbar: Continue Reading + Night Mode + Chapter Count */}
+      {/* Top Thin Chapter Progress Bar (always visible, unobtrusive in focus mode) */}
       <div
-        style={{
-          backgroundColor: tokens.card,
-          borderColor: tokens.border,
-        }}
-        className="p-3.5 rounded-[20px] border shadow-xs space-y-3"
+        role="progressbar"
+        aria-label={t('readerProgress.barAria')}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={chapterPercent}
+        data-testid="story-chapter-progress-bar"
+        style={{ backgroundColor: activeThemeTokens.borderSubtle }}
+        className="sticky top-0 z-30 h-[3px] w-full overflow-hidden"
       >
-        <div className="flex items-center justify-between gap-2 flex-wrap">
-          <div className="flex items-center gap-2">
-            <BookOpen size={17} style={{ color: tokens.deepAccent }} />
-            <span style={{ color: tokens.deepAccent }} className="text-xs font-bold font-['Cairo',sans-serif]">
-              {t('story.chapterProgressLabel', {
-                current: safeChapterIdx + 1,
-                total: chapters.length,
-              })}
+        <div
+          data-testid="story-chapter-progress-fill"
+          style={{
+            width: `${chapterPercent}%`,
+            backgroundColor: activeThemeTokens.accent,
+          }}
+          className="h-full transition-[width] duration-150 ease-out"
+        />
+      </div>
+
+      {/* Top Reader Controls Chrome (toggled smoothly by Focus Mode) */}
+      {!focusMode && (
+        <div
+          data-testid="story-reader-top-bar"
+          dir={dir}
+          style={{
+            backgroundColor: activeThemeTokens.chromeBg,
+            borderColor: activeThemeTokens.borderSubtle,
+          }}
+          className="story-reader-chrome sticky top-[3px] z-20 backdrop-blur-md border-b px-3 sm:px-5 py-2 flex items-center justify-between gap-2"
+        >
+          {/* Start: % of chapter + chapter fraction */}
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              data-testid="story-chapter-percent-label"
+              style={{ color: activeThemeTokens.accent }}
+              className="text-xs font-semibold tabular-nums truncate"
+            >
+              {t('readerProgress.percentOfChapter', { percent: chapterPercent })}
+            </span>
+            <span
+              style={{ color: activeThemeTokens.textSecondary }}
+              className="text-[11px] font-mono shrink-0"
+            >
+              • {safeChapterIdx + 1}/{chapters.length}
             </span>
           </div>
 
-          <button
-            type="button"
-            data-testid="story-night-mode-toggle"
-            onClick={toggleTheme}
-            style={{
-              backgroundColor: tokens.surface,
-              borderColor: tokens.border,
-              color: tokens.deepAccent,
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold cursor-pointer hover:opacity-90 min-h-[38px]"
-            aria-label={isDark ? t('story.lightModeToggle') : t('story.nightModeToggle')}
-          >
-            {isDark ? <Sun size={14} /> : <Moon size={14} />}
-            <span>{isDark ? t('story.lightModeToggle') : t('story.nightModeToggle')}</span>
-          </button>
-        </div>
+          {/* End: Chapters Drawer + Prominent Aa Settings Button */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-testid="story-chapters-drawer-btn"
+              onClick={() => setIsChaptersOpen(true)}
+              aria-label={t('story.chapterList')}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
+                color: activeThemeTokens.textPrimary,
+              }}
+              className="min-h-[44px] px-3 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90"
+            >
+              <List size={15} />
+              <span className="hidden min-[380px]:inline">{t('story.chapterList')}</span>
+            </button>
 
-        {/* Continue Reading Button */}
-        {hasResumeCard && resumeState && (
+            <button
+              type="button"
+              data-testid="reader-settings-trigger"
+              onClick={() => setIsSettingsOpen(true)}
+              aria-label={t('readerSettings.title')}
+              title={t('readerSettings.title')}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
+                color: activeThemeTokens.accent,
+              }}
+              className="min-w-[44px] min-h-[44px] px-3 rounded-xl border font-serif text-sm font-bold inline-flex items-center justify-center cursor-pointer hover:opacity-90"
+            >
+              Aa
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Calm Reading Body Column (max 38em centered, 18px mobile side padding) */}
+      <div ref={chapterContainerRef} className="story-reader-measure py-5 space-y-5">
+        {/* Compact Collapsible & Persisted Folklore Disclaimer Banner */}
+        {noticeText && !focusMode && (
+          !readerSettings.disclaimerCollapsed ? (
+            <div
+              data-testid="story-notice-box"
+              role="note"
+              dir={dir}
+              style={{
+                backgroundColor: activeThemeTokens.noteBg,
+                borderColor: activeThemeTokens.noteBorder,
+                color: activeThemeTokens.textPrimary,
+              }}
+              className="rounded-2xl border px-3.5 py-2.5 flex items-start justify-between gap-2.5 text-start"
+            >
+              <div className="flex items-start gap-2 min-w-0 pt-0.5">
+                <Info
+                  size={16}
+                  style={{ color: activeThemeTokens.accent }}
+                  className="shrink-0 mt-0.5"
+                />
+                <p
+                  style={{ color: activeThemeTokens.textSecondary }}
+                  className="m-0 text-xs leading-relaxed"
+                >
+                  {noticeText}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-testid="story-notice-dismiss"
+                onClick={() => updateReaderSettings({ disclaimerCollapsed: true })}
+                aria-label={t('story.dismissNotice')}
+                style={{ color: activeThemeTokens.accent }}
+                className="min-w-[44px] min-h-[44px] -my-1 -me-1 rounded-xl flex items-center justify-center shrink-0 cursor-pointer hover:opacity-80"
+              >
+                <X size={16} />
+              </button>
+            </div>
+          ) : (
+            <div className="flex justify-center">
+              <button
+                type="button"
+                data-testid="story-notice-reopen"
+                onClick={() => updateReaderSettings({ disclaimerCollapsed: false })}
+                style={{ color: activeThemeTokens.textSecondary }}
+                className="min-h-[44px] px-3 text-[11px] font-medium inline-flex items-center gap-1.5 cursor-pointer hover:underline"
+              >
+                <Info size={13} />
+                <span>{t('readerSettings.showNotice')}</span>
+                <ChevronDown size={13} />
+              </button>
+            </div>
+          )
+        )}
+
+        {/* Continue Reading Resume Prompt */}
+        {!focusMode && hasResumeCard && resumeState && (
           <button
             type="button"
             data-testid="story-continue-reading-btn"
             onClick={handleContinueReading}
             style={{
-              backgroundColor: isDark ? 'rgba(127, 209, 174, 0.16)' : '#E8F7F0',
-              borderColor: tokens.primaryMint,
-              color: isDark ? '#9FE8CC' : '#0E5C4D',
+              backgroundColor: activeThemeTokens.surface,
+              borderColor: activeThemeTokens.border,
+              color: activeThemeTokens.textPrimary,
             }}
-            className="w-full p-3 rounded-2xl border flex items-center justify-between gap-2 text-start hover:opacity-90 transition-all cursor-pointer min-h-[48px]"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border flex items-center justify-between gap-3 text-start hover:opacity-90 transition-opacity cursor-pointer"
           >
-            <div className="flex items-center gap-2 min-w-0">
-              <BookmarkCheck size={17} className="shrink-0" />
+            <div className="flex items-center gap-2.5 min-w-0">
+              <BookmarkCheck
+                size={18}
+                style={{ color: activeThemeTokens.accent }}
+                className="shrink-0"
+              />
               <div className="min-w-0">
-                <span className="block text-xs font-bold">{t('story.continueReading')}</span>
-                <span style={{ color: tokens.textSecondary }} className="block text-[11px] truncate">
+                <span
+                  style={{ color: activeThemeTokens.accent }}
+                  className="block text-xs font-bold"
+                >
+                  {t('story.continueReading')}
+                </span>
+                <span
+                  style={{ color: activeThemeTokens.textSecondary }}
+                  className="block text-[11px] truncate"
+                >
                   {t('story.continueAtParagraph', {
                     chapter: resumeState.lastChapterTitle || storyTitle,
                     paragraph: (resumeState.lastParagraphIndex ?? 0) + 1,
@@ -420,340 +1218,519 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
                 </span>
               </div>
             </div>
-            <ChevronLeft size={16} className={`shrink-0 ${dir === 'ltr' ? 'rotate-180' : ''}`} />
+            <ChevronLeft
+              size={16}
+              style={{ color: activeThemeTokens.accent }}
+              className={`shrink-0 ${dir === 'ltr' ? 'rotate-180' : ''}`}
+            />
           </button>
         )}
 
-        {/* Chapter List Selector */}
-        <div className="space-y-1.5">
-          <span style={{ color: tokens.textSecondary }} className="block text-[11px] font-bold">
-            {t('story.chapterList')}
-          </span>
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {chapters.map((ch, idx) => {
-              const active = idx === safeChapterIdx;
-              const locked = !ch.descriptor.free && !effectivePremium;
-              return (
-                <button
-                  key={ch.descriptor.id}
-                  type="button"
-                  data-testid={`story-chapter-tab-${ch.descriptor.id}`}
-                  onClick={() => handleSelectChapter(idx)}
-                  style={{
-                    backgroundColor: active ? tokens.primaryMint : tokens.surface,
-                    color: active ? '#0E5C4D' : tokens.textPrimary,
-                    borderColor: active ? tokens.deepAccent : tokens.borderSubtle,
-                  }}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[40px]"
-                >
-                  {locked && <Lock size={12} style={{ color: '#4A90D9' }} />}
-                  <span className="truncate max-w-[200px]">{ch.title}</span>
-                  {ch.descriptor.free && (
-                    <span
-                      style={{
-                        backgroundColor: active ? 'rgba(14, 92, 77, 0.14)' : tokens.card,
-                        color: active ? '#0E5C4D' : tokens.deepAccent,
-                      }}
-                      className="text-[10px] px-1.5 py-0.5 rounded-full font-bold"
-                    >
-                      {t('story.freeBadge')}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+        {/* Arabic Fallback Notice when active part/chapter text is Arabic in EN/ID/TH */}
+        {!focusMode && effectiveIsArabicFallback && (
+          <div
+            data-testid="story-arabic-fallback-note"
+            style={{
+              backgroundColor: activeThemeTokens.noteBg,
+              borderColor: activeThemeTokens.noteBorder,
+              color: activeThemeTokens.textSecondary,
+            }}
+            className="px-4 py-2.5 rounded-2xl border text-xs font-medium flex flex-wrap items-center justify-between gap-2"
+          >
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <span
+                data-testid="story-not-translated-badge"
+                style={{
+                  backgroundColor: activeThemeTokens.surface,
+                  borderColor: activeThemeTokens.border,
+                  color: activeThemeTokens.accent,
+                }}
+                className="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0"
+              >
+                {t('story.notTranslatedYetBadge')}
+              </span>
+              <span>{t('story.arabicFallbackNote')}</span>
+            </div>
+            <Languages size={16} style={{ color: activeThemeTokens.accent }} className="shrink-0" />
           </div>
-        </div>
-      </div>
+        )}
 
-      {/* 2. Arabic Fallback Notice (when chapter is shown in Arabic in EN/ID/TH mode) */}
-      {activeChapter.isArabicFallback && (
-        <div
-          data-testid="story-arabic-fallback-note"
-          style={{
-            backgroundColor: isDark ? 'rgba(74, 144, 217, 0.16)' : '#E8F1FB',
-            borderColor: '#4A90D9',
-            color: isDark ? '#DDF3EC' : '#0E5C4D',
-          }}
-          className="p-3 px-4 rounded-2xl border text-xs font-semibold flex items-center justify-between gap-2 shadow-2xs"
-        >
-          <span>{t('story.arabicFallbackNote')}</span>
-          <Languages size={16} className="shrink-0" style={{ color: '#4A90D9' }} />
-        </div>
-      )}
-
-      {/* 3. Active Chapter Reader Card */}
-      <div ref={chapterContainerRef}>
-        <Card
+        {/* Active Chapter Header: Number, Title, Thin Ornamental Divider, Reading Time */}
+        <header
           id={`chapter-${safeChapterIdx}`}
           data-testid={`story-chapter-card-${activeChapter.descriptor.id}`}
-          variant="white"
-          elevation="card"
-          padded={false}
-          className="rounded-[22px] px-4 sm:px-5 py-5 space-y-4 scroll-mt-20"
+          dir={effectiveTextDirection}
+          lang={contentLang}
+          className="text-center space-y-2.5 pt-2 pb-1 scroll-mt-16"
         >
-          {/* Chapter Title Header */}
-          <div
-            dir={activeChapter.textDirection}
-            lang={activeChapter.isArabicFallback ? 'ar' : lang}
-            style={{ borderColor: tokens.borderSubtle }}
-            className="border-b pb-3 flex items-center justify-between gap-3"
-          >
-            <h3
-              style={{ color: tokens.deepAccent }}
-              className="font-['Aref_Ruqaa',serif] text-xl sm:text-2xl font-bold leading-snug text-start"
-            >
-              {activeChapter.title}
-            </h3>
+          <div className="flex items-center justify-center gap-2 flex-wrap">
             <span
-              style={{
-                backgroundColor: tokens.coolBlueTint,
-                color: tokens.coolBlueAccent,
-              }}
-              className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full shrink-0"
+              style={{ color: activeThemeTokens.accent }}
+              className="text-xs font-semibold tracking-wider uppercase"
             >
-              #{safeChapterIdx + 1}
+              {t('story.chapterProgressLabel', {
+                current: safeChapterIdx + 1,
+                total: chapters.length,
+              })}
             </span>
+            {hasTwoParts && activePart?.type === 'literary' && (
+              <span
+                data-testid="story-literary-imagination-badge"
+                style={{
+                  backgroundColor: activeThemeTokens.noteBg,
+                  borderColor: activeThemeTokens.noteBorder,
+                  color: activeThemeTokens.accent,
+                }}
+                className="px-2.5 py-0.5 rounded-full border text-[11px] font-bold"
+              >
+                {t('story.literaryImaginationBadge')}
+              </span>
+            )}
           </div>
 
-          {isChapterLocked ? (
+          <h2
+            style={{
+              color: activeThemeTokens.textPrimary,
+              fontFamily: typography.headingFontFamily,
+            }}
+            className="text-2xl sm:text-[28px] font-bold leading-snug"
+          >
+            {activeChapter.title}
+          </h2>
+
+          {/* Thin Ornamental Divider */}
+          <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+            <span
+              style={{ backgroundColor: activeThemeTokens.verseOrnament }}
+              className="h-px w-12"
+            />
+            <span style={{ color: activeThemeTokens.accent }} className="text-xs leading-none">
+              ✦
+            </span>
+            <span
+              style={{ backgroundColor: activeThemeTokens.verseOrnament }}
+              className="h-px w-12"
+            />
+          </div>
+
+          {/* Reading Time + Discreet Copy Chapter */}
+          <div className="flex items-center justify-center gap-3">
+            <span style={{ color: activeThemeTokens.textSecondary }} className="text-xs font-medium">
+              {formatReadingTime(chapterMinutes, lang)}
+            </span>
+            {!isChapterLocked && !effectiveIsMissingContent && (
+              <button
+                type="button"
+                data-testid={`story-copy-chapter-btn-${activeChapter.descriptor.id}`}
+                onClick={handleCopyActiveChapter}
+                aria-label={t('article.copyChapter')}
+                title={t('article.copyChapter')}
+                style={{
+                  color: activeThemeTokens.accent,
+                  borderColor: activeThemeTokens.borderSubtle,
+                }}
+                className="min-w-[44px] min-h-[44px] px-2.5 rounded-xl border inline-flex items-center justify-center gap-1 text-xs font-medium cursor-pointer hover:opacity-80"
+              >
+                {copiedChapterId === activeChapter.descriptor.id ? (
+                  <Check size={14} />
+                ) : (
+                  <Copy size={14} />
+                )}
+                <span>{t('common.copy')}</span>
+              </button>
+            )}
+          </div>
+        </header>
+
+        {/* Two-Part Segmented Switcher (الجانب الوجداني | السيرة والأخبار) */}
+        {hasTwoParts && (
+          <div className="space-y-2.5" dir={dir}>
             <div
-              data-testid="story-locked-chapter-gate"
+              role="tablist"
+              aria-label={t('story.partsCount')}
+              data-testid="story-part-switcher"
               style={{
-                backgroundColor: isDark ? 'rgba(74, 144, 217, 0.14)' : '#E8F1FB',
-                borderColor: '#4A90D9',
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
               }}
-              className="p-4 sm:p-5 rounded-2xl border space-y-3 text-start"
+              className="grid grid-cols-2 gap-1.5 p-1 rounded-2xl border"
             >
-              <div className="flex items-center gap-2">
-                <Lock size={18} style={{ color: '#4A90D9' }} />
-                <span style={{ color: tokens.deepAccent }} className="text-sm font-bold">
-                  {t('story.lockedChapterTitle')}
-                </span>
-              </div>
-
-              <ul className="space-y-1.5">
-                {SUBSCRIPTION_BENEFITS.map((benefit, bIdx) => (
-                  <li
-                    key={benefit}
-                    style={{ color: tokens.textPrimary }}
-                    className="flex items-center gap-2 text-xs font-semibold"
-                  >
-                    <CheckCircle2 size={15} style={{ color: '#3DDC97' }} className="shrink-0" />
-                    <span>
-                      {bIdx === 0
-                        ? t('longForm.benefit1', { defaultValue: benefit })
-                        : t('longForm.benefit2', { defaultValue: benefit })}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <p style={{ color: tokens.coolBlueAccent }} className="text-xs font-bold font-mono">
-                {subDetails.price} / {subDetails.period}
-              </p>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={handleSubscribe}
-                  style={{ backgroundColor: '#4A90D9', color: '#FFFFFF' }}
-                  className="px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs hover:opacity-90 cursor-pointer min-h-[44px]"
-                >
-                  {t('longForm.subscribeNow')}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRestore}
-                  style={{
-                    backgroundColor: tokens.card,
-                    borderColor: tokens.border,
-                    color: tokens.deepAccent,
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-bold hover:opacity-90 cursor-pointer min-h-[44px]"
-                >
-                  <RotateCcw size={14} />
-                  <span>{t('longForm.restorePurchases')}</span>
-                </button>
-              </div>
-            </div>
-          ) : activeChapter.isMissingContent ? (
-            <div
-              data-testid="story-missing-chapter-note"
-              style={{
-                backgroundColor: tokens.surface,
-                borderColor: tokens.borderSubtle,
-                color: tokens.textSecondary,
-              }}
-              className="p-5 rounded-2xl border text-center text-xs sm:text-sm font-['Cairo',sans-serif]"
-            >
-              {t('story.missingChapterNote')}
-            </div>
-          ) : (
-            <div
-              dir={activeChapter.textDirection}
-              lang={activeChapter.isArabicFallback ? 'ar' : lang}
-              className="space-y-4"
-            >
-              <p style={{ color: tokens.textSecondary }} className="text-[11px] font-['Cairo',sans-serif]">
-                {t('story.tapParagraphHint')}
-              </p>
-
-              {activeChapter.content.map((block, blockIdx) => {
-                if (block.type === 'break') {
-                  return (
-                    <div
-                      key={`break-${blockIdx}`}
-                      data-testid={`story-break-${blockIdx}`}
-                      className="flex items-center justify-center my-4 gap-3 py-1"
-                      aria-hidden="true"
-                    >
-                      <div
-                        style={{
-                          background: `linear-gradient(to left, transparent, ${tokens.borderSubtle}, transparent)`,
-                        }}
-                        className="h-px flex-1 max-w-[90px]"
-                      />
-                      <span
-                        style={{ color: tokens.deepAccent }}
-                        className="text-xs font-serif opacity-75 select-none"
-                      >
-                        ❖
-                      </span>
-                      <div
-                        style={{
-                          background: `linear-gradient(to right, transparent, ${tokens.borderSubtle}, transparent)`,
-                        }}
-                        className="h-px flex-1 max-w-[90px]"
-                      />
-                    </div>
-                  );
-                }
-
-                const isActiveTts = activeTtsBlockIndex === blockIdx;
-                const isSavedSpot = savedParagraphIdx === blockIdx && blockIdx > 0;
-                const qIndex = speechQueue.blockToQueueIndex[blockIdx];
-
-                if (block.type === 'verse') {
-                  return (
-                    <blockquote
-                      key={`verse-${blockIdx}`}
-                      ref={(el) => {
-                        blockRefs.current[blockIdx] = el;
-                      }}
-                      data-block-index={blockIdx}
-                      data-testid={`story-verse-${blockIdx}`}
-                      onClick={() => {
-                        persistChapterAndParagraph(blockIdx);
-                        onToast?.(t('story.paragraphSaved'));
-                      }}
-                      style={{
-                        backgroundColor: isActiveTts
-                          ? isDark
-                            ? 'rgba(127, 209, 174, 0.16)'
-                            : '#E8F7F0'
-                          : tokens.surface,
-                        borderColor: isActiveTts ? tokens.primaryMint : tokens.borderSubtle,
-                        borderInlineStartColor: tokens.deepAccent,
-                        color: tokens.textPrimary,
-                      }}
-                      className={`p-4 rounded-2xl border border-s-4 font-['Amiri',serif] ${bodyTextSizeClass} space-y-1.5 text-center transition-all cursor-pointer`}
-                    >
-                      {block.lines.map((line, lIdx) => (
-                        <p key={lIdx} className="leading-loose">
-                          {line}
-                        </p>
-                      ))}
-                      {typeof qIndex === 'number' && (
-                        <div className="pt-1 flex justify-end">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              persistChapterAndParagraph(blockIdx);
-                              onPlaySpeechQueue(speechQueue.queue, qIndex, effectiveSpeechLang);
-                            }}
-                            style={{ color: tokens.coolBlueAccent }}
-                            className="inline-flex items-center gap-1 text-[10px] font-['Cairo',sans-serif] font-bold hover:underline cursor-pointer"
-                            aria-label={t('story.listenFromHere')}
-                          >
-                            <Play size={11} />
-                            <span>{t('story.listenFromHere')}</span>
-                          </button>
-                        </div>
-                      )}
-                    </blockquote>
-                  );
-                }
-
+              {activeChapterParts.map((part) => {
+                const isSelected = activePart?.id === part.id;
                 return (
-                  <div
-                    key={`p-${blockIdx}`}
-                    ref={(el) => {
-                      blockRefs.current[blockIdx] = el;
-                    }}
-                    data-block-index={blockIdx}
-                    data-testid={`story-paragraph-${blockIdx}`}
-                    onClick={() => {
-                      persistChapterAndParagraph(blockIdx);
-                      onToast?.(t('story.paragraphSaved'));
-                    }}
+                  <button
+                    key={part.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    data-testid={`story-part-tab-${part.id}`}
+                    onClick={() => handleSelectPart(part.id)}
                     style={{
-                      backgroundColor: isActiveTts
-                        ? isDark
-                          ? 'rgba(127, 209, 174, 0.16)'
-                          : '#E8F7F0'
-                        : isSavedSpot
-                        ? isDark
-                          ? 'rgba(74, 144, 217, 0.12)'
-                          : '#F3F8FE'
-                        : 'transparent',
-                      borderColor: isActiveTts
-                        ? tokens.primaryMint
-                        : isSavedSpot
-                        ? 'rgba(74, 144, 217, 0.35)'
-                        : 'transparent',
-                      color: tokens.textPrimary,
+                      backgroundColor: isSelected ? activeThemeTokens.accentFill : 'transparent',
+                      color: isSelected
+                        ? activeThemeTokens.accentTextOnFill
+                        : activeThemeTokens.textPrimary,
                     }}
-                    className={`group rounded-2xl px-2.5 py-1.5 border transition-colors cursor-pointer`}
+                    className="min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                   >
-                    <p
-                      className={`reader-body-text font-['Cairo',sans-serif] text-start leading-relaxed whitespace-pre-line ${bodyTextSizeClass}`}
-                    >
-                      {block.text}
-                    </p>
-                    <div className="mt-1 flex items-center justify-between gap-2 opacity-80 group-hover:opacity-100">
-                      <span style={{ color: tokens.textSecondary }} className="text-[10px] font-mono">
-                        {isSavedSpot ? `★ #${blockIdx + 1}` : `#${blockIdx + 1}`}
-                      </span>
-                      {typeof qIndex === 'number' && (
-                        <button
-                          type="button"
-                          data-testid={`story-listen-block-${blockIdx}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            persistChapterAndParagraph(blockIdx);
-                            onPlaySpeechQueue(speechQueue.queue, qIndex, effectiveSpeechLang);
-                          }}
-                          style={{ color: tokens.coolBlueAccent }}
-                          className="inline-flex items-center gap-1 text-[10px] font-bold hover:underline cursor-pointer"
-                          aria-label={t('story.listenFromHere')}
-                        >
-                          <Play size={11} />
-                          <span>{t('story.listenFromHere')}</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                    <span>
+                      {part.id === 'emotional' ? t('story.partEmotional') : t('story.partSira')}
+                    </span>
+                  </button>
                 );
               })}
             </div>
-          )}
 
-          {/* Previous / Next Chapter Navigation Footer */}
+            {activePart?.id === 'emotional' &&
+              !isChapterLocked &&
+              !effectiveIsMissingContent &&
+              !dismissedEmotionalBannerChapters[activeChapter.descriptor.id] && (
+                <div
+                  data-testid="story-emotional-notice"
+                  role="note"
+                  style={{
+                    backgroundColor: activeThemeTokens.noteBg,
+                    borderColor: activeThemeTokens.noteBorder,
+                    color: activeThemeTokens.textPrimary,
+                  }}
+                  className="rounded-2xl border px-3.5 py-2.5 flex items-center justify-between gap-2.5 text-start"
+                >
+                  <div className="flex items-start gap-2 min-w-0">
+                    <Sparkles
+                      size={15}
+                      style={{ color: activeThemeTokens.accent }}
+                      className="shrink-0 mt-0.5"
+                    />
+                    <p
+                      style={{ color: activeThemeTokens.textSecondary }}
+                      className="m-0 text-xs leading-relaxed"
+                    >
+                      {t('story.emotionalPartNotice')}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-testid="story-emotional-notice-dismiss"
+                    onClick={() =>
+                      setDismissedEmotionalBannerChapters((prev) => ({
+                        ...prev,
+                        [activeChapter.descriptor.id]: true,
+                      }))
+                    }
+                    style={{
+                      backgroundColor: activeThemeTokens.surface,
+                      borderColor: activeThemeTokens.border,
+                      color: activeThemeTokens.accent,
+                    }}
+                    className="shrink-0 min-h-[36px] px-2.5 py-1 rounded-xl border text-[11px] font-bold cursor-pointer hover:opacity-85"
+                  >
+                    {t('story.emotionalPartNoticeDismiss')}
+                  </button>
+                </div>
+              )}
+          </div>
+        )}
+
+        {/* Mini Audio Player Slot (hidden in Focus Mode so screen stays pure prose) */}
+        {!focusMode && !isChapterLocked && !effectiveIsMissingContent && chapterPlayerBar && (
+          <div data-testid="story-chapter-player-slot">{chapterPlayerBar}</div>
+        )}
+
+        {/* Top Chapter Illustrations */}
+        {!isChapterLocked &&
+          activeChapterIllustrations.top.map((ill: StoryChapterIllustration, illIdx: number) => {
+            const captionText =
+              ill.caption?.[lang] || ill.caption?.ar || ill.caption?.en || activeChapter.title;
+            const isLandscape = ill.aspect === '16:9';
+            return (
+              <figure
+                key={`${activeChapter.descriptor.id}-top-${illIdx}`}
+                data-testid={
+                  illIdx === 0
+                    ? `story-chapter-illustration-${activeChapter.descriptor.id}`
+                    : `story-chapter-illustration-${activeChapter.descriptor.id}-${illIdx}`
+                }
+                className={`${isLandscape ? 'w-full' : 'w-full max-w-sm'} mx-auto space-y-1.5`}
+              >
+                <div
+                  style={{
+                    borderColor: activeThemeTokens.borderSubtle,
+                    backgroundColor: activeThemeTokens.surface,
+                  }}
+                  className={`${
+                    isLandscape ? 'aspect-[16/9]' : 'aspect-[3/4]'
+                  } w-full rounded-2xl overflow-hidden border`}
+                >
+                  <EntityMedia
+                    src={ill.src}
+                    alt={captionText}
+                    entityId={`${storyId}-${activeChapter.descriptor.id}-${illIdx}`}
+                    entityType="place"
+                    className="w-full h-full object-cover"
+                    loading="eager"
+                    viewerCaption={captionText}
+                    galleryItems={dedupeGalleryItems([
+                      ...storyGalleryItems,
+                      ...activeChapterIllustrations.all.map((item, gIdx) => ({
+                        id: `${storyId}-${activeChapter.descriptor.id}-${gIdx}`,
+                        src: item.src,
+                        caption:
+                          item.caption?.[lang] ||
+                          item.caption?.ar ||
+                          item.caption?.en ||
+                          activeChapter.title,
+                      })),
+                    ])}
+                  />
+                </div>
+                {captionText && captionText !== activeChapter.title && (
+                  <figcaption
+                    style={{ color: activeThemeTokens.textSecondary }}
+                    className="text-center text-xs"
+                  >
+                    {captionText}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+
+        {/* Chapter Body / Locked Gate / Missing Note */}
+        {isChapterLocked ? (
           <div
-            style={{ borderColor: tokens.borderSubtle }}
-            className="pt-4 border-t flex items-center justify-between gap-3"
+            data-testid="story-locked-chapter-gate"
+            style={{
+              backgroundColor: activeThemeTokens.surface,
+              borderColor: activeThemeTokens.border,
+              color: activeThemeTokens.textPrimary,
+            }}
+            className="p-5 rounded-2xl border space-y-3 text-start"
+          >
+            <div className="flex items-center gap-2">
+              <Lock size={18} style={{ color: activeThemeTokens.accent }} />
+              <span style={{ color: activeThemeTokens.accent }} className="text-sm font-bold">
+                {t('story.lockedChapterTitle')}
+              </span>
+            </div>
+
+            <ul className="space-y-1.5">
+              {SUBSCRIPTION_BENEFITS.map((benefit, bIdx) => (
+                <li key={benefit} className="flex items-center gap-2 text-xs font-medium">
+                  <CheckCircle2
+                    size={15}
+                    style={{ color: activeThemeTokens.accent }}
+                    className="shrink-0"
+                  />
+                  <span>
+                    {bIdx === 0
+                      ? t('longForm.benefit1', { defaultValue: benefit })
+                      : t('longForm.benefit2', { defaultValue: benefit })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <p style={{ color: activeThemeTokens.textSecondary }} className="text-xs font-mono font-bold">
+              {subDetails.price} / {subDetails.period}
+            </p>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              <button
+                type="button"
+                data-testid="story-locked-subscribe-btn"
+                onClick={handleSubscribe}
+                style={{
+                  backgroundColor: activeThemeTokens.accentFill,
+                  color: activeThemeTokens.accentTextOnFill,
+                }}
+                className="px-4 py-2.5 rounded-xl text-xs font-bold hover:opacity-90 cursor-pointer min-h-[44px]"
+              >
+                {t('longForm.subscribeNow')}
+              </button>
+              <button
+                type="button"
+                data-testid="story-locked-restore-btn"
+                onClick={handleRestore}
+                style={{
+                  backgroundColor: activeThemeTokens.card,
+                  borderColor: activeThemeTokens.border,
+                  color: activeThemeTokens.textPrimary,
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-bold hover:opacity-90 cursor-pointer min-h-[44px]"
+              >
+                <RotateCcw size={14} />
+                <span>{t('longForm.restorePurchases')}</span>
+              </button>
+            </div>
+          </div>
+        ) : effectiveIsMissingContent ? (
+          <div
+            data-testid="story-missing-chapter-note"
+            style={{
+              backgroundColor: activeThemeTokens.surface,
+              borderColor: activeThemeTokens.borderSubtle,
+              color: activeThemeTokens.textSecondary,
+            }}
+            className="p-5 rounded-2xl border text-center space-y-2 text-sm"
+          >
+            {lang !== 'ar' && (
+              <div>
+                <span
+                  data-testid="story-not-translated-badge"
+                  style={{
+                    backgroundColor: activeThemeTokens.noteBg,
+                    borderColor: activeThemeTokens.noteBorder,
+                    color: activeThemeTokens.accent,
+                  }}
+                  className="inline-block px-2.5 py-0.5 rounded-full border text-[11px] font-bold"
+                >
+                  {t('story.notTranslatedYetBadge')}
+                </span>
+              </div>
+            )}
+            <p className="m-0">{t('story.missingChapterNote')}</p>
+          </div>
+        ) : (
+          <div
+            ref={proseSurfaceRef}
+            data-testid="story-prose-surface"
+            dir={effectiveTextDirection}
+            lang={contentLang}
+            onClick={handleProseSurfaceTap}
+            style={
+              {
+                '--story-font-family': typography.fontFamily,
+                '--story-font-size': `${typography.fontSizePx}px`,
+                '--story-line-height': String(typography.lineHeight),
+              } as React.CSSProperties
+            }
+            className="story-reader-prose pt-1 cursor-text"
+          >
+            {effectiveContent.map((block, blockIdx) => {
+              const afterBlockIllustrations =
+                activeChapterIllustrations.byAfterBlock.get(blockIdx) ?? [];
+
+              return (
+                <React.Fragment key={`${activePart?.id ?? 'ch'}-blk-${blockIdx}`}>
+                  <StoryBlockRenderer
+                    block={block}
+                    blockIndex={blockIdx}
+                    isFirstParagraph={blockIdx === firstParagraphIdx}
+                    textDir={effectiveTextDirection}
+                    typography={typography}
+                    themeTokens={activeThemeTokens}
+                    isActiveTts={activeTtsBlockIndex === blockIdx}
+                    isSavedSpot={savedParagraphIdx === blockIdx && blockIdx > 0}
+                    blockRef={(el) => {
+                      blockRefs.current[blockIdx] = el;
+                    }}
+                    longPressHandlers={
+                      block.type === 'p' || block.type === 'verse' || block.type === 'note'
+                        ? makeLongPressHandlers(blockIdx)
+                        : undefined
+                    }
+                    onQuickSaveSpot={(idx) => {
+                      persistChapterAndParagraph(idx);
+                      onToast?.(t('story.paragraphSaved'));
+                    }}
+                    labels={{
+                      noteToggle: t('readerSettings.noteToggle'),
+                      quranLabel: t('story.quranVerseLabel'),
+                      quranAudioSkipped: t('story.quranAudioSkipped'),
+                      quranTranslationNotIncluded: t('story.quranTranslationNotIncluded'),
+                      verseLabel: t('story.verseLabel'),
+                      showOriginalArabicVerse: t('story.showOriginalArabicVerse'),
+                      hideOriginalArabicVerse: t('story.hideOriginalArabicVerse'),
+                      savedSpot: t('story.saveReadingSpot'),
+                    }}
+                  />
+
+                  {afterBlockIllustrations.map((ill, illIdx) => {
+                    const captionText =
+                      ill.caption?.[lang] ||
+                      ill.caption?.ar ||
+                      ill.caption?.en ||
+                      activeChapter.title;
+                    const isLandscape = ill.aspect === '16:9';
+                    return (
+                      <figure
+                        key={`${activeChapter.descriptor.id}-after-${blockIdx}-${illIdx}`}
+                        data-testid={`story-chapter-inline-illustration-${activeChapter.descriptor.id}-${blockIdx}-${illIdx}`}
+                        className={`${isLandscape ? 'w-full' : 'w-full max-w-sm'} mx-auto my-5 space-y-1.5`}
+                      >
+                        <div
+                          style={{
+                            borderColor: activeThemeTokens.borderSubtle,
+                            backgroundColor: activeThemeTokens.surface,
+                          }}
+                          className={`${
+                            isLandscape ? 'aspect-[16/9]' : 'aspect-[3/4]'
+                          } w-full rounded-2xl overflow-hidden border`}
+                        >
+                          <EntityMedia
+                            src={ill.src}
+                            alt={captionText}
+                            entityId={`${storyId}-${activeChapter.descriptor.id}-b${blockIdx}-${illIdx}`}
+                            entityType="place"
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                            viewerCaption={captionText}
+                            galleryItems={dedupeGalleryItems([
+                              ...storyGalleryItems,
+                              ...activeChapterIllustrations.all.map((item, gIdx) => ({
+                                id: `${storyId}-${activeChapter.descriptor.id}-${gIdx}`,
+                                src: item.src,
+                                caption:
+                                  item.caption?.[lang] ||
+                                  item.caption?.ar ||
+                                  item.caption?.en ||
+                                  activeChapter.title,
+                              })),
+                            ])}
+                          />
+                        </div>
+                        {captionText && (
+                          <figcaption
+                            style={{ color: activeThemeTokens.textSecondary }}
+                            className="text-center text-xs"
+                          >
+                            {captionText}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  })}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Focus Mode subtle exit hint bar when chrome is hidden */}
+        {focusMode && (
+          <div className="pt-2 flex justify-center">
+            <button
+              type="button"
+              data-testid="reader-exit-focus-btn"
+              onClick={() => setFocusMode(false)}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
+                color: activeThemeTokens.textSecondary,
+              }}
+              className="min-h-[44px] px-4 rounded-full border text-xs font-medium cursor-pointer"
+            >
+              {t('readerSettings.showControls')}
+            </button>
+          </div>
+        )}
+
+        {/* End-of-Chapter Navigation Bar (Previous / Chapter List / Next) */}
+        {!focusMode && (
+          <nav
+            aria-label={t('story.chapterList')}
+            style={{ borderColor: activeThemeTokens.borderSubtle }}
+            className="story-reader-chrome pt-5 border-t flex items-center justify-between gap-2.5"
           >
             <button
               type="button"
@@ -761,9 +1738,9 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
               disabled={safeChapterIdx <= 0}
               onClick={() => handleSelectChapter(safeChapterIdx - 1)}
               style={{
-                backgroundColor: tokens.surface,
-                borderColor: tokens.border,
-                color: tokens.deepAccent,
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
+                color: activeThemeTokens.textPrimary,
               }}
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-default min-h-[44px]"
             >
@@ -773,157 +1750,494 @@ export const StructuredStoryReader: React.FC<StructuredStoryReaderProps> = ({
 
             <button
               type="button"
+              data-testid="story-end-chapters-btn"
+              onClick={() => setIsChaptersOpen(true)}
+              aria-label={t('story.chapterList')}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                borderColor: activeThemeTokens.border,
+                color: activeThemeTokens.accent,
+              }}
+              className="min-w-[44px] min-h-[44px] px-3 rounded-xl border inline-flex items-center justify-center cursor-pointer"
+            >
+              <List size={16} />
+            </button>
+
+            <button
+              type="button"
               data-testid="story-next-chapter-btn"
               disabled={safeChapterIdx >= chapters.length - 1}
               onClick={() => handleSelectChapter(safeChapterIdx + 1)}
               style={{
-                backgroundColor: tokens.primaryMint,
-                color: '#0E5C4D',
+                backgroundColor: activeThemeTokens.accentFill,
+                color: activeThemeTokens.accentTextOnFill,
               }}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold shadow-xs cursor-pointer disabled:opacity-40 disabled:cursor-default min-h-[44px]"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold cursor-pointer disabled:opacity-40 disabled:cursor-default min-h-[44px]"
             >
               <span>{t('story.nextChapter')}</span>
               <ChevronLeft size={15} className={dir === 'ltr' ? 'rotate-180' : ''} />
             </button>
-          </div>
-        </Card>
-      </div>
+          </nav>
+        )}
 
-      {/* 4. Entities in this Chapter (rendered with EntityMedia neutral gradient+icon fallback) */}
-      {chapterEntities.length > 0 && (
-        <div data-testid="story-chapter-entities" className="space-y-3 pt-1">
-          <div className="flex items-center justify-between">
-            <h4
-              style={{ color: tokens.textPrimary }}
-              className="font-['Aref_Ruqaa',serif] text-lg font-bold flex items-center gap-2"
-            >
-              <Sparkles size={17} style={{ color: tokens.deepAccent }} />
-              <span>{t('story.chapterEntities')}</span>
-            </h4>
-            <span style={{ color: tokens.textSecondary }} className="text-[11px] font-mono">
-              {chapterEntities.length}
-            </span>
-          </div>
+        {/* Entities in this Chapter */}
+        {!focusMode && chapterEntities.length > 0 && (
+          <div data-testid="story-chapter-entities" className="space-y-3 pt-3">
+            <div className="flex items-center justify-between">
+              <h4
+                style={{ color: activeThemeTokens.textPrimary }}
+                className="text-base font-bold flex items-center gap-2"
+              >
+                <Sparkles size={16} style={{ color: activeThemeTokens.accent }} />
+                <span>{t('story.chapterEntities')}</span>
+              </h4>
+              <span style={{ color: activeThemeTokens.textSecondary }} className="text-xs font-mono">
+                {chapterEntities.length}
+              </span>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {chapterEntities.map((entityItem) => {
-              const related = getRelatedEntitiesAcrossCultures(entityItem.id);
-              const isExpanded = expandedEntityId === entityItem.id;
-              const cultureLabel = entityItem.cultures?.[0]
-                ? getCultureLabel(entityItem.cultures[0], lang)
-                : '';
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {chapterEntities.map((entityItem) => {
+                const related = getRelatedEntitiesAcrossCultures(entityItem.id);
+                const isExpanded = expandedEntityId === entityItem.id;
+                const cultureLabel = entityItem.cultures?.[0]
+                  ? getCultureLabel(entityItem.cultures[0], lang)
+                  : '';
+                const chapterGalleryItems = dedupeGalleryItems([
+                  ...storyGalleryItems,
+                  ...chapterEntities.map((e) =>
+                    e.image
+                      ? { id: e.id, src: e.image, caption: getEntityDisplayName(e, lang) }
+                      : null
+                  ),
+                  ...expandedRelated.map((r) =>
+                    r.image
+                      ? { id: r.id, src: r.image, caption: getEntityDisplayName(r, lang) }
+                      : null
+                  ),
+                ]);
 
-              return (
-                <button
-                  key={entityItem.id}
-                  type="button"
-                  data-testid={`chapter-entity-card-${entityItem.id}`}
-                  onClick={() => {
-                    if (related.length > 0) {
-                      setExpandedEntityId(isExpanded ? null : entityItem.id);
-                    }
-                    onEntityClick?.(entityItem);
-                  }}
-                  style={{
-                    backgroundColor: tokens.card,
-                    borderColor: isExpanded ? tokens.primaryMint : tokens.border,
-                  }}
-                  className="flex items-center gap-3 p-3 rounded-2xl border shadow-xs hover:opacity-90 transition-all cursor-pointer text-start min-h-[64px]"
-                >
+                const activateEntityCard = () => {
+                  if (related.length > 0) {
+                    setExpandedEntityId(isExpanded ? null : entityItem.id);
+                  }
+                  onEntityClick?.(entityItem);
+                };
+
+                return (
                   <div
-                    style={{
-                      backgroundColor: tokens.surface,
-                      borderColor: tokens.borderSubtle,
+                    key={entityItem.id}
+                    role="button"
+                    tabIndex={0}
+                    data-testid={`chapter-entity-card-${entityItem.id}`}
+                    onClick={activateEntityCard}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        activateEntityCard();
+                      }
                     }}
-                    className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
-                  >
-                    <EntityMedia
-                      src={entityItem.image}
-                      alt={getEntityDisplayName(entityItem, lang)}
-                      entityType={entityItem.type}
-                      compact
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0 space-y-0.5">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span
-                        style={{ color: tokens.textPrimary }}
-                        className="font-['Aref_Ruqaa',serif] text-sm font-bold truncate"
-                      >
-                        {getEntityDisplayName(entityItem, lang)}
-                      </span>
-                      <span
-                        style={{
-                          backgroundColor: tokens.coolBlueTint,
-                          color: tokens.coolBlueAccent,
-                        }}
-                        className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-                      >
-                        {t(`entityTypes.${entityItem.type}`) || entityItem.type}
-                      </span>
-                    </div>
-                    {cultureLabel && (
-                      <p style={{ color: tokens.textSecondary }} className="text-[11px] truncate">
-                        {cultureLabel}
-                      </p>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Inline Related Across Cultures tray when selecting a chapter entity with links */}
-          {expandedEntityId && expandedRelated.length > 0 && (
-            <div
-              data-testid="chapter-entity-related-drawer"
-              style={{
-                backgroundColor: tokens.surface,
-                borderColor: tokens.border,
-              }}
-              className="p-3.5 rounded-2xl border space-y-2.5"
-            >
-              <div className="flex items-center gap-1.5">
-                <Compass size={15} style={{ color: tokens.deepAccent }} />
-                <span style={{ color: tokens.deepAccent }} className="text-xs font-bold">
-                  {t('story.relatedAcrossCultures')}
-                </span>
-              </div>
-              <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
-                {expandedRelated.map((rel) => (
-                  <button
-                    key={rel.id}
-                    type="button"
-                    onClick={() => onEntityClick?.(rel)}
                     style={{
-                      backgroundColor: tokens.card,
-                      borderColor: tokens.borderSubtle,
+                      backgroundColor: activeThemeTokens.card,
+                      borderColor: isExpanded
+                        ? activeThemeTokens.accent
+                        : activeThemeTokens.borderSubtle,
                     }}
-                    className="shrink-0 flex items-center gap-2.5 p-2 px-3 rounded-xl border text-start cursor-pointer hover:opacity-90"
+                    className="flex items-center gap-3 p-3 rounded-2xl border hover:opacity-90 transition-opacity cursor-pointer text-start min-h-[60px]"
                   >
-                    <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0">
+                    <div
+                      style={{
+                        backgroundColor: activeThemeTokens.surface,
+                        borderColor: activeThemeTokens.borderSubtle,
+                      }}
+                      className="w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
+                    >
                       <EntityMedia
-                        src={rel.image}
-                        alt={getEntityDisplayName(rel, lang)}
-                        entityType={rel.type}
+                        src={entityItem.image}
+                        alt={getEntityDisplayName(entityItem, lang)}
+                        entityId={entityItem.id}
+                        entityType={entityItem.type}
                         compact
+                        loading="lazy"
+                        galleryItems={chapterGalleryItems}
                       />
                     </div>
-                    <div className="min-w-0">
-                      <span style={{ color: tokens.textPrimary }} className="block text-xs font-bold truncate max-w-[130px]">
-                        {getEntityDisplayName(rel, lang)}
-                      </span>
-                      <span style={{ color: tokens.textSecondary }} className="block text-[10px]">
-                        {t(`entityTypes.${rel.type}`) || rel.type}
-                      </span>
+                    <div className="flex-1 min-w-0 space-y-0.5">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span
+                          style={{ color: activeThemeTokens.textPrimary }}
+                          className="text-sm font-bold truncate"
+                        >
+                          {getEntityDisplayName(entityItem, lang)}
+                        </span>
+                        <span
+                          style={{ color: activeThemeTokens.textSecondary }}
+                          className="text-[11px] font-medium"
+                        >
+                          • {t(`entityTypes.${entityItem.type}`) || entityItem.type}
+                        </span>
+                      </div>
+                      {cultureLabel && (
+                        <p
+                          style={{ color: activeThemeTokens.textSecondary }}
+                          className="text-[11px] truncate"
+                        >
+                          {cultureLabel}
+                        </p>
+                      )}
                     </div>
-                  </button>
-                ))}
-              </div>
+                  </div>
+                );
+              })}
             </div>
-          )}
+
+            {expandedEntityId && expandedRelated.length > 0 && (
+              <div
+                data-testid="chapter-entity-related-drawer"
+                style={{
+                  backgroundColor: activeThemeTokens.surface,
+                  borderColor: activeThemeTokens.border,
+                }}
+                className="p-3.5 rounded-2xl border space-y-2.5"
+              >
+                <div className="flex items-center gap-1.5">
+                  <Compass size={15} style={{ color: activeThemeTokens.accent }} />
+                  <span style={{ color: activeThemeTokens.accent }} className="text-xs font-bold">
+                    {t('story.relatedAcrossCultures')}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5 overflow-x-auto pb-1 no-scrollbar">
+                  {expandedRelated.map((rel) => (
+                    <div
+                      key={rel.id}
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => onEntityClick?.(rel)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onEntityClick?.(rel);
+                        }
+                      }}
+                      style={{
+                        backgroundColor: activeThemeTokens.card,
+                        borderColor: activeThemeTokens.borderSubtle,
+                      }}
+                      className="shrink-0 flex items-center gap-2.5 p-2 px-3 rounded-xl border text-start cursor-pointer min-h-[48px]"
+                    >
+                      <div className="w-9 h-9 rounded-lg overflow-hidden shrink-0">
+                        <EntityMedia
+                          src={rel.image}
+                          alt={getEntityDisplayName(rel, lang)}
+                          entityId={rel.id}
+                          entityType={rel.type}
+                          compact
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: activeThemeTokens.textPrimary }}
+                          className="block text-xs font-bold truncate max-w-[130px]"
+                        >
+                          {getEntityDisplayName(rel, lang)}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* Long-Press Paragraph Action Sheet (Bookmark, Copy with source, Share, Listen from here) */}
+      {paragraphMenu !== null && (
+        <div
+          data-testid="story-paragraph-menu-backdrop"
+          onClick={() => setParagraphMenu(null)}
+          className="fixed inset-0 z-50 bg-black/35 flex items-end sm:items-center justify-center p-4"
+        >
+          <div
+            data-testid="story-paragraph-menu"
+            dir={dir}
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: activeThemeTokens.bg,
+              borderColor: activeThemeTokens.border,
+              color: activeThemeTokens.textPrimary,
+            }}
+            className="w-full max-w-xs rounded-2xl border shadow-2xl p-2.5 space-y-1.5"
+          >
+            {typeof speechQueue.blockToQueueIndex[paragraphMenu.blockIndex] === 'number' && (
+              <button
+                type="button"
+                data-testid="story-menu-listen-from-here"
+                onClick={() => {
+                  const idx = paragraphMenu.blockIndex;
+                  setParagraphMenu(null);
+                  handleListenFromBlock(idx);
+                }}
+                style={{
+                  backgroundColor: activeThemeTokens.accentFill,
+                  color: activeThemeTokens.accentTextOnFill,
+                }}
+                className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+              >
+                <Headphones size={15} />
+                <span>{t('story.startListeningFromHere')}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              data-testid="story-menu-save-spot"
+              onClick={() => {
+                const idx = paragraphMenu.blockIndex;
+                setParagraphMenu(null);
+                persistChapterAndParagraph(idx);
+                onToast?.(t('story.paragraphSaved'));
+              }}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                color: activeThemeTokens.accent,
+              }}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+            >
+              <Bookmark size={15} />
+              <span>{t('story.saveReadingSpot')}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="story-menu-copy-with-source"
+              onClick={() => {
+                const idx = paragraphMenu.blockIndex;
+                setParagraphMenu(null);
+                void handleCopyBlockWithSource(idx);
+              }}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                color: activeThemeTokens.textPrimary,
+              }}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+            >
+              <Copy size={15} />
+              <span>{t('readerMenu.copyWithSource')}</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="story-menu-share-excerpt"
+              onClick={() => {
+                const idx = paragraphMenu.blockIndex;
+                setParagraphMenu(null);
+                void handleShareBlock(idx);
+              }}
+              style={{
+                backgroundColor: activeThemeTokens.surface,
+                color: activeThemeTokens.textPrimary,
+              }}
+              className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+            >
+              <Share2 size={15} />
+              <span>{t('readerMenu.share')}</span>
+            </button>
+          </div>
         </div>
       )}
+
+      {/* Chapters List Drawer / Modal */}
+      {isChaptersOpen && (
+        <div
+          data-testid="story-chapters-sheet-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('story.chapterList')}
+          dir={dir}
+          onClick={() => setIsChaptersOpen(false)}
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+        >
+          <div
+            data-testid="story-chapters-sheet"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              backgroundColor: activeThemeTokens.bg,
+              borderColor: activeThemeTokens.border,
+              color: activeThemeTokens.textPrimary,
+            }}
+            className="w-full max-w-md rounded-t-[26px] sm:rounded-[24px] border shadow-2xl p-5 space-y-3 max-h-[82vh] overflow-y-auto text-start"
+          >
+            <div
+              style={{ borderColor: activeThemeTokens.borderSubtle }}
+              className="flex items-center justify-between pb-3 border-b"
+            >
+              <div className="flex items-center gap-2">
+                <BookOpen size={18} style={{ color: activeThemeTokens.accent }} />
+                <h3 className="text-base font-bold">{t('story.chapterList')}</h3>
+              </div>
+              <button
+                type="button"
+                data-testid="story-chapters-sheet-close"
+                onClick={() => setIsChaptersOpen(false)}
+                aria-label={t('common.close')}
+                style={{ color: activeThemeTokens.textSecondary }}
+                className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center cursor-pointer"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {chapters.map((ch, idx) => {
+                const active = idx === safeChapterIdx;
+                const locked = !ch.descriptor.free && !effectivePremium;
+                const chParts = ch.parts ?? [];
+                const chHasTwoParts = chParts.length > 1;
+                const chPct = chHasTwoParts
+                  ? Math.max(
+                      0,
+                      ...chParts.map(
+                        (p) => chapterProgressMap[`${storyId}:${ch.descriptor.id}::${p.id}`] ?? 0
+                      )
+                    )
+                  : chapterProgressMap[`${storyId}:${ch.descriptor.id}`] ?? 0;
+
+                return (
+                  <div
+                    key={ch.descriptor.id}
+                    style={{
+                      backgroundColor: active
+                        ? activeThemeTokens.surface
+                        : activeThemeTokens.card,
+                      borderColor: active
+                        ? activeThemeTokens.accent
+                        : activeThemeTokens.borderSubtle,
+                    }}
+                    className="rounded-2xl border p-3 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2.5">
+                      <button
+                        type="button"
+                        data-testid={`story-chapter-tab-${ch.descriptor.id}`}
+                        onClick={() => handleSelectChapter(idx)}
+                        className="flex-1 min-h-[44px] flex items-center gap-3 text-start cursor-pointer min-w-0"
+                      >
+                        <span
+                          style={{
+                            color: active
+                              ? activeThemeTokens.accent
+                              : activeThemeTokens.textSecondary,
+                          }}
+                          className="text-xs font-mono font-bold shrink-0 w-6"
+                        >
+                          {idx + 1}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-bold truncate">{ch.title}</div>
+                          <div
+                            style={{ color: activeThemeTokens.textSecondary }}
+                            className="text-[11px] flex items-center gap-2"
+                          >
+                            {locked ? (
+                              <span>{t('story.lockedChapterTitle')}</span>
+                            ) : chPct > 0 ? (
+                              <span>
+                                {t('readerProgress.percentOfChapter', { percent: chPct })}
+                              </span>
+                            ) : (
+                              <span>{t('story.freeBadge')}</span>
+                            )}
+                          </div>
+                        </div>
+                      </button>
+
+                      {locked ? (
+                        <button
+                          type="button"
+                          data-testid={`story-chapter-unlock-${ch.descriptor.id}`}
+                          onClick={handleSubscribe}
+                          style={{
+                            backgroundColor: activeThemeTokens.accentFill,
+                            color: activeThemeTokens.accentTextOnFill,
+                          }}
+                          className="min-h-[44px] px-3 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                        >
+                          <Lock size={13} />
+                          <span>{t('longForm.subscribeNow')}</span>
+                        </button>
+                      ) : active ? (
+                        <Check size={16} style={{ color: activeThemeTokens.accent }} className="shrink-0" />
+                      ) : null}
+                    </div>
+
+                    {chHasTwoParts && (
+                      <div className="ps-9 flex flex-wrap gap-1.5">
+                        {chParts.map((part) => {
+                          const isPartActive = active && activePart?.id === part.id;
+                          const partPct =
+                            chapterProgressMap[`${storyId}:${ch.descriptor.id}::${part.id}`] ?? 0;
+                          return (
+                            <button
+                              key={`${ch.descriptor.id}-${part.id}`}
+                              type="button"
+                              data-testid={`story-drawer-part-${ch.descriptor.id}-${part.id}`}
+                              onClick={() => handleSelectChapter(idx, part.id)}
+                              style={{
+                                backgroundColor: isPartActive
+                                  ? activeThemeTokens.accentFill
+                                  : activeThemeTokens.noteBg,
+                                borderColor: isPartActive
+                                  ? activeThemeTokens.accent
+                                  : activeThemeTokens.borderSubtle,
+                                color: isPartActive
+                                  ? activeThemeTokens.accentTextOnFill
+                                  : activeThemeTokens.textPrimary,
+                              }}
+                              className="min-h-[36px] px-2.5 py-1 rounded-xl border text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90"
+                            >
+                              <span>
+                                {part.id === 'emotional'
+                                  ? t('story.partEmotional')
+                                  : t('story.partSira')}
+                              </span>
+                              {part.type === 'literary' && !isPartActive && (
+                                <span
+                                  style={{ color: activeThemeTokens.accent }}
+                                  className="text-[10px] font-bold"
+                                >
+                                  • {t('story.literaryImaginationBadge')}
+                                </span>
+                              )}
+                              {partPct > 0 && (
+                                <span className="text-[10px] opacity-80 font-mono">
+                                  ({partPct}%)
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* "Aa" Reading Settings Sheet */}
+      <ReaderSettingsSheet
+        open={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        settings={readerSettings}
+        contentLang={contentLang}
+        wakeLockSupported={wakeLockSupported}
+        wakeLockActive={wakeLockActive}
+        onUpdateSettings={updateReaderSettings}
+      />
     </section>
   );
 };

@@ -19,17 +19,20 @@ import { IconButton } from './components/primitives/IconButton';
 import { MYTH_ENTRIES, getAllEntries, getEntriesByCategory, getEntryById } from './data/seed';
 import { hasDeepStory } from './data/storyTypes';
 import { MythEntry, MythCategory, CATEGORY_LABELS, isEntryAvailable } from './data/types';
-import { AzamaEntry } from './data/azamaTypes';
+import { AzamaEntry, AzamaCategory } from './data/azamaTypes';
 import { storage, FontSize } from './data/storage';
 import { ThemeProvider, useTheme } from './theme/ThemeContext';
 import { I18nProvider, useI18n } from './i18n/i18n';
 import { getLocalizedEntry, localizeTag } from './content';
+import type { StoryPartId } from './content/storyParser';
+import { syncLiveStoryCoversFromServer } from './content/storyCovers';
 import { applyTypographyToDocument, FONT_SETTINGS_EVENT } from './utils/typography';
 
 import { HomeScreen } from './screens/HomeScreen';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { SplashScreen } from './screens/SplashScreen';
 import { LockedHeroImage, PartialPill, PremiumPill } from './components/primitives/LockedMediaBadges';
+import { ImageViewerProvider } from './components/primitives/ImageViewer';
 import { logAnalyticsEvent } from './lib/firebase';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import {
@@ -53,6 +56,7 @@ const ProfileScreen = lazy(() => import('./screens/ProfileScreen'));
 const MethodologyScreen = lazy(() => import('./screens/MethodologyScreen'));
 const SubscriptionScreen = lazy(() => import('./screens/SubscriptionScreen'));
 const DebugScreen = lazy(() => import('./screens/DebugScreen'));
+const AdminAudioScreen = lazy(() => import('./screens/AdminAudioScreen'));
 const TagScreen = lazy(() =>
   import('./screens/TagScreen').then((m) => ({ default: m.TagScreen }))
 );
@@ -64,6 +68,12 @@ function isDebugLocation(): boolean {
   if (typeof window === 'undefined') return false;
   const path = window.location.pathname.replace(/\/+$/, '');
   return path === '/debug' || window.location.hash === '#/debug';
+}
+
+function isAdminAudioLocation(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/admin/audio' || window.location.hash === '#/admin/audio';
 }
 
 function AppContent() {
@@ -110,6 +120,7 @@ function AppContent() {
   const [selectedEntry, setSelectedEntry] = useState<MythEntry | null>(() => initialDeepLinkedEntryRef.current);
   const [targetChapterIndex, setTargetChapterIndex] = useState<number | undefined>(undefined);
   const [targetParagraphIndex, setTargetParagraphIndex] = useState<number | undefined>(undefined);
+  const [targetPartId, setTargetPartId] = useState<StoryPartId | undefined>(undefined);
   const [entryStack, setEntryStack] = useState<MythEntry[]>(() =>
     initialDeepLinkedEntryRef.current ? [initialDeepLinkedEntryRef.current] : []
   );
@@ -117,13 +128,16 @@ function AppContent() {
   const [azamaStack, setAzamaStack] = useState<AzamaEntry[]>([]);
   const [civSegmentOverride, setCivSegmentOverride] = useState<{
     segment: 'list' | 'timeline' | 'azama';
+    azamaCategory?: AzamaCategory | 'all';
     nonce: number;
   } | null>(null);
   const [categoryFilterModal, setCategoryFilterModal] = useState<MythCategory | null>(null);
+  const [categorySubgroupFilter, setCategorySubgroupFilter] = useState<'all' | 'diviners' | 'claimants-of-prophecy'>('all');
   const [selectedCivId, setSelectedCivId] = useState<string | null>(null);
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
   const [showSubscription, setShowSubscription] = useState<boolean>(false);
   const [showDebug, setShowDebug] = useState<boolean>(() => isDebugLocation());
+  const [showAdminAudio, setShowAdminAudio] = useState<boolean>(() => isAdminAudioLocation());
   const [activeTagKey, setActiveTagKey] = useState<string | null>(null);
   const [showCreatures, setShowCreatures] = useState<boolean>(false);
   const [selectedCreatureId, setSelectedCreatureId] = useState<string | null>(null);
@@ -144,10 +158,12 @@ function AppContent() {
     };
     const syncDebugRoute = () => {
       setShowDebug(isDebugLocation());
+      setShowAdminAudio(isAdminAudioLocation());
     };
     const syncFontSettings = () => {
       setFontSize(storage.getFontSize());
     };
+    void syncLiveStoryCoversFromServer();
     window.addEventListener('mustakshif:entitlement-changed', syncEntitlement);
     window.addEventListener('popstate', syncDebugRoute);
     window.addEventListener('hashchange', syncDebugRoute);
@@ -186,7 +202,12 @@ function AppContent() {
     });
   };
 
-  const handleOpenEntry = (entry: MythEntry, chapterIndex?: number, paragraphIndex?: number) => {
+  const handleOpenEntry = (
+    entry: MythEntry,
+    chapterIndex?: number,
+    paragraphIndex?: number,
+    partId?: StoryPartId
+  ) => {
     if (!entry || !isEntryAvailable(entry)) return;
     setActiveNotificationBanner(null);
     setActiveTagKey(null);
@@ -208,6 +229,7 @@ function AppContent() {
     setSelectedEntry(entry);
     setTargetChapterIndex(chapterIndex);
     setTargetParagraphIndex(paragraphIndex);
+    setTargetPartId(partId);
   };
 
   const openDeepLinkedMythId = (rawId: string | null | undefined) => {
@@ -313,11 +335,13 @@ function AppContent() {
     setSelectedEntry(rel);
     setTargetChapterIndex(undefined);
     setTargetParagraphIndex(undefined);
+    setTargetPartId(undefined);
   };
 
   const handleBackFromArticle = () => {
     setTargetChapterIndex(undefined);
     setTargetParagraphIndex(undefined);
+    setTargetPartId(undefined);
     if (entryStack.length > 1) {
       const nextStack = entryStack.slice(0, -1);
       const prevEntry = nextStack[nextStack.length - 1];
@@ -405,6 +429,33 @@ function AppContent() {
     }
   };
 
+  const handleCloseAdminAudio = () => {
+    setShowAdminAudio(false);
+    if (typeof window !== 'undefined' && isAdminAudioLocation()) {
+      const nextUrl = `/${window.location.search || ''}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
+  };
+
+  // Hidden Admin Audio Studio (/admin/audio — never linked in public nav)
+  if (showAdminAudio) {
+    return (
+      <div className={isDark ? 'dark dark-teal' : ''}>
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center p-6 text-sm font-bold opacity-75">
+                {t('common.loading')}
+              </div>
+            }
+          >
+            <AdminAudioScreen onBack={handleCloseAdminAudio} />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
   // 0. Hidden Diagnostics / Error Log page (/debug or 5 taps on the logo)
   if (showDebug) {
     return (
@@ -453,6 +504,7 @@ function AppContent() {
           setEntryStack([]);
           setTargetChapterIndex(undefined);
           setTargetParagraphIndex(undefined);
+          setTargetPartId(undefined);
           setSelectedAzamaEntry(null);
           setAzamaStack([]);
           setSelectedCivId(null);
@@ -481,6 +533,7 @@ function AppContent() {
             activeTagKey ||
             showCreatures
         )}
+        wideReader={Boolean(selectedEntry)}
         onLogoTap={handleLogoTap}
         headerTitle={selectedAzamaEntry?.title || localizedSelected?.name || t('app.title')}
         headerSubtitle={localizedSelected?.typeLabel || t('app.subtitle')}
@@ -583,6 +636,20 @@ function AppContent() {
         {/* Category Filter Modal / Bottom Sheet */}
         {categoryFilterModal && (() => {
           const modalEntries = (getEntriesByCategory(categoryFilterModal) ?? []).filter(Boolean);
+          const hasClaimantsSubgroup = modalEntries.some((e) => e?.subGroup === 'claimants-of-prophecy');
+          const visibleModalEntries = hasClaimantsSubgroup
+            ? modalEntries.filter((e) => {
+                if (categorySubgroupFilter === 'claimants-of-prophecy') {
+                  return e?.subGroup === 'claimants-of-prophecy';
+                }
+                if (categorySubgroupFilter === 'diviners') {
+                  return e?.subGroup !== 'claimants-of-prophecy';
+                }
+                return true;
+              })
+            : modalEntries;
+          const divinersCount = modalEntries.filter((e) => e?.subGroup !== 'claimants-of-prophecy').length;
+          const claimantsCount = modalEntries.filter((e) => e?.subGroup === 'claimants-of-prophecy').length;
           const documentedCount = modalEntries.filter(
             (e) =>
               (Array.isArray(e?.sources) && e.sources.length > 0) ||
@@ -622,7 +689,10 @@ function AppContent() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setCategoryFilterModal(null)}
+                    onClick={() => {
+                      setCategoryFilterModal(null);
+                      setCategorySubgroupFilter('all');
+                    }}
                     style={{ color: tokens.textSecondary }}
                     className="p-2 rounded-xl hover:opacity-80 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
                     aria-label={t('common.close')}
@@ -631,15 +701,64 @@ function AppContent() {
                   </button>
                 </div>
 
+                {hasClaimantsSubgroup && (
+                  <div
+                    data-testid="category-subgroup-filters"
+                    className="flex items-center gap-1.5 flex-wrap"
+                  >
+                    {(
+                      [
+                        {
+                          key: 'all' as const,
+                          testId: 'category-subgroup-filter-all',
+                          label: `${t('cat.seersFilterAll')} (${modalEntries.length})`,
+                        },
+                        {
+                          key: 'diviners' as const,
+                          testId: 'category-subgroup-filter-diviners',
+                          label: `${t('cat.seersFilterDiviners')} (${divinersCount})`,
+                        },
+                        {
+                          key: 'claimants-of-prophecy' as const,
+                          testId: 'category-subgroup-filter-claimants',
+                          label: `${t('cat.seersFilterClaimants')} (${claimantsCount})`,
+                        },
+                      ]
+                    ).map((opt) => {
+                      const active = categorySubgroupFilter === opt.key;
+                      return (
+                        <button
+                          key={opt.key}
+                          type="button"
+                          data-testid={opt.testId}
+                          aria-pressed={active}
+                          onClick={() => setCategorySubgroupFilter(opt.key)}
+                          style={{
+                            backgroundColor: active ? tokens.deepAccent : tokens.surface,
+                            color: active ? (isDark ? '#0B2420' : '#FFFFFF') : tokens.textPrimary,
+                            borderColor: active ? tokens.deepAccent : tokens.borderSubtle,
+                          }}
+                          className="px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer min-h-[36px]"
+                        >
+                          {opt.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <div className="space-y-2.5">
-                  {modalEntries.map((rawItem) => {
+                  {visibleModalEntries.map((rawItem) => {
                     const item = getLocalizedEntry(rawItem, lang);
                     const isLocked = Boolean(item?.isPremium) && !isPremiumActive;
+                    const isClaimant = rawItem?.subGroup === 'claimants-of-prophecy';
                     return (
                       <div
                         key={rawItem.id}
+                        data-testid={`category-modal-entry-${rawItem.id}`}
                         onClick={() => {
                           setCategoryFilterModal(null);
+                          setCategorySubgroupFilter('all');
                           handleOpenEntry(rawItem);
                         }}
                         style={{
@@ -652,6 +771,7 @@ function AppContent() {
                           <LockedHeroImage
                             src={item?.heroImage}
                             alt={item?.name ?? ''}
+                            entityId={rawItem.id}
                             isLocked={isLocked}
                             compact
                           />
@@ -664,6 +784,18 @@ function AppContent() {
                             >
                               {item?.name ?? ''}
                             </span>
+                            {isClaimant && (
+                              <span
+                                data-testid={`claimant-subgroup-badge-${rawItem.id}`}
+                                style={{
+                                  backgroundColor: isDark ? 'rgba(74, 144, 217, 0.2)' : '#E8F1FB',
+                                  color: tokens.coolBlueAccent,
+                                }}
+                                className="px-2 py-0.5 rounded-lg text-[10px] font-bold"
+                              >
+                                {t('cat.seersFilterClaimants')}
+                              </span>
+                            )}
                             {item?.isLongForm && (
                               <span
                                 style={{
@@ -768,6 +900,7 @@ function AppContent() {
               onToggleSave={(id) => toggleSave(id)}
               initialChapterIndex={targetChapterIndex}
               initialParagraphIndex={targetParagraphIndex}
+              initialPartId={targetPartId}
               onSelectCivilization={(civId) => {
                 setSelectedEntry(null);
                 setSelectedCivId(civId);
@@ -799,7 +932,9 @@ function AppContent() {
             {activeTab === 'home' && (
               <ErrorBoundary>
                 <HomeScreen
-                  onSelectEntry={(entry, chIdx, pIdx) => handleOpenEntry(entry, chIdx, pIdx)}
+                  onSelectEntry={(entry, chIdx, pIdx, partId) =>
+                    handleOpenEntry(entry, chIdx, pIdx, partId)
+                  }
                   onOpenProfile={() => setActiveTab('profile')}
                   onSelectCategoryFilter={(cat) => setCategoryFilterModal(cat)}
                   savedIds={savedIds}
@@ -816,7 +951,7 @@ function AppContent() {
                   }}
                   onOpenAzama={() => {
                     setSelectedCivId(null);
-                    setCivSegmentOverride({ segment: 'azama', nonce: Date.now() });
+                    setCivSegmentOverride({ segment: 'azama', azamaCategory: 'all', nonce: Date.now() });
                     setActiveTab('civilizations');
                   }}
                   isPremiumActive={isPremiumActive}
@@ -841,6 +976,7 @@ function AppContent() {
                   }}
                   onOpenMethodology={() => setShowMethodology(true)}
                   initialSegment={civSegmentOverride?.segment}
+                  initialAzamaCategory={civSegmentOverride?.azamaCategory}
                   segmentTriggerNonce={civSegmentOverride?.nonce}
                   onSelectAzamaEntry={handleOpenAzamaEntry}
                 />
@@ -868,7 +1004,9 @@ function AppContent() {
                 <LibraryScreen
                   savedIds={savedIds}
                   historyIds={historyIds}
-                  onSelectEntry={(entry) => handleOpenEntry(entry)}
+                  onSelectEntry={(entry, chIdx, pIdx, partId) =>
+                    handleOpenEntry(entry, chIdx, pIdx, partId)
+                  }
                   onToggleSave={toggleSave}
                   onClearHistory={handleClearHistory}
                   onExploreClick={() => setActiveTab('home')}
@@ -908,7 +1046,9 @@ export default function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <I18nProvider>
-          <AppContent />
+          <ImageViewerProvider>
+            <AppContent />
+          </ImageViewerProvider>
         </I18nProvider>
       </ThemeProvider>
     </ErrorBoundary>

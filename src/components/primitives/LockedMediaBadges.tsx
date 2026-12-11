@@ -39,7 +39,7 @@ export const LockedLockBadge: React.FC<{ compact?: boolean }> = ({ compact = fal
       backgroundColor: 'rgba(11, 36, 32, 0.72)',
       color: '#FFFFFF',
     }}
-    className={`absolute ${compact ? 'top-1 start-1 p-1' : 'top-2 start-2 p-1.5'} z-10 rounded-full flex items-center justify-center shadow-sm backdrop-blur-xs`}
+    className={`absolute ${compact ? 'top-1 start-1 p-1' : 'top-2 start-2 p-1.5'} z-10 rounded-full flex items-center justify-center shadow-sm backdrop-blur-xs pointer-events-none`}
   >
     <Lock size={18} strokeWidth={1.9} />
   </span>
@@ -48,32 +48,41 @@ export const LockedLockBadge: React.FC<{ compact?: boolean }> = ({ compact = fal
 export interface LockedHeroImageProps {
   src?: string | null;
   alt?: string | null;
+  entityId?: string;
   isLocked: boolean;
   entityType?: EntityType;
   className?: string;
   compact?: boolean;
   loading?: 'lazy' | 'eager';
+  viewerEnabled?: boolean;
+  galleryItems?: Array<{ id?: string; src: string; fullSrc?: string; caption: string; alt?: string } | null | undefined>;
 }
 
 export const LockedHeroImage: React.FC<LockedHeroImageProps> = ({
   src,
   alt,
+  entityId,
   isLocked,
   entityType = 'creature',
   className = 'w-full h-full object-cover',
   compact = false,
   loading = 'lazy',
+  viewerEnabled = true,
+  galleryItems,
 }) => {
   return (
     <>
       <EntityMedia
         src={src}
         alt={alt}
+        entityId={entityId}
         entityType={entityType}
         className={className}
         placeholderClassName="w-full h-full flex items-center justify-center"
         compact={compact}
         loading={loading}
+        viewerEnabled={viewerEnabled}
+        galleryItems={galleryItems}
         style={{ opacity: isLocked ? 0.55 : 1 }}
       />
       {isLocked && <LockedLockBadge compact={compact} />}

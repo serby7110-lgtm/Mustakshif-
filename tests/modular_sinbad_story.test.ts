@@ -63,17 +63,21 @@ test('buildStorySpeechQueue skips scene breaks and maintains accurate queue-to-b
   assert.deepEqual(sq.queue, [
     'المقدمة',
     'فقرة افتتاحية',
-    'صدر البيت — عجز البيت',
+    '',
+    'صدر البيت',
+    'عجز البيت',
+    '',
     'فقرة ختامية',
   ]);
-  assert.deepEqual(sq.queueToBlockIndex, [-1, 0, 2, 4]);
+  assert.deepEqual(sq.queueToBlockIndex, [-1, 0, -1, 2, 2, -1, 4]);
   assert.equal(sq.blockToQueueIndex[0], 1);
   assert.equal(sq.blockToQueueIndex[1], undefined);
-  assert.equal(sq.blockToQueueIndex[2], 2);
-  assert.equal(sq.blockToQueueIndex[4], 3);
+  assert.equal(sq.blockToQueueIndex[2], 3);
+  assert.equal(sq.blockToQueueIndex[3], undefined);
+  assert.equal(sq.blockToQueueIndex[4], 6);
 });
 
-test('sinbad modular story metadata and empty language shells follow exact specification', async () => {
+test('sinbad modular story metadata and restored chapters across ar, en, id, and th follow exact 9-chapter specification', async () => {
   assert.equal(isModularStoryId('sinbad'), true);
   assert.equal(isModularStoryId('lf-sinbad'), false);
   assert.equal(resolveCanonicalId('sinbad'), 'sinbad');
@@ -89,11 +93,11 @@ test('sinbad modular story metadata and empty language shells follow exact speci
   assert.deepEqual(meta.titles, {
     ar: 'السندباد البحري',
     en: 'Sinbad the Sailor',
-    id: 'Sindbad si Pelaut',
-    th: 'สินแบดนักเดินเรือ',
+    id: 'Sinbad si Pelaut',
+    th: 'ซินแบดนักเดินเรือ',
   });
   assert.deepEqual(meta.chapters, [
-    { id: 'prologue', order: 0, free: true, entityIds: ['baghdad'] },
+    { id: 'prologue', order: 0, free: true, entityIds: ['sinbad', 'baghdad'] },
     {
       id: 'voyage-1',
       order: 1,
@@ -104,7 +108,7 @@ test('sinbad modular story metadata and empty language shells follow exact speci
       id: 'voyage-2',
       order: 2,
       free: true,
-      entityIds: ['roc', 'valley-of-diamonds', 'valley-serpents', 'baghdad'],
+      entityIds: ['rukh', 'valley-of-diamonds', 'valley-serpents', 'baghdad'],
     },
     {
       id: 'voyage-3',
@@ -122,7 +126,7 @@ test('sinbad modular story metadata and empty language shells follow exact speci
       id: 'voyage-5',
       order: 5,
       free: true,
-      entityIds: ['roc', 'old-man-of-the-sea', 'island-of-the-old-man', 'island-of-the-coconut-apes', 'baghdad'],
+      entityIds: ['rukh', 'old-man-of-the-sea', 'island-of-the-old-man', 'island-of-the-coconut-apes', 'baghdad'],
     },
     {
       id: 'voyage-6',
@@ -130,89 +134,131 @@ test('sinbad modular story metadata and empty language shells follow exact speci
       free: true,
       entityIds: ['mountain-of-wrecks', 'underground-river', 'serendib', 'king-of-serendib', 'baghdad'],
     },
+    {
+      id: 'voyage-7',
+      order: 7,
+      free: true,
+      entityIds: ['serendib', 'king-of-serendib', 'elephant-graveyard', 'baghdad'],
+    },
+    {
+      id: 'epilogue',
+      order: 8,
+      free: true,
+      entityIds: ['baghdad'],
+    },
   ]);
+
+  assert.ok(fs.existsSync(path.join(SINBAD_DIR, 'ar.json')));
+  const resolvedAr = await loadModularStory('sinbad', 'ar');
+  assert.ok(resolvedAr);
+  assert.equal(resolvedAr.chapters.length, 9);
+  assert.equal(resolvedAr.chapters.every((ch) => ch.isMissingContent === false), true);
+  assert.equal(resolvedAr.chapters[0].descriptor.id, 'prologue');
+  assert.equal(resolvedAr.chapters[0].title, 'الإطار: السندباد الفقير والسندباد الغني');
+  assert.equal(resolvedAr.chapters[0].content.filter((b) => b.type === 'p').length, 6);
+  assert.equal(resolvedAr.chapters[1].descriptor.id, 'voyage-1');
+  assert.equal(resolvedAr.chapters[1].title, 'الرحلة الأولى: جزيرة الحوت والملك والبحر');
+  assert.equal(resolvedAr.chapters[1].content.filter((b) => b.type === 'p').length, 7);
 
   for (const lang of ['en', 'id', 'th'] as const) {
     const file = await loadStoryLanguageFile('sinbad', lang);
     assert.ok(file);
     assert.equal(file.id, 'sinbad');
     assert.equal(file.language, lang);
-    assert.deepEqual(file.chapters, {});
+    for (const chId of ['prologue', 'voyage-1', 'voyage-2', 'voyage-3', 'voyage-4', 'voyage-5', 'voyage-6', 'voyage-7', 'epilogue']) {
+      assert.ok(file.chapters[chId], `Expected ${chId} in sinbad/${lang}.json`);
+    }
+
+    const resolved = await loadModularStory('sinbad', lang);
+    assert.ok(resolved);
+    assert.equal(resolved.chapters.length, 9);
+    assert.equal(resolved.chapters.every((ch) => ch.isMissingContent === false), true);
+    assert.equal(resolved.chapters.every((ch) => ch.isArabicFallback === false), true);
+    assert.equal(resolved.chapters.every((ch) => ch.textDirection === 'ltr'), true);
   }
 
-  assert.ok(fs.existsSync(path.join(SINBAD_DIR, 'ar.json')));
   const resolvedEn = await loadModularStory('sinbad', 'en');
   assert.ok(resolvedEn);
-  assert.equal(resolvedEn.chapters.length, 7);
-  assert.equal(resolvedEn.chapters[0].title, 'Prologue');
-  assert.equal(resolvedEn.chapters[1].title, 'Voyage 1');
+  assert.equal(resolvedEn.chapters[0].title, 'Frame Tale: Sinbad the Porter and Sinbad the Sailor');
+  assert.equal(resolvedEn.chapters[1].title, 'The First Voyage: Whale Island, the King, and the Sea');
   assert.equal(resolvedEn.chapters[2].descriptor.id, 'voyage-2');
-  assert.equal(resolvedEn.chapters[2].title, 'الرحلة الثانية: الرخّ ووادي الماس');
-  assert.equal(resolvedEn.chapters[2].isArabicFallback, true);
-  assert.equal(resolvedEn.chapters[2].textDirection, 'rtl');
+  assert.equal(resolvedEn.chapters[2].title, 'The Second Voyage: Al-Rukh and the Valley of Diamonds');
+  assert.equal(resolvedEn.chapters[2].isArabicFallback, false);
+  assert.equal(resolvedEn.chapters[2].textDirection, 'ltr');
   assert.equal(resolvedEn.chapters[2].isMissingContent, false);
   assert.equal(resolvedEn.chapters[2].content.filter((b) => b.type === 'break').length, 4);
   assert.equal(resolvedEn.chapters[2].content.filter((b) => b.type === 'p').length, 26);
 
   assert.equal(resolvedEn.chapters[3].descriptor.id, 'voyage-3');
-  assert.equal(resolvedEn.chapters[3].title, 'الرحلة الثالثة: جزيرة الشعر الأحمر');
-  assert.equal(resolvedEn.chapters[3].isArabicFallback, true);
-  assert.equal(resolvedEn.chapters[3].textDirection, 'rtl');
+  assert.equal(resolvedEn.chapters[3].title, 'The Third Voyage: Island of the Red-Haired Ones');
+  assert.equal(resolvedEn.chapters[3].isArabicFallback, false);
+  assert.equal(resolvedEn.chapters[3].textDirection, 'ltr');
   assert.equal(resolvedEn.chapters[3].isMissingContent, false);
   assert.equal(resolvedEn.chapters[3].content.filter((b) => b.type === 'break').length, 4);
   assert.equal(resolvedEn.chapters[3].content.filter((b) => b.type === 'p').length, 20);
 
   assert.equal(resolvedEn.chapters[4].descriptor.id, 'voyage-4');
-  assert.equal(resolvedEn.chapters[4].title, 'الرحلة الرابعة: سنّة الدفن');
-  assert.equal(resolvedEn.chapters[4].isArabicFallback, true);
-  assert.equal(resolvedEn.chapters[4].textDirection, 'rtl');
+  assert.equal(resolvedEn.chapters[4].title, 'The Fourth Voyage: The Law of Burial');
+  assert.equal(resolvedEn.chapters[4].isArabicFallback, false);
+  assert.equal(resolvedEn.chapters[4].textDirection, 'ltr');
   assert.equal(resolvedEn.chapters[4].isMissingContent, false);
   assert.equal(resolvedEn.chapters[4].content.filter((b) => b.type === 'break').length, 5);
   assert.equal(resolvedEn.chapters[4].content.filter((b) => b.type === 'p').length, 24);
 
   assert.equal(resolvedEn.chapters[5].descriptor.id, 'voyage-5');
-  assert.equal(resolvedEn.chapters[5].title, 'الرحلة الخامسة: شيخ البحر');
-  assert.equal(resolvedEn.chapters[5].isArabicFallback, true);
-  assert.equal(resolvedEn.chapters[5].textDirection, 'rtl');
+  assert.equal(resolvedEn.chapters[5].title, 'The Fifth Voyage: The Old Man of the Sea');
+  assert.equal(resolvedEn.chapters[5].isArabicFallback, false);
+  assert.equal(resolvedEn.chapters[5].textDirection, 'ltr');
   assert.equal(resolvedEn.chapters[5].isMissingContent, false);
   assert.equal(resolvedEn.chapters[5].content.filter((b) => b.type === 'break').length, 5);
   assert.equal(resolvedEn.chapters[5].content.filter((b) => b.type === 'p').length, 22);
 
   assert.equal(resolvedEn.chapters[6].descriptor.id, 'voyage-6');
-  assert.equal(resolvedEn.chapters[6].title, 'الرحلة السادسة: النهر تحت الجبل');
-  assert.equal(resolvedEn.chapters[6].isArabicFallback, true);
-  assert.equal(resolvedEn.chapters[6].textDirection, 'rtl');
+  assert.equal(resolvedEn.chapters[6].title, 'The Sixth Voyage: The River Beneath the Mountain');
+  assert.equal(resolvedEn.chapters[6].isArabicFallback, false);
+  assert.equal(resolvedEn.chapters[6].textDirection, 'ltr');
   assert.equal(resolvedEn.chapters[6].isMissingContent, false);
   assert.equal(resolvedEn.chapters[6].content.filter((b) => b.type === 'break').length, 5);
   assert.equal(resolvedEn.chapters[6].content.filter((b) => b.type === 'p').length, 21);
 
+  assert.equal(resolvedEn.chapters[7].descriptor.id, 'voyage-7');
+  assert.equal(resolvedEn.chapters[7].title, 'The Seventh Voyage: The Elephant Graveyard');
+  assert.equal(resolvedEn.chapters[7].isMissingContent, false);
+  assert.equal(resolvedEn.chapters[7].content.filter((b) => b.type === 'break').length, 4);
+  assert.equal(resolvedEn.chapters[7].content.filter((b) => b.type === 'p').length, 20);
+
+  assert.equal(resolvedEn.chapters[8].descriptor.id, 'epilogue');
+  assert.equal(resolvedEn.chapters[8].title, 'Epilogue: What We Carried');
+  assert.equal(resolvedEn.chapters[8].isMissingContent, false);
+  assert.equal(resolvedEn.chapters[8].content.filter((b) => b.type === 'p').length, 6);
+
   const v2Queue = buildStorySpeechQueue(resolvedEn.chapters[2].content, resolvedEn.chapters[2].title);
-  assert.equal(v2Queue.queue.length, 27);
+  assert.equal(v2Queue.queue.length, 62);
   assert.equal(resolvedEn.chapters[2].content[7]?.type, 'break');
   assert.equal(v2Queue.blockToQueueIndex[7], undefined);
 
   const v3Queue = buildStorySpeechQueue(resolvedEn.chapters[3].content, resolvedEn.chapters[3].title);
-  assert.equal(v3Queue.queue.length, 21);
+  assert.equal(v3Queue.queue.length, 54);
   assert.equal(resolvedEn.chapters[3].content[6]?.type, 'break');
   assert.equal(v3Queue.blockToQueueIndex[6], undefined);
 
   const v4Queue = buildStorySpeechQueue(resolvedEn.chapters[4].content, resolvedEn.chapters[4].title);
-  assert.equal(v4Queue.queue.length, 25);
+  assert.equal(v4Queue.queue.length, 58);
   assert.equal(resolvedEn.chapters[4].content[4]?.type, 'break');
   assert.equal(v4Queue.blockToQueueIndex[4], undefined);
 
   const v5Queue = buildStorySpeechQueue(resolvedEn.chapters[5].content, resolvedEn.chapters[5].title);
-  assert.equal(v5Queue.queue.length, 23);
+  assert.equal(v5Queue.queue.length, 51);
   assert.equal(resolvedEn.chapters[5].content[5]?.type, 'break');
   assert.equal(v5Queue.blockToQueueIndex[5], undefined);
 
   const v6Queue = buildStorySpeechQueue(resolvedEn.chapters[6].content, resolvedEn.chapters[6].title);
-  assert.equal(v6Queue.queue.length, 22);
+  assert.equal(v6Queue.queue.length, 50);
   assert.equal(resolvedEn.chapters[6].content[5]?.type, 'break');
   assert.equal(v6Queue.blockToQueueIndex[5], undefined);
 });
 
-test('sinbad is integrated into catalog, filters, Story of the Day pool, seed, and Basra map coords', () => {
+test('sinbad is integrated into catalog, filters, Story of the Day pool, seed with classical sources/timeline, and Basra map coords', () => {
   const catalogItem = getContentItemById('sinbad');
   assert.ok(catalogItem);
   assert.equal(catalogItem.id, 'sinbad');
@@ -228,6 +274,15 @@ test('sinbad is integrated into catalog, filters, Story of the Day pool, seed, a
   assert.equal(seedEntry.id, 'sinbad');
   assert.equal(seedEntry.heroImage, '/images/entities/sinbad.webp');
   assert.equal(isEntryAvailable(seedEntry), true);
+  assert.equal(seedEntry.sources.length, 3);
+  assert.equal(seedEntry.timeline.length, 2);
+  assert.equal(seedEntry.timeline[0].era, 'العصر العباسي');
+
+  const antarahEntry = getEntryById('antarah');
+  assert.ok(antarahEntry);
+  assert.equal(antarahEntry.sources.length, 2);
+  assert.equal(antarahEntry.timeline.length, 3);
+  assert.deepEqual(antarahEntry.related, ['myth-zir_salem', 'myth-abuzayd']);
 
   const storyOfDayPool = CONTENT_CATALOG.filter((i) => i.isPublicDomain);
   assert.ok(storyOfDayPool.some((i) => i.id === 'sinbad'));
@@ -252,10 +307,10 @@ test('sinbad is integrated into catalog, filters, Story of the Day pool, seed, a
 
 test('sinbad entities exist in entities.json without duplicates or reused images', () => {
   const required = [
-    { id: 'whale-island', type: 'creature', ar: 'حوت الجزيرة', en: 'The Island-Whale', image: '' },
-    { id: 'sea-stallion', type: 'creature', ar: 'حصان البحر', en: 'Sea Stallion', image: '' },
-    { id: 'mihrajan-kingdom', type: 'place', ar: 'مملكة مِهرجان', en: 'Kingdom of Mihrajan', image: '' },
-    { id: 'basra', type: 'place', ar: 'البصرة', en: 'Basra', image: '' },
+    { id: 'whale-island', type: 'creature', ar: 'حوت الجزيرة', en: 'The Island-Whale', image: '/images/entities/whale-island.webp' },
+    { id: 'sea-stallion', type: 'creature', ar: 'حصان البحر', en: 'Sea Stallion', image: '/images/entities/sea-stallion.webp' },
+    { id: 'mihrajan-kingdom', type: 'place', ar: 'مملكة مِهرجان', en: 'Kingdom of Mihrajan', image: '/images/entities/mihrajan-kingdom.webp' },
+    { id: 'basra', type: 'place', ar: 'البصرة', en: 'Basra', image: '/images/entities/basra.webp' },
     { id: 'baghdad', type: 'place', ar: 'بغداد', en: 'Baghdad', image: '/images/entities/baghdad.webp' },
     { id: 'valley-of-diamonds', type: 'place', ar: 'وادي الماس', en: 'Valley of Diamonds', image: '/images/entities/valley-of-diamonds.webp' },
     { id: 'valley-serpents', type: 'creature', ar: 'أفاعي الوادي', en: 'The Valley Serpents', image: '/images/entities/valley-serpents.webp' },
@@ -273,6 +328,7 @@ test('sinbad entities exist in entities.json without duplicates or reused images
     { id: 'underground-river', type: 'place', ar: 'النهر تحت الجبل', en: 'The River Beneath the Mountain', image: '/images/entities/underground-river.webp' },
     { id: 'serendib', type: 'place', ar: 'سرنديب', en: 'Serendib', image: '/images/entities/serendib.webp' },
     { id: 'king-of-serendib', type: 'hero', ar: 'ملك سرنديب', en: 'The King of Serendib', image: '/images/entities/king-of-serendib.webp' },
+    { id: 'elephant-graveyard', type: 'place', ar: 'مقبرة الأفيال', en: 'The Elephant Graveyard', image: '/images/entities/elephant-graveyard.webp' },
   ] as const;
 
   for (const spec of required) {

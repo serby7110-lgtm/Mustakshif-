@@ -1,0 +1,619 @@
+{
+  "sourceLanguage": "ar",
+  "targetLanguages": [
+    "en",
+    "id",
+    "th"
+  ],
+  "notes": {
+    "kulayb-wail": "كل فصل من قصة كليب وائل يضم جزأين (emotional و sira)؛ يُوسَم الجزء الوجداني (emotional) عند ترجمته مستقبلاً بمؤشّر «تخيّل أدبي»."
+  },
+  "stories": {
+    "samawal": {
+      "title": {
+        "ar": "السموأل بن عادياء",
+        "en": "Samaw'al ibn Adiya",
+        "id": "Samau'al bin 'Adiya",
+        "th": "สะมะวัล อิบน์ อะดียา"
+      },
+      "chapters": {
+        "fortress-of-ablaq": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "the-trust": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "the-siege": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "faithful-one": {
+          "order": 4,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "saba-marib": {
+      "title": {
+        "ar": "سبأ ومأرب",
+        "en": "Saba and the Marib Dam",
+        "id": "Saba dan Bendungan Marib",
+        "th": "สะบะอ์และเขื่อนมาริบ"
+      },
+      "chapters": {
+        "two-gardens": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "rat-and-seeress": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "flood-of-arim": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "scattered-hands": {
+          "order": 4,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "zohra-and-the-ghoula": {
+      "title": {
+        "ar": "زهرة والغولة",
+        "en": "Zohra and the Ghoula",
+        "id": "Zohra dan Sang Ghoula",
+        "th": "ซอห์ราและกูลาห์"
+      },
+      "chapters": {
+        "the-cistern": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "below-the-water": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "three-riddles": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "city-of-brass": {
+      "title": {
+        "ar": "مدينة النحاس",
+        "en": "The City of Brass",
+        "id": "Kota Tembaga",
+        "th": "เมืองทองเหลือง"
+      },
+      "chapters": {
+        "caliphs-order": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "stone-horseman": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "walls-of-brass": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "queens-tablet": {
+          "order": 4,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "amr": {
+      "title": {
+        "ar": "عمرو بن عبد ودّ",
+        "en": "Amr ibn Abd Wudd",
+        "id": "Amr bin Abd Wudd",
+        "th": "อัมร์ อิบน์ อับด์วุดด"
+      },
+      "chapters": {
+        "the-knight-and-trench": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "the-duel": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "after-the-blade": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "what-the-invaders-did": {
+          "order": 4,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "breaking-of-the-siege": {
+          "order": 5,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "what-remains": {
+          "order": 6,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "sinbad": {
+      "title": {
+        "ar": "السندباد البحري",
+        "en": "Sinbad the Sailor",
+        "id": "Sinbad si Pelaut",
+        "th": "ซินแบดนักเดินเรือ"
+      },
+      "chapters": {
+        "prologue": {
+          "order": 0,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-1": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-2": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-3": {
+          "order": 3,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-4": {
+          "order": 4,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-5": {
+          "order": 5,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-6": {
+          "order": 6,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "voyage-7": {
+          "order": 7,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "epilogue": {
+          "order": 8,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        }
+      }
+    },
+    "antarah": {
+      "title": {
+        "ar": "عنترة بن شدّاد",
+        "en": "Antarah ibn Shaddad",
+        "id": "Antarah bin Syaddad",
+        "th": "อันตะเราะฮ์ อิบน์ ชัดดาด"
+      },
+      "chapters": {
+        "son-of-the-slave": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
+          }
+        },
+        "abla": {
+          "order": 2,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        },
+        "abjar": {
+          "order": 3,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        },
+        "ukaz": {
+          "order": 4,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        },
+        "the-knights": {
+          "order": 5,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        },
+        "the-dowry": {
+          "order": 6,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        },
+        "the-arrow": {
+          "order": 7,
+          "free": false,
+          "hasArabicSource": false,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          }
+        }
+      }
+    },
+    "kulayb-wail": {
+      "title": {
+        "ar": "كليب وائل وحرب البسوس",
+        "en": "Kulayb Wa'il and the War of al-Basus",
+        "id": "Kulaib Wail dan Perang Al-Basus",
+        "th": "คุลัยบ์ วาอิล และสงครามอัลบะซูส"
+      },
+      "chapters": {
+        "kulayb-1": {
+          "order": 1,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        },
+        "kulayb-2": {
+          "order": 2,
+          "free": true,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        },
+        "kulayb-3": {
+          "order": 3,
+          "free": false,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        },
+        "kulayb-muhalhil": {
+          "order": 4,
+          "free": false,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        },
+        "kulayb-4": {
+          "order": 5,
+          "free": false,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        },
+        "kulayb-5": {
+          "order": 6,
+          "free": false,
+          "hasArabicSource": true,
+          "statuses": {
+            "en": "missing",
+            "id": "missing",
+            "th": "missing"
+          },
+          "parts": {
+            "emotional": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            },
+            "sira": {
+              "statuses": {
+                "en": "missing",
+                "id": "missing",
+                "th": "missing"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "id": "kulayb-wail",
+  "category": "personalities",
+  "type": "story",
+  "culture": "arabian",
+  "cultureKey": "arabian",
+  "region": "Najd and the Arabian Peninsula (approximate)",
+  "period": "late 5th century CE (approximate; sources differ)",
+  "origin": {
+    "name": "نجد وشبه الجزيرة العربية (تقريبي)",
+    "lat": 26.2,
+    "lng": 43.6
+  },
+  "tags": [
+    "الكبرياء",
+    "الجوار",
+    "الثأر",
+    "حرب_البسوس",
+    "تغلب_وبكر"
+  ],
+  "titles": {
+    "ar": "كليب وائل وحرب البسوس",
+    "en": "Kulayb Wa'il and the War of al-Basus",
+    "id": "Kulaib Wail dan Perang Al-Basus",
+    "th": "คุลัยบ์ วาอิล และสงครามอัลบะซูส"
+  },
+  "isPremium": true,
+  "isHistorical": true,
+  "requiredSubscription": "premium_monthly",
+  "entryType": "تاريخ وأخبار العرب",
+  "evidenceLabels": [
+    "كتب الأخبار",
+    "أيام العرب",
+    "صياغة أدبية"
+  ],
+  "sources": "ابن الأثير \"الكامل في التاريخ\"، ابن عبد ربه \"العقد الفريد\"، أبو الفرج الأصفهاني \"الأغاني\"، الميداني \"مجمع الأمثال\"، كتب \"أيام العرب في الجاهلية\"",
+  "notice": {
+    "ar": "تُروى هذه القصة في جزأين لكل فصل: «الجانب الوجداني» (تخيّل أدبي يلتزم بالإطار التراثي ولا يُعدّ نقلاً تاريخياً) و«السيرة والأخبار» (مرويّ عن كتب الأخبار وأيام العرب، حيث تختلف التفاصيل والأسماء بين المصادر).",
+    "en": "Each chapter is presented in two parts: \"The Human Side\" (literary imagination rather than a historical report) and \"History and Reports\" (retold from classical Akhbar and Ayyam al-Arab books, where details and names differ across sources).",
+    "id": "Setiap bab disajikan dalam dua bagian: \"Sisi Manusiawi\" (imajinasi sastra, bukan riwayat sejarah) dan \"Sejarah dan Riwayat\" (diceritakan kembali dari kitab-kitab Akhbar dan Ayyam al-Arab, dengan rincian yang berbeda antar sumber).",
+    "th": "แต่ละบทแบ่งออกเป็นสองส่วน ได้แก่ \"ด้านความรู้สึก\" (จินตนาการเชิงวรรณกรรม ไม่ใช่บันทึกประวัติศาสตร์) และ \"ประวัติและเรื่องเล่า\" (เล่าซ้ำจากคัมภีร์อัคบารและอัยยามุลอะร็อบ ซึ่งรายละเอียดแตกต่างกันไปตามแหล่งที่มา)"
+  },
+  "chapterIllustrations": {
+    "kulayb-1": [
+      {
+        "src": "/images/stories/kulayb-wail-ch1.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "سيّد معدّ في حماه بنجد عند الفجر",
+          "en": "Master of Ma'add on His Protected Pasture at Sunrise",
+          "id": "Pemimpin Ma'add di Padang Larangannya Saat Fajar",
+          "th": "ผู้นำแห่งมะอัดด์ในทุ่งหวงห้ามยามรุ่งอรุณ"
+        }
+      }
+    ],
+    "kulayb-2": [
+      {
+        "src": "/images/stories/kulayb-wail-ch2.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "عودة ناقة سراب جريحةً إلى خيمة البسوس عند الغسق",
+          "en": "The Wounded Camel Sarab Returning to al-Basus's Tent at Dusk",
+          "id": "Unta Sarab Kembali Terluka ke Kemah Al-Basus Saat Senja",
+          "th": "อูฐซะรอบเดินบาดเจ็บกลับสู่กระโจมของอัลบะซูสยามพลบค่ำ"
+        }
+      }
+    ],
+    "kulayb-3": [
+      {
+        "src": "/images/stories/kulayb-wail-ch3.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "رمح جسّاس على طرف الحمى عند المغيب",
+          "en": "Jassas's Spear at the Edge of the Pasture at Dusk",
+          "id": "Tombak Jassas di Tepi Padang Larangan Saat Senja",
+          "th": "หอกของญัสซาส ณ ชายทุ่งหวงห้ามยามโพล้เพล้"
+        }
+      }
+    ],
+    "kulayb-4": [
+      {
+        "src": "/images/stories/kulayb-wail-ch4.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "الحارث بن عُباد يعتزل القتال: لا ناقة لي فيها ولا جمل",
+          "en": "Al-Harith ibn Abbad Watching Apart Above the Battlefield at Dawn",
+          "id": "Al-Harits bin Abbad Memandang Medan Perang dari Kejauhan",
+          "th": "อัลฮาริษ อิบน์ อับบาด เฝ้ามองสมรภูมิอยู่ห่างๆ ยามรุ่งสาง"
+        }
+      }
+    ],
+    "kulayb-5": [
+      {
+        "src": "/images/stories/kulayb-wail-ch5.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "شسع نعل كليب واندلاع الغضب عند الغروب",
+          "en": "Kulayb's Sandal Strap and the Fury of the Final Charge at Sunset",
+          "id": "Tali Sandal Kulaib dan Amarah Serbuan Terakhir Saat Senja",
+          "th": "สายรัดรองเท้าของคุลัยบ์และความโกรธแค้นยามอาทิตย์อัสดง"
+        }
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "kulayb-1",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "kulayb",
+        "jalila-bint-murra",
+        "yamama-bint-kulayb",
+        "hajras-ibn-kulayb",
+        "zir-salem",
+        "taghlib",
+        "bakr-shayban"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulayb-2",
+      "order": 2,
+      "free": true,
+      "entityIds": [
+        "al-basus-bint-munqidh",
+        "jassas-ibn-murra",
+        "kulayb",
+        "jalila-bint-murra",
+        "hammam-ibn-murra",
+        "taghlib",
+        "bakr-shayban"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulayb-3",
+      "order": 3,
+      "free": false,
+      "entityIds": [
+        "kulayb",
+        "jassas-ibn-murra",
+        "jalila-bint-murra",
+        "zir-salem",
+        "hammam-ibn-murra",
+        "taghlib",
+        "bakr-shayban"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulayb-muhalhil",
+      "order": 4,
+      "free": false,
+      "entityIds": [
+        "zir-salem",
+        "kulayb",
+        "imru-al-qais",
+        "taghlib"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulayb-4",
+      "order": 5,
+      "free": false,
+      "entityIds": [
+        "zir-salem",
+        "hammam-ibn-murra",
+        "al-harith-ibn-abbad",
+        "bakr-shayban",
+        "kulayb",
+        "jalila-bint-murra",
+        "yamama-bint-kulayb",
+        "hajras-ibn-kulayb",
+        "taghlib"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulayb-5",
+      "order": 6,
+      "free": false,
+      "entityIds": [
+        "bujayr-ibn-al-harith",
+        "al-harith-ibn-abbad",
+        "zir-salem",
+        "kulayb",
+        "jalila-bint-murra",
+        "taghlib",
+        "bakr-shayban"
+      ],
+      "parts": [
+        {
+          "id": "emotional",
+          "type": "literary",
+          "title": {
+            "ar": "الجانب الوجداني",
+            "en": "The Human Side",
+            "id": "Sisi Manusiawi",
+            "th": "ด้านความรู้สึก"
+          }
+        },
+        {
+          "id": "sira",
+          "type": "reports",
+          "title": {
+            "ar": "السيرة والأخبار",
+            "en": "History and Reports",
+            "id": "Sejarah dan Riwayat",
+            "th": "ประวัติและเรื่องเล่า"
+          }
+        }
+      ]
+    }
+  ]
+}

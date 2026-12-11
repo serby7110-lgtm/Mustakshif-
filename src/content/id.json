@@ -418,28 +418,6 @@
         }
       ]
     },
-    "myth-dhu-al-khalasa": {
-      "name": "Dzu al-Khalashah",
-      "typeLabel": "Ka'bah Yamaniyah",
-      "region": "Tabalah di Asir dan Hijaz Selatan",
-      "summary": "Kuil batu kuarsa putih bermahkota emas yang menjadi tujuan ziarah kabilah selatan.",
-      "body": [
-        "Dibangun suku Khats'am dan Bajilah sebagai kuil saingan yang dijuluki Ka'bah Yamaniyah."
-      ],
-      "sources": [
-        {
-          "title": "Lisan al-Arab",
-          "author": "Ibnu Mandzur",
-          "year": "711 H / 1311 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dikunjungi kabilah dengan persembahan emas."
-        }
-      ]
-    },
     "myth-saqlaba": {
       "name": "As-Si'lah",
       "typeLabel": "Makhluk Mitologi",
@@ -467,28 +445,6 @@
         {
           "era": "Era Abbasiyah",
           "note": "Tokoh kisah keajaiban."
-        }
-      ]
-    },
-    "myth-al-rukh": {
-      "name": "Burung Rukh (Roc)",
-      "typeLabel": "Burung Raksasa Kosmik",
-      "region": "Lautan Timur Jauh dan Samudra Hindia",
-      "summary": "Burung legenda raksasa yang sanggup mengangkat gajah dengan telurnya sebesar kubah masjid.",
-      "body": [
-        "Terkenal dalam kisah pelayaran Sindbad dan Seribu Satu Malam di pulau-pulau Samudra Hindia."
-      ],
-      "sources": [
-        {
-          "title": "Seribu Satu Malam",
-          "author": "Tradisi Rakyat Arab",
-          "year": "Era Abbasiyah"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Abbasiyah",
-          "note": "Dituturkan pelaut Basrah dan Oman."
         }
       ]
     },
@@ -671,50 +627,6 @@
         }
       ]
     },
-    "myth-dabbat-al-ard": {
-      "name": "Dabbat al-Ardh",
-      "typeLabel": "Makhluk Akhir Zaman",
-      "region": "Ajyad Makkah dan Tihamah",
-      "summary": "Makhluk agung akhir zaman yang membawa tongkat Musa dan cincin Sulaiman.",
-      "body": [
-        "Dikisahkan berbicara kepada manusia sebagai salah satu tanda besar menjelang Kiamat."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "346 H / 957 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Awal Islam",
-          "note": "Tercatat dalam tanda besar akhir zaman."
-        }
-      ]
-    },
-    "myth-faluk-snake": {
-      "name": "Ular Faluk",
-      "typeLabel": "Ular Kosmik Legendaris",
-      "region": "Dasar Samudra Bawah Bumi",
-      "summary": "Ular kosmik raksasa di lautan terdalam dalam kosmografi dongeng kuno.",
-      "body": [
-        "Simbol keluasan kedalaman alam semesta dalam kisah keajaiban klasik."
-      ],
-      "sources": [
-        {
-          "title": "Bada'i az-Zuhur",
-          "author": "Ibnu Iyas",
-          "year": "930 H / 1524 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Abbasiyah",
-          "note": "Populer dalam kitab keajaiban geografi."
-        }
-      ]
-    },
     "myth-val_waqwaq": {
       "name": "Pulau Waqwaq",
       "typeLabel": "Tempat Mitologi",
@@ -775,28 +687,6 @@
         }
       ]
     },
-    "myth-well-of-barhout": {
-      "name": "Sumur Barhut",
-      "typeLabel": "Lubang Angker Hadhramaut",
-      "region": "Al-Mahrah dan Hadhramaut, Yaman",
-      "summary": "Sumur jurang dalam di Hadhramaut yang diselimuti legenda bau belerang dan suara misterius.",
-      "body": [
-        "Ditakuti pelancong lama sebagai sumur gelap dengan gema bawah tanah."
-      ],
-      "sources": [
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "626 H / 1229 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dikenal dalam cerita rakyat Yaman selatan."
-        }
-      ]
-    },
     "myth-wad_abqar": {
       "name": "Lembah Abqar",
       "typeLabel": "Tempat Mitologi",
@@ -824,94 +714,6 @@
         {
           "era": "Era Abbasiyah",
           "note": "Lambang kreativitas sastra."
-        }
-      ]
-    },
-    "myth-marib-dam": {
-      "name": "Bendungan Agung Ma'rib",
-      "typeLabel": "Keajaiban Teknik Saba'",
-      "region": "Ma'rib, Yaman",
-      "summary": "Mahakarya irigasi Kerajaan Saba' yang jebol dalam Banjir Besar Al-'Arim.",
-      "body": [
-        "Nadi ekonomi Kerajaan Saba' yang keruntuhannya memicu perpindahan besar kabilah Yaman."
-      ],
-      "sources": [
-        {
-          "title": "Tarikh ath-Thabari",
-          "author": "Ath-Thabari",
-          "year": "310 H / 923 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Lahirnya peribahasa 'Tercerai-berai seperti kaum Saba'."
-        }
-      ]
-    },
-    "myth-ghumdan-palace": {
-      "name": "Istana Ghumdan",
-      "typeLabel": "Pencakar Langit Kuno Yaman",
-      "region": "Sana'a Lama, Yaman",
-      "summary": "Istana legendaris dua puluh tingkat beratap pualam bening dan empat patung singa perunggu.",
-      "body": [
-        "Dipuji Al-Hamdani sebagai puncak keajaiban arsitektur Yaman kuno."
-      ],
-      "sources": [
-        {
-          "title": "Al-Iklil",
-          "author": "Al-Hamdani",
-          "year": "334 H / 945 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Kebanggaan raja-raja Yaman."
-        }
-      ]
-    },
-    "myth-jabal-al-dukhan": {
-      "name": "Gunung Asap",
-      "typeLabel": "Puncak Vulkanik Legendaris",
-      "region": "Medan Lava Hijaz",
-      "summary": "Gunung berasap yang memunculkan kisah penjaga harta karun dan api bawah tanah.",
-      "body": [
-        "Pelancong mengaitkan asap vulkaniknya dengan tempat tinggal jin."
-      ],
-      "sources": [
-        {
-          "title": "Shifat Jazirat al-Arab",
-          "author": "Al-Hamdani",
-          "year": "334 H / 945 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dihindari kafilah pada malam hari."
-        }
-      ]
-    },
-    "myth-rub-al-khali": {
-      "name": "Gurun Rub' al-Khali",
-      "typeLabel": "Lautan Pasir Legendaris",
-      "region": "Selatan Jazirah Arab",
-      "summary": "Hamparan pasir luas yang menyelimuti jalur dagang kuno dan legenda kaum 'Ad.",
-      "body": [
-        "Tempat lahirnya kisah kota emas hilang dan pengembara gurun."
-      ],
-      "sources": [
-        {
-          "title": "Mu'jam al-Buldan",
-          "author": "Yaqut al-Hamawi",
-          "year": "626 H / 1229 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dijuluki wilayah jin karena sukar ditembus."
         }
       ]
     },
@@ -971,28 +773,6 @@
         {
           "era": "Era Abbasiyah",
           "note": "Lahirnya epos rakyat Sirat Antarah."
-        }
-      ]
-    },
-    "myth-luqman-eagles": {
-      "name": "Luqman dan Tujuh Elang",
-      "typeLabel": "Bijak Bestari Berumur Panjang",
-      "region": "Al-Ahqaf dan Hijaz",
-      "summary": "Bijak bestari kaum 'Ad yang diberi umur tujuh ekor elang hingga elang terakhir bernama Lubad.",
-      "body": [
-        "Ketika elang ketujuh mati, lahirlah peribahasa Arab tentang panjangnya masa."
-      ],
-      "sources": [
-        {
-          "title": "Muruj adz-Dzahab",
-          "author": "Al-Mas'udi",
-          "year": "346 H / 957 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Diabadikan dalam syair klasik."
         }
       ]
     },
@@ -1176,28 +956,6 @@
       "mythTradition": "Penunjuk jalan tak tertandingi yang melampaui kecepatan kuda.",
       "mythAnalysis": "Mencerminkan pengetahuan navigasi gurun masyarakat Badui."
     },
-    "myth-al-harith-zalim": {
-      "name": "Al-Harits bin Dhalim al-Murri",
-      "typeLabel": "Kesatria Pemberani Legendaris",
-      "region": "Wilayah Bani Murrah, Najd",
-      "summary": "Pendekar nekat yang berani menantang raja demi menjaga harga diri.",
-      "body": [
-        "Menjadi peribahasa keberanian luar biasa di antara suku-suku Ghathafan."
-      ],
-      "sources": [
-        {
-          "title": "Majma' al-Amtsal",
-          "author": "Al-Maidani",
-          "year": "518 H / 1124 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Berhadapan langsung dengan raja Al-Hirah."
-        }
-      ]
-    },
     "myth-jadhima": {
       "name": "Jadzimah al-Abrasy",
       "typeLabel": "Raja Al-Hirah Legendaris",
@@ -1318,72 +1076,6 @@
       "mythTradition": "Menangkap tanda tikus perusak bendungan dan menyelamatkan kaumnya.",
       "mythAnalysis": "Merekam sejarah migrasi suku Arab Selatan pasca-surutnya Bendungan Ma'rib."
     },
-    "myth-nar-sal": {
-      "name": "Api Pemanggil Hujan Sila'",
-      "typeLabel": "Ritual Memohon Hujan Kuno",
-      "region": "Pegunungan Hijaz dan Najd",
-      "summary": "Ritual musim kemarau pra-Islam dengan menyalakan ranting kering di bukit demi menyerupai kilat pembawa hujan.",
-      "body": [
-        "Suku pedalaman menggiring ternak membawa obor ke lereng gunung guna memohon turunnya hujan di musim paceklik."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Hayawan",
-          "author": "Al-Jahiz",
-          "year": "255 H / 868 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Dilakukan suku Hijaz dan Najd saat kemarau panjang."
-        }
-      ]
-    },
-    "myth-atirah-rajab": {
-      "name": "Atirah Bulan Rajab",
-      "typeLabel": "Ritual Kurban Nazar",
-      "region": "Hijaz dan Al-Yamamah",
-      "summary": "Sembelihan tahunan pada hari-hari pertama bulan Rajab yang dipersembahkan keluarga pra-Islam.",
-      "body": [
-        "Berjalan hingga dihapuskan dalam ajaran Islam melalui ketetapan penghapusan atirah dan fara'."
-      ],
-      "sources": [
-        {
-          "title": "Kitab al-Ashnam",
-          "author": "Hisyam bin al-Kalbi",
-          "year": "204 H / 819 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Berlangsung hingga dihapus pada masa awal Islam."
-        }
-      ]
-    },
-    "myth-baheera-saaiba": {
-      "name": "Bahirah, Sa'ibah, dan Washilah",
-      "typeLabel": "Pantangan Ternak Sesembahan",
-      "region": "Makkah dan Wilayah Khuza'ah",
-      "summary": "Adat melarang menunggangi atau memerah ternak bertanda khusus karena dinazarkan kepada berhala.",
-      "body": [
-        "Dikaitkan dalam sejarah dengan Amr bin Luhay sebelum diluruskan oleh Al-Quran."
-      ],
-      "sources": [
-        {
-          "title": "Tafsir ath-Thabari",
-          "author": "Ath-Thabari",
-          "year": "310 H / 923 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Menunjukkan pengaruh juru kuil dalam ekonomi ternak."
-        }
-      ]
-    },
     "myth-kahana": {
       "name": "Kahanah (Peramalan)",
       "typeLabel": "Ritual Kuno",
@@ -1411,50 +1103,6 @@
         {
           "era": "Era Abbasiyah",
           "note": "Tersingkir dari ilmu resmi."
-        }
-      ]
-    },
-    "myth-istisam-al-azlam": {
-      "name": "Undian Anak Panah (Azlam)",
-      "typeLabel": "Undian di Hadapan Hubal",
-      "region": "Ka'bah, Makkah",
-      "summary": "Mengundi anak panah bertuliskan 'Diperintahkan', 'Dilarang', atau kosong sebelum keputusan besar.",
-      "body": [
-        "Digunakan Quraisy di hadapan Hubal, termasuk saat nazar Abdul Muththalib atas putranya Abdullah."
-      ],
-      "sources": [
-        {
-          "title": "Sirat Ibnu Ishaq",
-          "author": "Muhammad bin Ishaq",
-          "year": "151 H / 768 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Menentukan tebusan seratus ekor unta."
-        }
-      ]
-    },
-    "myth-qasam-al-khalf": {
-      "name": "Hilf al-Fudhul & Sumpah Kabilah",
-      "typeLabel": "Sumpah Pembelaan & Kesucian",
-      "region": "Rumah Ibnu Jud'an, Makkah",
-      "summary": "Pakta kehormatan membela siapa pun yang terzalimi di Makkah dengan mencelupkan tangan dalam air Zamzam dan kesturi.",
-      "body": [
-        "Para pemuka Quraisy bersumpah menegakkan keadilan di kota suci, pakta mulia yang dipuji Nabi Muhammad SAW."
-      ],
-      "sources": [
-        {
-          "title": "Ar-Raudh al-Unuf",
-          "author": "As-Suhaili",
-          "year": "581 H / 1185 M"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Pra-Islam",
-          "note": "Persekutuan paling mulia di Makkah pra-Islam."
         }
       ]
     },
@@ -1599,95 +1247,6 @@
           "paragraphs": [
             "Panduan struktural bagi penulis cerita dan peneliti:\n1) Pakta Partisipasi bukan Upeti: tolak koin emas, bangun pertahanan melalui kontribusi bersama.\n2) Keseimbangan Pencegahan Ganda: jaga tinggi dinding (anti-panjat) dan ketebalan logam (anti-terowongan).\n3) Tekanan Waktu Musim: atur kayu, balok besi, ubub, dan tembaga cair secara terkoordinasi.\n4) Peran Penerjemah Lintas Bahasa.\n5) Sudut Pandang Cakrawala Pengamat dengan tanda tanya jujur.\n6) Kerendahan Hati di Akhir Kisah: setiap benteng manusia bersifat sementara."
           ]
-        }
-      ]
-    },
-    "lf-sinbad": {
-      "name": "Sindbad sang Pelaut",
-      "typeLabel": "Pahlawan Fiksi Sastra",
-      "entryType": "Pahlawan Fiksi Sastra",
-      "region": "Basrah, Samudra Hindia, dan Sarandib (Sri Lanka)",
-      "summary": "Pelaut masyhur dari Seribu Satu Malam yang menempuh tujuh pelayaran penuh keajaiban melintasi Samudra Hindia.",
-      "body": [
-        "Kisah Pelayaran Sindbad memadukan jaringan niaga bahari nyata dari pelabuhan Basrah dan Siraf dengan keajaiban samudra Timur.",
-        "Kajian tujuh bagian ini mengupas tujuh pelayarannya mulai dari pulau hijau yang ternyata punggung ikan paus raksasa."
-      ],
-      "sources": [
-        {
-          "title": "Seribu Satu Malam — Malam 536–566",
-          "author": "Tradisi Naratif Arab",
-          "year": "Era Abbasiyah–Mamluk"
-        },
-        {
-          "title": "Akhbar ash-Shin wa al-Hind",
-          "author": "Sulaiman at-Tajir & Abu Zaid as-Sirafi",
-          "year": "Abad ke-3–4 H"
-        },
-        {
-          "title": "Aja'ib al-Hind",
-          "author": "Buzurg bin Syahriyar",
-          "year": "Abad ke-4 H"
-        }
-      ],
-      "timeline": [
-        {
-          "era": "Era Abbasiyah",
-          "note": "Pembukuan kisah pelaut Samudra Hindia menjadi siklus tujuh pelayaran."
-        },
-        {
-          "era": "Era Abbasiyah",
-          "note": "Masuk ke Seribu Satu Malam sebagai epos petualang saudagar."
-        }
-      ],
-      "evidenceLabels": [
-        "Fiksi Sastra"
-      ],
-      "chapters": [
-        {
-          "id": "sinbad-v1",
-          "title": "Pelayaran Pertama: Pulau Paus yang Bergerak dan Kerajaan Mihrajan",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": [
-            "Sindbad sang Pelaut membuka ceritanya bukan dengan memamerkan emas, melainkan kekeliruan pertamanya di tengah samudra: kapal berlabuh di pulau hijau tenang yang mendadak bergetar dan menyelam saat para awak menyalakan api unggun—rupanya pulau itu adalah punggung paus raksasa yang telah ditumbuhi pasir dan pepohonan.",
-            "Bertahan seorang diri di atas bak kayu, Sindbad terdampar ke Kerajaan al-Mihrajan tempat jalur rempah nyata Nusantara dan India bersanding dengan keajaiban kisah Seribu Satu Malam.",
-            "Bab pembuka gratis ini menyingkap pola tujuh pelayaran: ketenangan palsu, terpisah dari rombongan, selamat lewat kecerdikan, lalu kembali pulang sebelum panggilan laut datang lagi."
-          ]
-        },
-        {
-          "id": "sinbad-v2",
-          "title": "Pelayaran Kedua: Lembah Berlian dan Cakar Burung Rukh",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v3",
-          "title": "Pelayaran Ketiga: Pulau Kera dan Benteng Raksasa Hitam",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v4",
-          "title": "Pelayaran Keempat: Jamuan Aneh dan Lubang Hidup-Mati",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v5",
-          "title": "Pelayaran Kelima: Orang Tua Laut dan Pulau Kelapa",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v6",
-          "title": "Pelayaran Keenam: Sungai Bawah Tanah dan Surat Raja Sarandib",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
-        },
-        {
-          "id": "sinbad-v7",
-          "title": "Pelayaran Ketujuh: Kuburan Gajah dan Akhir Tujuh Pengembaraan",
-          "evidenceLabel": "Fiksi Sastra",
-          "paragraphs": []
         }
       ]
     },
@@ -2034,7 +1593,7 @@
       ]
     },
     "myth-juha": {
-      "name": "Juha (Abu Nawas / Nasruddin)",
+      "name": "Juha",
       "typeLabel": "Tokoh Folklor",
       "region": "Seluruh Dunia Islam",
       "summary": "Sosok rakyat jelata jenaka yang menyembunyikan kritik sosial tajam di balik keluguannya.",
@@ -2568,6 +2127,1280 @@
         {
           "era": "Era Abbasiyah",
           "note": "Geografi batas samudra."
+        }
+      ]
+    },
+    "lf-sinbad": {
+      "name": "Sindbad sang Pelaut",
+      "typeLabel": "Pahlawan Fiksi Sastra",
+      "entryType": "Pahlawan Fiksi Sastra",
+      "region": "Basrah, Samudra Hindia, dan Sarandib (Sri Lanka)",
+      "summary": "Pelaut masyhur dari Seribu Satu Malam yang menempuh tujuh pelayaran penuh keajaiban melintasi Samudra Hindia.",
+      "body": [
+        "Kisah Pelayaran Sindbad memadukan jaringan niaga bahari nyata dari pelabuhan Basrah dan Siraf dengan keajaiban samudra Timur.",
+        "Kajian tujuh bagian ini mengupas tujuh pelayarannya mulai dari pulau hijau yang ternyata punggung ikan paus raksasa."
+      ],
+      "sources": [
+        {
+          "title": "Seribu Satu Malam — Malam 536–566",
+          "author": "Tradisi Naratif Arab",
+          "year": "Era Abbasiyah–Mamluk"
+        },
+        {
+          "title": "Akhbar ash-Shin wa al-Hind",
+          "author": "Sulaiman at-Tajir & Abu Zaid as-Sirafi",
+          "year": "Abad ke-3–4 H"
+        },
+        {
+          "title": "Aja'ib al-Hind",
+          "author": "Buzurg bin Syahriyar",
+          "year": "Abad ke-4 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pembukuan kisah pelaut Samudra Hindia menjadi siklus tujuh pelayaran."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Masuk ke Seribu Satu Malam sebagai epos petualang saudagar."
+        }
+      ],
+      "evidenceLabels": [
+        "Fiksi Sastra"
+      ],
+      "chapters": [
+        {
+          "id": "sinbad-v1",
+          "title": "Pelayaran Pertama: Pulau Paus yang Bergerak dan Kerajaan Mihrajan",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": [
+            "Sindbad sang Pelaut membuka ceritanya bukan dengan memamerkan emas, melainkan kekeliruan pertamanya di tengah samudra: kapal berlabuh di pulau hijau tenang yang mendadak bergetar dan menyelam saat para awak menyalakan api unggun—rupanya pulau itu adalah punggung paus raksasa yang telah ditumbuhi pasir dan pepohonan.",
+            "Bertahan seorang diri di atas bak kayu, Sindbad terdampar ke Kerajaan al-Mihrajan tempat jalur rempah nyata Nusantara dan India bersanding dengan keajaiban kisah Seribu Satu Malam.",
+            "Bab pembuka gratis ini menyingkap pola tujuh pelayaran: ketenangan palsu, terpisah dari rombongan, selamat lewat kecerdikan, lalu kembali pulang sebelum panggilan laut datang lagi."
+          ]
+        },
+        {
+          "id": "sinbad-v2",
+          "title": "Pelayaran Kedua: Lembah Berlian dan Cakar Burung Rukh",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v3",
+          "title": "Pelayaran Ketiga: Pulau Kera dan Benteng Raksasa Hitam",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v4",
+          "title": "Pelayaran Keempat: Jamuan Aneh dan Lubang Hidup-Mati",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v5",
+          "title": "Pelayaran Kelima: Orang Tua Laut dan Pulau Kelapa",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v6",
+          "title": "Pelayaran Keenam: Sungai Bawah Tanah dan Surat Raja Sarandib",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        },
+        {
+          "id": "sinbad-v7",
+          "title": "Pelayaran Ketujuh: Kuburan Gajah dan Akhir Tujuh Pengembaraan",
+          "evidenceLabel": "Fiksi Sastra",
+          "paragraphs": []
+        }
+      ]
+    },
+    "myth-al-harith-zalim": {
+      "name": "Al-Harits bin Dhalim al-Murri",
+      "typeLabel": "Kesatria Pemberani Legendaris",
+      "region": "Wilayah Bani Murrah, Najd",
+      "summary": "Pendekar nekat yang berani menantang raja demi menjaga harga diri.",
+      "body": [
+        "Menjadi peribahasa keberanian luar biasa di antara suku-suku Ghathafan."
+      ],
+      "sources": [
+        {
+          "title": "Majma' al-Amtsal",
+          "author": "Al-Maidani",
+          "year": "518 H / 1124 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Berhadapan langsung dengan raja Al-Hirah."
+        }
+      ]
+    },
+    "myth-al-rukh": {
+      "name": "Burung Rukh (Roc)",
+      "typeLabel": "Burung Raksasa Kosmik",
+      "region": "Lautan Timur Jauh dan Samudra Hindia",
+      "summary": "Burung legenda raksasa yang sanggup mengangkat gajah dengan telurnya sebesar kubah masjid.",
+      "body": [
+        "Terkenal dalam kisah pelayaran Sindbad dan Seribu Satu Malam di pulau-pulau Samudra Hindia."
+      ],
+      "sources": [
+        {
+          "title": "Seribu Satu Malam",
+          "author": "Tradisi Rakyat Arab",
+          "year": "Era Abbasiyah"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Abbasiyah",
+          "note": "Dituturkan pelaut Basrah dan Oman."
+        }
+      ]
+    },
+    "myth-atirah-rajab": {
+      "name": "Atirah Bulan Rajab",
+      "typeLabel": "Ritual Kurban Nazar",
+      "region": "Hijaz dan Al-Yamamah",
+      "summary": "Sembelihan tahunan pada hari-hari pertama bulan Rajab yang dipersembahkan keluarga pra-Islam.",
+      "body": [
+        "Berjalan hingga dihapuskan dalam ajaran Islam melalui ketetapan penghapusan atirah dan fara'."
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Ashnam",
+          "author": "Hisyam bin al-Kalbi",
+          "year": "204 H / 819 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Berlangsung hingga dihapus pada masa awal Islam."
+        }
+      ]
+    },
+    "myth-baheera-saaiba": {
+      "name": "Bahirah, Sa'ibah, dan Washilah",
+      "typeLabel": "Pantangan Ternak Sesembahan",
+      "region": "Makkah dan Wilayah Khuza'ah",
+      "summary": "Adat melarang menunggangi atau memerah ternak bertanda khusus karena dinazarkan kepada berhala.",
+      "body": [
+        "Dikaitkan dalam sejarah dengan Amr bin Luhay sebelum diluruskan oleh Al-Quran."
+      ],
+      "sources": [
+        {
+          "title": "Tafsir ath-Thabari",
+          "author": "Ath-Thabari",
+          "year": "310 H / 923 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Menunjukkan pengaruh juru kuil dalam ekonomi ternak."
+        }
+      ]
+    },
+    "myth-dabbat-al-ard": {
+      "name": "Dabbat al-Ardh",
+      "typeLabel": "Makhluk Akhir Zaman",
+      "region": "Ajyad Makkah dan Tihamah",
+      "summary": "Makhluk agung akhir zaman yang membawa tongkat Musa dan cincin Sulaiman.",
+      "body": [
+        "Dikisahkan berbicara kepada manusia sebagai salah satu tanda besar menjelang Kiamat."
+      ],
+      "sources": [
+        {
+          "title": "Muruj adz-Dzahab",
+          "author": "Al-Mas'udi",
+          "year": "346 H / 957 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Tercatat dalam tanda besar akhir zaman."
+        }
+      ]
+    },
+    "myth-dhu-al-khalasa": {
+      "name": "Dzu al-Khalashah",
+      "typeLabel": "Ka'bah Yamaniyah",
+      "region": "Tabalah di Asir dan Hijaz Selatan",
+      "summary": "Kuil batu kuarsa putih bermahkota emas yang menjadi tujuan ziarah kabilah selatan.",
+      "body": [
+        "Dibangun suku Khats'am dan Bajilah sebagai kuil saingan yang dijuluki Ka'bah Yamaniyah."
+      ],
+      "sources": [
+        {
+          "title": "Lisan al-Arab",
+          "author": "Ibnu Mandzur",
+          "year": "711 H / 1311 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dikunjungi kabilah dengan persembahan emas."
+        }
+      ]
+    },
+    "myth-faluk-snake": {
+      "name": "Ular Faluk",
+      "typeLabel": "Ular Kosmik Legendaris",
+      "region": "Dasar Samudra Bawah Bumi",
+      "summary": "Ular kosmik raksasa di lautan terdalam dalam kosmografi dongeng kuno.",
+      "body": [
+        "Simbol keluasan kedalaman alam semesta dalam kisah keajaiban klasik."
+      ],
+      "sources": [
+        {
+          "title": "Bada'i az-Zuhur",
+          "author": "Ibnu Iyas",
+          "year": "930 H / 1524 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Abbasiyah",
+          "note": "Populer dalam kitab keajaiban geografi."
+        }
+      ]
+    },
+    "myth-ghumdan-palace": {
+      "name": "Istana Ghumdan",
+      "typeLabel": "Pencakar Langit Kuno Yaman",
+      "region": "Sana'a Lama, Yaman",
+      "summary": "Istana legendaris dua puluh tingkat beratap pualam bening dan empat patung singa perunggu.",
+      "body": [
+        "Dipuji Al-Hamdani sebagai puncak keajaiban arsitektur Yaman kuno."
+      ],
+      "sources": [
+        {
+          "title": "Al-Iklil",
+          "author": "Al-Hamdani",
+          "year": "334 H / 945 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kebanggaan raja-raja Yaman."
+        }
+      ]
+    },
+    "myth-istisam-al-azlam": {
+      "name": "Undian Anak Panah (Azlam)",
+      "typeLabel": "Undian di Hadapan Hubal",
+      "region": "Ka'bah, Makkah",
+      "summary": "Mengundi anak panah bertuliskan 'Diperintahkan', 'Dilarang', atau kosong sebelum keputusan besar.",
+      "body": [
+        "Digunakan Quraisy di hadapan Hubal, termasuk saat nazar Abdul Muththalib atas putranya Abdullah."
+      ],
+      "sources": [
+        {
+          "title": "Sirat Ibnu Ishaq",
+          "author": "Muhammad bin Ishaq",
+          "year": "151 H / 768 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Menentukan tebusan seratus ekor unta."
+        }
+      ]
+    },
+    "myth-jabal-al-dukhan": {
+      "name": "Gunung Asap",
+      "typeLabel": "Puncak Vulkanik Legendaris",
+      "region": "Medan Lava Hijaz",
+      "summary": "Gunung berasap yang memunculkan kisah penjaga harta karun dan api bawah tanah.",
+      "body": [
+        "Pelancong mengaitkan asap vulkaniknya dengan tempat tinggal jin."
+      ],
+      "sources": [
+        {
+          "title": "Shifat Jazirat al-Arab",
+          "author": "Al-Hamdani",
+          "year": "334 H / 945 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dihindari kafilah pada malam hari."
+        }
+      ]
+    },
+    "myth-luqman-eagles": {
+      "name": "Luqman dan Tujuh Elang",
+      "typeLabel": "Bijak Bestari Berumur Panjang",
+      "region": "Al-Ahqaf dan Hijaz",
+      "summary": "Bijak bestari kaum 'Ad yang diberi umur tujuh ekor elang hingga elang terakhir bernama Lubad.",
+      "body": [
+        "Ketika elang ketujuh mati, lahirlah peribahasa Arab tentang panjangnya masa."
+      ],
+      "sources": [
+        {
+          "title": "Muruj adz-Dzahab",
+          "author": "Al-Mas'udi",
+          "year": "346 H / 957 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Diabadikan dalam syair klasik."
+        }
+      ]
+    },
+    "myth-marib-dam": {
+      "name": "Bendungan Agung Ma'rib",
+      "typeLabel": "Keajaiban Teknik Saba'",
+      "region": "Ma'rib, Yaman",
+      "summary": "Mahakarya irigasi Kerajaan Saba' yang jebol dalam Banjir Besar Al-'Arim.",
+      "body": [
+        "Nadi ekonomi Kerajaan Saba' yang keruntuhannya memicu perpindahan besar kabilah Yaman."
+      ],
+      "sources": [
+        {
+          "title": "Tarikh ath-Thabari",
+          "author": "Ath-Thabari",
+          "year": "310 H / 923 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Lahirnya peribahasa 'Tercerai-berai seperti kaum Saba'."
+        }
+      ]
+    },
+    "myth-nar-sal": {
+      "name": "Api Pemanggil Hujan Sila'",
+      "typeLabel": "Ritual Memohon Hujan Kuno",
+      "region": "Pegunungan Hijaz dan Najd",
+      "summary": "Ritual musim kemarau pra-Islam dengan menyalakan ranting kering di bukit demi menyerupai kilat pembawa hujan.",
+      "body": [
+        "Suku pedalaman menggiring ternak membawa obor ke lereng gunung guna memohon turunnya hujan di musim paceklik."
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Hayawan",
+          "author": "Al-Jahiz",
+          "year": "255 H / 868 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dilakukan suku Hijaz dan Najd saat kemarau panjang."
+        }
+      ]
+    },
+    "myth-qasam-al-khalf": {
+      "name": "Hilf al-Fudhul & Sumpah Kabilah",
+      "typeLabel": "Sumpah Pembelaan & Kesucian",
+      "region": "Rumah Ibnu Jud'an, Makkah",
+      "summary": "Pakta kehormatan membela siapa pun yang terzalimi di Makkah dengan mencelupkan tangan dalam air Zamzam dan kesturi.",
+      "body": [
+        "Para pemuka Quraisy bersumpah menegakkan keadilan di kota suci, pakta mulia yang dipuji Nabi Muhammad SAW."
+      ],
+      "sources": [
+        {
+          "title": "Ar-Raudh al-Unuf",
+          "author": "As-Suhaili",
+          "year": "581 H / 1185 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Persekutuan paling mulia di Makkah pra-Islam."
+        }
+      ]
+    },
+    "myth-rub-al-khali": {
+      "name": "Gurun Rub' al-Khali",
+      "typeLabel": "Lautan Pasir Legendaris",
+      "region": "Selatan Jazirah Arab",
+      "summary": "Hamparan pasir luas yang menyelimuti jalur dagang kuno dan legenda kaum 'Ad.",
+      "body": [
+        "Tempat lahirnya kisah kota emas hilang dan pengembara gurun."
+      ],
+      "sources": [
+        {
+          "title": "Mu'jam al-Buldan",
+          "author": "Yaqut al-Hamawi",
+          "year": "626 H / 1229 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dijuluki wilayah jin karena sukar ditembus."
+        }
+      ]
+    },
+    "myth-well-of-barhout": {
+      "name": "Sumur Barhut",
+      "typeLabel": "Lubang Angker Hadhramaut",
+      "region": "Al-Mahrah dan Hadhramaut, Yaman",
+      "summary": "Sumur jurang dalam di Hadhramaut yang diselimuti legenda bau belerang dan suara misterius.",
+      "body": [
+        "Ditakuti pelancong lama sebagai sumur gelap dengan gema bawah tanah."
+      ],
+      "sources": [
+        {
+          "title": "Mu'jam al-Buldan",
+          "author": "Yaqut al-Hamawi",
+          "year": "626 H / 1229 M"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dikenal dalam cerita rakyat Yaman selatan."
+        }
+      ]
+    },
+    "myth-khanafir-al-himyari": {
+      "name": "Khanafir al-Himyari",
+      "typeLabel": "Kahin Asal Himyar di Yaman",
+      "period": "Akhir Pra-Islam & Awal Islam",
+      "region": "Negeri Himyar — Yaman",
+      "summary": "Seorang kahin dari kabilah Himyar di Yaman yang dicatat dalam kitab sastra dan Dala’il an-Nubuwwah sebagai salah satu peramal yang terhenti praktiknya saat Islam datang. Riwayat menyebutkan pendamping gaibnya datang mengabarkan kemunculan seorang nabi di Makkah lalu terdiam selamanya. Setelah itu Khanafir meninggalkan perdukunan dan memeluk Islam.",
+      "body": [
+        "Khanafir al-Himyari dikenal di wilayah Himyar, Yaman, melalui sajak kahanah dan pembacaan pertanda sebelum masa kenabian.",
+        "Kitab akhbar dan dala’il meriwayatkan bahwa pendamping gaibnya tiba-tiba terputus saat turunnya wahyu dan memberi tahu bahwa langit telah dijaga dari pencurian berita, sehingga Khanafir mencari kepastian lalu masuk Islam."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Khanafir al-Himyari dikenal di wilayah Himyar, Yaman, melalui sajak kahanah dan pembacaan pertanda sebelum masa kenabian."
+        },
+        {
+          "type": "p",
+          "text": "Kitab akhbar dan dala’il meriwayatkan bahwa pendamping gaibnya tiba-tiba terputus saat turunnya wahyu dan memberi tahu bahwa langit telah dijaga dari pencurian berita, sehingga Khanafir mencari kepastian lalu masuk Islam."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sumber biografi dan sastra berbeda dalam penulisan namanya (Khanafir bin at-Taw’am atau Janafir), susunan syair yang dinisbatkan kepada pendampingnya, serta waktu tepat keislamannya."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Dala’il an-Nubuwwah",
+          "author": "Abu Nu’aim al-Isfahani",
+          "year": "Abad ke-5 H"
+        },
+        {
+          "title": "Al-Kamil fi at-Tarikh",
+          "author": "Ibnu al-Atsir",
+          "year": "Abad ke-7 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dikenal sebagai kahin di wilayah Himyar, Yaman."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Terhentinya pendamping gaibnya dan keislamannya."
+        }
+      ]
+    },
+    "myth-al-afa-al-jurhumi": {
+      "name": "Al-Af'a al-Jurhumi",
+      "typeLabel": "Hakim Bangsa Arab & Kahin Najran",
+      "period": "Masa Pra-Islam Awal",
+      "region": "Najran — Jazirah Arab Selatan",
+      "summary": "Salah satu hakim dan kahin paling bijaksana di Najran pada masa pra-Islam yang namanya menjadi peribahasa: \"Lebih bijak daripada Al-Af’a al-Jurhumi.\" Kitab peribahasa mengisahkan keempat putra Nizar bin Ma’add mendatanginya untuk memutuskan pembagian warisan ayah mereka. Dengan kecermatan membaca jejak dan firasat, ia memecahkan teka-teki wasiat tersebut dengan adil.",
+      "body": [
+        "Masyarakat Arab pra-Islam mendatangi Al-Af’a al-Jurhumi di Najran untuk menyelesaikan sengketa pelik karena kemahirannya memadukan firasat, kahanah, dan ketajaman hukum.",
+        "Kisahnya yang paling terkenal mengisahkan empat putra Nizar—Mudhar, Rabi’ah, Iyad, dan Anmar—yang diujinya melalui jejak seekor unta yang belum pernah mereka lihat sebelum ia menafsirkan simbol warisan ayah mereka."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Masyarakat Arab pra-Islam mendatangi Al-Af’a al-Jurhumi di Najran untuk menyelesaikan sengketa pelik karena kemahirannya memadukan firasat, kahanah, dan ketajaman hukum."
+        },
+        {
+          "type": "p",
+          "text": "Kisahnya yang paling terkenal mengisahkan empat putra Nizar—Mudhar, Rabi’ah, Iyad, dan Anmar—yang diujinya melalui jejak seekor unta yang belum pernah mereka lihat sebelum ia menafsirkan simbol warisan ayah mereka."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Para ahli nasab berbeda mengenai nama asli dan sukunya—sebagian menisbatkannya kepada Jurhum sebagai al-Af’a bin al-Husain, sementara riwayat lain menyebut Madzhij—begitu pula variasi rincian ujian jejak unta."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Majma’ al-Amtsal",
+          "author": "Al-Maidani",
+          "year": "Abad ke-6 H"
+        },
+        {
+          "title": "Al-Bayan wa at-Tabyin",
+          "author": "Al-Jahizh",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kemasyhurannya di Najran sebagai hakim berfirasat tajam."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pencatatan kisah putra-putra Nizar dalam kitab amtsal dan bayan."
+        }
+      ]
+    },
+    "myth-arraf-al-yamama": {
+      "name": "Arraf al-Yamamah",
+      "typeLabel": "Peramal & Tabib Tradisional al-Yamamah",
+      "period": "Masa Pra-Islam & Awal Islam",
+      "region": "Al-Yamamah — Jazirah Arab Tengah",
+      "summary": "Salah satu peramal terkenal di jantung Jazirah Arab yang namanya erat dengan keahlian menyingkap penyakit batin dan kegundahan jiwa. Penyair Udzri Urwah bin Hizam mengabadikannya bersama Arraf Najd dalam syairnya ketika pengobatan biasa tak mampu menyembuhkan kerinduan. Sumber sastra menggambarkan keluarga membawa penderita kepadanya untuk mencari petunjuk dan penawar.",
+      "body": [
+        "Dalam tradisi Arab klasik, kata arraf merujuk kepada ahli yang memadukan ilmu jejak, firasat, dan pembacaan tanda untuk menemukan barang hilang atau sebab penyakit tersembunyi.",
+        "Dalam memori sastra, namanya melambangkan batas tertinggi keahlian tabib manusia ketika berhadapan dengan duka cinta yang mendalam sebagaimana dalam kisah Urwah bin Hizam."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dalam tradisi Arab klasik, kata arraf merujuk kepada ahli yang memadukan ilmu jejak, firasat, dan pembacaan tanda untuk menemukan barang hilang atau sebab penyakit tersembunyi."
+        },
+        {
+          "type": "p",
+          "text": "Dalam memori sastra, namanya melambangkan batas tertinggi keahlian tabib manusia ketika berhadapan dengan duka cinta yang mendalam sebagaimana dalam kisah Urwah bin Hizam."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Kitab sastra berbeda dalam menyebut nama pribadinya—ada yang menyebut Rabah bin Ajalah atau Rabah bin Kuhailah, sementara yang lain hanya menyebut gelarnya—serta terdapat perbedaan penisbatan bait syair terkenal tersebut."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Asy-Syi’r wa asy-Syu’ara",
+          "author": "Ibnu Qutaibah",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Syarh Diwan al-Hamasah",
+          "author": "Al-Khatib at-Tibrizi",
+          "year": "Abad ke-5 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Akar tradisi firasat dan pengobatan rakyat di al-Yamamah."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Terekam luas dalam syair Udzri dan antologi sastra."
+        }
+      ]
+    },
+    "myth-arraf-najd": {
+      "name": "Arraf Najd",
+      "typeLabel": "Peramal Dataran Tinggi Najd dalam Sastra",
+      "period": "Masa Pra-Islam & Awal Islam",
+      "region": "Najd — Jantung Jazirah Arab",
+      "summary": "Padanan dari wilayah Najd bagi Arraf al-Yamamah dalam syair Arab klasik sebagai lambang tabib padang pasir yang didatangi saat segala ikhtiar buntu. Karya sastra mencatat namanya berdampingan dengan Arraf al-Yamamah dalam syair-syair cinta klasik. Di luar ketenarannya dalam puisi, tidak ditemukan biografi sejarah terpisah yang seragam mengenainya.",
+      "body": [
+        "Sosok Arraf Najd dalam kitab sastra mencerminkan gambaran tabib padang pasir Najd yang membaca tanda alam, kecemasan jiwa, dan penyakit yang tak tampak.",
+        "Karena sumber klasik tidak mewariskan riwayat hidup terperinci di luar kutipan syair, ia bertahan sebagai arketipe sastra tentang batas pengetahuan manusia."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sosok Arraf Najd dalam kitab sastra mencerminkan gambaran tabib padang pasir Najd yang membaca tanda alam, kecemasan jiwa, dan penyakit yang tak tampak."
+        },
+        {
+          "type": "p",
+          "text": "Karena sumber klasik tidak mewariskan riwayat hidup terperinci di luar kutipan syair, ia bertahan sebagai arketipe sastra tentang batas pengetahuan manusia."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Para pensyarah diwan berbeda pendapat apakah Arraf Najd adalah seorang tabib-peramal tertentu di Najd tanpa nama yang tercatat atau sekadar pasangan puitis bagi Arraf al-Yamamah."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Syarh Diwan al-Hamasah",
+          "author": "Al-Khatib at-Tibrizi",
+          "year": "Abad ke-5 H"
+        },
+        {
+          "title": "Lisan al-Arab",
+          "author": "Ibnu Manzhur",
+          "year": "Abad ke-8 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Tradisi lisan tabib padang pasir di pedalaman Najd."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Penafsiran oleh para komentator puisi Arab klasik."
+        }
+      ]
+    },
+    "myth-sawad-ibn-qarib": {
+      "name": "Sawad bin Qarib al-Azdi ad-Dausi (RA)",
+      "typeLabel": "Sahabat Mulia yang Meninggalkan Kahanah untuk Islam",
+      "period": "Akhir Pra-Islam & Era Para Sahabat",
+      "region": "As-Sarat & Tihamah (Azd Daus)",
+      "summary": "Seorang Sahabat mulia dari kabilah Azd Daus yang biografinya dicatat dalam kitab-kitab Sahabat seperti al-Isti’ab, Usd al-Ghabah, dan al-Ishabah. Sumber meriwayatkan bahwa sebelum Islam ia menjadi kahin hingga pendamping gaibnya membangunkannya dalam tidur dan mengabarkan diutusnya Rasul di Makkah. Sawad bin Qarib (radhiyallahu anhu) segera berangkat memeluk Islam dan berpegang teguh pada Al-Qur’an.",
+      "body": [
+        "Kitab biografi para Sahabat menyebutkan bahwa Sawad bin Qarib al-Azdi ad-Dausi (radhiyallahu anhu) berasal dari kawasan as-Sarat dan Tihamah serta dikenal berpraktik kahanah pada masa jahiliah sebelum Allah memberinya hidayah.",
+        "Riwayat menyebutkan pendamping gaibnya membangunkannya pada malam hari sambil mewartakan utusan dari keturunan Lu’ayy bin Ghalib; maka Sawad segera berangkat, memeluk Islam dengan teguh, dan kelak menegaskan kepada Khalifah Umar bin al-Khattab bahwa ia tak pernah kembali kepada kahanah setelah Allah memuliakannya dengan Al-Qur’an."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kitab biografi para Sahabat menyebutkan bahwa Sawad bin Qarib al-Azdi ad-Dausi (radhiyallahu anhu) berasal dari kawasan as-Sarat dan Tihamah serta dikenal berpraktik kahanah pada masa jahiliah sebelum Allah memberinya hidayah."
+        },
+        {
+          "type": "p",
+          "text": "Riwayat menyebutkan pendamping gaibnya membangunkannya pada malam hari sambil mewartakan utusan dari keturunan Lu’ayy bin Ghalib; maka Sawad segera berangkat, memeluk Islam dengan teguh, dan kelak menegaskan kepada Khalifah Umar bin al-Khattab bahwa ia tak pernah kembali kepada kahanah setelah Allah memuliakannya dengan Al-Qur’an."
+        },
+        {
+          "type": "note",
+          "text": "Catatan syair: Bait-bait syair yang diriwayatkan dalam kisah ini dinukil dalam kitab-kitab biografi Sahabat (al-Isti’ab, Usd al-Ghabah, dan al-Ishabah); teks syair yang belum diverifikasi secara ketat sengaja tidak dicantumkan dan dirujukkan langsung ke kitab-kitab tersebut."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sejumlah jalur periwayatan berbeda rincian mengenai nisbah sukunya (ad-Dausi atau as-Sadusi al-Azdi), jumlah malam datangnya seruan tersebut, serta variasi redaksi percakapannya dengan Umar bin al-Khattab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Isti’ab fi Ma’rifat al-Ashhab",
+          "author": "Ibnu Abdil Barr",
+          "year": "Abad ke-5 H"
+        },
+        {
+          "title": "Usd al-Ghabah fi Ma’rifat ash-Shahabah",
+          "author": "Ibnu al-Atsir",
+          "year": "Abad ke-7 H"
+        },
+        {
+          "title": "Al-Ishabah fi Tamyiz ash-Shahabah",
+          "author": "Ibnu Hajar al-Asqalani",
+          "year": "Abad ke-9 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kisah awalnya di kawasan as-Sarat sebelum kedatangan Islam."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Keislaman dan keteguhannya di masa para Sahabat."
+        }
+      ]
+    },
+    "myth-sajah-bint-al-harith": {
+      "name": "Sajah binti al-Harits",
+      "typeLabel": "Tokoh Sejarah pada Masa Perang Riddah",
+      "period": "Perang Riddah (11–12 H)",
+      "region": "Jazirah Efrat, Wilayah Tamim & al-Yamamah",
+      "summary": "Tokoh sejarah yang muncul dalam kekacauan setelah wafatnya Nabi, mengaku sebagai nabi dan memimpin rombongan kabilah dari Jazirah Efrat menuju al-Yamamah. Kronik sejarah mencatat pertemuannya dan kesepakatan damai sementara dengan Musailamah bin Habib sebelum kembali ke utara. Sejumlah sumber mencatat bahwa ia kemudian meninggalkan klaim itu dan memeluk Islam di Basrah.",
+      "body": [
+        "Sajah binti al-Harits tampil pada tahun 11 H dengan menghimpun pengikut dari sebagian Bani Tamim, Bakr, dan Taghlib lalu bergerak ke wilayah al-Yamamah.",
+        "Di luar al-Yamamah ia mengadakan perundingan dan kesepakatan dengan Musailamah bin Habib lalu pulang ke wilayah utara; setelah Perang Riddah berakhir, kitab-kitab tarajim mencatat riwayat tentang kepindahannya ke Basrah dan keislamannya."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sajah binti al-Harits tampil pada tahun 11 H dengan menghimpun pengikut dari sebagian Bani Tamim, Bakr, dan Taghlib lalu bergerak ke wilayah al-Yamamah."
+        },
+        {
+          "type": "p",
+          "text": "Di luar al-Yamamah ia mengadakan perundingan dan kesepakatan dengan Musailamah bin Habib lalu pulang ke wilayah utara; setelah Perang Riddah berakhir, kitab-kitab tarajim mencatat riwayat tentang kepindahannya ke Basrah dan keislamannya."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sejarawan berbeda rincian mengenai nasab kesukuannya—mayoritas menisbatkan jalur ayahnya ke Bani Yarbu dari Tamim sementara masa tumbuhnya di kalangan Bani Taghlib yang beragama Nasrani—serta rincian perjanjiannya dengan Musailamah dan lokasi pasti keislamannya kemudian (Basrah atau Kufah)."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh ar-Rusul wa al-Muluk",
+          "author": "Muhammad bin Jarir ath-Thabari",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Al-Kamil fi at-Tarikh",
+          "author": "Ibnu al-Atsir",
+          "year": "Abad ke-7 H"
+        },
+        {
+          "title": "Al-Ishabah fi Tamyiz ash-Shahabah",
+          "author": "Ibnu Hajar al-Asqalani",
+          "year": "Abad ke-9 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Gerakannya tahun 11 H, pertemuan dengan Musailamah, dan kabar keislamannya kelak."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pencatatan peristiwa Riddah dalam karya ath-Thabari dan Ibnu al-Atsir."
+        }
+      ]
+    },
+    "myth-fatima-bint-murr": {
+      "name": "Fathimah binti Murr al-Khats'amiyyah",
+      "typeLabel": "Perempuan Berpengetahuan dalam Riwayat Sirah",
+      "period": "Menjelang Tahun Gajah (Makkah)",
+      "region": "Makkah & Wilayah Khats'am",
+      "summary": "Seorang perempuan dari kabilah Khats’am yang disebut dalam kitab-kitab Sirah Nabawiyah terkait peristiwa menjelang pernikahan Abdullah bin Abdul Muththalib dengan Aminah binti Wahb di Makkah. Riwayat menyebutkan ia pernah membaca kitab-kitab terdahulu dan melihat cahaya khusus pada wajah Abdullah. Setelah Abdullah menikahi Aminah, ia menyampaikan bahwa tanda yang dilihatnya itu telah berpindah.",
+      "body": [
+        "Kitab-kitab Sirah seperti Sirah Ibnu Hisyam, Thabaqat Ibnu Sa’d, dan Tarikh ath-Thabari mencatat riwayat Fathimah binti Murr al-Khats’amiyyah saat Abdullah bin Abdul Muththalib berjalan di Makkah bersama ayahnya.",
+        "Sumber menuturkan bahwa ia melihat cahaya pada wajah Abdullah sesuai tanda yang pernah dibacanya dalam kitab-kitab lama lalu menawari pernikahan; Abdullah menolak dan menikahi Aminah binti Wahb, dan ketika bertemu kembali ia menyatakan cahaya tersebut telah berlalu dari wajahnya."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kitab-kitab Sirah seperti Sirah Ibnu Hisyam, Thabaqat Ibnu Sa’d, dan Tarikh ath-Thabari mencatat riwayat Fathimah binti Murr al-Khats’amiyyah saat Abdullah bin Abdul Muththalib berjalan di Makkah bersama ayahnya."
+        },
+        {
+          "type": "p",
+          "text": "Sumber menuturkan bahwa ia melihat cahaya pada wajah Abdullah sesuai tanda yang pernah dibacanya dalam kitab-kitab lama lalu menawari pernikahan; Abdullah menolak dan menikahi Aminah binti Wahb, dan ketika bertemu kembali ia menyatakan cahaya tersebut telah berlalu dari wajahnya."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sumber Sirah berbeda dalam menyebut nama dan sukunya; Ibnu Ishaq dan Ibnu Hisyam menamakannya Fathimah binti Murr al-Khats’amiyyah, sedangkan jalur lain dalam ath-Thabari dan Ibnu Sa’d menyebut nama seperti Ummu Qital binti Naufal al-Asadiyyah atau Laila al-Adawiyyah."
+        }
+      ],
+      "sources": [
+        {
+          "title": "As-Sirah an-Nabawiyyah",
+          "author": "Ibnu Hisyam",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Ath-Thabaqat al-Kubra",
+          "author": "Muhammad bin Sa’d",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Tarikh ar-Rusul wa al-Muluk",
+          "author": "Muhammad bin Jarir ath-Thabari",
+          "year": "Abad ke-4 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Riwayatnya di Makkah menjelang Tahun Gajah."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pembukuan dalam kitab Sirah Nabawiyah dan Thabaqat."
+        }
+      ]
+    },
+    "myth-musaylima-ibn-habib": {
+      "name": "Musailamah bin Habib",
+      "typeLabel": "Pengaku Nabi di Wilayah al-Yamamah",
+      "period": "Akhir Masa Kenabian & Perang Riddah (10–12 H)",
+      "region": "Al-Yamamah — Wilayah Bani Hanifah",
+      "summary": "Salah satu pengaku nabi utama di Jazirah Arab yang muncul di kalangan Bani Hanifah di wilayah al-Yamamah pada akhir masa kenabian. Dengan memanfaatkan solidaritas kesukuan setelah 11 H serta perjanjian sementara dengan Sajah binti al-Harits, pengaruhnya meluas hingga memicu pertempuran besar. Gerakannya berakhir setelah pasukan Khalid bin al-Walid mengalahkan pasukannya pada Pertempuran Aqraba tahun 12 H.",
+      "body": [
+        "Musailamah bin Habib sempat datang bersama delegasi Bani Hanifah ke Madinah pada Tahun Utusan, lalu kembali ke al-Yamamah dan menyatakan klaim kenabian dengan ungkapan bersajak.",
+        "Dengan dukungan di Hajr dan al-Yamamah ia sempat menahan ekspedisi awal hingga Khalid bin al-Walid memimpin pasukan besar ke Aqraba tempat Musailamah tewas dan al-Yamamah kembali tunduk."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Musailamah bin Habib sempat datang bersama delegasi Bani Hanifah ke Madinah pada Tahun Utusan, lalu kembali ke al-Yamamah dan menyatakan klaim kenabian dengan ungkapan bersajak."
+        },
+        {
+          "type": "p",
+          "text": "Dengan dukungan di Hajr dan al-Yamamah ia sempat menahan ekspedisi awal hingga Khalid bin al-Walid memimpin pasukan besar ke Aqraba tempat Musailamah tewas dan al-Yamamah kembali tunduk."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sumber sejarah berbeda mengenai perannya dalam delegasi Bani Hanifah, nama awalnya (Tsumamah, Harun, atau Musailamah), dan perkiraan jumlah pasukan di Aqraba, serta mencatat bahwa kutipan sajak yang dinisbatkan kepadanya hanya tersebar dalam catatan sejarah tanpa mutawatir."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh ar-Rusul wa al-Muluk",
+          "author": "Muhammad bin Jarir ath-Thabari",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "As-Sirah an-Nabawiyyah",
+          "author": "Ibnu Hisyam",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Al-Kamil fi at-Tarikh",
+          "author": "Ibnu al-Atsir",
+          "year": "Abad ke-7 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Klaimnya di al-Yamamah dan gugurnya di Pertempuran Aqraba pada 12 H."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Didokumentasikan dalam kitab maghazi dan sejarah umum."
+        }
+      ]
+    },
+    "myth-tulayha-ibn-khuwaylid": {
+      "name": "Thulaihah bin Khuwailid al-Asadi",
+      "typeLabel": "Pemuka Bani Asad yang Kembali ke Islam",
+      "period": "Perang Riddah & Pembebasan Wilayah (11–21 H)",
+      "region": "Samira & Buzakhah — Najd (Bani Asad)",
+      "summary": "Kesatria dan pemuka Bani Asad yang sempat mengaku nabi di Najd pada akhir masa kenabian dan awal Perang Riddah. Ia menghimpun koalisi dari Ghatafan dan suku sekitarnya sebelum dikalahkan Khalid bin al-Walid pada Pertempuran Buzakhah tahun 11 H. Namun Thulaihah kemudian bertobat tulus, kembali memeluk Islam, dan berjuang dengan terhormat dalam pembebasan Irak termasuk Qadisiyah dan Nahawand.",
+      "body": [
+        "Thulaihah bin Khuwailid memiliki kedudukan di Bani Asad sebelum memakai gaya sajak kahanah untuk menggalang sekutu di Najd pada awal kekhalifahan Abu Bakar ash-Shiddiq.",
+        "Setelah kalah di Buzakhah ia melarikan diri ke Syam lalu bertobat dengan tulus, kembali ke Madinah dan Makkah pada masa Umar bin al-Khattab, dan berjasa dalam peperangan di Irak hingga wafat di Nahawand."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thulaihah bin Khuwailid memiliki kedudukan di Bani Asad sebelum memakai gaya sajak kahanah untuk menggalang sekutu di Najd pada awal kekhalifahan Abu Bakar ash-Shiddiq."
+        },
+        {
+          "type": "p",
+          "text": "Setelah kalah di Buzakhah ia melarikan diri ke Syam lalu bertobat dengan tulus, kembali ke Madinah dan Makkah pada masa Umar bin al-Khattab, dan berjasa dalam peperangan di Irak hingga wafat di Nahawand."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sejarawan berbeda pendapat mengenai apakah klaimnya dimulai saat Nabi sakit atau setelah wafatnya, serta apakah tobatnya berlangsung pada akhir masa Abu Bakar atau awal kekhalifahan Umar; para ahli biografi menegaskan kebaikan keislamannya setelah bertobat."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh ar-Rusul wa al-Muluk",
+          "author": "Muhammad bin Jarir ath-Thabari",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Al-Ishabah fi Tamyiz ash-Shahabah",
+          "author": "Ibnu Hajar al-Asqalani",
+          "year": "Abad ke-9 H"
+        },
+        {
+          "title": "Al-Bidayah wa an-Nihayah",
+          "author": "Ibnu Katsir",
+          "year": "Abad ke-8 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Pertempuran Buzakhah tahun 11 H lalu tobat dan jasanya di Qadisiyah dan Nahawand."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Pencatatan riwayat Riddah dan tobatnya dalam kitab tarikh."
+        }
+      ]
+    },
+    "myth-al-aswad-al-ansi": {
+      "name": "Al-Aswad al-Ansi",
+      "typeLabel": "Pengaku Nabi di Yaman",
+      "period": "10–11 H",
+      "region": "Sanaa & Najran — Yaman",
+      "summary": "Abhalah bin Ka’b al-Ansi yang dikenal sebagai Al-Aswad al-Ansi dan Dzu al-Khimar, memimpin pemberontakan bersenjata di Yaman pada akhir tahun 10 H. Dengan dukungan sebagian suku Madzhij ia berhasil merebut Najran dan Sanaa untuk sementara waktu. Kekuasaannya berakhir ketika tokoh-tokoh Muslim setempat di Sanaa menyingkirkannya tidak lama sebelum kabar wafatnya Nabi.",
+      "body": [
+        "Muncul di Yaman pada akhir tahun 10 H, al-Aswad al-Ansi dijuluki Dzu al-Khimar karena sering menutupi wajahnya dan menyampaikan ucapan bersajak yang samar.",
+        "Ia cepat menguasai Najran dan Sanaa bersama pasukannya, tetapi koalisi yang dipimpin Fairuz ad-Dailami dan Qais bin Maksyuh di Sanaa menggulingkan dan menewaskannya sehingga keamanan wilayah kembali pulih."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Muncul di Yaman pada akhir tahun 10 H, al-Aswad al-Ansi dijuluki Dzu al-Khimar karena sering menutupi wajahnya dan menyampaikan ucapan bersajak yang samar."
+        },
+        {
+          "type": "p",
+          "text": "Ia cepat menguasai Najran dan Sanaa bersama pasukannya, tetapi koalisi yang dipimpin Fairuz ad-Dailami dan Qais bin Maksyuh di Sanaa menggulingkan dan menewaskannya sehingga keamanan wilayah kembali pulih."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sumber sejarah berbeda mengenai lama kekuasaannya di Sanaa antara tiga atau empat bulan serta rincian peran Fairuz ad-Dailami, Qais bin Maksyuh, dan suku-suku Yaman yang terlibat."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Tarikh ar-Rusul wa al-Muluk",
+          "author": "Muhammad bin Jarir ath-Thabari",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Futuh al-Buldan",
+          "author": "Al-Baladzuri",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Al-Kamil fi at-Tarikh",
+          "author": "Ibnu al-Atsir",
+          "year": "Abad ke-7 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Pemberontakan di Najran dan Sanaa serta kejatuhannya tahun 11 H."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Dicatat dalam kitab-kitab futuh dan sejarah awal Islam."
+        }
+      ]
+    },
+    "myth-amr-ibn-barraq": {
+      "name": "Amr bin Barraq al-Hamdani",
+      "typeLabel": "Pelari dan Penyair Hamdan Pra-Islam",
+      "period": "Era Pra-Islam — sekitar abad ke-6 M (perkiraan)",
+      "region": "Wilayah Hamdan di Yaman & perbatasan Hijaz (perkiraan)",
+      "summary": "Penyair dan pelari cepat dari kabilah Hamdan pada masa pra-Islam yang dicatat dalam kitab sastra klasik sebagai salah satu pelari gurun tercepat. Riwayat sastra sering mengaitkannya dengan Ta’abbata Syarran dan asy-Syanfara dalam kisah perjalanan gunung dan gurun antara Yaman dan Hijaz. Sumber klasik menekankan ketangkasannya melintasi lembah curam untuk meloloskan diri dari pengejaran berkuda.",
+      "body": [
+        "Kitab sastra dan biografi mencatat bahwa Amr bin Barraq al-Hamdani berasal dari Yaman dan menjelajahi lembah as-Sarat hingga perbatasan Hijaz, terkenal karena kecepatan larinya yang disamakan dengan kuda pacu di celah pegunungan.",
+        "Karya seperti al-Aghani dan Khizanat al-Adab mengaitkan namanya dengan Ta’abbata Syarran dan asy-Syanfara dalam kisah pelarian gurun, dengan variasi perawi mengenai urutan peristiwa dan rincian tempat."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kitab sastra dan biografi mencatat bahwa Amr bin Barraq al-Hamdani berasal dari Yaman dan menjelajahi lembah as-Sarat hingga perbatasan Hijaz, terkenal karena kecepatan larinya yang disamakan dengan kuda pacu di celah pegunungan."
+        },
+        {
+          "type": "p",
+          "text": "Karya seperti al-Aghani dan Khizanat al-Adab mengaitkan namanya dengan Ta’abbata Syarran dan asy-Syanfara dalam kisah pelarian gurun, dengan variasi perawi mengenai urutan peristiwa dan rincian tempat."
+        },
+        {
+          "type": "note",
+          "text": "Catatan sumber: Riwayat berbeda mengenai cabang suku Hamdan asalnya dan kronologi tepatnya. Bait syair yang belum terverifikasi tidak dicantumkan di sini dan dirujuk ke al-Aghani, Khizanat al-Adab, dan al-A’lam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abdul Qadir al-Baghdadi",
+          "year": "Abad ke-11 H"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khairuddin az-Zirikli",
+          "year": "Abad ke-14 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Dikenal di kalangan pelari gurun dari Hamdan dan perbatasan Hijaz menurut catatan sastra (perkiraan)."
+        }
+      ]
+    },
+    "myth-abu-khirash-al-hudhali": {
+      "name": "Abu Khirasy al-Hudzali (Khuwailid bin Murrah)",
+      "typeLabel": "Penyair dan Pelari Mukhadhram dari Hudzail",
+      "period": "Akhir Pra-Islam & Awal Islam — wafat pada masa kekhalifahan Umar bin al-Khaththab RA (perkiraan)",
+      "region": "Wilayah Hudzail di Hijaz dan Pegunungan as-Sarat (perkiraan)",
+      "summary": "Khuwailid bin Murrah al-Hudzali yang dikenal sebagai Abu Khirasy adalah penyair dan pelari cepat dari kabilah Hudzail yang mengalami masa pra-Islam lalu masuk Islam. Sumber klasik menjaga syairnya tentang ketabahan, penghormatan kepada tamu, dan ratapan keluarga. Riwayat menyebutkan ia wafat pada masa kekhalifahan Umar bin al-Khaththab RA akibat gigitan ular saat keluar malam mengambil air untuk tamunya.",
+      "body": [
+        "Abu Khirasy al-Hudzali dikenal sebagai pelari cepat dan penyair sebelum Islam, kemudian memeluk Islam dan tinggal di wilayah Hudzail di Hijaz sambil mewariskan syair ratapan bagi saudaranya Urwah bin Murrah.",
+        "Kitab sastra dan biografi mengisahkan bahwa ketika kedatangan tamu pada malam hari, ia berjalan tanpa alas kaki mencari air lalu digigit ular di jalan dan tetap mengantar air bagi tamunya sebelum wafat pada masa Umar bin al-Khaththab RA."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Abu Khirasy al-Hudzali dikenal sebagai pelari cepat dan penyair sebelum Islam, kemudian memeluk Islam dan tinggal di wilayah Hudzail di Hijaz sambil mewariskan syair ratapan bagi saudaranya Urwah bin Murrah."
+        },
+        {
+          "type": "p",
+          "text": "Kitab sastra dan biografi mengisahkan bahwa ketika kedatangan tamu pada malam hari, ia berjalan tanpa alas kaki mencari air lalu digigit ular di jalan dan tetap mengantar air bagi tamunya sebelum wafat pada masa Umar bin al-Khaththab RA."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat (differs between sources): Dalam kitab al-Ishabah fi Tamyiz ash-Shahabah, Ibnu Hajar al-Asqalani menempatkannya pada Golongan Ketiga (Mukhadhramun yang mengalami Jahiliyah dan Islam tanpa kepastian perjumpaan langsung sebagai Sahabat), sementara beberapa kitab lain mencantumkannya dalam berita Sahabat; status kesahabatan langsung tidak dipastikan di sini dan ditandai untuk tinjauan."
+        },
+        {
+          "type": "note",
+          "text": "Catatan syair: Bait syair yang belum terverifikasi tidak dicantumkan di sini; rujuk Syarh Asy’ar al-Hudzaliyyin, al-Aghani, dan al-Ishabah."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Al-Ishabah fi Tamyiz ash-Shahabah",
+          "author": "Ibnu Hajar al-Asqalani",
+          "year": "Abad ke-9 H"
+        },
+        {
+          "title": "Syarh Asy’ar al-Hudzaliyyin",
+          "author": "Abu Sa’id as-Sukkari",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Asy-Syi’r wa asy-Syu’ara",
+          "author": "Ibnu Qutaibah",
+          "year": "Abad ke-3 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kiprah awalnya di kabilah Hudzail sebagai pelari dan penyair sebelum Islam (perkiraan)."
+        },
+        {
+          "era": "Awal Islam",
+          "note": "Memeluk Islam dan wafat pada masa kekhalifahan Umar bin al-Khaththab RA saat melayani tamu."
+        }
+      ]
+    },
+    "myth-malik-ibn-al-rayb": {
+      "name": "Malik bin ar-Raib at-Tamimi",
+      "typeLabel": "Penyair Bani Tamim Awal Era Umayyah Terkenal Lewat Ratapan Diri",
+      "period": "Awal Islam & Awal Era Umayyah — pertengahan abad ke-1 H (perkiraan)",
+      "region": "Padang Bani Tamim di Najd dan jalur Khurasan (perkiraan)",
+      "summary": "Penyair historis dari Bani Mazin (Bani Tamim) pada awal masa Umayyah yang sempat hidup mengembara sebagai orang buangan di padang Najd. Ia kemudian bergabung bersama Gubernur Sa’id bin Utsman bin Affan dalam ekspedisi menuju Khurasan setelah meninggalkan kehidupan pengembaraan. Ketika jatuh sakit jauh dari kampung halaman, ia menggubah syair ratapan diri yang sangat masyhur dalam sastra Arab.",
+      "body": [
+        "Sumber sejarah dan sastra mencatat Malik bin ar-Raib al-Mazini at-Tamimi mulanya hidup sebagai pengembara padang Najd bersama beberapa kawan sebelum dipanggil oleh Sa’id bin Utsman bin Affan pada awal era Umayyah.",
+        "Ia turut dalam perjalanan ke Khurasan, lalu jatuh sakit jauh dari padang rumput Tamim di Najd, dan sumber klasik meriwayatkan kasidah ratapannya tentang keterasingan serta kerinduan pada tanah kelahiran."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sumber sejarah dan sastra mencatat Malik bin ar-Raib al-Mazini at-Tamimi mulanya hidup sebagai pengembara padang Najd bersama beberapa kawan sebelum dipanggil oleh Sa’id bin Utsman bin Affan pada awal era Umayyah."
+        },
+        {
+          "type": "p",
+          "text": "Ia turut dalam perjalanan ke Khurasan, lalu jatuh sakit jauh dari padang rumput Tamim di Najd, dan sumber klasik meriwayatkan kasidah ratapannya tentang keterasingan serta kerinduan pada tanah kelahiran."
+        },
+        {
+          "type": "note",
+          "text": "Riwayat berbeda mengenai sebab langsung wafatnya di jalan Khurasan atau Merv (sakit berat, gigitan ular di dalam sepatu, atau luka lama) serta jumlah bait kasidah ratapannya; bait yang belum terverifikasi tidak dicantumkan di sini dan dirujuk ke asy-Syi’r wa asy-Syu’ara, al-Aghani, dan Khizanat al-Adab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Asy-Syi’r wa asy-Syu’ara",
+          "author": "Ibnu Qutaibah",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abdul Qadir al-Baghdadi",
+          "year": "Abad ke-11 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Awal Islam",
+          "note": "Masa pengembaraan di padang Tamim lalu perjalanan bersama Sa’id bin Utsman ke Khurasan pada awal era Umayyah (perkiraan)."
+        },
+        {
+          "era": "Era Abbasiyah",
+          "note": "Kodifikasi kasidah ratapan diri dan biografinya dalam kitab antologi oleh Ibnu Qutaibah, al-Isfahani, dan al-Baghdadi."
+        }
+      ]
+    },
+    "myth-hajiz-al-azdi": {
+      "name": "Hajiz al-Azdi",
+      "typeLabel": "Pelari dan Penyair Azd Pra-Islam (Sedikit Sumber)",
+      "period": "Era Pra-Islam — sekitar abad ke-6 M (perkiraan)",
+      "region": "Pegunungan as-Sarat dan Tihamah (perkiraan)",
+      "summary": "Pelari dan penyair pra-Islam dari kabilah Azd yang disebut dalam kitab sastra di kalangan pelari ulung pegunungan as-Sarat dan Tihamah. Tradisi sastra mengaitkan ketangkasannya dengan asy-Syanfara dan Ta’abbata Syarran dalam menempuh jalur pegunungan dengan berjalan kaki. Catatan biografi dan penggalan syair tentangnya yang bertahan tergolong sangat sedikit dan tersebar.",
+      "body": [
+        "Sejarawan sastra Arab menyebut Hajiz bin Auf al-Azdi di antara para pelari pegunungan as-Sarat pada masa pra-Islam yang sanggup menempuh jalur terjal dengan cepat.",
+        "Keterangan yang tersisa hanya berupa anekdot singkat dan fragmen syair tentang kelolosannya di celah bukit tanpa catatan riwayat hidup yang lengkap."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sejarawan sastra Arab menyebut Hajiz bin Auf al-Azdi di antara para pelari pegunungan as-Sarat pada masa pra-Islam yang sanggup menempuh jalur terjal dengan cepat."
+        },
+        {
+          "type": "p",
+          "text": "Keterangan yang tersisa hanya berupa anekdot singkat dan fragmen syair tentang kelolosannya di celah bukit tanpa catatan riwayat hidup yang lengkap."
+        },
+        {
+          "type": "note",
+          "text": "Sedikit sumber (few sources): Catatan biografi dan syair yang tersisa mengenai Hajiz al-Azdi sangat terbatas dan terpisah-pisah tanpa tanggal lahir atau wafat yang pasti."
+        },
+        {
+          "type": "note",
+          "text": "Catatan syair: Bait syair yang belum terverifikasi tidak dicantumkan di sini; rujuk al-Aghani, al-Mu’talif wa al-Mukhtalif karya al-Amidi, dan al-A’lam."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Al-Mu’talif wa al-Mukhtalif",
+          "author": "Al-Amidi",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khairuddin az-Zirikli",
+          "year": "Abad ke-14 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Disebut di kalangan pelari kabilah Azd di as-Sarat dan Tihamah dalam catatan sastra yang terbatas (perkiraan)."
+        }
+      ]
+    },
+    "myth-qays-ibn-al-haddadiyya": {
+      "name": "Qais bin al-Haddadiyyah al-Khuza'i",
+      "typeLabel": "Penyair Sa'alik dan Pengembara dari Khuza'ah",
+      "period": "Era Pra-Islam — akhir abad ke-6 M (perkiraan)",
+      "region": "Sekitar Makkah, Hijaz, dan Tihamah (perkiraan)",
+      "summary": "Qais bin Munqidz al-Khuza’i yang dinisbatkan kepada ibunya al-Haddadiyyah adalah penyair pra-Islam dari Khuza’ah yang tergolong dalam barisan Sa’alik di wilayah Hijaz. Kitab sastra meriwayatkan bahwa sukunya melepaskan tanggung jawab hukum atas dirinya secara terbuka di pasar Ukaz (khal’). Ia dikenal lewat kisah pengembaraan padang pasir sekaligus syair cinta yang diabadikan dalam antologi klasik.",
+      "body": [
+        "Dalam kitab al-Aghani, Qais bin al-Haddadiyyah al-Khuza’i digambarkan sebagai penunggang kuda dan penyair yang dilepaskan ikatan sukunya di musim Ukaz agar kabilahnya tidak menanggung tuntutan tebusan atas serangannya.",
+        "Setelah itu ia berpindah-pindah di celah bukit Hijaz dan Tihamah; riwayat klasik berbeda mengenai lokasi wafatnya, sementara antologi sastra mencatat syair cintanya."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dalam kitab al-Aghani, Qais bin al-Haddadiyyah al-Khuza’i digambarkan sebagai penunggang kuda dan penyair yang dilepaskan ikatan sukunya di musim Ukaz agar kabilahnya tidak menanggung tuntutan tebusan atas serangannya."
+        },
+        {
+          "type": "p",
+          "text": "Setelah itu ia berpindah-pindah di celah bukit Hijaz dan Tihamah; riwayat klasik berbeda mengenai lokasi wafatnya, sementara antologi sastra mencatat syair cintanya."
+        },
+        {
+          "type": "note",
+          "text": "Perbedaan riwayat: Sumber sastra berbeda dalam rincian nasabnya, peristiwa pelepasan suku di Ukaz, serta tempat kematiannya pada akhir masa pra-Islam; bait yang belum terverifikasi tidak dicantumkan dan dirujuk ke al-Aghani serta Khizanat al-Adab."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abdul Qadir al-Baghdadi",
+          "year": "Abad ke-11 H"
+        },
+        {
+          "title": "Al-A’lam",
+          "author": "Khairuddin az-Zirikli",
+          "year": "Abad ke-14 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Kisah pelepasan ikatan sukunya di pasar Ukaz dan pengembaraannya di Hijaz pada akhir pra-Islam (perkiraan)."
+        }
+      ]
+    },
+    "myth-sakhr-al-ghayy-al-hudhali": {
+      "name": "Shakhr al-Ghayy al-Hudzali",
+      "typeLabel": "Penyair Hudzail Pra-Islam dan Penyerbu Pegunungan (Perlu Tinjauan)",
+      "period": "Era Pra-Islam — akhir abad ke-6 M (perkiraan)",
+      "region": "Wilayah Hudzail di Hijaz dan as-Sarat (perkiraan)",
+      "summary": "Shakhr bin Abdullah al-Hudzali yang dijuluki Shakhr al-Ghayy adalah penyair pra-Islam dari Bani Khuna’ah (Hudzail) yang syair dan kisahnya tersimpan dalam Syarh Asy’ar al-Hudzaliyyin dan al-Aghani. Sumber klasik mencatat kisah penyerbuannya di jalur pegunungan Hijaz serta ratapannya bagi putranya Talid. Para penelaah mencatat perlunya peninjauan atas pengelompokannya antara golongan Sa’alik dan penyerbu suku Hudzail.",
+      "body": [
+        "As-Sukkari dalam Syarh Asy’ar al-Hudzaliyyin dan al-Isfahani dalam al-Aghani menghimpun sejumlah riwayat dan syair Shakhr al-Ghayy al-Hudzali di lembah Hijaz pada akhir masa pra-Islam.",
+        "Syair yang dinisbatkan kepadanya menggambarkan tebing gunung, senjata, dan badai gurun, namun peneliti memperdebatkan batas klasifikasinya antara penyair Sa’alik yang terputus dari suku dan penyerbu kabilah Hudzail."
+      ],
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As-Sukkari dalam Syarh Asy’ar al-Hudzaliyyin dan al-Isfahani dalam al-Aghani menghimpun sejumlah riwayat dan syair Shakhr al-Ghayy al-Hudzali di lembah Hijaz pada akhir masa pra-Islam."
+        },
+        {
+          "type": "p",
+          "text": "Syair yang dinisbatkan kepadanya menggambarkan tebing gunung, senjata, dan badai gurun, namun peneliti memperdebatkan batas klasifikasinya antara penyair Sa’alik yang terputus dari suku dan penyerbu kabilah Hudzail."
+        },
+        {
+          "type": "note",
+          "text": "Perlu tinjauan (needs review): Entri ini memerlukan tinjauan ilmiah untuk memastikan pengelompokannya antara Sa’alik atau penyerbu kabilah Hudzail, asal-usul julukannya, serta perbedaan riwayat tentang kematiannya; bait yang belum terverifikasi tidak dicantumkan di sini dan dirujuk ke Syarh Asy’ar al-Hudzaliyyin dan al-Aghani."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Syarh Asy’ar al-Hudzaliyyin",
+          "author": "Abu Sa’id as-Sukkari",
+          "year": "Abad ke-3 H"
+        },
+        {
+          "title": "Kitab al-Aghani",
+          "author": "Abu al-Faraj al-Isfahani",
+          "year": "Abad ke-4 H"
+        },
+        {
+          "title": "Khizanat al-Adab",
+          "author": "Abdul Qadir al-Baghdadi",
+          "year": "Abad ke-11 H"
+        }
+      ],
+      "timeline": [
+        {
+          "era": "Era Pra-Islam",
+          "note": "Karya syair dan kisahnya di wilayah Hudzail pada akhir era pra-Islam (perkiraan)."
         }
       ]
     }

@@ -20,15 +20,15 @@ import {
   formatAzamaNotificationPayload,
 } from './azama';
 
-test('azama.json contains exact 85 seeded entries with valid schema fields', () => {
+test('azama.json contains exact 103 seeded entries with valid schema fields', () => {
   const raw = JSON.parse(fs.readFileSync(path.resolve('app/src/main/assets/content/azama.json'), 'utf8')) as unknown[];
-  assert.equal(raw.length, 85);
-  assert.equal(getAzamaEntriesCount(), 85);
+  assert.equal(raw.length, 103);
+  assert.equal(getAzamaEntriesCount(), 103);
 
   const entries = getAllAzamaEntries();
-  assert.equal(entries.length, 85);
+  assert.equal(entries.length, 103);
   assert.equal(entries[0].id, 'az-w01');
-  assert.equal(entries[entries.length - 1].id, 'az-h06');
+  assert.equal(entries[entries.length - 1].id, 'az-s21');
 
   for (const entry of entries) {
     assert.ok(typeof entry.id === 'string' && entry.id.length > 0);
@@ -91,6 +91,36 @@ test('azama.json contains exact 85 seeded entries with valid schema fields', () 
     filterAndSortAzamaEntries(entries, { query: 'الحية الصفراء' }).some((e) => e.id === 'az-o04'),
     true
   );
+
+  // All 13 caution entries in makh & ashrat are excluded from Home previews and search snippets
+  for (const id of [
+    'az-k06',
+    'az-k07',
+    'az-s09',
+    'az-s10',
+    'az-s11',
+    'az-s12',
+    'az-s13',
+    'az-s14',
+    'az-s15',
+    'az-s16',
+    'az-s17',
+    'az-s18',
+    'az-s19',
+  ]) {
+    const item = getAzamaEntryById(id);
+    assert.ok(item, `Missing caution entry ${id}`);
+    assert.equal(hasAzamaCaution(item), true);
+    assert.deepEqual(getAzamaCardSnippets(item), { quote: '', note: '' });
+    assert.equal(formatAzamaNotificationPayload(item), null);
+    assert.equal(getAzamaPreviewEntries(entries).some((e) => e.id === id), false);
+  }
+  for (const id of ['az-s20', 'az-s21']) {
+    const item = getAzamaEntryById(id);
+    assert.ok(item, `Missing non-caution ashrat entry ${id}`);
+    assert.equal(hasAzamaCaution(item), false);
+    assert.equal(getAzamaPreviewEntries(entries).some((e) => e.id === id), true);
+  }
 });
 
 test('all 9 Azama categories are registered with exact labels and cool-palette colors', () => {
@@ -117,8 +147,8 @@ test('all 9 Azama categories are registered with exact labels and cool-palette c
   assert.equal(counts.nar, 20);
   assert.equal(counts.janna, 10);
   assert.equal(counts.bad, 9);
-  assert.equal(counts.ashrat, 0);
-  assert.equal(counts.makh, 0);
+  assert.equal(counts.ashrat, 13);
+  assert.equal(counts.makh, 5);
   assert.equal(counts.hashr, 6);
 });
 
@@ -149,11 +179,11 @@ test('sorting supports world, page, and alphabetical orders', () => {
   assert.equal(byWorld[byWorld.length - 1].world, 48);
 
   const byPage = filterAndSortAzamaEntries(undefined, { sortBy: 'page' });
-  assert.equal(byPage[0].page, 6);
-  assert.equal(byPage[byPage.length - 1].page, 156);
+  assert.equal(byPage[0].page, 2);
+  assert.equal(byPage[byPage.length - 1].page, 157);
 
   const byAlpha = filterAndSortAzamaEntries(undefined, { sortBy: 'alphabetical' });
-  assert.equal(byAlpha.length, 85);
+  assert.equal(byAlpha.length, 103);
   const sortedTitles = [...byAlpha].map((e) => e.title);
   assert.deepEqual(
     sortedTitles,

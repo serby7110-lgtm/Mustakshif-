@@ -63,8 +63,10 @@ test('PWA STEP 2: public/sw.js handles precaching, offline app-shell fallback, a
 
   const content = fs.readFileSync(swPath, 'utf8');
   assert.ok(content.includes('workbox-sw.js'), 'Must import Workbox service worker safely');
-  assert.ok(content.includes('const CACHE = "pwabuilder-page";'), 'Must define CACHE constant pwabuilder-page');
-  assert.ok(content.includes('const RUNTIME_CACHE = "mustakshif-runtime-v1";'), 'Must define RUNTIME_CACHE');
+  assert.ok(content.includes('SW_CACHE_VERSION'), 'Must define SW_CACHE_VERSION constant');
+  assert.ok(content.includes('pwabuilder-page-'), 'Must define versioned CACHE constant');
+  assert.ok(content.includes('mustakshif-runtime-'), 'Must define versioned RUNTIME_CACHE');
+  assert.ok(content.includes('/@vite') && content.includes('/node_modules/.vite'), 'Must skip Vite dev paths and ?v= URLs');
   assert.ok(content.includes('const offlineFallbackPage = "/offline.html";'), 'Must define offlineFallbackPage /offline.html');
   assert.ok(content.includes('caches.open(CACHE)'), 'Must open precache');
   assert.ok(content.includes('.match(offlineFallbackPage)'), 'Must fall back to offlineFallbackPage');
@@ -90,7 +92,9 @@ test('PWA STEP 3: index.html links manifest, theme-color #0f766e, apple-touch-ic
   assert.ok(indexContent.includes("import.meta.env.PROD && 'serviceWorker' in navigator"), 'Must gate SW registration on import.meta.env.PROD');
   assert.ok(indexContent.includes("register('/sw.js', { scope: '/' })"), 'Must register /sw.js with root scope in src/index.tsx');
   assert.ok(indexContent.includes('.catch('), 'Must handle registration errors in src/index.tsx');
-  assert.ok(indexContent.includes('getRegistrations()'), 'Must unregister service workers in development');
+  assert.ok(indexContent.includes('unregisterServiceWorkersAndClearCaches'), 'Must unregister service workers and clear caches in development');
+  const cacheRecoveryContent = fs.readFileSync(path.resolve('src', 'utils', 'cacheRecovery.ts'), 'utf8');
+  assert.ok(cacheRecoveryContent.includes('getRegistrations()'), 'cacheRecovery must unregister service workers');
 
   const mainContent = fs.readFileSync(path.resolve('src', 'main.tsx'), 'utf8');
   assert.ok(mainContent.includes("import './index.tsx'"), 'src/main.tsx must import src/index.tsx');

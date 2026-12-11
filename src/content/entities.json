@@ -4,17 +4,19 @@
     "type": "creature",
     "name": {
       "ar": "الغول",
-      "en": "Al-Ghul (The Ghoul)",
+      "en": "Al-Ghul",
       "id": "Al-Ghul (Ghul)",
-      "th": "อัลฆูล (Al-Ghul)"
+      "th": "อัลฆูล"
     },
     "aliases": {
       "ar": [],
       "en": [
-        "Al-Ghul"
+        "Al-Ghul (The Ghoul)"
       ],
       "id": [],
-      "th": []
+      "th": [
+        "อัลฆูล (Al-Ghul)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -24,7 +26,8 @@
       "saqlaba",
       "qutrub",
       "jinn",
-      "hama"
+      "hama",
+      "ghoula"
     ]
   },
   {
@@ -98,8 +101,8 @@
     ],
     "image": "/images/entities/irm.webp",
     "related": [
-      "people-of-aad",
-      "people-of-thamud"
+      "civ-aad",
+      "civ-thamud"
     ]
   },
   {
@@ -204,13 +207,15 @@
       "ar": "مناة",
       "en": "Manat",
       "id": "Manat",
-      "th": "มะนาต (Manat)"
+      "th": "มะนาต"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "มะนาต (Manat)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -228,15 +233,18 @@
       "ar": "هُبل",
       "en": "Hubal",
       "id": "Hubal",
-      "th": "ฮุบัล (Hubal)"
+      "th": "ฮุบัล"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "ฮุบัล (Hubal)"
+      ]
     },
     "cultures": [
+      "levantine",
       "arabian"
     ],
     "image": "/images/entities/hubal.webp",
@@ -254,13 +262,15 @@
       "ar": "وَدّ",
       "en": "Wadd",
       "id": "Wadd",
-      "th": "วัดด์ (Wadd)"
+      "th": "วัดด์"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "วัดด์ (Wadd)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -279,7 +289,7 @@
       "ar": "سواع",
       "en": "Suwa'",
       "id": "Suwa'",
-      "th": "สุวาอ์ (Suwa')"
+      "th": "สุวาอ์"
     },
     "aliases": {
       "ar": [],
@@ -287,7 +297,9 @@
         "Suwa"
       ],
       "id": [],
-      "th": []
+      "th": [
+        "สุวาอ์ (Suwa')"
+      ]
     },
     "cultures": [
       "arabian"
@@ -305,13 +317,15 @@
       "ar": "يغوث",
       "en": "Yaghuth",
       "id": "Yaghuts",
-      "th": "ยะฆูษ (Yaghuth)"
+      "th": "ยะฆูษ"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "ยะฆูษ (Yaghuth)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -330,13 +344,15 @@
       "ar": "يعوق",
       "en": "Ya'uq",
       "id": "Ya'uq",
-      "th": "ยะอูก (Ya'uq)"
+      "th": "ยะอูก"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "ยะอูก (Ya'uq)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -354,13 +370,15 @@
       "ar": "نسر",
       "en": "Nasr",
       "id": "Nasr",
-      "th": "นัสรฺ (Nasr)"
+      "th": "นัสรฺ"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "นัสรฺ (Nasr)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -404,7 +422,8 @@
     "image": "/images/entities/saqlaba.webp",
     "related": [
       "ghul",
-      "qutrub"
+      "qutrub",
+      "ghoula"
     ]
   },
   {
@@ -414,15 +433,18 @@
       "ar": "القطرب",
       "en": "Al-Qutrub",
       "id": "Al-Qutrub",
-      "th": "อัลกุฏรุบ (Al-Qutrub)"
+      "th": "อัลกุฏรุบ"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "อัลกุฏรุบ (Al-Qutrub)"
+      ]
     },
     "cultures": [
+      "greek",
       "arabian"
     ],
     "image": "/images/entities/qutrub.webp",
@@ -476,6 +498,7 @@
       "th": []
     },
     "cultures": [
+      "indian_ocean",
       "arabian"
     ],
     "image": "/images/entities/nasanis.webp",
@@ -636,7 +659,8 @@
       ]
     },
     "cultures": [
-      "arabian"
+      "persian",
+      "cosmological"
     ],
     "image": "/images/entities/jabal-qaf.webp",
     "related": [
@@ -651,34 +675,41 @@
     "type": "place",
     "name": {
       "ar": "مدينة النحاس",
-      "en": "City of Brass",
+      "en": "The City of Brass",
       "id": "Kota Tembaga",
-      "th": "นครทองเหลือง"
+      "th": "เมืองทองเหลือง"
     },
     "aliases": {
       "ar": [
         "مدينة الصفر"
       ],
       "en": [
-        "The City of Brass",
+        "City of Brass",
         "City of Copper"
       ],
       "id": [
-        "Kota Tembaga",
         "Kota Kuningan"
       ],
       "th": [
+        "นครทองเหลือง",
         "นครทองสัมฤทธิ์"
       ]
     },
     "cultures": [
-      "arabian"
+      "greco_roman",
+      "maghrebi_arabian",
+      "Arabic (One Thousand and One Nights)"
     ],
     "image": "/images/entities/city-of-brass.webp",
     "related": [
       "irm",
       "jinn",
-      "marid"
+      "marid",
+      "musa-ibn-nusayr",
+      "sheikh-abd-al-samad",
+      "stone-horseman",
+      "pillar-jinn",
+      "queen-tadmur"
     ]
   },
   {
@@ -697,7 +728,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "greek",
+      "indian_ocean"
     ],
     "image": "/images/entities/bahr-rih.webp",
     "related": [
@@ -732,7 +764,8 @@
       ]
     },
     "cultures": [
-      "arabian"
+      "indian_ocean",
+      "southeast_asian"
     ],
     "image": "/images/entities/val-waqwaq.webp",
     "related": [
@@ -749,26 +782,39 @@
     "type": "hero",
     "name": {
       "ar": "بلقيس",
-      "en": "Bilqis (Queen of Sheba)",
+      "en": "Bilqis",
       "id": "Bilqis (Ratu Saba')",
       "th": "บิลกิส (ราชินีแห่งซะบะอ์)"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Bilqis"
+      "ar": [
+        "الملكة بلقيس",
+        "ملكة سبأ"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Bilqis (Queen of Sheba)",
+        "Queen Bilqis (Queen of Sheba)",
+        "Queen of Sheba"
+      ],
+      "id": [
+        "Ratu Balqis (Ratu Saba)"
+      ],
+      "th": [
+        "ราชินีบัลกีส (ราชินีแห่งชีบา)"
+      ]
     },
     "cultures": [
-      "arabian"
+      "arabian",
+      "Arabic (South Arabia)"
     ],
     "image": "/images/entities/balqis.webp",
     "related": [
       "suleiman",
       "tuba",
-      "civ-saba"
+      "civ-saba",
+      "marib-dam",
+      "awwam-temple",
+      "incense-road"
     ]
   },
   {
@@ -776,20 +822,25 @@
     "type": "hero",
     "name": {
       "ar": "سليمان",
-      "en": "Solomon (Sulayman)",
-      "id": "Nabi Sulaiman AS",
+      "en": "Sulayman",
+      "id": "Sulaiman",
       "th": "นบีสุลัยมาน (โซโลมอน)"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Sulayman"
+      "ar": [
+        "سليمان بن داود"
       ],
-      "id": [],
+      "en": [
+        "Solomon (Sulayman)"
+      ],
+      "id": [
+        "Nabi Sulaiman AS"
+      ],
       "th": []
     },
     "cultures": [
-      "arabian"
+      "levantine",
+      "israelite"
     ],
     "image": "/images/entities/suleiman.webp",
     "related": [
@@ -829,7 +880,7 @@
       "ar": "عنترة بن شدّاد",
       "en": "Antarah ibn Shaddad",
       "id": "Antarah bin Syaddad",
-      "th": "อันทาราห์ อิบน์ ชัดดาด"
+      "th": "อันตะเราะฮ์ อิบน์ ชัดดาด"
     },
     "aliases": {
       "ar": [
@@ -843,7 +894,7 @@
       ],
       "id": [],
       "th": [
-        "อันตะเราะฮ์ อิบน์ ชัดดาด"
+        "อันทาราห์ อิบน์ ชัดดาด"
       ]
     },
     "cultures": [
@@ -867,20 +918,49 @@
       "th": "อัซซีร ซาลิม"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Al-Zir Salem"
+      "ar": [
+        "مهلهل",
+        "مهلهل بن ربيعة",
+        "عدي بن ربيعة",
+        "الزير"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Al-Zir Salem",
+        "Muhalhil",
+        "Adi ibn Rabi'ah"
+      ],
+      "id": [
+        "Muhalhil",
+        "Adi bin Rabi'ah"
+      ],
+      "th": [
+        "มุฮัลฮิล",
+        "อะดี อิบน์ เราะบีอะฮ์"
+      ]
     },
     "cultures": [
       "arabian"
     ],
     "image": "/images/entities/zir-salem.webp",
+    "reliability": "popular-epic",
+    "sources": {
+      "ar": "في كتب الأخبار والأنساب («الأغاني» و«الكامل»): عديّ بن ربيعة «المهلهل» أخو كليب وخال امرئ القيس. وفي السيرة الشعبية المتأخرة («سيرة الزير سالم»): بطل ملاحم متخيّلة.",
+      "en": "Akhbar & genealogy sources (al-Aghani, al-Kamil) record Adi ibn Rabi'ah al-Muhalhil, brother of Kulayb and maternal uncle of Imru' al-Qais; the later Sirat al-Zir Salim popular epic expands him with folkloric episodes.",
+      "id": "Kitab Akhbar & nasab (al-Aghani, al-Kamil) mencatat Adi bin Rabi'ah al-Muhalhil sebagai saudara Kulaib dan paman dari pihak ibu Imru' al-Qais; epik populer Sirat az-Zir Salim menambahkannya kisah rakyat.",
+      "th": "บันทึกอัคบารและพงศาวดาร (อัลอะฆานี, อัลกามิล) กล่าวถึงอะดีย์ อิบน์ เราะบีอะฮ์ อัลมุฮัลฮิล ในฐานะน้องชายของคุลัยบ์และน้าชายของอิมรุอุลกอยส์ ส่วนมหากาพย์ซียัตอัซซีรซาลิมเพิ่มเติมเรื่องเล่าพื้นบ้านภายหลัง"
+    },
+    "note": {
+      "ar": "هو عديّ بن ربيعة التغلبي المعروف بلقب «المهلهل»، أخو كليب وائل وقائد تغلب في حرب البسوس، وخال الشاعر امرئ القيس عبر أخته فاطمة بنت ربيعة. أما «الزير سالم» فهو صورته الشعبية في السيرة الطويلة التي تختلف عن أخبار المصادر القديمة.",
+      "en": "Historical Adi ibn Rabi'ah of Taghlib, nicknamed al-Muhalhil, brother of Kulayb Wa'il and maternal uncle (khal) of the poet Imru' al-Qais through his sister Fatimah bint Rabi'ah. Popular oral epic transformed him into the hero Al-Zir Salim.",
+      "id": "Sosok historis Adi bin Rabi'ah dari Bani Taghlib bergelar al-Muhalhil, saudara Kulaib dan paman dari pihak ibu (khal) penyair Imru' al-Qais melalui saudarinya Fathimah binti Rabi'ah. Tradisi epik rakyat mengangkatnya sebagai Az-Zir Salim.",
+      "th": "บุคคลในประวัติศาสตร์ อะดีย์ อิบน์ เราะบีอะฮ์ แห่งเผ่าตะฆลิบ ฉายาอัลมุฮัลฮิล น้องชายของคุลัยบ์ วาอิล และเป็นน้าชายฝ่ายแม่ของกวีกิมรุอุลกอยส์ ผ่านทางฟาฏิมะฮ์ บินต์ เราะบีอะฮ์ น้องสาวของเขา ต่อมาวรรณกรรมพื้นบ้านขยายบทบาทเป็นอัซซีร ซาลิม"
+    },
     "related": [
+      "kulayb",
+      "imru-al-qais",
       "antarah",
-      "abuzayd"
+      "abuzayd",
+      "taghlib"
     ]
   },
   {
@@ -890,13 +970,15 @@
       "ar": "جحا",
       "en": "Juha",
       "id": "Juha (Abu Nawas / Nasruddin)",
-      "th": "ญุฮา (Juha)"
+      "th": "ญุฮา"
     },
     "aliases": {
       "ar": [],
       "en": [],
       "id": [],
-      "th": []
+      "th": [
+        "ญุฮา (Juha)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -950,7 +1032,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "persian",
+      "mesopotamian"
     ],
     "image": "/images/entities/harut-marut.webp",
     "related": [
@@ -978,7 +1061,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "levantine",
+      "mesopotamian"
     ],
     "image": "/images/entities/khidr.webp",
     "related": [
@@ -1006,6 +1090,7 @@
       "th": []
     },
     "cultures": [
+      "levantine",
       "arabian"
     ],
     "image": "/images/entities/malik.webp",
@@ -1178,7 +1263,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "mesopotamian",
+      "greek"
     ],
     "image": "/images/entities/zuhal.webp",
     "related": [
@@ -1293,62 +1379,6 @@
     ]
   },
   {
-    "id": "people-of-thamud",
-    "type": "concept",
-    "name": {
-      "ar": "قوم ثمود",
-      "en": "People of Thamud",
-      "id": "Kaum Tsamud",
-      "th": "ชนชาติษะมูด"
-    },
-    "aliases": {
-      "ar": [],
-      "en": [
-        "Thamud"
-      ],
-      "id": [],
-      "th": []
-    },
-    "cultures": [
-      "arabian"
-    ],
-    "image": "/images/entities/people-of-thamud.webp",
-    "related": [
-      "irm",
-      "people-of-aad",
-      "marid",
-      "civ-thamud"
-    ]
-  },
-  {
-    "id": "people-of-aad",
-    "type": "concept",
-    "name": {
-      "ar": "قوم عاد",
-      "en": "People of Aad",
-      "id": "Kaum 'Ad",
-      "th": "ชนชาติอ๊าด"
-    },
-    "aliases": {
-      "ar": [],
-      "en": [
-        "'Aad"
-      ],
-      "id": [],
-      "th": []
-    },
-    "cultures": [
-      "arabian"
-    ],
-    "image": "/images/entities/people-of-aad.webp",
-    "related": [
-      "irm",
-      "people-of-thamud",
-      "marid",
-      "civ-aad"
-    ]
-  },
-  {
     "id": "tuba",
     "type": "hero",
     "name": {
@@ -1390,7 +1420,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "mesopotamian",
+      "egyptian"
     ],
     "image": "/images/entities/sihr.webp",
     "related": [
@@ -1415,7 +1446,7 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "greek"
     ],
     "image": "/images/entities/bahr-zulumat.webp",
     "related": [
@@ -1457,12 +1488,21 @@
       "th": "กุลัยบ์ อิบน์ เราะบีอะฮ์"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Kulayb ibn Rabia"
+      "ar": [
+        "كليب وائل",
+        "كليب بن ربيعة التغلبي"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Kulayb ibn Rabia",
+        "Kulayb Wa'il",
+        "Kulayb ibn Rabi'ah al-Taghlibi"
+      ],
+      "id": [
+        "Kulaib Wail"
+      ],
+      "th": [
+        "กุลัยบ์ วาอิล"
+      ]
     },
     "cultures": [
       "arabian"
@@ -1470,7 +1510,10 @@
     "image": "/images/entities/kulayb.webp",
     "related": [
       "zir-salem",
-      "antarah"
+      "antarah",
+      "jalila-bint-murra",
+      "jassas-ibn-murra",
+      "taghlib"
     ]
   },
   {
@@ -1622,14 +1665,15 @@
       ],
       "id": [
         "Zenobia",
-        "Ratu Tadmur"
+        "Ratu Tadmur (Zenobia)"
       ],
       "th": [
         "ราชินีเซโนเบีย"
       ]
     },
     "cultures": [
-      "arabian"
+      "greco_roman",
+      "levantine"
     ],
     "image": "/images/entities/al-zabba.webp",
     "related": [
@@ -1647,20 +1691,41 @@
       "th": "อัซซะเมาวัล อิบน์ อะดิยาอ์"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Al-Samawal ibn Adiya"
+      "ar": [
+        "السموأل بن عاديا",
+        "السموأل"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Al-Samawal ibn Adiya",
+        "Samaw'al ibn Adiya"
+      ],
+      "id": [
+        "Samau'al bin 'Adiya"
+      ],
+      "th": [
+        "สะมะวัล อิบน์ อะดียา"
+      ]
     },
     "cultures": [
-      "arabian"
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
     ],
     "image": "/images/entities/al-samawal.webp",
     "related": [
-      "antarah"
-    ]
+      "antarah",
+      "tayma",
+      "al-ablaq-fortress",
+      "imru-al-qais",
+      "trusted-armor",
+      "al-harith-ibn-abi-shamir",
+      "souq-ukaz"
+    ],
+    "note": {
+      "ar": "سيّد حصن الأبلق في تيماء وشاعرٌ جاهليّ ضُرب به المثل في الوفاء («أوفى من السموأل») لحفظه أمانة دروع امرئ القيس.",
+      "en": "Lord of the Fortress of al-Ablaq in Tayma and pre-Islamic poet proverbial for loyalty after guarding Imru' al-Qais's entrusted armor.",
+      "id": "Penguasa Benteng Al-Ablaq di Tayma dan penyair pra-Islam yang menjadi teladan kesetiaan karena menjaga amanah baju zirah Imru' al-Qais.",
+      "th": "เจ้าแห่งป้อมอัลอับลักในไตมาและกวีอาหรับยุคก่อนอิสลาม ผู้เป็นแบบอย่างความซื่อสัตย์ในการรักษาเกราะที่อิมรุอุลก็อยส์ฝากไว้"
+    }
   },
   {
     "id": "qasir-ibn-saad",
@@ -1698,21 +1763,41 @@
       "th": "อัมร์ อิบน์ อามิร (มุซัยกิยะฮ์)"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Amr ibn Muzayqiya"
+      "ar": [
+        "عمرو بن عامر"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Amr ibn Muzayqiya",
+        "Amr ibn Amir"
+      ],
+      "id": [
+        "Amr bin Amir"
+      ],
+      "th": [
+        "อัมร์ บิน อามิร"
+      ]
     },
     "cultures": [
-      "arabian"
+      "arabian",
+      "Arabic (South Arabia)"
     ],
     "image": "/images/entities/amr-ibn-muzayqiya.webp",
     "related": [
       "zarqa-al-yamama",
-      "civ-saba"
-    ]
+      "civ-saba",
+      "tarifa-the-seeress",
+      "marib-dam",
+      "great-flood-of-arim",
+      "saba-dispersal",
+      "civ-ghassan",
+      "civ-lakhm"
+    ],
+    "note": {
+      "ar": "في رواية «سبأ ومأرب»، يبيع عمرو بن عامر أملاكه في مأرب بعد نبوءة طريفة الكاهنة ورؤية الجرذ في السد، ومن نسله تفرّقت قبائل غسّان (إلى الشام)، والأوس والخزرج (إلى يثرب/المدينة)، ولخم (إلى العراق)، والأزد (إلى عُمان)، وخزاعة (نحو تهامة ومكة).",
+      "en": "In the Saba and the Marib Dam tradition, Amr ibn Amir leaves Marib before the breach; from the ensuing dispersion came tribes linked in chronicle lore including Ghassan (Levant), Aws and Khazraj (Yathrib/Medina), Lakhm (Iraq), Azd (Oman), and Khuza'ah (Tihamah and Mecca).",
+      "id": "Dalam tradisi kisah Saba dan Bendungan Marib, Amr bin Amir meninggalkan Marib sebelum bendungan jebol; dari diaspora inilah tersebar kabilah Ghassan (Syam), Aus dan Khazraj (Yatsrib/Madinah), Lakhm (Irak), Azd (Oman), dan Khuza'ah (Tihamah dan Makkah).",
+      "th": "ในเรื่องเล่าสะบะอ์และเขื่อนมาริบ อัมร์ บิน อามิร อพยพออกจากมาริบก่อนเขื่อนพังทลาย นำไปสู่การกระจัดกระจายของเผ่าฆ็อสซาน (ชาม) เผ่าเอาส์และค็อซร็อจญ์ (ยัษริบ/มะดีนะฮ์) เผ่าลัคม์ (อิรัก) เผ่าอัซด์ (โอมาน) และเผ่าคุซาอะฮ์ (ติฮามะฮ์และมักกะฮ์)"
+    }
   },
   {
     "id": "shiqq-satih",
@@ -1754,7 +1839,8 @@
       "th": []
     },
     "cultures": [
-      "arabian"
+      "greek",
+      "syriac"
     ],
     "image": "/images/entities/dhul-qarnayn.webp",
     "related": [
@@ -1769,18 +1855,22 @@
     "name": {
       "ar": "السندباد البحري",
       "en": "Sinbad the Sailor",
-      "id": "Sindbad sang Pelaut",
+      "id": "Sinbad sang Pelaut",
       "th": "ซินแบดยอดนักเดินเรือ"
     },
     "aliases": {
       "ar": [],
-      "en": [],
-      "id": [],
+      "en": [
+        "Sinbad"
+      ],
+      "id": [
+        "Sindbad sang Pelaut"
+      ],
       "th": []
     },
     "cultures": [
-      "arabian",
-      "persian"
+      "persian",
+      "indian_ocean"
     ],
     "image": "/images/entities/sinbad.webp",
     "related": [
@@ -1878,7 +1968,7 @@
     },
     "cultures": [
       "thai",
-      "southeast_asian"
+      "indian"
     ],
     "image": "/images/entities/kinnari.webp",
     "related": [
@@ -1988,7 +2078,7 @@
       ]
     },
     "cultures": [
-      "babylonian_arabian"
+      "babylonian"
     ],
     "image": "/images/entities/celestial-spheres-keeper.webp",
     "related": [
@@ -2022,7 +2112,7 @@
       ]
     },
     "cultures": [
-      "babylonian_arabian"
+      "babylonian"
     ],
     "image": "/images/entities/seven-spheres.webp",
     "related": [
@@ -2143,8 +2233,8 @@
     "type": "creature",
     "name": {
       "ar": "طائر الرُخ",
-      "en": "The Roc (Al-Rukh)",
-      "id": "Burung Rukh",
+      "en": "Al-Rukh",
+      "id": "Al-Rukh",
       "th": "นกรุคห์"
     },
     "aliases": {
@@ -2154,11 +2244,13 @@
         "الرخّ العملاق"
       ],
       "en": [
+        "The Roc (Al-Rukh)",
         "Roc",
         "The Roc",
         "Rukh"
       ],
       "id": [
+        "Burung Rukh",
         "Rokh (Burung Raksasa)",
         "Burung Raksasa Samudra"
       ],
@@ -2168,7 +2260,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "persian",
       "indian_ocean"
     ],
@@ -2190,7 +2281,7 @@
       "ar": "قوم مدين",
       "en": "People of Midian (Madyan)",
       "id": "Kaum Madyan",
-      "th": "ชาวมัดยัน (Midian)"
+      "th": "ชาวมัดยัน"
     },
     "aliases": {
       "ar": [],
@@ -2198,7 +2289,9 @@
         "Midian"
       ],
       "id": [],
-      "th": []
+      "th": [
+        "ชาวมัดยัน (Midian)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -2214,17 +2307,22 @@
     "type": "place",
     "name": {
       "ar": "قوم عاد",
-      "en": "People of Aad",
+      "en": "Aad",
       "id": "Kaum 'Ad",
-      "th": "ชนชาติอ๊าด (Aad)"
+      "th": "ชนชาติอ๊าด"
     },
     "aliases": {
       "ar": [],
       "en": [
+        "People of Aad",
+        "'Aad",
         "'Ad / Iram"
       ],
       "id": [],
-      "th": []
+      "th": [
+        "ชนชาติอ๊าด",
+        "ชนชาติอ๊าด (Aad)"
+      ]
     },
     "cultures": [
       "arabian"
@@ -2232,8 +2330,8 @@
     "image": "/images/entities/civ-aad.webp",
     "related": [
       "irm",
-      "people-of-aad",
-      "marid"
+      "marid",
+      "civ-thamud"
     ]
   },
   {
@@ -2241,25 +2339,28 @@
     "type": "place",
     "name": {
       "ar": "قوم ثمود",
-      "en": "People of Thamud",
+      "en": "Thamud",
       "id": "Kaum Tsamud",
-      "th": "ชนชาติษะมูด (Thamud)"
+      "th": "ชนชาติษะมูด"
     },
     "aliases": {
       "ar": [],
       "en": [
-        "Thamud"
+        "People of Thamud"
       ],
       "id": [],
-      "th": []
+      "th": [
+        "ชนชาติษะมูด",
+        "ชนชาติษะมูด (Thamud)"
+      ]
     },
     "cultures": [
       "arabian"
     ],
     "image": "/images/entities/civ-thamud.webp",
     "related": [
-      "people-of-thamud",
-      "irm"
+      "irm",
+      "civ-aad"
     ]
   },
   {
@@ -2272,22 +2373,51 @@
       "th": "อาณาจักรซะบะอ์และมะอีน"
     },
     "aliases": {
-      "ar": [],
-      "en": [
-        "Saba & Ma'in"
+      "ar": [
+        "مملكة سبأ (مأرب)",
+        "سبأ",
+        "مأرب"
       ],
-      "id": [],
-      "th": []
+      "en": [
+        "Saba & Ma'in",
+        "Kingdom of Saba (Marib)",
+        "Sheba",
+        "Marib"
+      ],
+      "id": [
+        "Kerajaan Saba (Marib)",
+        "Saba",
+        "Marib"
+      ],
+      "th": [
+        "อาณาจักรสะบะอ์ (มาริบ)",
+        "สะบะอ์",
+        "มาริบ"
+      ]
     },
     "cultures": [
-      "arabian"
+      "arabian",
+      "Arabic (South Arabia)"
     ],
     "image": "/images/entities/civ-saba.webp",
     "related": [
       "balqis",
       "suleiman",
-      "amr-ibn-muzayqiya"
-    ]
+      "amr-ibn-muzayqiya",
+      "marib-dam",
+      "awwam-temple",
+      "incense-road",
+      "great-flood-of-arim",
+      "saba-dispersal",
+      "civ-ghassan",
+      "civ-lakhm"
+    ],
+    "note": {
+      "ar": "بعد انهيار سدّ مأرب وسيل العرم تفرّقت قبائل سبأ في الآفاق (أيدي سبأ): غسّان إلى الشام، والأوس والخزرج إلى يثرب (المدينة المنورة)، ولخم إلى العراق، والأزد إلى عُمان، وخزاعة نحو تهامة ومكة.",
+      "en": "Following the breach of the Marib Dam (Flood of al-Arim), the tribes of Saba dispersed across Arabia and neighboring lands: Ghassan to the Levant, Aws and Khazraj to Yathrib (Medina), Lakhm to Iraq, Azd to Oman, and Khuza'ah toward Tihamah and Mecca.",
+      "id": "Setelah jebolnya Bendungan Marib oleh banjir Al-'Arim, kabilah-kabilah Saba tersebar ke berbagai penjuru: Ghassan ke Syam, Aus dan Khazraj ke Yatsrib (Madinah), Lakhm ke Irak, Azd ke Oman, dan Khuza'ah menuju Tihamah dan Makkah.",
+      "th": "หลังเขื่อนมาริบพังทลายจากอุทกภัยอัลอะริม เผ่าต่างๆ แห่งสะบะอ์ได้อพยพกระจัดกระจายไปทั่วภูมิภาค ได้แก่ ฆ็อสซานสู่ชาม เอาส์และค็อซร็อจญ์สู่ยัษริบ (มะดีนะฮ์) ลัคม์สู่อิรัก อัซด์สู่โอมาน และคุซาอะฮ์สู่ติฮามะฮ์และมักกะฮ์"
+    }
   },
   {
     "id": "civ-himyar",
@@ -2337,7 +2467,7 @@
     ],
     "image": "/images/entities/civ-nabataean.webp",
     "related": [
-      "people-of-thamud"
+      "civ-thamud"
     ]
   },
   {
@@ -2386,7 +2516,17 @@
       "arabian"
     ],
     "image": "/images/entities/civ-lakhm.webp",
-    "related": []
+    "related": [
+      "civ-saba",
+      "amr-ibn-muzayqiya",
+      "civ-ghassan"
+    ],
+    "note": {
+      "ar": "من القبائل التي تذكر الروايات التراثية هجرتها نحو العراق عقب سيل العرم وخراب سدّ مأرب («تفرّقوا أيدي سبأ»)، إلى جانب غسّان والأوس والخزرج والأزد وخزاعة.",
+      "en": "Classical chronicles link the migration of Lakhm toward Iraq with the diaspora after the breach of the Marib Dam, alongside Ghassan, Aws and Khazraj, Azd, and Khuza'ah.",
+      "id": "Riwayat klasik mengaitkan hijrah suku Lakhm ke Irak dengan peristiwa berpencarnya penduduk Saba setelah jebolnya Bendungan Marib, bersama Ghassan, Aus dan Khazraj, Azd, serta Khuza'ah.",
+      "th": "บันทึกโบราณเชื่อมโยงการอพยพของชาวลัคม์สู่อิรักเข้ากับการกระจัดกระจายของชาวสะบะอ์หลังเขื่อนมาริบพังทลาย ร่วมกับเผ่าฆ็อสซาน เอาส์และค็อซร็อจญ์ อัซด์ และคุซาอะฮ์"
+    }
   },
   {
     "id": "civ-ghassan",
@@ -2398,7 +2538,9 @@
       "th": "อาณาจักรฆ็อสซานิด (เลแวนต์)"
     },
     "aliases": {
-      "ar": [],
+      "ar": [
+        "غسّان"
+      ],
       "en": [
         "Ghassanids"
       ],
@@ -2410,8 +2552,16 @@
     ],
     "image": "/images/entities/civ-ghassan.webp",
     "related": [
-      "amr-ibn-muzayqiya"
-    ]
+      "amr-ibn-muzayqiya",
+      "civ-saba",
+      "civ-lakhm"
+    ],
+    "note": {
+      "ar": "تروي كتب الأخبار أن غسّان سارت من مأرب إلى الشام بين الصحراء والبحر بعد سيل العرم، وأقامت هناك مملكة، في سياق تفرّق قبائل سبأ (مع الأوس والخزرج ولخم والأزد وخزاعة).",
+      "en": "Chronicles recount that Ghassan migrated from Marib to the Levant after the Flood of al-Arim and established a kingdom there, alongside the dispersion of Aws and Khazraj, Lakhm, Azd, and Khuza'ah.",
+      "id": "Kitab-kitab sejarah menuturkan bahwa kabilah Ghassan berangkat dari Marib menuju Syam setelah banjir Al-'Arim dan mendirikan kerajaan di sana, seiring berpencarnya Aus dan Khazraj, Lakhm, Azd, serta Khuza'ah.",
+      "th": "พงศาวดารอาหรับเล่าว่าเผ่าฆ็อสซานอพยพจากมาริบสู่ดินแดนชามหลังอุทกภัยอัลอะริมและสถาปนาอาณาจักรขึ้น พร้อมกับการอพยพของเผ่าเอาส์และค็อซร็อจญ์ ลัคม์ อัซด์ และคุซาอะฮ์"
+    }
   },
   {
     "id": "civ-mecca",
@@ -2468,11 +2618,10 @@
       ]
     },
     "cultures": [
-      "arabian",
       "persian",
       "indian_ocean"
     ],
-    "image": "",
+    "image": "/images/entities/whale-island.webp",
     "related": [
       "water-naga",
       "sea-stallion",
@@ -2506,10 +2655,10 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "persian"
+      "persian",
+      "indian_ocean"
     ],
-    "image": "",
+    "image": "/images/entities/sea-stallion.webp",
     "related": [
       "whale-island",
       "water-naga",
@@ -2541,10 +2690,10 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "indian_ocean"
+      "indian_ocean",
+      "persian"
     ],
-    "image": "",
+    "image": "/images/entities/mihrajan-kingdom.webp",
     "related": [
       "basra",
       "val-waqwaq",
@@ -2578,7 +2727,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/basra.webp",
     "related": [
       "baghdad",
       "mihrajan-kingdom",
@@ -2642,7 +2791,7 @@
       ]
     },
     "cultures": [
-      "arabian",
+      "persian",
       "indian_ocean"
     ],
     "image": "/images/entities/valley-of-diamonds.webp",
@@ -2677,7 +2826,7 @@
       ]
     },
     "cultures": [
-      "arabian",
+      "persian",
       "indian_ocean"
     ],
     "image": "/images/entities/valley-serpents.webp",
@@ -2714,7 +2863,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "",
@@ -2751,7 +2899,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/hairy-dwarfs.webp",
@@ -2787,7 +2934,7 @@
       ]
     },
     "cultures": [
-      "arabian",
+      "greek",
       "indian_ocean"
     ],
     "image": "/images/entities/island-ogre.webp",
@@ -2823,7 +2970,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/island-serpent.webp",
@@ -2857,7 +3003,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/island-of-the-green-paste.webp",
@@ -2891,8 +3036,8 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "indian_ocean"
+      "indian_ocean",
+      "persian"
     ],
     "image": "/images/entities/city-of-the-burial-law.webp",
     "related": [
@@ -2927,7 +3072,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/burial-cavern.webp",
@@ -2962,7 +3106,7 @@
       ]
     },
     "cultures": [
-      "arabian",
+      "persian",
       "indian_ocean"
     ],
     "image": "/images/entities/old-man-of-the-sea.webp",
@@ -2996,7 +3140,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/island-of-the-old-man.webp",
@@ -3032,7 +3175,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/island-of-the-coconut-apes.webp",
@@ -3066,7 +3208,6 @@
       ]
     },
     "cultures": [
-      "arabian",
       "indian_ocean"
     ],
     "image": "/images/entities/mountain-of-wrecks.webp",
@@ -3100,8 +3241,8 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "indian_ocean"
+      "indian_ocean",
+      "south_asian"
     ],
     "image": "/images/entities/underground-river.webp",
     "related": [
@@ -3141,8 +3282,8 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "indian_ocean"
+      "indian_ocean",
+      "south_asian"
     ],
     "image": "/images/entities/serendib.webp",
     "related": [
@@ -3176,8 +3317,8 @@
       ]
     },
     "cultures": [
-      "arabian",
-      "indian_ocean"
+      "indian_ocean",
+      "south_asian"
     ],
     "image": "/images/entities/king-of-serendib.webp",
     "related": [
@@ -3203,7 +3344,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/shaddad.webp",
     "related": [
       "antarah",
       "zabibah",
@@ -3234,7 +3375,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/zabibah.webp",
     "related": [
       "antarah",
       "shaddad"
@@ -3264,7 +3405,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/diyar-abs.webp",
     "related": [
       "antarah",
       "abla",
@@ -3297,7 +3438,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/abla.webp",
     "related": [
       "antarah",
       "diyar-abs"
@@ -3328,7 +3469,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/al-abjar.webp",
     "related": [
       "antarah"
     ]
@@ -3359,7 +3500,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/souq-ukaz.webp",
     "related": [
       "antarah",
       "civ-mecca"
@@ -3389,7 +3530,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/jabal-tayy.webp",
     "related": [
       "antarah",
       "al-abjar"
@@ -3413,7 +3554,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/amr-bn-madikarib.webp",
     "related": [
       "antarah",
       "jabal-tayy"
@@ -3443,7 +3584,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/wizr-bn-jabir.webp",
     "related": [
       "antarah",
       "wadi-al-khayl"
@@ -3467,10 +3608,2279 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/wadi-al-khayl.webp",
     "related": [
       "antarah",
       "wizr-bn-jabir"
     ]
+  },
+  {
+    "id": "elephant-graveyard",
+    "type": "place",
+    "name": {
+      "ar": "مقبرة الأفيال",
+      "en": "The Elephant Graveyard",
+      "id": "Kuburan Gajah",
+      "th": "สุสานช้าง"
+    },
+    "aliases": {
+      "ar": [
+        "وادي الأفيال",
+        "وادي العاج"
+      ],
+      "en": [
+        "Elephant Graveyard",
+        "Valley of Ivory"
+      ],
+      "id": [
+        "Lembah Gading"
+      ],
+      "th": [
+        "หุบเขางาช้าง"
+      ]
+    },
+    "cultures": [
+      "indian_ocean",
+      "east_african"
+    ],
+    "image": "/images/entities/elephant-graveyard.webp",
+    "related": [
+      "serendib",
+      "king-of-serendib",
+      "sinbad"
+    ]
+  },
+  {
+    "id": "stone-horseman",
+    "type": "object",
+    "name": {
+      "ar": "الفارس الحجري",
+      "en": "The Stone Horseman",
+      "id": "Penunggang Kuda Batu",
+      "th": "อัศวินหิน"
+    },
+    "aliases": {
+      "ar": [
+        "التمثال الحجري",
+        "الفارس الأسود"
+      ],
+      "en": [
+        "Stone Horseman",
+        "Black Stone Horseman"
+      ],
+      "id": [
+        "Patung Penunggang Kuda"
+      ],
+      "th": [
+        "รูปปั้นอัศวินหิน"
+      ]
+    },
+    "cultures": [
+      "Arabic (One Thousand and One Nights)"
+    ],
+    "image": "/images/entities/stone-horseman.webp",
+    "related": [
+      "city-of-brass",
+      "pillar-jinn",
+      "sheikh-abd-al-samad"
+    ]
+  },
+  {
+    "id": "pillar-jinn",
+    "type": "creature",
+    "name": {
+      "ar": "الجنّي في العمود الأسود",
+      "en": "The Jinni of the Black Pillar",
+      "id": "Jin di Tiang Hitam",
+      "th": "ญินในเสาดำ"
+    },
+    "aliases": {
+      "ar": [
+        "الجني في العمود الأسود",
+        "جني العمود الأسود"
+      ],
+      "en": [
+        "Jinni of the Black Pillar"
+      ],
+      "id": [
+        "Jin Tiang Hitam"
+      ],
+      "th": [
+        "ญินแห่งเสาดำ"
+      ]
+    },
+    "cultures": [
+      "Arabic (One Thousand and One Nights)"
+    ],
+    "image": "/images/entities/pillar-jinn.webp",
+    "related": [
+      "jinn",
+      "marid",
+      "ifrit",
+      "city-of-brass"
+    ]
+  },
+  {
+    "id": "queen-tadmur",
+    "type": "hero",
+    "name": {
+      "ar": "الملكة تدمر",
+      "en": "Queen Tadmur",
+      "id": "Ratu Tadmur",
+      "th": "ราชินีทัดมูร์"
+    },
+    "aliases": {
+      "ar": [
+        "تدمر بنت الحسن"
+      ],
+      "en": [
+        "Tadmur bint al-Hasan"
+      ],
+      "id": [
+        "Tadmur binti al-Hasan"
+      ],
+      "th": [
+        "ทัดมูร์ บินต์ อัล-ฮะซัน"
+      ]
+    },
+    "cultures": [
+      "Arabic (One Thousand and One Nights)"
+    ],
+    "image": "/images/entities/queen-tadmur.webp",
+    "related": [
+      "city-of-brass",
+      "musa-ibn-nusayr"
+    ]
+  },
+  {
+    "id": "sheikh-abd-al-samad",
+    "type": "hero",
+    "name": {
+      "ar": "الشيخ عبد الصمد",
+      "en": "Sheikh Abd al-Samad",
+      "id": "Syekh Abdus Samad",
+      "th": "ชัยค์ อับดุลซอมาด"
+    },
+    "aliases": {
+      "ar": [
+        "عبد الصمد",
+        "دليل الصحارى"
+      ],
+      "en": [
+        "Abd al-Samad"
+      ],
+      "id": [
+        "Abdus Samad"
+      ],
+      "th": [
+        "อับดุลซอมาด"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "maghrebi_arabian"
+    ],
+    "image": "",
+    "related": [
+      "musa-ibn-nusayr",
+      "city-of-brass"
+    ]
+  },
+  {
+    "id": "musa-ibn-nusayr",
+    "type": "hero",
+    "name": {
+      "ar": "موسى بن نصير",
+      "en": "Musa ibn Nusayr",
+      "id": "Musa bin Nusayr",
+      "th": "มูซา อิบน์ นุศ็อยร์"
+    },
+    "aliases": {
+      "ar": [
+        "والي إفريقية"
+      ],
+      "en": [
+        "Musa bin Nusayr"
+      ],
+      "id": [
+        "Musa ibn Nusayr"
+      ],
+      "th": [
+        "มูซา บิน นุศ็อยร์"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "maghrebi_arabian"
+    ],
+    "image": "",
+    "related": [
+      "sheikh-abd-al-samad",
+      "city-of-brass",
+      "queen-tadmur"
+    ],
+    "note": {
+      "ar": "نقطة الانطلاق في قصة مدينة النحاس: مدينة القيروان (إفريقية)، ومنها خرج مع جيشه والشيخ عبد الصمد نحو صحراء المغرب.",
+      "en": "Starting point in The City of Brass: Qayrawan (Ifriqiya), from where he led the expedition with Sheikh Abd al-Samad toward the western desert.",
+      "id": "Titik keberangkatan dalam kisah Kota Tembaga: Qairawan (Ifriqiyah), tempat ia memimpin ekspedisi bersama Syekh Abdus Samad menuju gurun barat.",
+      "th": "จุดเริ่มต้นในเรื่องเมืองทองเหลือง: เมืองกอยร็อวาน (อิฟรีกียะฮ์) ที่เขานำขบวนออกเดินทางพร้อมชัยค์ อับดุลซอมาดสู่ทะเลทรายตะวันตก"
+    }
+  },
+  {
+    "id": "ghoula",
+    "type": "creature",
+    "name": {
+      "ar": "الغولة",
+      "en": "The Ghoula",
+      "id": "Ghoula (Hantu Maghribi)",
+      "th": "กูลาห์"
+    },
+    "aliases": {
+      "ar": [
+        "ضاوية",
+        "غولة الماجل"
+      ],
+      "en": [
+        "Ghoula",
+        "Dhawiya"
+      ],
+      "id": [
+        "Ghoula",
+        "Dhawiya"
+      ],
+      "th": [
+        "ฆูลาห์",
+        "ดอวิยะฮ์"
+      ]
+    },
+    "cultures": [
+      "maghrebi_arabian",
+      "Maghrebi (Tunisia)"
+    ],
+    "image": "/images/entities/ghoula.webp",
+    "related": [
+      "ghul",
+      "saqlaba",
+      "umm-duwais",
+      "old-cistern",
+      "jars-of-names",
+      "zohra"
+    ],
+    "note": {
+      "ar": "كائن من الفلكلور المغاربي في حكاية «زهرة والغولة»: كانت في أصلها امرأةً تُدعى «ضاوية» لجأت إلى الماجل زمن القحط، وهي مستقلة عن الغول والسعلاة في المخيال المشرقي مع اشتراكها في الأنساب الفولكلورية.",
+      "en": "A creature of Maghrebi folklore in “Zohra and the Ghoula”: originally a grieving village mother named Dhawiya who retreated into the cistern during drought; kept distinct from Arabian Al-Ghul and Al-Si'lah.",
+      "id": "Sosok cerita rakyat Maghribi dalam kisah “Zohra dan Sang Ghoula”: dahulunya seorang ibu bernama Dhawiya yang mengasingkan diri di waduk tua saat kemarau; terpisah dari Al-Ghul dan As-Si'lah.",
+      "th": "อมนุษย์ในคติชนมัฆริบจากเรื่อง “ซอห์ราและกูลาห์”: เดิมคือนางดอวิยะฮ์ผู้สูญเสียลูกในยามแห้งแล้งและอาศัยอยู่ใต้บ่อเก็บน้ำ แยกออกจากอัลฆูลและอัซซิอ์ลาฮ์ของอาหรับตะวันออก"
+    }
+  },
+  {
+    "id": "old-cistern",
+    "type": "place",
+    "name": {
+      "ar": "الماجل القديم",
+      "en": "The Old Cistern (Majel)",
+      "id": "Majel (Waduk Kuno)",
+      "th": "บ่อเก็บน้ำโบราณ (มาเจล)"
+    },
+    "aliases": {
+      "ar": [
+        "الماجل",
+        "ماجل أم الزيتون"
+      ],
+      "en": [
+        "Majel",
+        "Old Cistern"
+      ],
+      "id": [
+        "Majel",
+        "Waduk Kuno"
+      ],
+      "th": [
+        "มาเจล",
+        "บ่อเก็บน้ำโบราณ"
+      ]
+    },
+    "cultures": [
+      "maghrebi_arabian",
+      "Maghrebi (Tunisia)"
+    ],
+    "image": "/images/entities/old-cistern.webp",
+    "related": [
+      "umm-al-zaytoun-village",
+      "ghoula",
+      "jars-of-names",
+      "zohra"
+    ]
+  },
+  {
+    "id": "jars-of-names",
+    "type": "object",
+    "name": {
+      "ar": "جرار الأسماء",
+      "en": "The Jars of Names",
+      "id": "Guci Nama",
+      "th": "โถเก็บชื่อ"
+    },
+    "aliases": {
+      "ar": [
+        "جرار الأطفال"
+      ],
+      "en": [
+        "Jars of Names"
+      ],
+      "id": [
+        "Guci-Guci Nama"
+      ],
+      "th": [
+        "ไหแห่งนาม"
+      ]
+    },
+    "cultures": [
+      "maghrebi_arabian",
+      "Maghrebi (Tunisia)"
+    ],
+    "image": "/images/entities/jars-of-names.webp",
+    "related": [
+      "ghoula",
+      "old-cistern",
+      "zohra"
+    ]
+  },
+  {
+    "id": "zohra",
+    "type": "hero",
+    "name": {
+      "ar": "زهرة",
+      "en": "Zohra",
+      "id": "Zohra",
+      "th": "ซอห์รา"
+    },
+    "aliases": {
+      "ar": [
+        "زهرة بنت أم الزيتون"
+      ],
+      "en": [
+        "Zohra of Umm al-Zaytun"
+      ],
+      "id": [
+        "Zohra dari Umm al-Zaitun"
+      ],
+      "th": [
+        "ซอห์ราแห่งอุมมุซซัยตูน"
+      ]
+    },
+    "cultures": [
+      "maghrebi_arabian",
+      "Maghrebi (Tunisia)"
+    ],
+    "image": "/images/entities/zohra.webp",
+    "related": [
+      "umm-al-zaytoun-village",
+      "old-cistern",
+      "ghoula",
+      "jars-of-names"
+    ]
+  },
+  {
+    "id": "marib-dam",
+    "type": "place",
+    "name": {
+      "ar": "سدّ مأرب",
+      "en": "The Marib Dam",
+      "id": "Bendungan Marib",
+      "th": "เขื่อนมาริบ"
+    },
+    "aliases": {
+      "ar": [
+        "سد مأرب",
+        "سد العرم"
+      ],
+      "en": [
+        "Marib Dam",
+        "Dam of Marib"
+      ],
+      "id": [
+        "Bendungan Ma'rib"
+      ],
+      "th": [
+        "เขื่อนแห่งมาริบ"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/marib-dam.webp",
+    "related": [
+      "civ-saba",
+      "great-flood-of-arim",
+      "saba-dispersal",
+      "the-dam-rat",
+      "amr-ibn-muzayqiya",
+      "balqis",
+      "awwam-temple",
+      "incense-road"
+    ],
+    "note": {
+      "ar": "موقع أثري حقيقي في اليمن؛ شُيّد بين جبلين لحجز السيول الموسمية وتوزيعها عبر البوّابات والقنوات على جنّتَي سبأ.",
+      "en": "A real archaeological monument in Yemen built between two mountains to channel seasonal floods into Saba’s two lush gardens.",
+      "id": "Situs arkeologi nyata di Yaman yang dibangun di antara dua gunung untuk menampung banjir musiman bagi dua kebun subur Saba.",
+      "th": "โบราณสถานจริงในประเทศเยเมน สร้างขึ้นระหว่างภูเขาสองลูกเพื่อกักเก็บน้ำหลากตามฤดูกาลหล่อเลี้ยงสวนอันอุดมสมบูรณ์ทั้งสองฝั่งของสะบะอ์"
+    }
+  },
+  {
+    "id": "great-flood-of-arim",
+    "type": "concept",
+    "name": {
+      "ar": "سيل العرم",
+      "en": "The Flood of al-Arim",
+      "id": "Banjir Al-'Arim",
+      "th": "อุทกภัยอัลอะริม"
+    },
+    "aliases": {
+      "ar": [
+        "العرم",
+        "انهيار سد مأرب"
+      ],
+      "en": [
+        "Flood of al-Arim",
+        "Sayl al-Arim"
+      ],
+      "id": [
+        "Sail al-'Arim"
+      ],
+      "th": [
+        "น้ำท่วมอัลอะริม"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/great-flood-of-arim.webp",
+    "related": [
+      "marib-dam",
+      "civ-saba",
+      "the-dam-rat"
+    ],
+    "note": {
+      "ar": "السيل الجارف الذي ذُكر في سورة سبأ (16)، وبانهيار السدّ بعده تبدّلت الجنّتان وتفرّقت قبائل سبأ في الآفاق.",
+      "en": "The devastating torrent referenced in Surah Saba (34:16), followed by the transformation of the two gardens and the dispersion of Saba’s tribes.",
+      "id": "Banjir besar yang disebut dalam Surah Saba' ayat 16, yang disusul berubahnya dua kebun subur dan berpencarnya penduduk Saba.",
+      "th": "มหาอุทกภัยที่ถูกกล่าวถึงในซูเราะฮ์สะบะอ์ (16) อันนำไปสู่การแปรเปลี่ยนของสวนทั้งสองและการกระจัดกระจายของชาวสะบะอ์"
+    }
+  },
+  {
+    "id": "the-dam-rat",
+    "type": "creature",
+    "name": {
+      "ar": "جرذ السدّ",
+      "en": "The Rat of the Dam",
+      "id": "Tikus Bendungan",
+      "th": "หนูแห่งเขื่อน"
+    },
+    "aliases": {
+      "ar": [
+        "جرذ مأرب",
+        "الفأر العملاق في السد"
+      ],
+      "en": [
+        "Dam Rat",
+        "Rat of Marib"
+      ],
+      "id": [
+        "Tikus Marib"
+      ],
+      "th": [
+        "หนูเจาะเขื่อนมาริบ"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/the-dam-rat.webp",
+    "related": [
+      "marib-dam",
+      "great-flood-of-arim",
+      "amr-ibn-muzayqiya",
+      "tarifa-the-seeress"
+    ],
+    "note": {
+      "ar": "في كتب الأخبار التراثية، جرذٌ ضخم رآه عمرو بن عامر ينخر في صخرةٍ عظيمة من ركن السدّ، فكان نذير الخراب الصامت.",
+      "en": "In traditional Arabic chronicles, the large rat spotted by Amr ibn Amir gnawing at a massive corner stone of the Marib Dam.",
+      "id": "Dalam kitab-kitab riwayat klasik, tikus besar yang dilihat Amr bin Amir menggerogoti batu raksasa di sudut Bendungan Marib.",
+      "th": "ในบันทึกโบราณ เป็นหนูตัวใหญ่ที่อัมร์ บิน อามิร เห็นกำลังกัดแทะศิลาฐานเขื่อนมาริบอย่างเงียบงัน"
+    }
+  },
+  {
+    "id": "tarifa-the-seeress",
+    "type": "hero",
+    "name": {
+      "ar": "طريفة الكاهنة",
+      "en": "Tarifa the Seeress",
+      "id": "Tarifah sang Peramal",
+      "th": "ตะรีฟะฮ์ ผู้ทำนาย"
+    },
+    "aliases": {
+      "ar": [
+        "طريفة الحميرية"
+      ],
+      "en": [
+        "Tarifa",
+        "Tarifah the Seeress"
+      ],
+      "id": [
+        "Tarifah al-Kahinah"
+      ],
+      "th": [
+        "ตะรีฟะฮ์ อัลกาฮินะฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/tarifa-the-seeress.webp",
+    "related": [
+      "amr-ibn-muzayqiya",
+      "marib-dam",
+      "shiqq-satih",
+      "kahana"
+    ],
+    "note": {
+      "ar": "كاهنةٌ حكيمة في مأرب رأت في منامها السحابة السوداء والريح والطوفان قبل سيل العرم، فنصحت عمرو بن عامر بالتحقق من السد.",
+      "en": "The wise seeress of Marib who dreamed of the dark cloud, wind, and deluge before the Flood of al-Arim, prompting Amr ibn Amir to inspect the dam.",
+      "id": "Peramal bijaksana di Marib yang bermimpi tentang awan hitam, badai, dan air bah sebelum Banjir Al-'Arim sehingga mendorong Amr bin Amir memeriksa bendungan.",
+      "th": "ผู้หยั่งรู้หญิงแห่งมาริบที่ฝันเห็นเมฆดำ พายุ และอุทกภัยก่อนเกิดสัยลุลอะริม ทำให้อัมร์ บิน อามิร ไปตรวจดูเขื่อน"
+    }
+  },
+  {
+    "id": "tayma",
+    "type": "place",
+    "name": {
+      "ar": "تيماء",
+      "en": "Tayma",
+      "id": "Tayma",
+      "th": "ไตมา"
+    },
+    "aliases": {
+      "ar": [
+        "واحة تيماء"
+      ],
+      "en": [
+        "Tayma Oasis"
+      ],
+      "id": [
+        "Oasis Tayma"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
+    ],
+    "image": "",
+    "related": [
+      "al-ablaq-fortress",
+      "al-samawal",
+      "imru-al-qais"
+    ],
+    "note": {
+      "ar": "واحة تاريخية وموقع أثري حقيقي في شمال الحجاز؛ كانت محطة للقوافل وموطن السموأل وحصن الأبلق، غير أن الموضع الدقيق للأبلق داخلها غير محدد على وجه اليقين.",
+      "en": "A real historical oasis and archaeological site in northern Hijaz; home to Samaw'al's legend, though the exact spot of the Fortress of al-Ablaq remains uncertain.",
+      "id": "Oasis bersejarah dan situs arkeologi nyata di Hijaz utara; dikaitkan dengan kisah Samau'al, meski lokasi pasti Benteng Al-Ablaq belum dipastikan.",
+      "th": "โอเอซิสและแหล่งโบราณสถานจริงในแคว้นฮิญาซตอนเหนือ เชื่อมโยงกับตำนานสะมะวัล แม้ตำแหน่งแน่ชัดของป้อมอัลอับลักยังไม่เป็นที่ยืนยัน"
+    }
+  },
+  {
+    "id": "al-ablaq-fortress",
+    "type": "place",
+    "name": {
+      "ar": "حصن الأبلق",
+      "en": "The Fortress of al-Ablaq",
+      "id": "Benteng Al-Ablaq",
+      "th": "ป้อมอัลอับลัก"
+    },
+    "aliases": {
+      "ar": [
+        "الأبلق",
+        "الأبلق الفرد"
+      ],
+      "en": [
+        "Al-Ablaq",
+        "Al-Ablaq Fortress"
+      ],
+      "id": [
+        "Al-Ablaq"
+      ],
+      "th": [
+        "อัลอับลัก"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
+    ],
+    "image": "/images/entities/al-ablaq-fortress.webp",
+    "related": [
+      "tayma",
+      "al-samawal",
+      "al-harith-ibn-abi-shamir",
+      "trusted-armor"
+    ],
+    "note": {
+      "ar": "حصنُ السموأل الشهير في الروايات التراثية بتيماء، عُرف بحجارته الملوّنة ومناعته، ولا يزال موضعه الدقيق على وجه اليقين محلّ بحثٍ واختلاف.",
+      "en": "Samaw'al's famed stone fortress in Tayma lore, remembered for its variegated stonework; its exact archaeological spot remains uncertain.",
+      "id": "Benteng terkenal Samau'al dalam kisah klasik di Tayma yang dikenal akan batu berwarnanya; titik pastinya masih belum dipastikan.",
+      "th": "ป้อมหินอันเลื่องชื่อของสะมะวัลในเมืองไตมา โดดเด่นด้วยศิลาหลากสี แต่ตำแหน่งที่ตั้งแน่ชัดยังไม่เป็นที่ยืนยัน"
+    }
+  },
+  {
+    "id": "imru-al-qais",
+    "type": "hero",
+    "name": {
+      "ar": "امرؤ القيس",
+      "en": "Imru' al-Qais",
+      "id": "Imru' al-Qais",
+      "th": "อิมรุอุลก็อยส์"
+    },
+    "aliases": {
+      "ar": [
+        "امرئ القيس",
+        "الأمير الكندي"
+      ],
+      "en": [
+        "Imru al-Qais",
+        "Imru' al-Qays"
+      ],
+      "id": [
+        "Imru al-Qais"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
+    ],
+    "image": "/images/entities/imru-al-qais.webp",
+    "related": [
+      "al-samawal",
+      "trusted-armor",
+      "tayma",
+      "antarah",
+      "zir-salem"
+    ],
+    "note": {
+      "ar": "الأمير الشاعر الكِندي الذي أودع دروعه وسلاحه أمانةً عند السموأل في حصن الأبلق قبل رحلته إلى بلاد الروم؛ وتذكر كتب الأنساب والأدب أن خاله هو عديّ بن ربيعة «المهلهل» عبر أمه فاطمة بنت ربيعة.",
+      "en": "The Kindite poet-prince who entrusted his prized armor and weapons to Samaw'al at al-Ablaq before departing north; classical genealogy and adab works note that Adi ibn Rabi'ah (al-Muhalhil) was his maternal uncle through his mother Fatimah bint Rabi'ah.",
+      "id": "Pangeran sekaligus penyair dari Kindah yang menitipkan baju zirah dan senjatanya kepada Samau'al di Benteng Al-Ablaq; kitab nasab dan adab mencatat Adi bin Rabi'ah (al-Muhalhil) sebagai paman dari pihak ibunya, Fathimah binti Rabi'ah.",
+      "th": "เจ้าชายกวีแห่งเผ่ากินดะฮ์ ผู้ฝากเกราะและศาสตราวุธไว้กับสะมะวัล ณ ป้อมอัลอับลัก โดยบันทึกพงศาวดารและวรรณคดีระบุว่าอะดีย์ อิบน์ เราะบีอะฮ์ (อัลมุฮัลฮิล) เป็นน้าชายฝ่ายมารดาของเขา"
+    }
+  },
+  {
+    "id": "al-harith-ibn-abi-shamir",
+    "type": "hero",
+    "name": {
+      "ar": "الحارث بن أبي شمر الغسّاني",
+      "en": "Al-Harith ibn Abi Shamir al-Ghassani",
+      "id": "Al-Harits bin Abi Syamir",
+      "th": "อัล-ฮาริษ อิบน์ อบี ชะมิร"
+    },
+    "aliases": {
+      "ar": [
+        "الحارث الغسّاني",
+        "الحارث بن أبي شمر"
+      ],
+      "en": [
+        "Al-Harith al-Ghassani",
+        "Al-Harith ibn Abi Shamir"
+      ],
+      "id": [
+        "Al-Harits al-Ghassani"
+      ],
+      "th": [
+        "อัลฮาริษ อัลฆ็อสซานี"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
+    ],
+    "image": "/images/entities/al-harith-ibn-abi-shamir.webp",
+    "related": [
+      "civ-ghassan",
+      "al-ablaq-fortress",
+      "al-samawal",
+      "trusted-armor"
+    ],
+    "note": {
+      "ar": "ملكٌ من ملوك الغساسنة بالشام تذكره بعض الروايات التراثية محاصراً لحصن الأبلق طلباً لدروع امرئ القيس.",
+      "en": "A Ghassanid king of the Levant named in several classical accounts as the ruler who besieged al-Ablaq demanding Imru' al-Qais's armor.",
+      "id": "Raja Ghassaniyah di Syam yang dalam sejumlah riwayat disebut mengepung Benteng Al-Ablaq demi menuntut baju zirah Imru' al-Qais.",
+      "th": "กษัตริย์แห่งอาณาจักรฆ็อสซานิดในแคว้นชามที่บางบันทึกกล่าวถึงว่าทรงนำทัพปิดล้อมป้อมอัลอับลักเพื่อทวงเกราะของอิมรุอุลก็อยส์"
+    }
+  },
+  {
+    "id": "trusted-armor",
+    "type": "object",
+    "name": {
+      "ar": "دروع الأمانة",
+      "en": "The Entrusted Armor",
+      "id": "Baju Zirah Amanah",
+      "th": "เกราะที่ฝากไว้"
+    },
+    "aliases": {
+      "ar": [
+        "دروع امرئ القيس",
+        "الأدراع"
+      ],
+      "en": [
+        "Armor of Imru' al-Qais"
+      ],
+      "id": [
+        "Baju Zirah Imru' al-Qais"
+      ],
+      "th": [
+        "เกราะของอิมรุอุลก็อยส์"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (Pre-Islamic Arabia, Tayma)"
+    ],
+    "image": "/images/entities/trusted-armor.webp",
+    "related": [
+      "imru-al-qais",
+      "al-samawal",
+      "al-ablaq-fortress",
+      "souq-ukaz"
+    ],
+    "note": {
+      "ar": "خمسة دروعٍ ثمينة وسلاحٌ ومالٌ أودعها امرؤ القيس أمانةً عند السموأل، فحفظها رغم الحصار حتى ردّها إلى ورثته في موسم عكاظ.",
+      "en": "Five prized coats of armor, weapons, and treasure entrusted by Imru' al-Qais to Samaw'al and faithfully returned to his heirs at Ukaz.",
+      "id": "Lima baju zirah berharga, senjata, dan harta yang dititipkan Imru' al-Qais kepada Samau'al hingga dikembalikan kepada ahli warisnya di Ukaz.",
+      "th": "เกราะล้ำค่าห้าชุดพร้อมอาวุธและทรัพย์สินที่อิมรุอุลก็อยส์ฝากไว้กับสะมะวัลและถูกส่งคืนแก่ทายาทอย่างครบถ้วน ณ ตลาดอูกาซ"
+    }
+  },
+  {
+    "id": "amr-ibn-abd-wudd",
+    "type": "hero",
+    "name": {
+      "ar": "عمرو بن عبد ود",
+      "en": "Amr ibn Abd Wudd",
+      "id": "Amr bin Abd Wudd",
+      "th": "อัมร์ อิบน์ อับด์วุดด"
+    },
+    "aliases": {
+      "ar": [
+        "عمرو بن عبدود",
+        "عمرو العامري",
+        "عمرو بن عبد ودّ"
+      ],
+      "en": [
+        "Amr al-Amiri"
+      ],
+      "id": [
+        "Amr al-Amiri"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "ali-ibn-abi-talib",
+      "khandaq",
+      "hind-bint-athatha"
+    ],
+    "note": {
+      "ar": "عمرو بن عبد ودّ العامري، فارس قريش المعروف في الجاهلية والذي اقتحم الخندق يوم الأحزاب وبارزه عليّ بن أبي طالب.",
+      "en": "Veteran champion of Banu Amir ibn Lu'ayy of Quraysh who crossed the Trench during the Battle of the Confederates.",
+      "id": "Kesatria masyhur Quraisy dari Bani Amir bin Lu'ayy yang melintasi parit pada Perang Khandaq.",
+      "th": "นักรบผู้เลื่องชื่อแห่งกุร็อยช์จากตระกูลบนูอามิรผู้ควบม้าข้ามสนามเพลาะในสงครามอัลอะห์ซาบ"
+    }
+  },
+  {
+    "id": "ali-ibn-abi-talib",
+    "type": "hero",
+    "name": {
+      "ar": "علي بن أبي طالب",
+      "en": "Ali ibn Abi Talib",
+      "id": "Ali bin Abi Thalib",
+      "th": "อะลี อิบน์ อะบีฏอลิบ"
+    },
+    "aliases": {
+      "ar": [
+        "علي",
+        "أبو الحسن",
+        "حيدر",
+        "عليّ بن أبي طالب"
+      ],
+      "en": [
+        "Ali",
+        "Abu al-Hasan",
+        "Haydar"
+      ],
+      "id": [
+        "Ali",
+        "Abu al-Hasan",
+        "Haidar"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "amr-ibn-abd-wudd",
+      "dhu-al-fiqar",
+      "khandaq"
+    ],
+    "note": {
+      "ar": "ابن عمّ النبي ﷺ وأول من أسلم من الصبيان، خرج راجلاً لمبارزة عمرو بن عبد ودّ يوم الخندق.",
+      "en": "Cousin of the Prophet and renowned early companion who answered Amr ibn Abd Wudd's challenge on foot at the Trench.",
+      "id": "Sepupu Nabi dan sahabat terkemuka yang keluar berjalan kaki menghadapi tantangan duel Amr bin Abd Wudd di Khandaq.",
+      "th": "ลูกพี่ลูกน้องของท่านศาสดาและสหายคนสำคัญผู้เดินเท้าออกไปดวลกับอัมร์ อิบน์ อับด์วุดดที่สนามเพลาะ"
+    }
+  },
+  {
+    "id": "khandaq",
+    "type": "place",
+    "name": {
+      "ar": "الخندق",
+      "en": "The Trench",
+      "id": "Parit Khandaq",
+      "th": "สนามเพลาะคานดัก"
+    },
+    "aliases": {
+      "ar": [
+        "غزوة الأحزاب",
+        "الأحزاب",
+        "خندق المدينة"
+      ],
+      "en": [
+        "Battle of the Trench",
+        "Battle of the Confederates",
+        "Al-Ahzab",
+        "Khandaq"
+      ],
+      "id": [
+        "Perang Khandaq",
+        "Perang Ahzab",
+        "Al-Ahzab"
+      ],
+      "th": [
+        "สงครามสนามเพลาะ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/khandaq.webp",
+    "related": [
+      "salman-al-farisi",
+      "amr-ibn-abd-wudd",
+      "ali-ibn-abi-talib"
+    ],
+    "note": {
+      "ar": "الخندق الدفاعي الذي حُفر في الجهة المكشوفة من المدينة المنورة سنة خمس للهجرة بمشورة سلمان الفارسي.",
+      "en": "The defensive trench excavated along the open northern approach to Madinah in 5 AH at the counsel of Salman al-Farisi.",
+      "id": "Parit pertahanan yang digali di sisi terbuka Madinah pada tahun 5 Hijriah atas usulan Salman al-Farisi.",
+      "th": "สนามเพลาะป้องกันเมืองมะดีนะฮ์ที่ขุดขึ้นในปี ฮ.ศ. 5 ตามคำแนะนำของซัลมาน อัลฟาริซี"
+    }
+  },
+  {
+    "id": "salman-al-farisi",
+    "type": "hero",
+    "name": {
+      "ar": "سلمان الفارسي",
+      "en": "Salman al-Farisi",
+      "id": "Salman al-Farisi",
+      "th": "ซัลมาน อัลฟาริซี"
+    },
+    "aliases": {
+      "ar": [
+        "سلمان الخير"
+      ],
+      "en": [
+        "Salman the Persian"
+      ],
+      "id": [
+        "Salman al-Farisy"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian",
+      "persian"
+    ],
+    "image": "",
+    "related": [
+      "khandaq"
+    ],
+    "note": {
+      "ar": "الصحابي الجليل الذي أشار بحفر الخندق حول المدينة المنورة يوم الأحزاب.",
+      "en": "Companion of the Prophet who proposed digging a defensive trench around Madinah during the siege of the Confederates.",
+      "id": "Sahabat Nabi yang mengusulkan strategi penggalian parit pertahanan di sekitar Madinah pada Perang Ahzab.",
+      "th": "สหายของท่านศาสดาผู้เสนอแนะกลยุทธ์การขุดสนามเพลาะรอบเมืองมะดีนะฮ์"
+    }
+  },
+  {
+    "id": "dhu-al-fiqar",
+    "type": "object",
+    "name": {
+      "ar": "ذو الفقار",
+      "en": "Dhul-Fiqar",
+      "id": "Zulfikar",
+      "th": "ซุลฟิกอร์"
+    },
+    "aliases": {
+      "ar": [
+        "ذو الفقار",
+        "سيف علي",
+        "ذا الفقار",
+        "ذي الفقار"
+      ],
+      "en": [
+        "Dhu al-Fiqar",
+        "Sword of Ali"
+      ],
+      "id": [
+        "Dzulfikar",
+        "Pedang Ali"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/dhu-al-fiqar.webp",
+    "related": [
+      "ali-ibn-abi-talib"
+    ],
+    "note": {
+      "ar": "السيف الشهير المنسوب إلى عليّ بن أبي طالب في الروايات المتأخرة، مع اختلاف أهل السير في أصل تسميته ويوم صيرورته إليه.",
+      "en": "The famed sword associated with Ali ibn Abi Talib in later accounts, with historians differing on its origin and naming.",
+      "id": "Pedang masyhur yang dikaitkan dengan Ali bin Abi Thalib dalam riwayat-riwayat sejarah Islam klasik.",
+      "th": "ดาบอันเลื่องชื่อที่กล่าวขานว่าเกี่ยวเนื่องกับอะลี อิบน์ อะบีฏอลิบในบันทึกประวัติศาสตร์"
+    }
+  },
+  {
+    "id": "hind-bint-athatha",
+    "type": "hero",
+    "name": {
+      "ar": "هند بنت أثاثة",
+      "en": "Hind bint Athatha",
+      "id": "Hind binti Atsatsah",
+      "th": "ฮินด์ บินตี อะษาษะห์"
+    },
+    "aliases": {
+      "ar": [
+        "هند بنت أثاثة بن عباد"
+      ],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "amr-ibn-abd-wudd",
+      "ali-ibn-abi-talib"
+    ],
+    "note": {
+      "ar": "من شواعر قريش في السيرة، نُسبت إليها أبياتٌ في رثاء عمرو بن عبد ودّ.",
+      "en": "Poetess in classical Sirah accounts to whom elegiac verses mourning Amr ibn Abd Wudd are attributed.",
+      "id": "Penyair perempuan dalam catatan sirah klasik yang dinisbahkan kepadanya bait-bait ratapan untuk Amr bin Abd Wudd.",
+      "th": "กวีหญิงในบันทึกซีเราะฮ์คลาสสิกผู้ได้รับอ้างอิงบทกวีไว้อาลัยแด่อัมร์ อิบน์ อับด์วุดด"
+    }
+  },
+  {
+    "id": "awwam-temple",
+    "type": "place",
+    "name": {
+      "ar": "معبد أوام (محرم بلقيس)",
+      "en": "Awwam Temple (Mahram Bilqis)",
+      "id": "Kuil Awwam (Mahram Bilqis)",
+      "th": "วิหารเอาวัม (มะฮ์ร็อม บิลกิส)"
+    },
+    "aliases": {
+      "ar": [
+        "معبد أوام",
+        "محرم بلقيس",
+        "معبد أوّام"
+      ],
+      "en": [
+        "Awwam Temple",
+        "Mahram Bilqis",
+        "Temple of Awwam"
+      ],
+      "id": [
+        "Kuil Awwam",
+        "Mahram Bilqis"
+      ],
+      "th": [
+        "วิหารเอาวัม",
+        "มะฮ์ร็อม บิลกิส"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/awwam-temple.webp",
+    "related": [
+      "civ-saba",
+      "balqis",
+      "marib-dam",
+      "qamar-saba"
+    ],
+    "note": {
+      "ar": "أحد أعظم المعابد السبئية القديمة جنوب مأرب، يُعرف شعبياً بمحرم بلقيس، ويتميّز بسوره الحجري البيضوي وأعمدته المربعة الشاهقة ونقوشه المسندية.",
+      "en": "The grand ancient Sabaean sanctuary south of Marib, popularly known as Mahram Bilqis, famed for its oval stone enclosure, tall square monolithic pillars, and Musnad inscriptions.",
+      "id": "Kuil kuno terkemuka Kerajaan Saba di selatan Marib, dikenal luas sebagai Mahram Bilqis, dengan dinding batu oval, pilar-pilar persegi menjulang, dan prasasti Musnad.",
+      "th": "ศาสนสถานสำคัญของอาณาจักรสะบะอ์ทางตอนใต้ของมาริบ เป็นที่รู้จักในชื่อมะฮ์ร็อม บิลกิส โดดเด่นด้วยกำแพงหินทรงรี เสาแท่งสี่เหลี่ยมสูงตระหง่าน และจารึกมุสนัด"
+    }
+  },
+  {
+    "id": "incense-road",
+    "type": "place",
+    "name": {
+      "ar": "طريق البخور",
+      "en": "The Incense Road",
+      "id": "Jalur Kemenyan",
+      "th": "เส้นทางเครื่องหอม"
+    },
+    "aliases": {
+      "ar": [
+        "طريق اللبان",
+        "قافلة طريق البخور"
+      ],
+      "en": [
+        "Incense Road",
+        "Incense Route",
+        "Frankincense Route"
+      ],
+      "id": [
+        "Jalur Kemenyan (Incense Road)",
+        "Rute Dupa"
+      ],
+      "th": [
+        "เส้นทางกำยาน"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/incense-road.webp",
+    "related": [
+      "civ-saba",
+      "marib-dam",
+      "awwam-temple",
+      "civ-nabataean",
+      "balqis"
+    ],
+    "note": {
+      "ar": "شبكة القوافل التجارية القديمة التي حملت اللبان والمُرّ والتوابل من جنوب الجزيرة العربية عبر مأرب والجوف والحجاز نحو الشام ومصر والعراق.",
+      "en": "The ancient caravan trade network carrying frankincense, myrrh, and aromatics from southern Arabia through Marib, al-Jawf, and the Hijaz toward the Levant, Egypt, and Iraq.",
+      "id": "Jaringan kafilah dagang kuno yang mengangkut kemenyan, mur, dan rempah dari Arabia selatan melewati Marib, Al-Jawf, dan Hijaz menuju Syam, Mesir, dan Irak.",
+      "th": "เครือข่ายเส้นทางคาราวานการค้าโบราณที่ขนส่งกำยาน มดยอบ และเครื่องหอมจากอาระเบียใต้ผ่านมาริบ อัลเจาฟ์ และฮิญาซไปยังชาม อียิปต์ และอิรัก"
+    }
+  },
+  {
+    "id": "saba-dispersal",
+    "type": "concept",
+    "name": {
+      "ar": "تفرّق سبأ",
+      "en": "Dispersion of Saba",
+      "id": "Tersebarnya Kaum Saba'",
+      "th": "การกระจัดกระจายของชาวสะบะอ์"
+    },
+    "aliases": {
+      "ar": [
+        "تفرّقوا أيدي سبأ",
+        "أيدي سبأ"
+      ],
+      "en": [
+        "Scattered Hands of Saba",
+        "Aydi Saba"
+      ],
+      "id": [
+        "Berpencarnya Kaum Saba",
+        "Aydi Saba"
+      ],
+      "th": [
+        "อัยดี สะบะอ์"
+      ]
+    },
+    "cultures": [
+      "arabian",
+      "Arabic (South Arabia)"
+    ],
+    "image": "/images/entities/saba-dispersal.webp",
+    "related": [
+      "great-flood-of-arim",
+      "marib-dam",
+      "amr-ibn-muzayqiya",
+      "civ-saba",
+      "civ-ghassan",
+      "civ-lakhm"
+    ],
+    "note": {
+      "ar": "الهجرة الكبرى لقبائل سبأ بعد خراب سدّ مأرب وسيل العرم في كل اتجاه، ومنها نشأ المثل العربي السائر: «تفرّقوا أيدي سبأ».",
+      "en": "The historic dispersion of Saba's tribes in every direction after the ruin of the Marib Dam and Flood of al-Arim, immortalized in the Arabic proverb 'tafarraqu aydi Saba' (scattered like Saba).",
+      "id": "Migrasi besar suku-suku Saba ke berbagai penjuru setelah runtuhnya Bendungan Marib dan Banjir Al-'Arim, yang melahirkan peribahasa Arab 'tafarraqu aydi Saba'.",
+      "th": "การอพยพครั้งใหญ่ของชนเผ่าสะบะอ์ไปในทิศทางต่างๆ หลังเขื่อนมาริบพังทลายจากอุทกภัยอัลอะริม จนเป็นที่มาของสำนวนอาหรับที่ว่า 'กระจัดกระจายดั่งชาวสะบะอ์'"
+    }
+  },
+  {
+    "id": "umm-al-zaytoun-village",
+    "type": "place",
+    "name": {
+      "ar": "قرية أمّ الزيتون",
+      "en": "Umm al-Zaytun Village",
+      "id": "Desa Umm al-Zaitun",
+      "th": "หมู่บ้านอุมมุซซัยตูน"
+    },
+    "aliases": {
+      "ar": [
+        "أم الزيتون",
+        "قرية أم الزيتون في الجفاف"
+      ],
+      "en": [
+        "Umm al-Zaytun"
+      ],
+      "id": [
+        "Umm al-Zaitun"
+      ],
+      "th": [
+        "อุมมุซซัยตูน"
+      ]
+    },
+    "cultures": [
+      "maghrebi_arabian",
+      "Maghrebi (Tunisia)"
+    ],
+    "image": "/images/entities/umm-al-zaytoun-village.webp",
+    "related": [
+      "old-cistern",
+      "zohra",
+      "ghoula"
+    ],
+    "note": {
+      "ar": "قريةٌ ساحليةٌ بيضاء متخيَّلة على شاطئ تونس في حكاية «زهرة والغولة»، تحيط بها أشجار الزيتون ويجاورها الماجل القديم، أصابها قحطٌ طويل قبل أن تعود إليها سحابة المطر.",
+      "en": "A fictional whitewashed coastal village in Tunisia from “Zohra and the Ghoula,” ringed by olive groves beside the old stone cistern and parched by years of drought before the rain returns.",
+      "id": "Desa pesisir berumah putih yang fiktif di Tunisia dalam kisah “Zohra dan Sang Ghoula,” dikelilingi kebun zaitun di dekat waduk batu tua dan dilanda kemarau panjang sebelum hujan kembali turun.",
+      "th": "หมู่บ้านชายฝั่งสีขาวสมมติในตูนิเซียจากนิทานเรื่อง “ซอห์ราและกูลาห์” ล้อมรอบด้วยสวนมะกอกใกล้บ่อเก็บน้ำโบราณที่เผชิญภัยแล้งยาวนานก่อนที่สายฝนจะกลับมา"
+    }
+  },
+  {
+    "id": "khanafir-al-himyari",
+    "type": "hero",
+    "name": {
+      "ar": "خنافر الحميري",
+      "en": "Khanafir al-Himyari",
+      "id": "Khanafir al-Himyari",
+      "th": "ค่อนาฟิร อัลฮิมยะรี"
+    },
+    "aliases": {
+      "ar": [
+        "جنافر الحميري",
+        "خنافر بن التوأم"
+      ],
+      "en": [
+        "Khanafir ibn al-Tawam"
+      ],
+      "id": [
+        "Khanafir bin at-Tawam"
+      ],
+      "th": [
+        "ค่อนาฟิร อิบนุ อัตเตาวัม"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/khanafir-al-himyari.webp",
+    "related": [
+      "sawad-ibn-qarib",
+      "shiqq-satih",
+      "kahana"
+    ],
+    "note": {
+      "ar": "كاهن يماني من حمير ذكرت المصادر التراثية انقطاع رئيّه عند البعثة النبوية وإسلامه بعد ذلك.",
+      "en": "A Yemeni seer of Himyar mentioned in classical chronicles whose unseen companion fell silent at the dawn of Islam, leading him to embrace the faith.",
+      "id": "Seorang peramal asal Himyar di Yaman yang menurut kitab klasik pendamping gaibnya terhenti saat kenabian diutus lalu ia memeluk Islam.",
+      "th": "ผู้ทำนายชาวฮิมยัรในเยเมนซึ่งตำราคลาสสิกระบุว่าสหายเร้นลับของเขาเงียบหายเมื่อศาสนทูตถูกส่งมา และต่อมาเขาได้เข้ารับอิสลาม"
+    }
+  },
+  {
+    "id": "al-afa-al-jurhumi",
+    "type": "hero",
+    "name": {
+      "ar": "الأفعى الجرهمي",
+      "en": "Al-Af'a al-Jurhumi",
+      "id": "Al-Af'a al-Jurhumi",
+      "th": "อัลอัฟอา อัลญุรฮูมี"
+    },
+    "aliases": {
+      "ar": [
+        "حكم العرب في نجران",
+        "القلمس الجرهمي"
+      ],
+      "en": [
+        "The Sage Arbiter of Najran"
+      ],
+      "id": [
+        "Hakim Arab dari Najran"
+      ],
+      "th": [
+        "ผู้ตัดสินแห่งนัจญ์รอน"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-afa-al-jurhumi.webp",
+    "related": [
+      "shiqq-satih",
+      "tarifa-the-seeress",
+      "kahana"
+    ],
+    "note": {
+      "ar": "حكم العرب وكاهن نجران المضروب به المثل في الفراسة والقضاء بين أبناء نزار بن معد.",
+      "en": "Renowned arbiter and seer of Najran celebrated in Arabic proverbs for his insight when judging the inheritance of Nizar ibn Maadd’s four sons.",
+      "id": "Hakim dan peramal Arab dari Najran yang termasyhur dalam peribahasa karena ketajaman firasatnya saat mengadili putra-putra Nizar.",
+      "th": "ผู้ตัดสินและผู้หยั่งรู้แห่งนัจญ์รอนผู้เลื่องชื่อในสุภาษิตอาหรับจากความเฉียบแหลมในการชี้ขาดมรดกบุตรทั้งสี่ของนิซาร"
+    }
+  },
+  {
+    "id": "arraf-al-yamama",
+    "type": "hero",
+    "name": {
+      "ar": "عرّاف اليمامة",
+      "en": "Arraf al-Yamama",
+      "id": "Arraf al-Yamamah",
+      "th": "อัรร็อฟแห่งอัลยะมามะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "رباح بن عجلة",
+        "رباح بن كحيلة"
+      ],
+      "en": [
+        "Rabah ibn Ajala",
+        "The Seer-Healer of al-Yamama"
+      ],
+      "id": [
+        "Rabah bin Ajalah",
+        "Peramal al-Yamamah"
+      ],
+      "th": [
+        "ผู้หยั่งรู้แห่งอัลยะมามะฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/arraf-al-yamama.webp",
+    "related": [
+      "arraf-najd",
+      "zarqa-al-yamama",
+      "kahana"
+    ],
+    "note": {
+      "ar": "عالم القوم بالفراسة والطب الشعبي والكهانة في اليمامة، وقد خُلّد ذكره في بيت عروة بن حزام الشهير.",
+      "en": "The famed seer-healer of al-Yamama immortalized in classical Arabic poetry alongside Arraf Najd.",
+      "id": "Peramal dan tabib tradisional terkenal dari al-Yamamah yang namanya diabadikan dalam syair cinta Arab klasik.",
+      "th": "ผู้ทำนายและหมอพื้นบ้านแห่งอัลยะมามะฮ์ที่ถูกกล่าวขวัญเคียงคู่กับอัรร็อฟแห่งนัจญด์ในกวีนิพนธ์อาหรับคลาสสิก"
+    }
+  },
+  {
+    "id": "arraf-najd",
+    "type": "hero",
+    "name": {
+      "ar": "عرّاف نجد",
+      "en": "Arraf Najd",
+      "id": "Arraf Najd",
+      "th": "อัรร็อฟแห่งนัจญด์"
+    },
+    "aliases": {
+      "ar": [
+        "طبيب نجد وعرافها"
+      ],
+      "en": [
+        "The Seer-Healer of Najd"
+      ],
+      "id": [
+        "Peramal dari Najd"
+      ],
+      "th": [
+        "ผู้หยั่งรู้แห่งนัจญด์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/arraf-najd.webp",
+    "related": [
+      "arraf-al-yamama",
+      "kahana",
+      "shiqq-satih"
+    ],
+    "note": {
+      "ar": "النظير النجدي لعراف اليمامة في الذاكرة الشعرية العربية، يُقصد في تشخيص العلل الغامضة.",
+      "en": "The desert counterpart of Arraf al-Yamama in classical Arabic poetry, sought for diagnosing hidden afflictions.",
+      "id": "Padanan dari wilayah Najd bagi Arraf al-Yamamah dalam tradisi syair Arab klasik untuk mengobati penyakit batin yang sulit.",
+      "th": "ผู้ทำนายแห่งนัจญด์ที่มักถูกเอ่ยถึงคู่กับอัรร็อฟแห่งอัลยะมามะฮ์ในวรรณกรรมอาหรับยุคคลาสสิก"
+    }
+  },
+  {
+    "id": "sawad-ibn-qarib",
+    "type": "hero",
+    "name": {
+      "ar": "سواد بن قارب الأزدي الدوسي رضي الله عنه",
+      "en": "Sawad ibn Qarib al-Azdi al-Dawsi (RA)",
+      "id": "Sawad bin Qarib al-Azdi ad-Dausi (RA)",
+      "th": "สะวาด อิบน์ กอริบ อัลอัซดี อัดเดาซี (ร.ฎ.)"
+    },
+    "aliases": {
+      "ar": [
+        "سواد بن قارب رضي الله عنه",
+        "سواد بن قارب"
+      ],
+      "en": [
+        "Sawad ibn Qarib",
+        "Sawad al-Azdi"
+      ],
+      "id": [
+        "Sawad bin Qarib"
+      ],
+      "th": [
+        "สะวาด อิบน์ กอริบ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/sawad-ibn-qarib.webp",
+    "related": [
+      "khanafir-al-himyari",
+      "kahana"
+    ],
+    "note": {
+      "ar": "صحابي جليل من أزد دوس، تذكر كتب التراجم أنه كان يتكهن في الجاهلية ثم أنبأه رئيّه بالبعثة فقدم وأسلم رضي الله عنه.",
+      "en": "A noble Companion of Azd Daws; classical Companion biographies report that his unseen companion alerted him before he journeyed and embraced Islam.",
+      "id": "Sahabat mulia dari kabilah Azd Daus; kitab biografi Sahabat meriwayatkan ia meninggalkan perdukunan setelah mendengar kabar kenabian lalu memeluk Islam.",
+      "th": "เศาะฮาบะฮ์ผู้ทรงเกียรติจากเผ่าอัซด์เดาซ์ ตำราชีวประวัติเศาะฮาบะฮ์ระบุว่าท่านละทิ้งการทำนายเมื่อทราบข่าวการเผยแผ่ศาสนาแล้วเดินทางไปเข้ารับอิสลาม"
+    }
+  },
+  {
+    "id": "sajah-bint-al-harith",
+    "type": "hero",
+    "name": {
+      "ar": "سجاح بنت الحارث",
+      "en": "Sajah bint al-Harith",
+      "id": "Sajah binti al-Harits",
+      "th": "สะญาห์ บินต์ อัลฮาริษ"
+    },
+    "aliases": {
+      "ar": [
+        "أم صادر سجاح"
+      ],
+      "en": [
+        "Umm Sadir Sajah"
+      ],
+      "id": [
+        "Ummu Shadir Sajah"
+      ],
+      "th": [
+        "อุมมุศอดิร สะญาห์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/sajah-bint-al-harith.webp",
+    "related": [
+      "musaylima-ibn-habib",
+      "tulayha-ibn-khuwaylid",
+      "al-aswad-al-ansi"
+    ],
+    "note": {
+      "ar": "شخصية تاريخية في حروب الردة، ادّعت النبوة ثم اختلف المؤرخون في تفاصيل تحالفها وعودتها إلى الإسلام لاحقاً.",
+      "en": "A historical figure during the Wars of Apostasy who claimed prophecy; sources differ on her tribal ties, alliance with Musaylima, and later return to Islam.",
+      "id": "Tokoh sejarah pada masa Perang Riddah yang mengaku nabi; sumber sejarah berbeda pendapat mengenai rincian nasab, persekutuan, dan kembalinya ia ke Islam.",
+      "th": "บุคคลในประวัติศาสตร์ช่วงสงครามริดดะฮ์ที่อ้างตนเป็นนบี โดยหลักฐานทางประวัติศาสตร์มีรายละเอียดต่างกันเรื่องเชื้อสาย พันธมิตร และการกลับคืนสู่อิสลามในภายหลัง"
+    }
+  },
+  {
+    "id": "fatima-bint-murr",
+    "type": "hero",
+    "name": {
+      "ar": "فاطمة بنت مُرّ الخثعمية",
+      "en": "Fatima bint Murr al-Khath'amiyya",
+      "id": "Fathimah binti Murr al-Khats'amiyyah",
+      "th": "ฟาฏิมะฮ์ บินต์ มุร อัลค็อษอะมียะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "الخثعمية"
+      ],
+      "en": [
+        "Fatima of Khatham"
+      ],
+      "id": [
+        "Fathimah dari Khatsam"
+      ],
+      "th": [
+        "ฟาฏิมะฮ์แห่งค็อษอัม"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/fatima-bint-murr.webp",
+    "related": [
+      "shiqq-satih",
+      "kahana"
+    ],
+    "note": {
+      "ar": "امرأة من خثعم ذكرتها كتب السيرة في خبر رؤيتها النور في وجه عبد الله بن عبد المطلب بمكة.",
+      "en": "A woman of Khath'am recorded in early Sirah chronicles for discerning a distinct light upon the face of Abd Allah ibn Abd al-Muttalib in Makkah.",
+      "id": "Seorang perempuan dari Khats'am yang dicatat dalam kitab Sirah karena melihat cahaya khusus pada wajah Abdullah bin Abdul Muththalib di Makkah.",
+      "th": "สตรีจากเผ่าค็อษอัมที่บันทึกไว้ในตำราซีเราะฮ์ว่าเห็นรัศมีบนใบหน้าของอับดุลลอฮ์ บิน อับดุลมุฏฏอลิบ ณ มักกะฮ์"
+    }
+  },
+  {
+    "id": "musaylima-ibn-habib",
+    "type": "hero",
+    "name": {
+      "ar": "مسيلمة بن حبيب",
+      "en": "Musaylima ibn Habib",
+      "id": "Musailamah bin Habib",
+      "th": "มุซัยละมะฮ์ อิบน์ ฮะบีบ"
+    },
+    "aliases": {
+      "ar": [
+        "مسيلمة الحنفي"
+      ],
+      "en": [
+        "Musaylima al-Hanafi"
+      ],
+      "id": [
+        "Musailamah al-Hanafi"
+      ],
+      "th": [
+        "มุซัยละมะฮ์ อัลฮะนะฟี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/musaylima-ibn-habib.webp",
+    "related": [
+      "sajah-bint-al-harith",
+      "tulayha-ibn-khuwaylid",
+      "al-aswad-al-ansi"
+    ],
+    "note": {
+      "ar": "من مدّعي النبوة في اليمامة في أواخر العهد النبوي وعهد الردة، قُتل في معركة اليمامة (عقرباء) سنة ١٢ هـ.",
+      "en": "Historical claimant to prophecy in al-Yamama among Banu Hanifa, defeated and slain at the Battle of Aqraba in 12 AH.",
+      "id": "Pengaku nabi di wilayah al-Yamamah dari Bani Hanifah yang gugur pada Pertempuran Aqraba tahun 12 H.",
+      "th": "ผู้อ้างตนเป็นนบีในอัลยะมามะฮ์จากเผ่าบนูฮะนีฟะฮ์ซึ่งถูกสังหารในยุทธการอัลอะกอรอบา ฮ.ศ. 12"
+    }
+  },
+  {
+    "id": "tulayha-ibn-khuwaylid",
+    "type": "hero",
+    "name": {
+      "ar": "طليحة بن خويلد الأسدي",
+      "en": "Tulayha ibn Khuwaylid al-Asadi",
+      "id": "Thulaihah bin Khuwailid al-Asadi",
+      "th": "ฏุลัยฮะฮ์ อิบน์ คุวัยลิด อัลอะสะดี"
+    },
+    "aliases": {
+      "ar": [
+        "طليحة الأسدي"
+      ],
+      "en": [
+        "Tulayha al-Asadi"
+      ],
+      "id": [
+        "Thulaihah al-Asadi"
+      ],
+      "th": [
+        "ฏุลัยฮะฮ์ อัลอะสะดี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/tulayha-ibn-khuwaylid.webp",
+    "related": [
+      "sajah-bint-al-harith",
+      "musaylima-ibn-habib",
+      "al-aswad-al-ansi"
+    ],
+    "note": {
+      "ar": "زعيم في بني أسد ادّعى النبوة في فتنة الردة ثم تاب وحسن إسلامه وشارك في الفتوحات.",
+      "en": "Chieftain of Banu Asad who claimed prophecy during the Ridda conflict, later repented sincerely, returned to Islam, and fought in the early conquests.",
+      "id": "Pemuka Bani Asad yang sempat mengaku nabi pada masa Riddah, kemudian bertobat dengan tulus, kembali ke Islam, dan ikut serta dalam pembebasan negeri-negeri awal.",
+      "th": "ผู้นำเผ่าบนูอะซัดที่เคยอ้างตนเป็นนบีช่วงริดดะฮ์ แต่ต่อมาได้กลับตัวคืนสู่อิสลามอย่างบริสุทธิ์ใจและร่วมรบในยุคบุกเบิก"
+    }
+  },
+  {
+    "id": "al-aswad-al-ansi",
+    "type": "hero",
+    "name": {
+      "ar": "الأسود العنسي",
+      "en": "Al-Aswad al-Ansi",
+      "id": "Al-Aswad al-Ansi",
+      "th": "อัลอัสวัด อัลอันซี"
+    },
+    "aliases": {
+      "ar": [
+        "عبهلة بن كعب العنسي",
+        "ذو الخمار"
+      ],
+      "en": [
+        "Abhala ibn Kab al-Ansi",
+        "Dhu al-Khimar"
+      ],
+      "id": [
+        "Abhalah bin Kaab al-Ansi"
+      ],
+      "th": [
+        "อับฮะละฮ์ อิบน์ กะอ์บ อัลอันซี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/al-aswad-al-ansi.webp",
+    "related": [
+      "musaylima-ibn-habib",
+      "tulayha-ibn-khuwaylid",
+      "sajah-bint-al-harith"
+    ],
+    "note": {
+      "ar": "من مدّعي النبوة في اليمن أواخر السنة العاشرة وبداية الحادية عشرة للهجرة، واستولى مؤقتاً على نجران وصنعاء قبل مقتله.",
+      "en": "Claimant to prophecy in Yemen in late 10–11 AH who briefly seized Najran and Sanaa before being overthrown in Sanaa.",
+      "id": "Pengaku nabi di Yaman pada akhir tahun 10 hingga awal 11 H yang sempat menguasai Najran dan Sanaa sebelum digulingkan.",
+      "th": "ผู้อ้างตนเป็นนบีในเยเมนช่วงปลาย ฮ.ศ. 10 ถึงต้น ฮ.ศ. 11 ซึ่งยึดนัจญ์รอนและซานอาได้ชั่วคราวก่อนถูกโค่นล้ม"
+    }
+  },
+  {
+    "id": "amr-ibn-barraq",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "همدان",
+    "region": "ديار همدان في اليمن ونجران والحجاز (تقريبي)",
+    "period": "الجاهلية — قرابة القرن السادس الميلادي (تقريبي)",
+    "name": {
+      "ar": "عمرو بن براق",
+      "en": "Amr ibn Barraq",
+      "id": "Amr bin Barraq",
+      "th": "อัมร์ อิบน์ บัรรอก"
+    },
+    "aliases": {
+      "ar": [
+        "عمرو بن برّاق الهمداني",
+        "ابن برّاق"
+      ],
+      "en": [
+        "Amr ibn Barraq al-Hamdani"
+      ],
+      "id": [
+        "Amr bin Barraq al-Hamdani"
+      ],
+      "th": [
+        "อัมร์ อิบน์ บัรรอก อัลฮัมดานี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/amr-ibn-barraq.webp",
+    "related": [
+      "taabbata-sharran",
+      "al-shanfara",
+      "al-sulayk"
+    ],
+    "note": {
+      "ar": "عدّاء وشاعر من صعاليك الجاهلية، ذُكر في كتب الأدب مع تأبط شراً والشنفرى مع اختلاف الروايات في تفاصيل نسبه وأخباره.",
+      "en": "A pre-Islamic Sa’alik runner and poet of Hamdan cited alongside Ta’abbata Sharran in literary works; details of lineage and accounts differ between sources.",
+      "id": "Pelari dan penyair Sa’alik pra-Islam dari kabilah Hamdan yang disebut bersama Ta’abbata Syarran; rincian nasab dan kisah berbeda antar sumber.",
+      "th": "นักวิ่งและกวีศะอาลีกยุคก่อนอิสลามจากเผ่าฮัมดานที่ถูกกล่าวถึงร่วมกับตะอับบะฏอ ชัรรอน โดยรายละเอียดเชื้อสายและเรื่องเล่าต่างกันในแหล่งอ้างอิง"
+    }
+  },
+  {
+    "id": "abu-khirash-al-hudhali",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "هذيل (بنو قرد)",
+    "region": "جبال هذيل وتهامة والحجاز (تقريبي)",
+    "period": "أواخر الجاهلية وصدر الإسلام — توفي في خلافة عمر بن الخطاب رضي الله عنه (تقريبي)",
+    "name": {
+      "ar": "أبو خراش الهذلي",
+      "en": "Abu Khirash al-Hudhali",
+      "id": "Abu Khirasy al-Hudzali",
+      "th": "อะบู คิรอช อัลฮุซะลี"
+    },
+    "aliases": {
+      "ar": [
+        "خويلد بن مُرّة الهذلي",
+        "خويلد بن مرة"
+      ],
+      "en": [
+        "Khuwaylid ibn Murra al-Hudhali"
+      ],
+      "id": [
+        "Khuwailid bin Murrah al-Hudzali"
+      ],
+      "th": [
+        "คุวัยลิด อิบน์ มุรเราะฮ์ อัลฮุซะลี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/abu-khirash-al-hudhali.webp",
+    "related": [
+      "sakhr-al-ghayy-al-hudhali",
+      "taabbata-sharran",
+      "al-shanfara"
+    ],
+    "note": {
+      "ar": "شاعر وعدّاء من هذيل أدرك الإسلام وأسلم؛ يذكره ابن حجر في الإصابة ضمن المخضرمين وتختلف المصادر في ثبوت الصحبة له.",
+      "en": "A Hudhali poet and runner who reached Islam; Ibn Hajar’s al-Isaba classifies him among the Mukhadramun while biographical sources differ on direct Companionship.",
+      "id": "Penyair dan pelari Hudzail yang masuk Islam; kitab al-Ishabah menempatkannya sebagai Mukhadhram dan sumber berbeda soal status kesahabatannya.",
+      "th": "กวีและนักวิ่งชาวฮุซัยล์ที่มีชีวิตเข้าสู่ยุคอิสลาม ตำราอัลอิศอบะฮ์จัดไว้ในกลุ่มมุค็อฎร็อม ขณะที่หลักฐานชีวประวัติต่างกันเรื่องสถานะเศาะฮาบะฮ์"
+    }
+  },
+  {
+    "id": "malik-ibn-al-rayb",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "بنو مازن من بني تميم",
+    "region": "بادية تميم بنجد ثم خراسان (تقريبي)",
+    "period": "صدر الإسلام وبداية العصر الأموي — قرابة منتصف القرن الأول الهجري (تقريبي)",
+    "name": {
+      "ar": "مالك بن الريب التميمي",
+      "en": "Malik ibn al-Rayb al-Tamimi",
+      "id": "Malik bin ar-Raib at-Tamimi",
+      "th": "มาลิก อิบน์ อัรร็อยบ์ อัตตะมีมี"
+    },
+    "aliases": {
+      "ar": [
+        "مالك بن الريب",
+        "مالك بن الريب المازني"
+      ],
+      "en": [
+        "Malik ibn al-Rayb"
+      ],
+      "id": [
+        "Malik bin ar-Raib"
+      ],
+      "th": [
+        "มาลิก อิบน์ อัรร็อยบ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/malik-ibn-al-rayb.webp",
+    "related": [
+      "urwa-ibn-al-ward",
+      "al-sulayk"
+    ],
+    "note": {
+      "ar": "شاعر تميمي في مطلع العصر الأموي، خرج صعلوكاً في البادية ثم سار إلى خراسان مجاهداً واشتهر بمرثيته لنفسه.",
+      "en": "An early Umayyad-era Tamimi poet who lived as a desert outlaw before joining the Khurasan campaign and composing his famed self-elegy.",
+      "id": "Penyair Bani Tamim awal era Umayyah yang sempat hidup sebagai pengembara gurun lalu bergabung dalam ekspedisi Khurasan dan dikenal lewat syair ratapan dirinya.",
+      "th": "กวีชาวตะมีมยุคต้นอุมัยยะฮ์ที่เคยใช้ชีวิตพเนจรในทะเลทรายก่อนเข้าร่วมทัพไปยังคุรอซานและมีชื่อเสียงจากบทกวีไว้อาลัยตนเอง"
+    }
+  },
+  {
+    "id": "hajiz-al-azdi",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "الأزد (السراة)",
+    "region": "جبال السراة وتهامة (تقريبي)",
+    "period": "الجاهلية — قرابة القرن السادس الميلادي (تقريبي)",
+    "name": {
+      "ar": "حاجز الأزدي",
+      "en": "Hajiz al-Azdi",
+      "id": "Hajiz al-Azdi",
+      "th": "ฮาญิซ อัลอัซดี"
+    },
+    "aliases": {
+      "ar": [
+        "حاجز بن عوف الأزدي",
+        "حاجز السروي"
+      ],
+      "en": [
+        "Hajiz ibn Awf al-Azdi"
+      ],
+      "id": [
+        "Hajiz bin Auf al-Azdi"
+      ],
+      "th": [
+        "ฮาญิซ อิบน์ เอาฟ์ อัลอัซดี"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/hajiz-al-azdi.webp",
+    "related": [
+      "al-shanfara",
+      "taabbata-sharran",
+      "amr-ibn-barraq"
+    ],
+    "note": {
+      "ar": "عدّاء وشاعر جاهلي من الأزد معدود في عدّائي الصعاليك؛ مصادر أخباره وشعره قليلة ومشتتة في كتب الأدب.",
+      "en": "A pre-Islamic Azdi runner and poet listed among desert speed-runners in classical literature; surviving biographical reports remain sparse (few sources).",
+      "id": "Pelari dan penyair Azd pra-Islam yang tercatat di kalangan pelari ulung Arab; catatan biografi tentangnya tergolong sedikit (few sources).",
+      "th": "นักวิ่งและกวียุคก่อนอิสลามจากเผ่าอัซด์ที่มีบันทึกในหมู่นักวิ่งทะเลทราย แต่หลักฐานชีวประวัตินั้นมีอยู่น้อยมาก"
+    }
+  },
+  {
+    "id": "qays-ibn-al-haddadiyya",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "خزاعة",
+    "region": "ضواحي مكة والحجاز وتهامة (تقريبي)",
+    "period": "الجاهلية — قرابة أواخر القرن السادس الميلادي (تقريبي)",
+    "name": {
+      "ar": "قيس بن الحدادية الخزاعي",
+      "en": "Qays ibn al-Haddadiyya al-Khuza’i",
+      "id": "Qais bin al-Haddadiyyah al-Khuza’i",
+      "th": "กอยส์ อิบน์ อัลฮัดดาดียะฮ์ อัลคุซาอี"
+    },
+    "aliases": {
+      "ar": [
+        "قيس بن الحدادية",
+        "قيس بن منقذ الخزاعي"
+      ],
+      "en": [
+        "Qays ibn al-Haddadiyya",
+        "Qays ibn Munqidh"
+      ],
+      "id": [
+        "Qais bin al-Haddadiyyah"
+      ],
+      "th": [
+        "กอยส์ อิบน์ อัลฮัดดาดียะฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/qays-ibn-al-haddadiyya.webp",
+    "related": [
+      "urwa-ibn-al-ward",
+      "taabbata-sharran"
+    ],
+    "note": {
+      "ar": "شاعر صعلوك وفاتك من خزاعة خلعه قومه في عكاظ وفق روايات الأدب، وجمع بين الغارة والغزل العاطفي.",
+      "en": "A Khuza’i sa’luk outlaw and lyric poet reported in literary compendia as disowned by his tribe at Ukaz, known for both desert raids and love poetry.",
+      "id": "Penyair Sa’alik dan pengembara dari Khuza’ah yang menurut kitab sastra dilepas ikatan sukunya di Ukaz dan dikenal lewat syair cinta serta pengembaraan.",
+      "th": "กวีศะอาลีกชาวคุซาอะฮ์ที่ถูกเผ่าตัดขาด ณ ตลาดอูกาซตามบันทึกวรรณกรรม และเป็นที่รู้จักทั้งในด้านการออกปล้นและบทกวีรัก"
+    }
+  },
+  {
+    "id": "sakhr-al-ghayy-al-hudhali",
+    "category": "sa3aleek",
+    "type": "hero",
+    "tribe": "هذيل (بنو خناعة)",
+    "region": "ديار هذيل بالحجاز والسراة (تقريبي)",
+    "period": "الجاهلية — قرابة أواخر القرن السادس الميلادي (تقريبي)",
+    "name": {
+      "ar": "صخر الغيّ الهذلي",
+      "en": "Sakhr al-Ghayy al-Hudhali",
+      "id": "Shakhr al-Ghayy al-Hudzali",
+      "th": "ศ็อคร์ อัลฆ็อย อัลฮุซะลี"
+    },
+    "aliases": {
+      "ar": [
+        "صخر الغي",
+        "صخر بن عبد الله الهذلي"
+      ],
+      "en": [
+        "Sakhr al-Ghayy"
+      ],
+      "id": [
+        "Shakhr al-Ghayy"
+      ],
+      "th": [
+        "ศ็อคร์ อัลฆ็อย"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "/images/entities/sakhr-al-ghayy-al-hudhali.webp",
+    "related": [
+      "abu-khirash-al-hudhali",
+      "al-shanfara"
+    ],
+    "note": {
+      "ar": "شاعر هذلي جاهلي عُدّ في الفتّاك ومغيري الجبال، وتحتاج تصنيفاته وتفاصيل أخباره إلى مراجعة بين دواوين هذيل وأخبار الصعاليك.",
+      "en": "A pre-Islamic Hudhali poet of mountain raids; sources vary on classifying him strictly among the Sa’alik versus tribal Hudhali raiders (needs review).",
+      "id": "Penyair Hudzail pra-Islam yang dikenal dalam kisah penyerbuan pegunungan; pengelompokannya antara Sa’alik atau penyair kabilah memerlukan tinjauan lanjut (needs review).",
+      "th": "กวีชาวฮุซัยล์ยุคก่อนอิสลามที่มีชื่อเสียงในเรื่องการบุกจู่โจมตามภูเขา การจัดหมวดหมู่และรายละเอียดเรื่องราวยังต้องตรวจสอบเพิ่มเติม"
+    }
+  },
+  {
+    "id": "jassas-ibn-murra",
+    "type": "hero",
+    "name": {
+      "ar": "جسّاس بن مرّة",
+      "en": "Jassas ibn Murrah",
+      "id": "Jassas bin Murrah",
+      "th": "ญัสซาส อิบน์ มุรเราะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "جساس بن مرة",
+        "جسّاس الشيباني"
+      ],
+      "en": [
+        "Jassas",
+        "Jassas ibn Murra"
+      ],
+      "id": [
+        "Jassas"
+      ],
+      "th": [
+        "ญัสซาส"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "kulayb",
+      "al-basus-bint-munqidh",
+      "jalila-bint-murra",
+      "hammam-ibn-murra",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "فتىً شديد حميّ الأنف من بني شيبان من بكر، وأخو جليلة بنت مرّة زوجة كليب. حلّت خالته البسوس بنت منقذ وجارها سعد بن شمس في جواره، فلمّا رمى كليبٌ ناقة سراب استشاط غضباً لحفظ ذمام الجار وتوعّد بقتل جملٍ أعزّ على أهله. ترصّد كليباً في حماه وطعنه برمحه في ظهره وأجابه عند طلبه الماء بمثله السائر «تجاوزتَ الأحصَّ وشبيثاً».",
+      "en": "A fiercely proud warrior of Banu Shayban of Bakr and brother of Kulayb's wife Jalila bint Murrah. When his aunt al-Basus and her guest Sa'd sought his protection, Kulayb's shooting of the she-camel Sarab provoked his fatal spear-strike against Kulayb.",
+      "id": "Pemuda pemberani dari Bani Syaiban (Bani Bakr) dan saudara Jalilah binti Murrah. Demi membela kehormatan tetangga yang berada dalam perlindungannya setelah unta Sarab dipanah, ia menombak Kulaib hingga memicu Perang Al-Basus.",
+      "th": "นักรบผู้หยิ่งในเกียรติแห่งตระกูลบนูชัยบาน เผ่าบักร์ และเป็นพี่ชายของญะลีละฮ์ภรรยาคุลัยบ์ เมื่ออูฐซะรอบถูกยิงในความคุ้มครองของเขา เขาจึงซุ่มสังหารคุลัยบ์ด้วยหอกจนก่อให้เกิดสงครามอันยาวนาน"
+    }
+  },
+  {
+    "id": "al-basus-bint-munqidh",
+    "type": "hero",
+    "name": {
+      "ar": "البسوس بنت منقذ",
+      "en": "Al-Basus bint Munqidh",
+      "id": "Al-Basus binti Munqidz",
+      "th": "อัลบะซูส บินต์ มุงกิซ"
+    },
+    "aliases": {
+      "ar": [
+        "البسوس",
+        "البسوس التميمية"
+      ],
+      "en": [
+        "Al-Basus",
+        "Basus bint Munqidh"
+      ],
+      "id": [
+        "Al-Basus"
+      ],
+      "th": [
+        "อัลบะซูส"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "jassas-ibn-murra",
+      "kulayb",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "امرأة كبيرة السنّ من بني تميم نزلت في جوار ابن أختها جسّاس بن مرّة في ديار بكر، وكان في جوارها سعد بن شمس وناقته سراب (وفي بعض الروايات تُنسب الناقة إليها مباشرة). حين عادت سراب بضرعٍ دامٍ من حمى كليب، صرخت تستنصر جسّاساً وتستثير حميته دفاعاً عن ذمام الجوار. ارتبط اسمها بالعداوة الطويلة في المثل العربي السائر «أشأم من البسوس».",
+      "en": "An elderly Tamimi woman dwelling under the protection of her nephew Jassas ibn Murrah in Bakr's lands. Her cry of outrage after the she-camel Sarab was wounded in Kulayb's reserve ignited the forty-year War of al-Basus and coined the proverb 'More ill-omened than al-Basus.'",
+      "id": "Perempuan tua dari Bani Tamim yang tinggal di bawah perlindungan keponakannya, Jassas bin Murrah. Teriakannya saat unta Sarab pulang berlumuran darah memicu dendam yang melahirkan Perang Al-Basus selama puluhan tahun.",
+      "th": "สตรีสูงวัยชาวบนูตะมีมผู้พำนักใต้การคุ้มครองของญัสซาสหลานชาย เสียงร่ำร้องขอความเป็นธรรมของนางหลังอูฐซะรอบถูกยิงกลายเป็นชนวนสงครามยาวนานหลายสิบปี"
+    }
+  },
+  {
+    "id": "jalila-bint-murra",
+    "type": "hero",
+    "name": {
+      "ar": "جليلة بنت مرّة",
+      "en": "Jalila bint Murrah",
+      "id": "Jalilah binti Murrah",
+      "th": "ญะลีละฮ์ บินต์ มุรเราะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "جليلة الشيبانية"
+      ],
+      "en": [
+        "Jalila",
+        "Jalilah bint Murra"
+      ],
+      "id": [
+        "Jalilah"
+      ],
+      "th": [
+        "ญะลีละฮ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "kulayb",
+      "jassas-ibn-murra",
+      "hammam-ibn-murra",
+      "zir-salem"
+    ],
+    "note": {
+      "ar": "زوجة كليب بن ربيعة وأخت جسّاس وهمّام ابني مرّة من بني شيبان في بكر. كانت قبل الحرب جسراً للمصاهرة والرحم بين فرعَي وائل، تغلب وبكر. فلمّا قُتل زوجها بيد أخيها، وقعت بين مصيبتين متضادّتين وبقيت في حزنٍ مضاعف لا تجد معه من تخاصمه.",
+      "en": "Wife of Kulayb ibn Rabi'ah and sister of Jassas and Hammam of Banu Shayban. Once the bond of kinship uniting Taghlib and Bakr, her brother's slaying of her husband left her torn between two grieving households.",
+      "id": "Istri Kulaib bin Rabi'ah sekaligus saudara kandung Jassas dan Hammam dari Bani Syaiban. Pembunuhan suaminya oleh saudaranya sendiri membuatnya terjepit dalam duka ganda antara dua kabilah bersaudara.",
+      "th": "ภรรยาของคุลัยบ์และน้องสาวของญัสซาสกับฮัมมาม เคยเป็นสะพานเชื่อมสายสัมพันธ์ระหว่างเผ่าตะฆลิบและบักร์ ก่อนจะต้องทนทุกข์ทรมานเมื่อพี่ชายสังหารสามีของนาง"
+    }
+  },
+  {
+    "id": "hammam-ibn-murra",
+    "type": "hero",
+    "name": {
+      "ar": "همّام بن مرّة",
+      "en": "Hammam ibn Murrah",
+      "id": "Hammam bin Murrah",
+      "th": "ฮัมมาม อิบน์ มุรเราะฮ์"
+    },
+    "aliases": {
+      "ar": [
+        "همام بن مرة",
+        "همّام الشيباني"
+      ],
+      "en": [
+        "Hammam",
+        "Hammam ibn Murra"
+      ],
+      "id": [
+        "Hammam"
+      ],
+      "th": [
+        "ฮัมมาม"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "jassas-ibn-murra",
+      "jalila-bint-murra",
+      "zir-salem",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "أخو جسّاس وجليلة من بني شيبان، وتذكره الأخبار بين أشدّ فرسان بكر بأساً في أيام حرب البسوس. كان له عهدٌ ومودّة سابقة مع مهلهل قبل اشتعال القتال، غير أنّ الحرب فرّقت بينهما وقتله مهلهل في وقائع الثأر، فزاد مقتله نار الصراع اضطراماً.",
+      "en": "Brother of Jassas and Jalila and renowned as one of Bakr's fiercest knights during the War of al-Basus. His death at Muhalhil's hands further inflamed the cycle of vengeance.",
+      "id": "Saudara Jassas dan Jalilah yang dikenal sebagai salah satu kesatria terkuat Bani Bakr. Gugurnya di tangan Muhalhil semakin mengobarkan bara Perang Al-Basus.",
+      "th": "พี่น้องของญัสซาสและญะลีละฮ์ ผู้เป็นหนึ่งในปีกนักรบที่แข็งแกร่งที่สุดของเผ่าบักร์ การเสียชีวิตของเขาด้วยน้ำมือมุฮัลฮิลยิ่งโหมไฟสงครามให้ลุกลามหนักขึ้น"
+    }
+  },
+  {
+    "id": "al-harith-ibn-abbad",
+    "type": "hero",
+    "name": {
+      "ar": "الحارث بن عُباد",
+      "en": "Al-Harith ibn Abbad",
+      "id": "Al-Harits bin Ubad",
+      "th": "อัลฮาริษ อิบน์ อุบาด"
+    },
+    "aliases": {
+      "ar": [
+        "الحارث بن عباد",
+        "صاحب النعامة"
+      ],
+      "en": [
+        "Al-Harith ibn Ubad",
+        "Harith ibn Abbad"
+      ],
+      "id": [
+        "Al-Harits bin Abbad"
+      ],
+      "th": [
+        "อัลฮาริษ อิบน์ อับบาด"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "bujayr-ibn-al-harith",
+      "zir-salem",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "فارسٌ حكيم من بني قيس بن ثعلبة من بكر عُرف برويّته، فاعتزل حرب البسوس قائلاً: «هذه حربٌ لا ناقة لي فيها ولا جمل». ولمّا قَتل مهلهلٌ ابنَه بُجيراً بقوله «بؤ بشسع نعل كليب»، دعا بفرسه «النعامة» ودخل الحرب فأمال ميزانها لبكر، ثم أسر مهلهلاً ولم يعرفه فأطلقه بعد جزّ ناصيته.",
+      "en": "A wise knight of Bakr who initially stayed neutral, coining 'I have neither she-camel nor camel in this war.' When Muhalhil killed his son Bujayr as equal to Kulayb's sandal-strap, al-Harith saddled his mare al-Na'amah and turned the tide of battle.",
+      "id": "Kesatria bijak dari Bani Bakr yang awalnya menyingkir dari perang dengan ungkapan terkenalnya. Setelah putranya Bujair dibunuh oleh Muhalhil, ia menunggangi kudanya al-Na'amah dan membalikkan keadaan perang.",
+      "th": "อัศวินผู้ทรงปัญญาแห่งเผ่าบักร์ที่วางตัวเป็นกลางในตอนแรก จนกระทั่งบุตรชายชื่อบุญัยร์ถูกสังหาร เขาจึงควบม้าอัลนะอามะฮ์เข้าสู่สมรภูมิและพลิกสถานการณ์ของสงคราม"
+    }
+  },
+  {
+    "id": "bujayr-ibn-al-harith",
+    "type": "hero",
+    "name": {
+      "ar": "بُجَير بن الحارث",
+      "en": "Bujayr ibn al-Harith",
+      "id": "Bujair bin al-Harits",
+      "th": "บุญัยร์ อิบน์ อัลฮาริษ"
+    },
+    "aliases": {
+      "ar": [
+        "بجير بن الحارث",
+        "بجير"
+      ],
+      "en": [
+        "Bujayr",
+        "Bujair ibn al-Harith"
+      ],
+      "id": [
+        "Bujair"
+      ],
+      "th": [
+        "บุญัยร์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "al-harith-ibn-abbad",
+      "zir-salem",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "الابن الشابّ للحارث بن عُباد، وتختلف الروايات في لقائه بمهلهل أكان رسول صلحٍ من أبيه أم مقاتلاً في الصفّ. قتله مهلهل وهو يقول جملته الشهيرة «بؤ بشسع نعل كليب!»، فكان مقتله نقطة التحوّل التي أخرجت أباه من اعتزاله وبدّلت مسار الحرب.",
+      "en": "Young son of al-Harith ibn Abbad; reports differ on whether he met Muhalhil as a peace envoy or a warrior. Slain by Muhalhil with the words 'Pay for Kulayb's sandal-strap,' his death forced his father into the war.",
+      "id": "Putra muda al-Harits bin Ubad yang riwayatnya berbeda apakah ia menemui Muhalhil sebagai utusan damai atau prajurit. Kematiannya memicu ayahandanya meninggalkan sikap netral dan terjun ke medan laga.",
+      "th": "บุตรชายวัยเยาว์ของอัลฮาริษซึ่งบันทึกต่างกันว่าพบมุฮัลฮิลในฐานะทูตสันติหรือนักรบ การสังหารเขาเป็นจุดเปลี่ยนที่ทำให้บิดาต้องเข้าสู่สงคราม"
+    }
+  },
+  {
+    "id": "taghlib",
+    "type": "concept",
+    "name": {
+      "ar": "قبيلة تغلب",
+      "en": "Banu Taghlib",
+      "id": "Kabilah Taghlib",
+      "th": "เผ่าตะฆลิบ"
+    },
+    "aliases": {
+      "ar": [
+        "تغلب",
+        "تغلب بن وائل",
+        "بنو تغلب"
+      ],
+      "en": [
+        "Taghlib",
+        "Taghlib ibn Wa'il"
+      ],
+      "id": [
+        "Taghlib",
+        "Bani Taghlib"
+      ],
+      "th": [
+        "ตะฆลิบ"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "kulayb",
+      "zir-salem",
+      "bakr-shayban"
+    ],
+    "note": {
+      "ar": "إحدى أعزّ قبائل ربيعة وبني وائل في الجاهلية عدداً وسلاحاً، ومنها كليب بن ربيعة وأخوه مهلهل. قادت جموع ربيعة ومعدّ مع كليب في يوم خزاز، ثم اجتمعت بعد مقتله حول مهلهل في وقائع حرب البسوس الطويلة ضدّ بني عمومتهم من بكر.",
+      "en": "One of the mightiest tribes of Rabi'ah and Banu Wa'il in pre-Islamic Arabia, home to Kulayb and Muhalhil. After victory at Khazaz and Kulayb's assassination, Taghlib fought a decades-long war against their kinsmen of Bakr.",
+      "id": "Salah satu kabilah terkuat dari Bani Rabi'ah dan Wail pada masa pra-Islam, kabilah Kulaib dan Muhalhil. Setelah terbunuhnya Kulaib, mereka terlibat perang panjang melawan kerabatnya dari Bani Bakr.",
+      "th": "หนึ่งในเผ่าที่ทรงอำนาจที่สุดของตระกูลเราะบีอะฮ์และบนูวาอิล เป็นเผ่าของคุลัยบ์และมุฮัลฮิล ซึ่งทำสงครามยาวนานกับเผ่าบักร์ผู้เป็นญาติร่วมตระกูลหลังการลอบสังหารคุลัยบ์"
+    }
+  },
+  {
+    "id": "bakr-shayban",
+    "type": "concept",
+    "name": {
+      "ar": "بكر بن وائل وشيبان",
+      "en": "Bakr ibn Wa'il & Banu Shayban",
+      "id": "Bakr bin Wail dan Bani Syaiban",
+      "th": "เผ่าบักร์ อิบน์ วาอิล และบนูชัยบาน"
+    },
+    "aliases": {
+      "ar": [
+        "بكر",
+        "بكر بن وائل",
+        "بنو شيبان",
+        "شيبان"
+      ],
+      "en": [
+        "Bakr",
+        "Bakr ibn Wa'il",
+        "Banu Shayban",
+        "Shayban"
+      ],
+      "id": [
+        "Bani Bakr",
+        "Bani Syaiban"
+      ],
+      "th": [
+        "เผ่าบักร์",
+        "บนูชัยบาน"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "jassas-ibn-murra",
+      "jalila-bint-murra",
+      "hammam-ibn-murra",
+      "al-harith-ibn-abbad",
+      "taghlib"
+    ],
+    "note": {
+      "ar": "الفرع الشقيق لتغلب في بني وائل، ومن بطونه بنو شيبان وبنو قيس بن ثعلبة. جمعتهم بتغلب رحمٌ ومصاهرة قبل مقتل كليب، ثم عرضوا الصلح والدِّية وامتنعوا عن تسليم جسّاس، فخاضوا وقائع حرب البسوس حتى استعاد الحارث بن عُباد كفّتهم.",
+      "en": "The sister confederation to Taghlib within Banu Wa'il, comprising clans such as Banu Shayban and Banu Qays ibn Tha'labah. Linked to Taghlib by marriage before Kulayb's death, Bakr offered blood-money rather than surrendering Jassas and endured forty years of conflict.",
+      "id": "Cabang saudara bagi Taghlib dalam rumpun Bani Wail, mencakup Bani Syaiban dan Bani Qais bin Tsa'labah. Mereka menolak menyerahkan Jassas dan menghadapi perang panjang hingga al-Harits bin Ubad memimpin perlawanan.",
+      "th": "กลุ่มเผ่าพี่น้องของตะฆลิบในเครือบนูวาอิล ประกอบด้วยตระกูลบนูชัยบานและบนูกอยส์ อิบน์ ษะอ์ละบะฮ์ ซึ่งปฏิเสธการส่งตัวญัสซาสและสู้รบยืดเยื้อจนอัลฮาริษเข้าช่วยพลิกสถานการณ์"
+    }
+  },
+  {
+    "id": "yamama-bint-kulayb",
+    "type": "hero",
+    "name": {
+      "ar": "اليمامة بنت كليب",
+      "en": "Al-Yamamah bint Kulayb",
+      "id": "Al-Yamamah binti Kulaib",
+      "th": "อัลยะมามะฮ์ บินต์ คุลัยบ์"
+    },
+    "aliases": {
+      "ar": [
+        "يمامة بنت كليب",
+        "يمامة"
+      ],
+      "en": [
+        "Yamamah",
+        "Al-Yamama bint Kulayb"
+      ],
+      "id": [
+        "Yamamah",
+        "Yamamah binti Kulaib"
+      ],
+      "th": [
+        "ยะมามะฮ์",
+        "ยะมามะฮ์ บินต์ คุลัยบ์"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "reliability": "reported-in-sources",
+    "sources": {
+      "ar": "ترد في كتب الأخبار وأيام العرب (مثل «الأغاني» و«مجمع الأمثال» و«العقد الفريد») بصفتها ابنة كليب بن ربيعة دون تفصيلٍ واسع لسيرتها.",
+      "en": "Mentioned in classical Akhbar and Ayyam al-Arab sources (al-Aghani, Majma al-Amthal, al-Iqd al-Farid) as Kulayb ibn Rabi'ah's daughter, with sparse biographical detail.",
+      "id": "Disebut dalam kitab Akhbar dan Ayyam al-Arab (al-Aghani, Majma al-Amtsal, al-Iqd al-Farid) sebagai putri Kulaib bin Rabi'ah dengan rincian biografi yang terbatas.",
+      "th": "ปรากฏในบันทึกอัคบารและอัยยามุลอะร็อบ (อัลอะฆานี, มัจญ์มะอุลอัมษาล, อัลอิกด์อัลฟะรีด) ในฐานะบุตรีของคุลัยบ์ อิบน์ เราะบีอะฮ์ โดยมีรายละเอียดไม่มากนัก"
+    },
+    "related": [
+      "kulayb",
+      "jalila-bint-murra",
+      "zir-salem",
+      "hajras-ibn-kulayb",
+      "taghlib"
+    ],
+    "note": {
+      "ar": "ابنة كليب بن ربيعة وجليلة بنت مرّة في أخبار حرب البسوس؛ نشأت يتيمةً بعد مقتل أبيها في صراع عمّها مهلهل وخالها جسّاس، وهي شخصية أخرى غير زرقاء اليمامة.",
+      "en": "Daughter of Kulayb ibn Rabi'ah and Jalila bint Murrah in reports of the War of al-Basus, raised in the shadow of the feud between her uncle Muhalhil and maternal uncle Jassas (distinct from Zarqa al-Yamama).",
+      "id": "Putri Kulaib bin Rabi'ah dan Jalilah binti Murrah dalam riwayat Perang Al-Basus (berbeda dari Zarqa al-Yamamah).",
+      "th": "บุตรีของคุลัยบ์ อิบน์ เราะบีอะฮ์ และญะลีละฮ์ บินต์ มุรเราะฮ์ ในเรื่องเล่าสงครามอัลบะซูส (คนละบุคคลกับซัรกออ์ อัลยะมามะฮ์)"
+    }
+  },
+  {
+    "id": "hajras-ibn-kulayb",
+    "type": "hero",
+    "name": {
+      "ar": "هجرس بن كليب",
+      "en": "Hajras ibn Kulayb",
+      "id": "Hajras bin Kulaib",
+      "th": "ฮัจญ์ร็อส อิบน์ คุลัยบ์"
+    },
+    "aliases": {
+      "ar": [
+        "هجرس",
+        "الهجرس"
+      ],
+      "en": [
+        "Hajras",
+        "Al-Hajras"
+      ],
+      "id": [
+        "Hajras",
+        "Al-Hajras"
+      ],
+      "th": [
+        "ฮัจญ์ร็อส"
+      ]
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "reliability": "popular-epic",
+    "sources": {
+      "ar": "تُنسَب شخصية «هجرس» إلى السيرة الشعبية المتأخرة (سيرة الزير سالم) ولا ترد بهذا التفصيل في كتب الأخبار القديمة؛ ومعنى «الهِجْرس» في المعاجم العربية: ولد الثعلب.",
+      "en": "Attributed to the later popular epic (Sirat al-Zir Salim) rather than early classical Akhbar chronicles; in Arabic lexicons, 'hijras' denotes a fox cub.",
+      "id": "Tokoh 'Hajras' berasal dari epik rakyat belakangan (Sirat az-Zir Salim) dan tidak dirinci dalam kitab Akhbar awal; kata 'hijras' dalam bahasa Arab berarti anak rubah.",
+      "th": "ตัวละครฮัจญ์ร็อสปรากฏในมหากาพย์พื้นบ้านยุคหลัง (ซียัตอัซซีรซาลิม) และไม่พบรายละเอียดในบันทึกอัคบารยุคแรก คำว่า 'ฮิจญ์ร็อส' ในภาษาอาหรับหมายถึงลูกสุนัขจิ้งจอก"
+    },
+    "related": [
+      "kulayb",
+      "jalila-bint-murra",
+      "yamama-bint-kulayb",
+      "zir-salem",
+      "jassas-ibn-murra"
+    ],
+    "note": {
+      "ar": "ابن كليب بن ربيعة وجليلة بنت مرّة في السيرة الشعبية؛ ومعنى «الهجرس» في لسان العرب ولد الثعلب، وقد ارتبط اسمه في التراث الشعبي بتربيته في خيام بكر قبل انكشاف نسبه.",
+      "en": "Son of Kulayb and Jalila in the popular Sirat al-Zir Salim epic; his name means 'fox cub' in classical Arabic, while early Akhbar books do not detail him.",
+      "id": "Putra Kulaib dan Jalilah menurut epik populer Sirat az-Zir Salim; namanya berarti anak rubah dalam bahasa Arab klasik.",
+      "th": "บุตรชายของคุลัยบ์และญะลีละฮ์ในมหากาพย์พื้นบ้านซียัตอัซซีรซาลิม ชื่อหมายถึงลูกสุนัขจิ้งจอกในภาษาอาหรับคลาสสิก"
+    }
   }
 ]

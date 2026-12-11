@@ -9,6 +9,7 @@ import { TabBar, TabId } from './TabBar';
 import { Logo } from '../primitives/Logo';
 import { useTheme } from '../../theme/ThemeContext';
 import { LANGUAGES, useI18n } from '../../i18n/i18n';
+import { useActiveStoryChapterAvailability } from '../../content/chapterLangState';
 
 export interface AppShellProps {
   activeTab: TabId;
@@ -19,6 +20,7 @@ export interface AppShellProps {
   headerTrailing?: React.ReactNode;
   hideTabBar?: boolean;
   hideHeader?: boolean;
+  wideReader?: boolean;
   onLogoTap?: () => void;
   children: React.ReactNode;
 }
@@ -32,11 +34,13 @@ export const AppShell: React.FC<AppShellProps> = ({
   headerTrailing,
   hideTabBar = false,
   hideHeader = false,
+  wideReader = false,
   onLogoTap,
   children,
 }) => {
   const { tokens, isDark } = useTheme();
   const { lang, dir, flag, setLang, t } = useI18n();
+  const chapterLangAvailability = useActiveStoryChapterAvailability();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
 
@@ -72,13 +76,15 @@ export const AppShell: React.FC<AppShellProps> = ({
       }}
       className="min-h-screen flex justify-center font-['Cairo',sans-serif] selection:bg-[#7FD1AE]/30 transition-colors"
     >
-      {/* Mobile-first centered application container */}
+      {/* Mobile-first centered application container (expands cleanly for 38em desktop reading) */}
       <div
         style={{
           backgroundColor: tokens.surface,
           borderColor: tokens.border,
         }}
-        className="w-full max-w-md min-h-screen flex flex-col shadow-[0_0_40px_-10px_rgba(14,92,77,0.08)] relative border-x transition-colors"
+        className={`w-full ${
+          wideReader ? 'max-w-[46rem]' : 'max-w-md'
+        } min-h-screen flex flex-col shadow-[0_0_40px_-10px_rgba(14,92,77,0.08)] relative border-x transition-colors`}
       >
         {/* Sticky App Header */}
         {!hideHeader && (
@@ -169,10 +175,13 @@ export const AppShell: React.FC<AppShellProps> = ({
                         borderColor: tokens.border,
                         color: tokens.textPrimary,
                       }}
-                      className="absolute end-0 mt-2 w-52 rounded-2xl border shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150"
+                      className="absolute end-0 mt-2 w-64 rounded-2xl border shadow-xl p-1.5 z-50 space-y-1 animate-in fade-in slide-in-from-top-1 duration-150"
                     >
                       {LANGUAGES.map((item) => {
                         const isSelected = item.lang === lang;
+                        const availabilityState = chapterLangAvailability?.availability?.[item.lang];
+                        const isUntranslated =
+                          availabilityState === 'fallback' || availabilityState === 'missing';
                         return (
                           <button
                             key={item.lang}
@@ -202,7 +211,33 @@ export const AppShell: React.FC<AppShellProps> = ({
                               </span>
                               <span className="truncate">{item.nativeName}</span>
                             </span>
-                            {isSelected && <Check size={14} style={{ color: tokens.deepAccent }} className="shrink-0" />}
+                            <span className="flex items-center gap-1.5 shrink-0">
+                              {availabilityState && (
+                                <span
+                                  data-testid={`header-lang-status-${item.lang}`}
+                                  style={{
+                                    backgroundColor: isUntranslated
+                                      ? isDark
+                                        ? 'rgba(245, 158, 11, 0.16)'
+                                        : '#FEF3C7'
+                                      : isDark
+                                      ? 'rgba(127, 209, 174, 0.16)'
+                                      : '#E8F7F0',
+                                    color: isUntranslated
+                                      ? isDark
+                                        ? '#FCD34D'
+                                        : '#92400E'
+                                      : tokens.deepAccent,
+                                  }}
+                                  className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold leading-tight"
+                                >
+                                  {isUntranslated
+                                    ? t('story.notTranslatedYetBadge')
+                                    : t('story.availableBadge')}
+                                </span>
+                              )}
+                              {isSelected && <Check size={14} style={{ color: tokens.deepAccent }} className="shrink-0" />}
+                            </span>
                           </button>
                         );
                       })}
@@ -217,7 +252,11 @@ export const AppShell: React.FC<AppShellProps> = ({
         )}
 
         {/* Scrollable Main Content Area */}
-        <main className="flex-1 overflow-y-auto px-4 py-5 pb-24 scroll-smooth">
+        <main
+          className={`flex-1 overflow-y-auto ${
+            wideReader ? 'px-0 py-3 sm:px-4 sm:py-5' : 'px-4 py-5'
+          } pb-24 scroll-smooth`}
+        >
           {children}
         </main>
 

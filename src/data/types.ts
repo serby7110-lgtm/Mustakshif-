@@ -65,15 +65,27 @@ export interface CategoryMetaItem {
   countLabel?: string;
 }
 
+export type MythReliability = 'historical' | 'reported-in-sources' | 'legendary';
+
+export interface MythContentBlock {
+  type: 'p' | 'note' | 'verse';
+  text?: string;
+  lines?: string[];
+}
+
 export interface MythEntry {
   id: string;
   name: string;
   latinName: string;
   category: MythCategory;
+  subGroup?: string;
   typeLabel: string;
   heroImage: string;
+  reliability?: MythReliability;
+  period?: string;
   summary: string;
   body: string[];
+  blocks?: MythContentBlock[];
   sources: { title: string; author: string; year: string }[];
   timeline: { era: string; note: string }[];
   region: string;
@@ -155,6 +167,23 @@ const CANONICAL_ID_ALIASES: Record<string, string> = {
   'al-sada': 'myth-sad',
   'dhul-qarnayn': 'lf-dhul-qarnayn',
   'ibn-battuta': 'lf-ibn-battuta',
+  'lf-sinbad': 'sinbad',
+  'sinbad-v1': 'sinbad',
+  'sinbad-v2': 'sinbad',
+  'sinbad-v3': 'sinbad',
+  'sinbad-v4': 'sinbad',
+  'sinbad-v5': 'sinbad',
+  'sinbad-v6': 'sinbad',
+  'sinbad-v7': 'sinbad',
+  'myth-antarah': 'antarah',
+  antara: 'antarah',
+  'myth-al-samawal': 'samawal',
+  'al-samawal': 'samawal',
+  'myth-amr': 'amr',
+  'people-of-aad': 'myth-sad',
+  'people-of-thamud': 'myth-samud',
+  roc: 'myth-anqa',
+  rukh: 'sinbad',
   'az-hut': 'az-w25',
   'az-jasad': 'az-w26',
   'az-ghashi': 'az-w27',
@@ -168,6 +197,12 @@ export function resolveCanonicalId(id?: string | null): string {
   if (
     trimmed === 'sinbad' ||
     trimmed === 'antarah' ||
+    trimmed === 'city-of-brass' ||
+    trimmed === 'zohra-and-the-ghoula' ||
+    trimmed === 'saba-marib' ||
+    trimmed === 'samawal' ||
+    trimmed === 'amr' ||
+    trimmed === 'kulayb-wail' ||
     trimmed.startsWith('myth-') ||
     trimmed.startsWith('lf-') ||
     trimmed.startsWith('az-') ||
@@ -189,7 +224,19 @@ export function isEntryAvailable(entry: Partial<MythEntry> | null | undefined): 
   if (!entry) return false;
   if (entry.status === 'STRUCTURE') return false;
   if (entry.isAvailable === false && entry.status !== 'PARTIAL') return false;
-  if (entry.isModularStory || entry.id === 'sinbad' || entry.id === 'antarah') return true;
+  if (
+    entry.isModularStory ||
+    entry.id === 'sinbad' ||
+    entry.id === 'antarah' ||
+    entry.id === 'city-of-brass' ||
+    entry.id === 'zohra-and-the-ghoula' ||
+    entry.id === 'saba-marib' ||
+    entry.id === 'samawal' ||
+    entry.id === 'amr' ||
+    entry.id === 'kulayb-wail'
+  ) {
+    return true;
+  }
   if (typeof entry.summary === 'string' && entry.summary.includes('contentPending')) return false;
   if (Array.isArray(entry.chapters) && entry.chapters.length > 0) {
     const filledChapters = entry.chapters.filter(

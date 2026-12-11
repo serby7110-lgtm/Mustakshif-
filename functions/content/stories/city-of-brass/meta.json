@@ -1,0 +1,51 @@
+{
+  "id": "city-of-brass",
+  "type": "folklore",
+  "culture": "Arabic (One Thousand and One Nights)",
+  "origin": {
+    "name": "موقع أسطوري تقريبي",
+    "lat": 25.0,
+    "lng": -5.0
+  },
+  "tags": ["lost-city", "desert", "jinn", "treasure", "warning"],
+  "titles": {
+    "ar": "مدينة النحاس",
+    "en": "The City of Brass",
+    "id": "Kota Tembaga",
+    "th": "เมืองทองเหลือง"
+  },
+  "sources": "حكاية من ألف ليلة وليلة (إعادة صياغة أصلية)",
+  "notice": {
+    "ar": "هذه حكاية من التراث الشعبي (ألف ليلة وليلة)، وليست نصاً شرعياً.",
+    "en": "This is a folk tale from traditional literature (One Thousand and One Nights), not a religious scripture.",
+    "id": "Ini adalah kisah cerita rakyat dari khazanah sastra (Seribu Satu Malam), bukan teks keagamaan.",
+    "th": "นี่เป็นนิทานพื้นบ้านจากวรรณกรรมมรดก (พันหนึ่งราตรี) มิใช่คัมภีร์ทางศาสนา"
+  },
+  "isPremium": false,
+  "chapters": [
+    {
+      "id": "caliphs-order",
+      "order": 1,
+      "free": true,
+      "entityIds": ["musa-ibn-nusayr", "sheikh-abd-al-samad"]
+    },
+    {
+      "id": "stone-horseman",
+      "order": 2,
+      "free": true,
+      "entityIds": ["stone-horseman", "pillar-jinn", "sheikh-abd-al-samad"]
+    },
+    {
+      "id": "walls-of-brass",
+      "order": 3,
+      "free": true,
+      "entityIds": ["city-of-brass", "musa-ibn-nusayr"]
+    },
+    {
+      "id": "queens-tablet",
+      "order": 4,
+      "free": true,
+      "entityIds": ["city-of-brass", "queen-tadmur", "musa-ibn-nusayr"]
+    }
+  ]
+}

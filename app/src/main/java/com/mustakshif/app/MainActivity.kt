@@ -62,6 +62,7 @@ class MainActivity : ComponentActivity() {
     private var previousRoute by mutableStateOf(Routes.HOME)
     private var activeMythId by mutableStateOf<String?>(null)
     private var activeAzamaId by mutableStateOf<String?>(null)
+    private var activeAzamaCategoryId by mutableStateOf<String?>(null)
     private var showNotificationRationale by mutableStateOf(false)
 
     private val requestNotificationPermissionLauncher = registerForActivityResult(
@@ -169,6 +170,7 @@ class MainActivity : ComponentActivity() {
                                         repository = repository,
                                         onOpenArticle = openArticle,
                                         onOpenAzama = {
+                                            activeAzamaCategoryId = null
                                             previousRoute = Routes.HOME
                                             onRouteChanged(Routes.AZAMA)
                                         },
@@ -210,6 +212,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                     Routes.AZAMA -> com.mustakshif.app.ui.MustakshifAzamaScreen(
                                         repository = repository,
+                                        initialCategoryId = activeAzamaCategoryId,
                                         onOpenAzamaDetail = openAzamaDetail,
                                         onBack = { onRouteChanged(Routes.HOME) }
                                     )

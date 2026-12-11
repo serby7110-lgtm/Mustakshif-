@@ -69,6 +69,7 @@ import {
   buildDailyMythNotificationPayload,
   dailyMythScheduler,
 } from '../utils/dailyMythScheduler';
+import { NarrationSettingsCard } from '../components/settings/NarrationSettingsCard';
 
 export interface ProfileScreenProps {
   themeMode?: ThemeMode;
@@ -1398,6 +1399,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           )}
         </div>
       </div>
+
+      {/* Narration Settings Section (Voice selection, Man/Woman/Auto, Preview, Speed/Pitch sliders) */}
+      <NarrationSettingsCard />
 
       {/* Footer Branding Note */}
       <div className="text-center pt-2 space-y-1">

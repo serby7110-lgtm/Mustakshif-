@@ -127,6 +127,15 @@ const ID_ALIASES: Record<string, string> = {
   nasnas: 'myth-nasanis',
   'dhul-qarnayn': 'lf-dhul-qarnayn',
   sinbad: 'lf-sinbad',
+  'sinbad-v1': 'lf-sinbad',
+  'sinbad-v2': 'lf-sinbad',
+  'sinbad-v3': 'lf-sinbad',
+  'sinbad-v4': 'lf-sinbad',
+  'sinbad-v5': 'lf-sinbad',
+  'sinbad-v6': 'lf-sinbad',
+  'sinbad-v7': 'lf-sinbad',
+  antarah: 'myth-antarah',
+  antara: 'myth-antarah',
   juha: 'myth-juha',
 };
 

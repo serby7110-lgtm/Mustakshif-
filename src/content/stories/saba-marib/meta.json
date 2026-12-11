@@ -1,0 +1,51 @@
+{
+  "id": "saba-marib",
+  "type": "folklore",
+  "culture": "Arabic (South Arabia)",
+  "origin": {
+    "name": "مأرب (موقع حقيقي)",
+    "lat": 15.4682,
+    "lng": 45.3256
+  },
+  "tags": ["lost-city", "dam", "flood", "gratitude", "migration"],
+  "titles": {
+    "ar": "سبأ ومأرب",
+    "en": "Saba and the Marib Dam",
+    "id": "Saba dan Bendungan Marib",
+    "th": "สะบะอ์และเขื่อนมาริบ"
+  },
+  "sources": "آيات سورة سبأ (15-16)، وروايات تراثية في كتب الأخبار (تختلف في تفاصيلها)؛ وسد مأرب موقع أثري حقيقي في اليمن",
+  "notice": {
+    "ar": "الآيات من القرآن الكريم؛ أما تفاصيل الحكاية فروايات تراثية متداولة، وليست نصاً شرعياً.",
+    "en": "The quoted verses are from the Noble Qur'an; the narrative details come from traditional historical chronicles and folk accounts, not sacred scripture.",
+    "id": "Ayat yang dikutip berasal dari Al-Qur'an; adapun rincian kisahnya bersumber dari riwayat sejarah dan tradisi rakyat, bukan nas syar'i.",
+    "th": "โองการที่อ้างถึงมาจากพระมหาคัมภีร์อัลกุรอาน ส่วนรายละเอียดของเรื่องเล่ามาจากบันทึกทางประวัติศาสตร์และเรื่องเล่าพื้นบ้าน มิใช่ตัวบททางศาสนา"
+  },
+  "isPremium": false,
+  "chapters": [
+    {
+      "id": "two-gardens",
+      "order": 1,
+      "free": true,
+      "entityIds": ["kingdom-of-saba", "marib-dam", "queen-bilqis", "awwam-temple", "incense-road"]
+    },
+    {
+      "id": "rat-and-seeress",
+      "order": 2,
+      "free": true,
+      "entityIds": ["amr-ibn-amir", "tarifa-the-seeress", "the-dam-rat", "marib-dam"]
+    },
+    {
+      "id": "flood-of-arim",
+      "order": 3,
+      "free": true,
+      "entityIds": ["great-flood-of-arim", "marib-dam", "kingdom-of-saba"]
+    },
+    {
+      "id": "scattered-hands",
+      "order": 4,
+      "free": true,
+      "entityIds": ["kingdom-of-saba", "amr-ibn-amir", "saba-dispersal"]
+    }
+  ]
+}

@@ -67,6 +67,7 @@ interface GeoMapItem {
   rawItem?: ContentItem;
   rawCiv?: Civilization;
   entryId?: string;
+  pinNote?: string;
   searchIndex: string;
 }
 
@@ -199,6 +200,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
         image: resolveHeroImageUrl(item.image),
         tags: item.tags,
         rawItem: item,
+        pinNote: t(`map.pinNotes.${item.id}`, { defaultValue: '' }) || undefined,
         searchIndex: [
           ...Object.values(item.title),
           ...Object.values(item.summary),
@@ -347,6 +349,51 @@ export const MapScreen: React.FC<MapScreenProps> = ({
           ...Object.values(entity.aliases).flat(),
           'Antarah',
           'عنترة',
+        ].join(' '),
+      });
+    }
+
+    const amrCatalogItem = CONTENT_CATALOG.find((c) => c.id === 'amr');
+    const khandaqEntity = getEntityById('khandaq');
+    if (khandaqEntity) {
+      const khandaqTitle = khandaqEntity.name[lang] || khandaqEntity.name.ar;
+      items.push({
+        id: 'khandaq',
+        title: khandaqTitle,
+        kind: 'story',
+        cultureLabel: getCultureLabel('arabian', lang),
+        regionLabel:
+          lang === 'ar'
+            ? 'المدينة المنورة — الخندق'
+            : lang === 'id'
+            ? 'Madinah — Parit Khandaq'
+            : lang === 'th'
+            ? 'มะดีนะฮ์ — สนามเพลาะคานดัก'
+            : 'Madinah — The Trench',
+        lat: 24.487,
+        lng: 39.596,
+        color: TYPE_PIN_COLORS.story,
+        isSquare: false,
+        isPublicDomain: true,
+        summary:
+          lang === 'ar'
+            ? 'موضع الخندق الدفاعي في شمال المدينة المنورة سنة خمس للهجرة، حيث حاصر الأحزاب المدينة واقتحم عمرو بن عبد ودّ الموضع الضيّق.'
+            : lang === 'id'
+            ? 'Lokasi parit pertahanan di utara Madinah pada tahun 5 H saat pasukan Ahzab mengepung kota dan Amr bin Abd Wudd menyeberangi celah parit.'
+            : lang === 'th'
+            ? 'แนวสนามเพลาะทางตอนเหนือของเมืองมะดีนะฮ์ในปี ฮ.ศ. 5 ที่ฝ่ายอะห์ซาบปิดล้อมเมืองและอัมร์ อิบน์ อับด์วุดด ควบม้าข้ามมา'
+            : 'Site of the defensive trench on the northern approach to Madinah in 5 AH, where Amr ibn Abd Wudd crossed the narrow breach.',
+        image: khandaqEntity.image ? resolveHeroImageUrl(khandaqEntity.image) : undefined,
+        tags: ['تاريخ'],
+        rawItem: amrCatalogItem,
+        entryId: 'amr',
+        searchIndex: [
+          ...Object.values(khandaqEntity.name),
+          ...Object.values(khandaqEntity.aliases).flat(),
+          'Amr ibn Abd Wudd',
+          'عمرو بن عبد ود',
+          'المدينة المنورة',
+          'Madinah',
         ].join(' '),
       });
     }
@@ -732,6 +779,7 @@ export const MapScreen: React.FC<MapScreenProps> = ({
                   <LockedHeroImage
                     src={selectedItem.image}
                     alt={selectedItem.title}
+                    entityId={selectedItem.id}
                     isLocked={Boolean(selectedItem.rawItem?.isPremium) && !storage.hasPremiumMonthly()}
                     compact
                   />
@@ -785,6 +833,16 @@ export const MapScreen: React.FC<MapScreenProps> = ({
           <p style={{ color: tokens.textPrimary }} className="text-xs font-['Cairo',sans-serif] leading-relaxed line-clamp-2">
             {selectedItem.summary}
           </p>
+
+          {selectedItem.pinNote && (
+            <p
+              data-testid="map-pin-note"
+              style={{ color: tokens.coolBlueAccent }}
+              className="text-[11px] font-['Cairo',sans-serif] font-semibold leading-relaxed"
+            >
+              {selectedItem.pinNote}
+            </p>
+          )}
 
           {selectedItem.tags.length > 0 && (
             <div className="flex flex-wrap gap-1.5">

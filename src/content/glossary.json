@@ -1,0 +1,846 @@
+{
+  "convention": "scholarly-arabic-transliteration",
+  "description": "Canonical name spelling glossary across ar, en, id, and th for all stories, entities, tribes, places, creatures, artifacts, and titles.",
+  "terms": [
+    {
+      "id": "rukh",
+      "canonical": {
+        "ar": "طائر الرُخ",
+        "en": "Al-Rukh",
+        "id": "Al-Rukh",
+        "th": "นกรุคห์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["The Roc (Al-Rukh)", "Roc", "Rokh"],
+        "id": ["Rokh", "Burung Rukh"],
+        "th": ["นกร็อก"]
+      }
+    },
+    {
+      "id": "sinbad",
+      "canonical": {
+        "ar": "السندباد البحري",
+        "en": "Sinbad",
+        "id": "Sinbad",
+        "th": "ซินแบด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Sindbad"],
+        "id": ["Sindbad"],
+        "th": ["สินแบด"]
+      }
+    },
+    {
+      "id": "sinbad-porter",
+      "canonical": {
+        "ar": "السندباد الحمّال",
+        "en": "Sinbad the Porter",
+        "id": "Sinbad si Kuli Panggul",
+        "th": "ซินแบดผู้หาบของ"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Sindbad the Porter"],
+        "id": ["Sindbad si Kuli"],
+        "th": ["สินแบดผู้หาบของ"]
+      }
+    },
+    {
+      "id": "harun-al-rashid",
+      "canonical": {
+        "ar": "هارون الرشيد",
+        "en": "Harun al-Rashid",
+        "id": "Harun ar-Rasyid",
+        "th": "ฮารูน อัรรอชีด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Haroun al-Rashid", "Harun ar-Rashid"],
+        "id": ["Haroun al-Rashid"],
+        "th": ["ฮารูน อัล-ราชิด"]
+      }
+    },
+    {
+      "id": "antarah",
+      "canonical": {
+        "ar": "عنترة بن شدّاد",
+        "en": "Antarah",
+        "id": "Antarah",
+        "th": "อันตะเราะฮ์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Antara"],
+        "id": ["Antara"],
+        "th": ["อันทาราห์"]
+      }
+    },
+    {
+      "id": "shaddad",
+      "canonical": {
+        "ar": "شدّاد بن قراد",
+        "en": "Shaddad ibn Qarad",
+        "id": "Syaddad bin Qarad",
+        "th": "ชัดดาด อิบน์ ก็อรอด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Shadad"],
+        "id": ["Syadad"],
+        "th": []
+      }
+    },
+    {
+      "id": "zabibah",
+      "canonical": {
+        "ar": "زبيبة",
+        "en": "Zabibah",
+        "id": "Zabibah",
+        "th": "ซาบีบะห์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Zabeeba"],
+        "id": ["Zabiba"],
+        "th": []
+      }
+    },
+    {
+      "id": "abla",
+      "canonical": {
+        "ar": "عبلة بنت مالك",
+        "en": "Abla bint Malik",
+        "id": "Abla binti Malik",
+        "th": "อับลา บินตี มาลิก"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Ablah"],
+        "id": ["Ablah"],
+        "th": []
+      }
+    },
+    {
+      "id": "al-abjar",
+      "canonical": {
+        "ar": "أبجر",
+        "en": "Abjar",
+        "id": "Abjar",
+        "th": "อับญัร"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": [],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "banu-abs",
+      "canonical": {
+        "ar": "بنو عبس",
+        "en": "Banu Abs",
+        "id": "Bani Abs",
+        "th": "บนูอับส์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Beni Abs"],
+        "id": ["Banu Abs"],
+        "th": []
+      }
+    },
+    {
+      "id": "samawal",
+      "canonical": {
+        "ar": "السموأل بن عادياء",
+        "en": "Al-Samaw'al ibn Adiya",
+        "id": "As-Samau'al bin Adiya",
+        "th": "อัซซะเมาวัล อิบน์ อะดียา"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Samawel", "As-Samawel"],
+        "id": ["Samawel"],
+        "th": []
+      }
+    },
+    {
+      "id": "imru-al-qais",
+      "canonical": {
+        "ar": "امرؤ القيس",
+        "en": "Imru' al-Qais",
+        "id": "Imru' al-Qais",
+        "th": "อิมรุอุลก็อยส์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Imru al-Qays", "Amr al-Qays"],
+        "id": ["Imru al-Qays"],
+        "th": []
+      }
+    },
+    {
+      "id": "al-harith-ibn-abi-shamir",
+      "canonical": {
+        "ar": "الحارث بن أبي شمر الغسّاني",
+        "en": "Al-Harith ibn Abi Shamir al-Ghassani",
+        "id": "Al-Harits bin Abi Syamir al-Ghassani",
+        "th": "อัล-ฮาริษ อิบน์ อบี ชะมิร อัลฆ็อสซานี"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Al-Haris"],
+        "id": ["Al-Haris"],
+        "th": []
+      }
+    },
+    {
+      "id": "al-ablaq",
+      "canonical": {
+        "ar": "حصن الأبلق",
+        "en": "Al-Ablaq",
+        "id": "Al-Ablaq",
+        "th": "ป้อมอัลอับลัก"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Al-Ablak"],
+        "id": ["Al-Ablak"],
+        "th": []
+      }
+    },
+    {
+      "id": "tayma",
+      "canonical": {
+        "ar": "تيماء",
+        "en": "Tayma",
+        "id": "Tayma",
+        "th": "ไตมา"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Taima"],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "tarifa",
+      "canonical": {
+        "ar": "طريفة الكاهنة",
+        "en": "Tarifa the Seeress",
+        "id": "Tarifah sang Peramal",
+        "th": "ตะรีฟะฮ์ ผู้ทำนาย"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Tareefa"],
+        "id": ["Tarifa"],
+        "th": []
+      }
+    },
+    {
+      "id": "amr-ibn-amir",
+      "canonical": {
+        "ar": "عمرو بن عامر (مُزَيْقِياء)",
+        "en": "Amr ibn Amir (Muzayqiya)",
+        "id": "Amr bin Amir (Muzaiqiya)",
+        "th": "อัมร์ อิบน์ อามิร (มุซัยกิยะฮ์)"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Amr bin Amir"],
+        "id": ["Amr ibn Amir"],
+        "th": []
+      }
+    },
+    {
+      "id": "marib-dam",
+      "canonical": {
+        "ar": "سدّ مأرب",
+        "en": "Marib Dam",
+        "id": "Bendungan Marib",
+        "th": "เขื่อนมาริบ"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Mareb Dam"],
+        "id": ["Bendungan Mareb"],
+        "th": []
+      }
+    },
+    {
+      "id": "arim-flood",
+      "canonical": {
+        "ar": "سيل العرم",
+        "en": "Flood of al-Arim",
+        "id": "Banjir Al-'Arim",
+        "th": "อุทกภัยอัลอะริม"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Flood of Arim"],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "zohra",
+      "canonical": {
+        "ar": "زهرة",
+        "en": "Zohra",
+        "id": "Zohra",
+        "th": "ซอห์รา"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Zahra"],
+        "id": ["Zahra"],
+        "th": []
+      }
+    },
+    {
+      "id": "ghoula",
+      "canonical": {
+        "ar": "الغولة",
+        "en": "The Ghoula",
+        "id": "Ghoula",
+        "th": "กูลาห์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Al-Ghola", "Ghula"],
+        "id": ["Ghula"],
+        "th": []
+      }
+    },
+    {
+      "id": "dhawiya",
+      "canonical": {
+        "ar": "ضاوية",
+        "en": "Dhawiya",
+        "id": "Dhawiya",
+        "th": "ดอวิยะฮ์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Dawiya", "Dhaouia"],
+        "id": ["Dawiya"],
+        "th": []
+      }
+    },
+    {
+      "id": "umm-al-zaytun",
+      "canonical": {
+        "ar": "قرية أمّ الزيتون",
+        "en": "Umm al-Zaytun",
+        "id": "Umm al-Zaitun",
+        "th": "อุมมุซซัยตูน"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Umm al-Zaitoun"],
+        "id": ["Umm al-Zaytun"],
+        "th": []
+      }
+    },
+    {
+      "id": "majel",
+      "canonical": {
+        "ar": "الماجل",
+        "en": "Majel",
+        "id": "Majel",
+        "th": "มาเจล"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Magel"],
+        "id": ["Magel"],
+        "th": []
+      }
+    },
+    {
+      "id": "city-of-brass",
+      "canonical": {
+        "ar": "مدينة النحاس",
+        "en": "The City of Brass",
+        "id": "Kota Tembaga",
+        "th": "เมืองทองเหลือง"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["City of Copper"],
+        "id": ["Kota Kuningan"],
+        "th": []
+      }
+    },
+    {
+      "id": "musa-ibn-nusayr",
+      "canonical": {
+        "ar": "موسى بن نصير",
+        "en": "Musa ibn Nusayr",
+        "id": "Musa bin Nusayr",
+        "th": "มูซา อิบน์ นุศ็อยร์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Musa bin Nusair", "Moussa ibn Nosseir"],
+        "id": ["Musa bin Nusair"],
+        "th": []
+      }
+    },
+    {
+      "id": "sheikh-abd-al-samad",
+      "canonical": {
+        "ar": "الشيخ عبد الصمد",
+        "en": "Sheikh Abd al-Samad",
+        "id": "Syekh Abdus Samad",
+        "th": "ชัยค์ อับดุลซอมาด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Sheikh Abdul Samad"],
+        "id": ["Syekh Abdul Samad"],
+        "th": []
+      }
+    },
+    {
+      "id": "queen-tadmur",
+      "canonical": {
+        "ar": "الملكة تدمر",
+        "en": "Queen Tadmur",
+        "id": "Ratu Tadmur",
+        "th": "ราชินีทัดมูร์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Queen Tedmor"],
+        "id": ["Ratu Tedmor"],
+        "th": []
+      }
+    },
+    {
+      "id": "abd-al-malik",
+      "canonical": {
+        "ar": "عبد الملك بن مروان",
+        "en": "Abd al-Malik ibn Marwan",
+        "id": "Abdul Malik bin Marwan",
+        "th": "อับดุลมาลิก อิบน์ มัรวาน"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Abdul Malik ibn Marwan"],
+        "id": ["Abd al-Malik ibn Marwan"],
+        "th": []
+      }
+    },
+    {
+      "id": "amr-ibn-abd-wudd",
+      "canonical": {
+        "ar": "عمرو بن عبد ودّ",
+        "en": "Amr ibn Abd Wudd",
+        "id": "Amr bin Abd Wudd",
+        "th": "อัมร์ อิบน์ อับด์วุดด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Amr bin Abd Wudd"],
+        "id": ["Amr ibn Abd Wudd"],
+        "th": []
+      }
+    },
+    {
+      "id": "ali-ibn-abi-talib",
+      "canonical": {
+        "ar": "عليّ بن أبي طالب",
+        "en": "Ali ibn Abi Talib",
+        "id": "Ali bin Abi Thalib",
+        "th": "อะลี อิบน์ อะบีฏอลิบ"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Ali bin Abi Talib"],
+        "id": ["Ali ibn Abi Talib"],
+        "th": []
+      }
+    },
+    {
+      "id": "salman-al-farisi",
+      "canonical": {
+        "ar": "سلمان الفارسي",
+        "en": "Salman al-Farisi",
+        "id": "Salman al-Farisi",
+        "th": "ซัลมาน อัลฟาริซี"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Salman the Persian"],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "dhul-fiqar",
+      "canonical": {
+        "ar": "ذو الفقار",
+        "en": "Dhul-Fiqar",
+        "id": "Zulfikar",
+        "th": "ซุลฟิกอร์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Zulfiqar", "Dhu al-Faqar"],
+        "id": ["Dzulfaqar"],
+        "th": []
+      }
+    },
+    {
+      "id": "hind-bint-athatha",
+      "canonical": {
+        "ar": "هند بنت أثاثة",
+        "en": "Hind bint Athatha",
+        "id": "Hind binti Atsatsah",
+        "th": "ฮินด์ บินตี อะษาษะห์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Hind bint Asasa"],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "nuaym-ibn-masud",
+      "canonical": {
+        "ar": "نُعيم بن مسعود",
+        "en": "Nu'aym ibn Mas'ud",
+        "id": "Nu'aim bin Mas'ud",
+        "th": "นุอัยม์ อิบน์ มัสอูด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Nuaim ibn Masoud"],
+        "id": ["Nuaim bin Masoud"],
+        "th": []
+      }
+    },
+    {
+      "id": "abu-sufyan",
+      "canonical": {
+        "ar": "أبو سفيان بن حرب",
+        "en": "Abu Sufyan ibn Harb",
+        "id": "Abu Sufyan bin Harb",
+        "th": "อะบูซุฟยาน อิบน์ ฮัรบ์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Abu Sofyan"],
+        "id": ["Abu Sofyan"],
+        "th": []
+      }
+    },
+    {
+      "id": "khandaq",
+      "canonical": {
+        "ar": "الخندق",
+        "en": "The Trench (Al-Khandaq)",
+        "id": "Parit Khandaq",
+        "th": "สนามเพลาะคานดัก"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Handaq"],
+        "id": ["Handaq"],
+        "th": []
+      }
+    },
+    {
+      "id": "baghdad",
+      "canonical": {
+        "ar": "بغداد",
+        "en": "Baghdad",
+        "id": "Baghdad",
+        "th": "แบกแดด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Bagdad"],
+        "id": ["Bagdad"],
+        "th": ["บัฆดาด"]
+      }
+    },
+    {
+      "id": "basra",
+      "canonical": {
+        "ar": "البصرة",
+        "en": "Basra",
+        "id": "Basra",
+        "th": "บัสรา"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Bassorah"],
+        "id": ["Bassorah"],
+        "th": ["บัศเราะฮ์"]
+      }
+    },
+    {
+      "id": "serendib",
+      "canonical": {
+        "ar": "سرنديب",
+        "en": "Serendib",
+        "id": "Serendib",
+        "th": "เซเรนดิบ"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Serendip", "Sarandib"],
+        "id": ["Serendip"],
+        "th": []
+      }
+    },
+    {
+      "id": "mihrajan",
+      "canonical": {
+        "ar": "مملكة مِهرجان",
+        "en": "Kingdom of Mihrajan",
+        "id": "Kerajaan Mihrajan",
+        "th": "อาณาจักรมิหราจัน"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Maharajah"],
+        "id": ["Maharaja"],
+        "th": []
+      }
+    },
+    {
+      "id": "old-man-of-the-sea",
+      "canonical": {
+        "ar": "شيخ البحر",
+        "en": "The Old Man of the Sea",
+        "id": "Orang Tua Laut",
+        "th": "ชายชราแห่งท้องทะเล"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Sheikh of the Sea"],
+        "id": ["Syekh Laut"],
+        "th": []
+      }
+    },
+    {
+      "id": "anqa",
+      "canonical": {
+        "ar": "العنقاء",
+        "en": "Al-Anqa",
+        "id": "Al-Anqa",
+        "th": "อัลอันกออ์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Ankaa"],
+        "id": ["Ankaa"],
+        "th": []
+      }
+    },
+    {
+      "id": "ghul",
+      "canonical": {
+        "ar": "الغول",
+        "en": "Al-Ghul",
+        "id": "Al-Ghul",
+        "th": "อัลฆูล"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Ghole"],
+        "id": ["Ghole"],
+        "th": []
+      }
+    },
+    {
+      "id": "jinn",
+      "canonical": {
+        "ar": "الجن",
+        "en": "Al-Jinn",
+        "id": "Al-Jinn",
+        "th": "อัลญิน"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Genie", "Djinn"],
+        "id": ["Genie", "Djinn"],
+        "th": []
+      }
+    },
+    {
+      "id": "dhul-qarnayn",
+      "canonical": {
+        "ar": "ذو القرنين",
+        "en": "Dhul-Qarnayn",
+        "id": "Dhul-Qarnayn",
+        "th": "ซุลก็อรนัยน์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Zulqarnain", "Dhu al-Qarnayn"],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "suleiman",
+      "canonical": {
+        "ar": "سليمان",
+        "en": "Sulayman",
+        "id": "Sulaiman",
+        "th": "สุลัยมาน"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Suleiman"],
+        "id": ["Suleiman"],
+        "th": []
+      }
+    },
+    {
+      "id": "bilqis",
+      "canonical": {
+        "ar": "بلقيس",
+        "en": "Bilqis",
+        "id": "Bilqis",
+        "th": "บิลกีส"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Balkis", "Balqis"],
+        "id": ["Balkis", "Balqis"],
+        "th": []
+      }
+    },
+    {
+      "id": "juha",
+      "canonical": {
+        "ar": "جحا",
+        "en": "Juha",
+        "id": "Juha",
+        "th": "ญุฮา"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Joha", "Goha"],
+        "id": ["Joha"],
+        "th": []
+      }
+    },
+    {
+      "id": "civ-aad",
+      "canonical": {
+        "ar": "قوم عاد",
+        "en": "Aad",
+        "id": "Kaum 'Ad",
+        "th": "ชนชาติอ๊าด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Sad"],
+        "id": ["Sad"],
+        "th": []
+      }
+    },
+    {
+      "id": "civ-thamud",
+      "canonical": {
+        "ar": "قوم ثمود",
+        "en": "Thamud",
+        "id": "Kaum Tsamud",
+        "th": "ชนชาติษะมูด"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Samud"],
+        "id": ["Samud"],
+        "th": []
+      }
+    },
+    {
+      "id": "irm",
+      "canonical": {
+        "ar": "مدينة إرم ذات العماد",
+        "en": "Iram",
+        "id": "Iram",
+        "th": "อิร็อม"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Irm"],
+        "id": ["Irm"],
+        "th": []
+      }
+    },
+    {
+      "id": "val-waqwaq",
+      "canonical": {
+        "ar": "جزر الواق الواق",
+        "en": "Waqwaq",
+        "id": "Waqwaq",
+        "th": "วากวาก"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Waq-Waq"],
+        "id": ["Waq-Waq"],
+        "th": ["วักวัก"]
+      }
+    },
+    {
+      "id": "hajras",
+      "canonical": {
+        "ar": "هجرس",
+        "en": "Hajras",
+        "id": "Hajras",
+        "th": "ฮัจญ์ร็อส"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": ["Hijris"],
+        "id": ["Hijris"],
+        "th": []
+      }
+    },
+    {
+      "id": "yamamah",
+      "canonical": {
+        "ar": "اليمامة",
+        "en": "Al-Yamamah",
+        "id": "Al-Yamamah",
+        "th": "อัลยะมามะฮ์"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": [],
+        "id": [],
+        "th": []
+      }
+    },
+    {
+      "id": "adi-ibn-rabia",
+      "canonical": {
+        "ar": "عديّ بن ربيعة (المهلهل)",
+        "en": "Adi ibn Rabi'ah (al-Muhalhil)",
+        "id": "Adi bin Rabi'ah (al-Muhalhil)",
+        "th": "อะดีย์ อิบน์ เราะบีอะฮ์ (อัลมุฮัลฮิล)"
+      },
+      "disallowedPrimaryVariants": {
+        "ar": [],
+        "en": [],
+        "id": [],
+        "th": []
+      }
+    }
+  ]
+}

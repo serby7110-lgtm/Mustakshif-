@@ -1,0 +1,85 @@
+{
+  "mergedAt": "2026-11-27",
+  "note": "Archive of retired duplicate entities and superseded story metadata preserved before consolidation.",
+  "entities": [
+    {
+      "mergedInto": "civ-thamud",
+      "record": {
+        "id": "people-of-thamud",
+        "type": "concept",
+        "name": {
+          "ar": "قوم ثمود",
+          "en": "People of Thamud",
+          "id": "Kaum Tsamud",
+          "th": "ชนชาติษะมูด"
+        },
+        "aliases": {
+          "ar": [],
+          "en": [
+            "Thamud"
+          ],
+          "id": [],
+          "th": []
+        },
+        "cultures": [
+          "arabian"
+        ],
+        "image": "/images/entities/people-of-thamud.webp",
+        "related": [
+          "irm",
+          "people-of-aad",
+          "marid",
+          "civ-thamud"
+        ]
+      }
+    },
+    {
+      "mergedInto": "civ-aad",
+      "record": {
+        "id": "people-of-aad",
+        "type": "concept",
+        "name": {
+          "ar": "قوم عاد",
+          "en": "People of Aad",
+          "id": "Kaum 'Ad",
+          "th": "ชนชาติอ๊าด"
+        },
+        "aliases": {
+          "ar": [],
+          "en": [
+            "'Aad"
+          ],
+          "id": [],
+          "th": []
+        },
+        "cultures": [
+          "arabian"
+        ],
+        "image": "/images/entities/people-of-aad.webp",
+        "related": [
+          "irm",
+          "people-of-thamud",
+          "marid",
+          "civ-aad"
+        ]
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "lf-sinbad",
+      "mergedInto": "sinbad",
+      "reason": "Consolidated duplicate Sinbad catalog card in favor of modular story sinbad while keeping stories.json[lf-sinbad] deep chapters intact."
+    },
+    {
+      "id": "myth-antarah",
+      "mergedInto": "antarah",
+      "reason": "Consolidated duplicate Antarah catalog card in favor of modular heroic biography antarah while keeping myths.json Arabic text archived."
+    },
+    {
+      "id": "myth-al-samawal",
+      "mergedInto": "samawal",
+      "reason": "Consolidated legacy myth-al-samawal card into modular story samawal under kings category while keeping myths.json Arabic text archived."
+    }
+  ]
+}

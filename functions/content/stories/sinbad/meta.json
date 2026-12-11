@@ -1,0 +1,124 @@
+{
+  "id": "sinbad",
+  "type": "story",
+  "culture": "Arabic / One Thousand and One Nights",
+  "cultureKey": "arabian",
+  "origin": {
+    "name": "Basra",
+    "lat": 30.5085,
+    "lng": 47.7804
+  },
+  "tags": [
+    "voyage",
+    "sea",
+    "adventure",
+    "monsters"
+  ],
+  "titles": {
+    "ar": "السندباد البحري",
+    "en": "Sinbad the Sailor",
+    "id": "Sinbad si Pelaut",
+    "th": "ซินแบดนักเดินเรือ"
+  },
+  "status": "COMPLETE",
+  "isComplete": true,
+  "chapters": [
+    {
+      "id": "prologue",
+      "order": 0,
+      "free": true,
+      "entityIds": [
+        "sinbad",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-1",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "whale-island",
+        "sea-stallion",
+        "mihrajan-kingdom",
+        "basra"
+      ]
+    },
+    {
+      "id": "voyage-2",
+      "order": 2,
+      "free": true,
+      "entityIds": [
+        "rukh",
+        "valley-of-diamonds",
+        "valley-serpents",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-3",
+      "order": 3,
+      "free": true,
+      "entityIds": [
+        "island-of-the-hairy-ones",
+        "hairy-dwarfs",
+        "island-ogre",
+        "island-serpent",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-4",
+      "order": 4,
+      "free": true,
+      "entityIds": [
+        "island-of-the-green-paste",
+        "city-of-the-burial-law",
+        "burial-cavern",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-5",
+      "order": 5,
+      "free": true,
+      "entityIds": [
+        "rukh",
+        "old-man-of-the-sea",
+        "island-of-the-old-man",
+        "island-of-the-coconut-apes",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-6",
+      "order": 6,
+      "free": true,
+      "entityIds": [
+        "mountain-of-wrecks",
+        "underground-river",
+        "serendib",
+        "king-of-serendib",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-7",
+      "order": 7,
+      "free": true,
+      "entityIds": [
+        "serendib",
+        "king-of-serendib",
+        "elephant-graveyard",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "epilogue",
+      "order": 8,
+      "free": true,
+      "entityIds": [
+        "baghdad"
+      ]
+    }
+  ]
+}

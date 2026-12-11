@@ -70,20 +70,247 @@ const PUBLIC_DOMAIN_MYTHS: MythEntry[] = PUBLIC_DOMAIN_STORIES
   .filter((item) => item.isAvailable !== false)
   .map(contentItemToSeedMyth);
 
+const MODULAR_STORY_OVERRIDES: Record<
+  string,
+  Pick<MythEntry, 'sources' | 'timeline' | 'related'>
+> = {
+  sinbad: {
+    sources: [
+      {
+        title: 'ألف ليلة وليلة — الليالي 536–566',
+        author: 'التراث السردي العربي',
+        year: 'العصر العباسي – المملوكي',
+      },
+      {
+        title: 'أخبار الصين والهند',
+        author: 'سليمان التاجر وأبو زيد السيرافي',
+        year: 'القرن 3–4 هـ',
+      },
+      {
+        title: 'عجائب الهند برّه وبحره وجزائره',
+        author: 'بزرك بن شهريار',
+        year: 'القرن 4 هـ',
+      },
+    ],
+    timeline: [
+      {
+        era: 'العصر العباسي',
+        note: 'تدوين حكايات البحارة العرب في المحيط الهندي وبلورة دورة الرحلات السبع.',
+      },
+      {
+        era: 'العصر العباسي',
+        note: 'انصهار دورة السندباد في متن ألف ليلة وليلة بوصفها ملحمة التاجر المغامر.',
+      },
+    ],
+    related: [],
+  },
+  antarah: {
+    sources: [
+      {
+        title: 'ديوان عنترة',
+        author: 'عنترة (منسوب)',
+        year: 'ما قبل الإسلام',
+      },
+      {
+        title: 'سيرة عنترة',
+        author: 'مجهول',
+        year: 'العصور الوسطى',
+      },
+    ],
+    timeline: [
+      {
+        era: 'الجاهلية',
+        note: 'فارس وشاعر تاريخي.',
+      },
+      {
+        era: 'صدر الإسلام',
+        note: 'مثَل عربي في الشجاعة.',
+      },
+      {
+        era: 'العصر العباسي',
+        note: 'ميلاد السيرة الشعبية.',
+      },
+    ],
+    related: ['myth-zir_salem', 'myth-abuzayd'],
+  },
+  'city-of-brass': {
+    sources: [
+      {
+        title: 'حكاية من ألف ليلة وليلة (إعادة صياغة أصلية)',
+        author: 'التراث الشعبي العربي',
+        year: 'ألف ليلة وليلة',
+      },
+    ],
+    timeline: [
+      {
+        era: 'صدر الإسلام',
+        note: 'سياق الرحلة المروية في الحكاية: خروج والي إفريقية موسى بن نصير والشيخ عبد الصمد من القيروان نحو صحراء المغرب.',
+      },
+      {
+        era: 'العصر العباسي',
+        note: 'تدوين حكاية مدينة النحاس في مدونات ألف ليلة وليلة والأدب العجائبي بوصفها قصةً في الموعظة وزوال المُلك.',
+      },
+    ],
+    related: ['myth-irm', 'myth-jinn'],
+  },
+  'zohra-and-the-ghoula': {
+    sources: [
+      {
+        title: 'حكاية على روح الفلكلور المغاربي (صياغة أصلية)',
+        author: 'صياغة تراثية مغاربية',
+        year: 'عمل أدبي مستلهم',
+      },
+    ],
+    timeline: [
+      {
+        era: 'الفلكلور المغاربي',
+        note: 'مستلهمة من حكايات الغولة والماجل والألغاز الشعبية في الموروث التونسي والمغاربي.',
+      },
+    ],
+    related: ['myth-ghul'],
+  },
+  'saba-marib': {
+    sources: [
+      {
+        title: 'آيات سورة سبأ (15-16)، وروايات تراثية في كتب الأخبار (تختلف في تفاصيلها)؛ وسد مأرب موقع أثري حقيقي في اليمن',
+        author: 'القرآن الكريم وكتب الأخبار التراثية',
+        year: 'تراث تاريخي',
+      },
+    ],
+    timeline: [
+      {
+        era: 'جاهلية',
+        note: 'قيام مملكة سبأ وبناء سدّ مأرب العظيم بين جبلين وازدهار الجنّتين وقوافل التجارة.',
+      },
+      {
+        era: 'صدر الإسلام',
+        note: 'ورود قصة جنّتي سبأ وسيل العرم في سورة سبأ (15-16) بوصفها آيةً وعبرة في شكر النعمة.',
+      },
+    ],
+    related: ['myth-tuba', 'myth-irm'],
+  },
+  samawal: {
+    sources: [
+      {
+        title: 'روايات من كتب الأدب والأخبار القديمة (تختلف في بعض التفاصيل)؛ وتيماء موقع أثري حقيقي في شمال الحجاز',
+        author: 'كتب الأدب والأخبار التراثية',
+        year: 'تراث عربي قديم',
+      },
+    ],
+    timeline: [
+      {
+        era: 'جاهلية',
+        note: 'إقامة السموأل بن عاديا في حصن الأبلق بواحة تيماء وإيداع امرئ القيس دروعه أمانةً عنده، ثم حصار الحصن ووفاء السموأل بعهده.',
+      },
+      {
+        era: 'عصر التدوين',
+        note: 'تواتر المثل السائر «أوفى من السموأل» في كتب الأدب والأخبار والأمثال العربية.',
+      },
+    ],
+    related: ['antarah', 'myth-jadhima'],
+  },
+  amr: {
+    sources: [
+      {
+        title: 'سيرة ابن هشام، ومغازي الواقدي، وطبقات ابن سعد',
+        author: 'كتب السيرة والمغازي',
+        year: '5 هـ / 627 م',
+      },
+    ],
+    timeline: [
+      {
+        era: 'الجاهلية',
+        note: 'بروز عمرو بن عبد ودّ العامري بوصفه فارس قريش المعروف في الجاهلية.',
+      },
+      {
+        era: 'صدر الإسلام',
+        note: 'غزوة الخندق (الأحزاب) سنة خمس للهجرة ومشورة سلمان الفارسي ثم المبارزة عند الخندق في المدينة المنورة.',
+      },
+    ],
+    related: ['antarah'],
+  },
+  'kulayb-wail': {
+    sources: [
+      {
+        title: 'الكامل في التاريخ',
+        author: 'ابن الأثير',
+        year: 'ت 630 هـ',
+      },
+      {
+        title: 'العقد الفريد',
+        author: 'ابن عبد ربه',
+        year: 'ت 328 هـ',
+      },
+      {
+        title: 'الأغاني',
+        author: 'أبو الفرج الأصفهاني',
+        year: 'ت 356 هـ',
+      },
+      {
+        title: 'مجمع الأمثال وكتب «أيام العرب في الجاهلية»',
+        author: 'الميداني والرواة',
+        year: 'أواخر القرن 5 م (تقريبي)',
+      },
+    ],
+    timeline: [
+      {
+        era: 'جاهلية (أواخر القرن الخامس الميلادي تقريباً)',
+        note: 'بروز كليب بن ربيعة التغلبي يوم خزاز، وقيام حماه ومصاهرته لبني شيبان عبر زواجه من جليلة بنت مرّة.',
+      },
+      {
+        era: 'حرب البسوس',
+        note: 'رمي ناقة سراب وطعن جسّاس لكليب، ثم قيام المهلهل (الزير سالم) بالثأر ومقتل همّام وبُجَير ودخول الحارث بن عُباد القتال.',
+      },
+    ],
+    related: ['myth-kulayb', 'myth-zir_salem'],
+  },
+};
+
 const MODULAR_STORY_MYTHS: MythEntry[] = MODULAR_STORY_SUMMARIES
   .filter((item) => item.isAvailable !== false)
-  .map((item) => ({
-    ...contentItemToSeedMyth(item),
-    isLongForm: true,
-    isModularStory: true,
-    isHistorical: item.id === 'antarah',
-    entryType: item.id === 'antarah' ? 'سيرة بطولية' : undefined,
-    typeLabel: item.id === 'antarah' ? 'سيرة بطولية' : contentItemToSeedMyth(item).typeLabel,
-    targetWords: item.id === 'antarah' ? 15000 : undefined,
-    evidenceLabels:
-      item.id === 'antarah' ? ['شعر موثّق', 'سيرة شعبية', 'إعادة تخيل أدبي'] : undefined,
-    entityId: undefined,
-  }));
+  .map((item) => {
+    const base = contentItemToSeedMyth(item);
+    const override = MODULAR_STORY_OVERRIDES[item.id];
+    const isAntarah = item.id === 'antarah';
+    const isAmr = item.id === 'amr';
+    const isKulaybWail = item.id === 'kulayb-wail';
+    return {
+      ...base,
+      ...(override
+        ? {
+            sources: override.sources,
+            timeline: override.timeline,
+            related: override.related.length > 0 ? override.related : base.related,
+          }
+        : {}),
+      isLongForm: true,
+      isModularStory: true,
+      isHistorical: isAntarah || isAmr || isKulaybWail,
+      entryType: isAntarah
+        ? 'سيرة بطولية'
+        : isAmr
+        ? 'فارس تاريخي'
+        : isKulaybWail
+        ? 'تاريخ وأخبار العرب'
+        : undefined,
+      typeLabel: isAntarah
+        ? 'سيرة بطولية'
+        : isAmr
+        ? 'فارس تاريخي'
+        : isKulaybWail
+        ? 'تاريخ وأخبار العرب'
+        : base.typeLabel,
+      targetWords: isAntarah ? 15000 : isAmr ? 2400 : isKulaybWail ? 2600 : undefined,
+      evidenceLabels: isAntarah
+        ? ['شعر موثّق', 'سيرة شعبية', 'إعادة تخيل أدبي']
+        : isAmr
+        ? ['سيرة نبوية', 'أثر تاريخي']
+        : isKulaybWail
+        ? ['كتب الأخبار', 'أيام العرب', 'صياغة أدبية']
+        : undefined,
+      entityId: undefined,
+    };
+  });
 
 export const MYTH_ENTRIES: MythEntry[] = ContentRepo.getMyths();
 

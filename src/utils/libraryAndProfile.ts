@@ -5,7 +5,7 @@
  * Library & Profile v2 Business Logic & Calculation Utilities
  */
 
-import { MythEntry } from '../data/types';
+import { MythEntry, resolveCanonicalId } from '../data/types';
 import { getEstimatedReadingTime } from './readingTime';
 
 export type SortOption = 'latest' | 'mostRead' | 'alphabetical';
@@ -31,6 +31,19 @@ export interface BadgeItem {
   iconType: 'desert' | 'temple' | 'map' | 'stories' | 'ideas' | 'night';
 }
 
+function lookupProgress(entryId: string, progressMap: Record<string, number> = {}): number {
+  if (typeof entryId !== 'string' || !entryId || !progressMap) return 0;
+  const canonical = resolveCanonicalId(entryId);
+  const bareId = entryId.startsWith('al-') ? entryId.slice(3) : entryId;
+  const raw =
+    progressMap[entryId] ??
+    (canonical ? progressMap[canonical] : undefined) ??
+    progressMap[`al-${bareId}`] ??
+    progressMap[bareId] ??
+    0;
+  return Number.isFinite(raw) ? raw : 0;
+}
+
 /**
  * Returns reading status for an entry:
  * - 'reading' if progress > 0 and < 100
@@ -41,10 +54,7 @@ export function getReadingStatus(
   entryId: string,
   progressMap: Record<string, number> = {}
 ): 'unread' | 'reading' | 'completed' {
-  if (typeof entryId !== 'string' || !entryId || !progressMap) return 'unread';
-  const bareId = entryId.startsWith('al-') ? entryId.slice(3) : entryId;
-  const raw = progressMap[entryId] ?? progressMap[`al-${bareId}`] ?? progressMap[bareId] ?? 0;
-  const p = Number.isFinite(raw) ? raw : 0;
+  const p = lookupProgress(entryId, progressMap);
   if (p >= 100) return 'completed';
   if (p > 0) return 'reading';
   return 'unread';
@@ -67,10 +77,8 @@ export function sortMyths(
 
     case 'mostRead':
       return list.sort((a, b) => {
-        const pB = safeMap[b?.id ?? ''] ?? (safeMap[`al-${b?.id ?? ''}`] ?? 0);
-        const pA = safeMap[a?.id ?? ''] ?? (safeMap[`al-${a?.id ?? ''}`] ?? 0);
-        const numB = Number.isFinite(pB) ? pB : 0;
-        const numA = Number.isFinite(pA) ? pA : 0;
+        const numB = lookupProgress(b?.id ?? '', safeMap);
+        const numA = lookupProgress(a?.id ?? '', safeMap);
         if (numB !== numA) return numB - numA;
         // Secondary sort: reading time (longer stories first)
         return getEstimatedReadingTime(b) - getEstimatedReadingTime(a);
@@ -119,8 +127,7 @@ export function computeProfileStats(
   let estimatedReadingMinutes = 0;
 
   for (const myth of safeMyths) {
-    const rawProg = safeMap[myth.id ?? ''] ?? safeMap[`al-${myth.id ?? ''}`] ?? 0;
-    const prog = Number.isFinite(rawProg) ? rawProg : 0;
+    const prog = lookupProgress(myth.id ?? '', safeMap);
     const est = getEstimatedReadingTime(myth);
 
     if (prog >= 100) {
@@ -162,17 +169,11 @@ export function computeBadges(
 
   // 1. "مستكشف الصحراء" (read 5 creature myths)
   const creatureMyths = safeMyths.filter((m) => m.category === 'creatures');
-  const readCreatures = creatureMyths.filter((m) => {
-    const p = safeMap[m.id ?? ''] ?? safeMap[`al-${m.id ?? ''}`] ?? 0;
-    return Number.isFinite(p) && p > 0;
-  }).length;
+  const readCreatures = creatureMyths.filter((m) => lookupProgress(m.id ?? '', safeMap) > 0).length;
 
   // 2. "حارس المعبد" (read all gods)
   const godMyths = safeMyths.filter((m) => m.category === 'gods');
-  const readGods = godMyths.filter((m) => {
-    const p = safeMap[m.id ?? ''] ?? safeMap[`al-${m.id ?? ''}`] ?? 0;
-    return Number.isFinite(p) && p > 0;
-  }).length;
+  const readGods = godMyths.filter((m) => lookupProgress(m.id ?? '', safeMap) > 0).length;
   const totalGods = godMyths.length > 0 ? godMyths.length : 10;
 
   // 3. "رحّالة الخرائط" (open 10 map sheets)

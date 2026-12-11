@@ -1,0 +1,51 @@
+{
+  "id": "samawal",
+  "type": "story",
+  "culture": "Arabic (Pre-Islamic Arabia, Tayma)",
+  "origin": {
+    "name": "تيماء (موقع حقيقي)",
+    "lat": 27.628,
+    "lng": 38.544
+  },
+  "tags": ["loyalty", "trust", "honor", "siege", "pre-islamic"],
+  "titles": {
+    "ar": "السموأل بن عادياء",
+    "en": "Samaw'al ibn Adiya",
+    "id": "Samau'al bin 'Adiya",
+    "th": "สะมะวัล อิบน์ อะดียา"
+  },
+  "sources": "روايات من كتب الأدب والأخبار القديمة (تختلف في بعض التفاصيل)؛ وتيماء موقع أثري حقيقي في شمال الحجاز",
+  "notice": {
+    "ar": "حكاية من كتب الأدب والأخبار القديمة، وتختلف الروايات في بعض تفاصيلها.",
+    "en": "A narrative drawn from classical Arabic literature and historical chronicles; traditional accounts vary in some details.",
+    "id": "Kisah dari kitab sastra dan riwayat sejarah Arab klasik; berbagai versi riwayat berbeda dalam sejumlah rincian.",
+    "th": "เรื่องเล่าจากวรรณกรรมและบันทึกประวัติศาสตร์อาหรับโบราณ โดยรายละเอียดบางส่วนอาจแตกต่างกันไปตามแต่ละบันทึก"
+  },
+  "isPremium": false,
+  "chapters": [
+    {
+      "id": "fortress-of-ablaq",
+      "order": 1,
+      "free": true,
+      "entityIds": ["tayma", "al-ablaq-fortress", "samawal-ibn-adiya"]
+    },
+    {
+      "id": "the-trust",
+      "order": 2,
+      "free": true,
+      "entityIds": ["imru-al-qais", "trusted-armor", "samawal-ibn-adiya"]
+    },
+    {
+      "id": "the-siege",
+      "order": 3,
+      "free": true,
+      "entityIds": ["al-harith-ibn-abi-shamir", "al-ablaq-fortress", "samawal-ibn-adiya"]
+    },
+    {
+      "id": "faithful-one",
+      "order": 4,
+      "free": true,
+      "entityIds": ["samawal-ibn-adiya", "trusted-armor"]
+    }
+  ]
+}

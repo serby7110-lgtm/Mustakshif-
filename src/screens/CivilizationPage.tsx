@@ -226,12 +226,13 @@ export const CivilizationPage: React.FC<CivilizationPageProps> = ({
               <EntityMedia
                 src={getCivImageUrl(civilization.id)}
                 alt={civilization.name}
+                entityId={civilization.id}
                 entityType="place"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-white text-xs">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-white text-xs pointer-events-none">
                 <span className="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full font-medium border border-white/20">
                   {civilization.region ?? ''}
                 </span>

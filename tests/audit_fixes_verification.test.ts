@@ -15,7 +15,12 @@ import { PUBLIC_DOMAIN_STORIES } from '../src/content/publicDomainStories';
 import { startPremiumSubscriptionPurchase } from '../src/services/subscription';
 import { storage } from '../src/data/storage';
 import { searchEntries } from '../src/utils/arabicSearch';
-import { getAllAzamaEntries, getAzamaCategoryCounts } from '../src/utils/azama';
+import {
+  getAllAzamaEntries,
+  getAzamaCategoryCounts,
+  getAzamaPreviewEntries,
+  getAzamaCardSnippets,
+} from '../src/utils/azama';
 import { ContentRepo } from '../src/data/contentRepo';
 
 const ROOT = process.cwd();
@@ -148,12 +153,12 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
     assert.match(mainKt, /repository\.isEntryAvailable/);
   });
 
-  it('6. Confirms live Azama counts and caution isolation', () => {
+  it('6. Confirms live Azama counts and caution isolation for makh & ashrat entries', () => {
     const allAzama = getAllAzamaEntries();
     const counts = getAzamaCategoryCounts(allAzama);
     const sum = Object.values(counts).reduce((a, b) => a + b, 0);
-    assert.equal(allAzama.length, 85);
-    assert.equal(sum, 85);
+    assert.equal(allAzama.length, 103);
+    assert.equal(sum, 103);
     assert.deepEqual(counts, {
       tabaqat: 20,
       mawadd: 12,
@@ -161,14 +166,45 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
       nar: 20,
       janna: 10,
       bad: 9,
-      ashrat: 0,
-      makh: 0,
+      ashrat: 13,
+      makh: 5,
       hashr: 6,
     });
+
+    const previews = new Set(getAzamaPreviewEntries(allAzama).map((e) => e.id));
+    const cautionIds = [
+      'az-k06',
+      'az-k07',
+      'az-s09',
+      'az-s10',
+      'az-s11',
+      'az-s12',
+      'az-s13',
+      'az-s14',
+      'az-s15',
+      'az-s16',
+      'az-s17',
+      'az-s18',
+      'az-s19',
+    ];
+    for (const id of cautionIds) {
+      const entry = allAzama.find((e) => e.id === id);
+      assert.ok(entry, `Missing new entry ${id}`);
+      assert.ok(entry.caution && entry.caution.trim().length > 0, `${id} should carry caution`);
+      assert.equal(previews.has(id), false, `${id} with caution must be excluded from Home previews`);
+      assert.deepEqual(getAzamaCardSnippets(entry), { quote: '', note: '' });
+      const hits = ContentRepo.search(entry.title, ['AZAMA']);
+      const selfHit = hits.find((h) => h.id === id);
+      assert.ok(selfHit, `Expected title search match for ${id}`);
+      assert.equal(selfHit.snippet, undefined, `${id} search hit must suppress snippet`);
+    }
+    for (const nonCautionId of ['az-k05', 'az-k08', 'az-k09', 'az-s20', 'az-s21']) {
+      assert.equal(previews.has(nonCautionId), true, `${nonCautionId} without caution stays eligible for previews`);
+    }
   });
 
   it('7. Verifies ContentRepo unified APIs, derived Counts, ReadingTime, AccessPolicy, and sensitive/caution snippet suppression', () => {
-    assert.equal(ContentRepo.all('AZAMA').length, 85);
+    assert.equal(ContentRepo.all('AZAMA').length, 103);
     assert.equal(ContentRepo.getStoriesCount(), 18);
     assert.equal(ContentRepo.getTileCount('MYTHS', 'personalities'), 7);
     assert.equal(ContentRepo.getDocumentedCount('personalities'), 7);

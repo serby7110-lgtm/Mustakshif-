@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Deny all direct unauthenticated access by default so paid chapters (free: false)
+    // cannot bypass server-side subscription checks via raw Storage URLs.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    // Admin audio studio direct management restricted strictly to serby7110@gmail.com
+    match /audio/{allAudio=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email == 'serby7110@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+  }
+}

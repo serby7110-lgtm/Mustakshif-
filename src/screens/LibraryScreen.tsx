@@ -30,8 +30,9 @@ import { Card } from '../components/primitives/Card';
 import { MythEntry, resolveCanonicalId } from '../data/types';
 import { getAllEntries } from '../data/seed';
 import { LONG_FORM_ENTRIES, toLibraryMythEntry } from '../data/longForm';
-import { CONTENT_CATALOG } from '../content/catalog';
+import { CONTENT_CATALOG, getModularStoryChapterOutlines } from '../content/catalog';
 import type { ContentType } from '../content/catalogTypes';
+import type { StoryPartId } from '../content/storyParser';
 import { hasDeepStory } from '../data/storyTypes';
 import { getEstimatedReadingTime, formatReadingTime } from '../utils/readingTime';
 import { normalizeArabic } from '../utils/arabicSearch';
@@ -47,11 +48,17 @@ import {
 } from '../utils/libraryAndProfile';
 import { SurpriseMeButton } from '../components/primitives/SurpriseMeButton';
 import { LockedHeroImage, PartialPill, PremiumPill } from '../components/primitives/LockedMediaBadges';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
 import { useDebounce } from '../hooks/useDebounce';
 import { useI18n } from '../i18n/i18n';
 import { getLocalizedEntry } from '../content';
 export interface LibraryScreenProps {
-  onSelectEntry: (entry: MythEntry) => void;
+  onSelectEntry: (
+    entry: MythEntry,
+    chapterIndex?: number,
+    paragraphIndex?: number,
+    partId?: StoryPartId
+  ) => void;
   savedIds?: string[];
   historyIds?: string[];
   onToggleSave?: (id: string, e?: React.MouseEvent) => void;
@@ -77,6 +84,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   // Pagination state (show 20, load more on scroll)
   const PAGE_SIZE = 20;
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [expandedOutlineIds, setExpandedOutlineIds] = useState<Record<string, boolean>>({});
 
   // Persisted view mode: 'grid' | 'list'
   const [viewMode, setViewModeState] = useState<ViewMode>(() =>
@@ -178,8 +186,17 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
       const latin = (entry.latinName ?? '').toLowerCase();
       const tags = (Array.isArray(entry.tags) ? entry.tags : []).map((tg) => normalizeArabic(tg));
       const normRegion = normalizeArabic(entry.region ?? '');
+      const allowBodySearch = !entry.sensitive && !entry.caution;
       const rawText = raw
         ? normalizeArabic(`${raw.name ?? ''} ${raw.summary ?? ''} ${raw.region ?? ''} ${(Array.isArray(raw.tags) ? raw.tags : []).join(' ')}`)
+        : '';
+      const bodyText = allowBodySearch
+        ? normalizeArabic(
+            [
+              ...(Array.isArray(entry.body) ? entry.body : []),
+              ...(Array.isArray(raw?.body) ? raw.body : []),
+            ].join(' ')
+          )
         : '';
       return (
         normName.includes(normQ) ||
@@ -187,7 +204,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
         normRegion.includes(normQ) ||
         latin.includes(lowerQ) ||
         tags.some((tg) => tg.includes(normQ)) ||
-        rawText.includes(normQ)
+        rawText.includes(normQ) ||
+        (bodyText.length > 0 && bodyText.includes(normQ))
       );
     });
   }, [allMyths, rawById, debouncedSearchQuery]);
@@ -248,6 +266,22 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
   const pagedMyths = useMemo(() => {
     return finalSortedMyths.slice(0, visibleCount);
   }, [finalSortedMyths, visibleCount]);
+
+  const libraryGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        pagedMyths.map((entry) =>
+          entry?.heroImage
+            ? {
+                id: entry.id,
+                src: entry.heroImage,
+                caption: entry.name ?? '',
+              }
+            : null
+        )
+      ),
+    [pagedMyths]
+  );
 
   return (
     <div className="space-y-4 pb-8 animate-in fade-in duration-200" dir={dir}>
@@ -422,7 +456,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
         </div>
 
         {/* Content Type Filter Chips (الكل | قصة | أسطورة | كوسمولوجيا | فلكلور) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar -mx-1 px-1">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
           {(['all', 'story', 'myth', 'cosmology', 'folklore'] as const).map((tp) => {
             const active = contentTypeFilter === tp;
             return (
@@ -579,6 +613,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     <LockedHeroImage
                       src={entry.heroImage}
                       alt={entry.name ?? ''}
+                      entityId={entry.id}
+                      galleryItems={libraryGalleryItems}
                       isLocked={isLocked}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -592,7 +628,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                           color: tokens.deepAccent,
                           borderColor: tokens.border,
                         }}
-                        className="absolute bottom-2 start-2 px-2 py-0.5 rounded-md backdrop-blur-xs text-[10px] font-bold border shadow-xs"
+                        className="absolute bottom-2 start-2 px-2 py-0.5 rounded-md backdrop-blur-xs text-[10px] font-bold border shadow-xs pointer-events-none"
                       >
                         {entry.typeLabel}
                       </span>
@@ -600,7 +636,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
 
                     {/* Top Start: long / deep story / Premium / partial badges */}
                     {(entry.isLongForm || entry.isPremium || isPartial || (!entry.isLongForm && (rawEntry?.hasDeepStory || hasDeepStory(entry.id)))) && (
-                      <div className="absolute top-2 start-2 flex items-center gap-1 flex-wrap max-w-[75%]">
+                      <div className="absolute top-2 start-2 flex items-center gap-1 flex-wrap max-w-[75%] pointer-events-none">
                         {entry.isLongForm && (
                           <span
                             style={{
@@ -640,7 +676,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                           backgroundColor: isDark ? 'rgba(127, 209, 174, 0.9)' : 'rgba(14, 92, 77, 0.9)',
                           color: isDark ? '#0B2420' : '#FFFFFF',
                         }}
-                        className="absolute top-2 end-2 px-2 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold shadow-xs flex items-center gap-1"
+                        className="absolute top-2 end-2 px-2 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold shadow-xs flex items-center gap-1 pointer-events-none"
                       >
                         <CheckCircle2 size={10} />
                         <span>{t('library.completedBadge')}</span>
@@ -652,7 +688,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                           backgroundColor: isDark ? 'rgba(127, 178, 232, 0.9)' : 'rgba(79, 142, 219, 0.9)',
                           color: '#FFFFFF',
                         }}
-                        className="absolute top-2 end-2 px-2 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold shadow-xs flex items-center gap-1"
+                        className="absolute top-2 end-2 px-2 py-0.5 rounded-full backdrop-blur-xs text-[10px] font-bold shadow-xs flex items-center gap-1 pointer-events-none"
                       >
                         <Clock size={10} />
                         <span>{progressVal}%</span>
@@ -683,6 +719,87 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                   >
                     {entry.summary ?? ''}
                   </p>
+
+                  {(() => {
+                    const outlines = getModularStoryChapterOutlines(entry.id);
+                    if (outlines.length === 0) return null;
+                    const isOpen = Boolean(expandedOutlineIds[entry.id]);
+                    return (
+                      <div className="mt-2.5 space-y-1.5" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          data-testid={`library-grid-chapters-toggle-${entry.id}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedOutlineIds((prev) => ({
+                              ...prev,
+                              [entry.id]: !prev[entry.id],
+                            }));
+                          }}
+                          style={{
+                            backgroundColor: tokens.surface,
+                            borderColor: tokens.borderSubtle,
+                            color: tokens.deepAccent,
+                          }}
+                          className="px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <List size={12} />
+                          <span>
+                            {t('story.chapterList')} ({outlines.length}) • {t('story.partsCount')}
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div
+                            data-testid={`library-grid-chapters-${entry.id}`}
+                            style={{
+                              backgroundColor: tokens.surface,
+                              borderColor: tokens.borderSubtle,
+                            }}
+                            className="rounded-xl border p-2 space-y-1.5"
+                          >
+                            {outlines.map((ch) => (
+                              <div key={ch.id} className="space-y-1">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onSelectEntry(rawEntry, ch.order - 1, 0);
+                                  }}
+                                  style={{ color: tokens.textPrimary }}
+                                  className="text-[11px] font-bold hover:underline block text-start cursor-pointer"
+                                >
+                                  {ch.order}. {ch.title}
+                                </button>
+                                <div className="flex flex-wrap gap-1">
+                                  {ch.parts.map((part) => (
+                                    <button
+                                      key={`${ch.id}-${part.id}`}
+                                      type="button"
+                                      data-testid={`library-grid-part-${ch.id}-${part.id}`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        onSelectEntry(rawEntry, ch.order - 1, 0, part.id);
+                                      }}
+                                      style={{
+                                        backgroundColor: tokens.card,
+                                        borderColor: tokens.border,
+                                        color: tokens.deepAccent,
+                                      }}
+                                      className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                    >
+                                      {part.id === 'emotional'
+                                        ? t('story.partEmotional')
+                                        : t('story.partSira')}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 <div
@@ -690,12 +807,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                   className="mt-3 pt-2.5 border-t flex items-center justify-between text-[11px] font-medium"
                 >
                   <div className="flex items-center gap-2 truncate">
-                    <span
-                      style={{ color: tokens.textSecondary }}
-                      className="text-[10px] truncate max-w-[100px]"
-                    >
-                      {entry.region ?? ''}
-                    </span>
                     <span
                       style={{ color: tokens.deepAccent }}
                       className="text-[10px] font-mono shrink-0"
@@ -749,6 +860,8 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                   <LockedHeroImage
                     src={entry.heroImage}
                     alt={entry.name ?? ''}
+                    entityId={entry.id}
+                    galleryItems={libraryGalleryItems}
                     isLocked={isLocked}
                     compact
                     loading="lazy"
@@ -761,7 +874,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                         backgroundColor: tokens.primaryMint,
                         color: '#0E5C4D',
                       }}
-                      className="absolute bottom-1 start-1 p-0.5 rounded-full"
+                      className="absolute bottom-1 start-1 p-0.5 rounded-full pointer-events-none"
                     >
                       <CheckCircle2 size={12} />
                     </span>
@@ -772,7 +885,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                         backgroundColor: tokens.coolBlueAccent,
                         color: '#FFFFFF',
                       }}
-                      className="absolute bottom-1 start-1 px-1 rounded-sm text-[9px] font-bold"
+                      className="absolute bottom-1 start-1 px-1 rounded-sm text-[9px] font-bold pointer-events-none"
                     >
                       {progressVal}%
                     </span>
@@ -836,6 +949,90 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     {entry.summary ?? ''}
                   </p>
 
+                  {(() => {
+                    const outlines = getModularStoryChapterOutlines(entry.id);
+                    if (outlines.length === 0) return null;
+                    const isOpen = Boolean(expandedOutlineIds[entry.id]);
+                    return (
+                      <div className="pt-1 space-y-1.5" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          data-testid={`library-row-chapters-toggle-${entry.id}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setExpandedOutlineIds((prev) => ({
+                              ...prev,
+                              [entry.id]: !prev[entry.id],
+                            }));
+                          }}
+                          style={{
+                            backgroundColor: tokens.surface,
+                            borderColor: tokens.borderSubtle,
+                            color: tokens.deepAccent,
+                          }}
+                          className="px-2.5 py-1 rounded-xl border text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <List size={12} />
+                          <span>
+                            {t('story.chapterList')} ({outlines.length}) • {t('story.partsCount')}
+                          </span>
+                        </button>
+                        {isOpen && (
+                          <div
+                            data-testid={`library-row-chapters-${entry.id}`}
+                            style={{
+                              backgroundColor: tokens.surface,
+                              borderColor: tokens.borderSubtle,
+                            }}
+                            className="rounded-xl border p-2 space-y-1.5"
+                          >
+                            {outlines.map((ch) => (
+                              <div
+                                key={ch.id}
+                                className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onSelectEntry(rawEntry, ch.order - 1, 0);
+                                  }}
+                                  style={{ color: tokens.textPrimary }}
+                                  className="font-bold hover:underline text-start cursor-pointer"
+                                >
+                                  {ch.order}. {ch.title}
+                                </button>
+                                <div className="flex flex-wrap gap-1">
+                                  {ch.parts.map((part) => (
+                                    <button
+                                      key={`${ch.id}-${part.id}`}
+                                      type="button"
+                                      data-testid={`library-row-part-${ch.id}-${part.id}`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        onSelectEntry(rawEntry, ch.order - 1, 0, part.id);
+                                      }}
+                                      style={{
+                                        backgroundColor: tokens.card,
+                                        borderColor: tokens.border,
+                                        color: tokens.deepAccent,
+                                      }}
+                                      className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                    >
+                                      {part.id === 'emotional'
+                                        ? t('story.partEmotional')
+                                        : t('story.partSira')}
+                                    </button>
+                                  ))}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })()}
+
                   <div className="flex items-center justify-between text-[11px] pt-1">
                     <div className="flex items-center gap-2">
                       <span
@@ -844,11 +1041,6 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                       >
                         {formatReadingTime(getEstimatedReadingTime(rawEntry), lang)}
                       </span>
-                      {entry.region && (
-                        <span style={{ color: tokens.textSecondary }} className="text-[10px]">
-                          • {entry.region}
-                        </span>
-                      )}
                     </div>
 
                     <div

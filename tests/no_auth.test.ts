@@ -31,6 +31,11 @@ test('No Authentication, Google Sign-In, or OAuth remains anywhere in Web or And
   const androidFiles = collectFiles(path.join(ROOT, 'app/src'), ['.kt', '.java', '.xml']);
   const gradleFiles = [path.join(ROOT, 'app/build.gradle.kts'), path.join(ROOT, 'build.gradle.kts')];
 
+  const adminAuthAllowedFiles = new Set([
+    path.normalize('src/lib/adminAuth.ts'),
+    path.normalize('src/screens/AdminAudioScreen.tsx'),
+  ]);
+
   const forbiddenPatterns = [
     /firebase\/auth/,
     /firebase-auth/,
@@ -50,11 +55,19 @@ test('No Authentication, Google Sign-In, or OAuth remains anywhere in Web or And
 
   for (const file of [...webFiles, ...androidFiles, ...gradleFiles]) {
     const content = fs.readFileSync(file, 'utf8');
-    const rel = path.relative(ROOT, file);
+    const rel = path.normalize(path.relative(ROOT, file));
+    if (adminAuthAllowedFiles.has(rel)) {
+      continue;
+    }
     for (const pattern of forbiddenPatterns) {
       assert.doesNotMatch(content, pattern, `Forbidden auth pattern ${pattern} found in ${rel}`);
     }
   }
+
+  const adminAuthSource = fs.readFileSync(path.join(ROOT, 'src/lib/adminAuth.ts'), 'utf8');
+  assert.match(adminAuthSource, /ALLOWED_ADMIN_EMAIL/);
+  const ttsConfigSource = fs.readFileSync(path.join(ROOT, 'src/content/ttsConfig.ts'), 'utf8');
+  assert.match(ttsConfigSource, /serby7110@gmail\.com/);
 });
 
 test('Android keeps Firebase Analytics, Crashlytics, Remote Config, and FCM while using Google Play Billing queryPurchasesAsync', () => {

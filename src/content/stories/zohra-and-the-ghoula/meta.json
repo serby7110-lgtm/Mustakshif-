@@ -1,0 +1,119 @@
+{
+  "id": "zohra-and-the-ghoula",
+  "type": "folklore",
+  "culture": "Maghrebi (Tunisia)",
+  "origin": {
+    "name": "قرية خيالية على الساحل التونسي",
+    "lat": 34.74,
+    "lng": 10.76
+  },
+  "tags": ["ghoul", "cistern", "riddles", "drought", "courage"],
+  "titles": {
+    "ar": "زهرة والغولة",
+    "en": "Zohra and the Ghoula",
+    "id": "Zohra dan Sang Ghoula",
+    "th": "ซอห์ราและกูลาห์"
+  },
+  "sources": "حكاية على روح الفلكلور المغاربي (صياغة أصلية)",
+  "notice": {
+    "ar": "حكاية على روح الفلكلور المغاربي، من صياغة أصلية.",
+    "en": "An original folk tale inspired by the spirit of Maghrebi folklore.",
+    "id": "Kisah asli yang ditulis dengan ruh cerita rakyat Maghribi.",
+    "th": "นิทานประพันธ์ขึ้นใหม่ตามจิตวิญญาณของนิทานพื้นบ้านมัฆริบ"
+  },
+  "isPremium": false,
+  "chapterIllustrations": {
+    "the-cistern": [
+      {
+        "src": "/images/entities/umm-al-zaytoun-village.webp",
+        "aspect": "16:9",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "قرية أمّ الزيتون في الجفاف",
+          "en": "Umm al-Zaytun Village in the Drought",
+          "id": "Desa Umm al-Zaitun di Musim Kemarau",
+          "th": "หมู่บ้านอุมมุซซัยตูนในยามแห้งแล้ง"
+        }
+      },
+      {
+        "src": "/images/entities/old-cistern.webp",
+        "aspect": "16:9",
+        "afterBlock": 5,
+        "caption": {
+          "ar": "الماجل القديم عند طرف القرية",
+          "en": "The Old Cistern (Majel) at the Village Edge",
+          "id": "Majel Tua di Tepi Desa",
+          "th": "บ่อเก็บน้ำโบราณ (มาเจล) ท้ายหมู่บ้าน"
+        }
+      }
+    ],
+    "below-the-water": [
+      {
+        "src": "/images/entities/zohra.webp",
+        "aspect": "3:4",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "زهرة تنزل سلّم الماجل بالمصباح",
+          "en": "Zahra Descending the Stone Steps of the Cistern",
+          "id": "Zohra Menuruni Tangga Batu Majel",
+          "th": "ซอห์ราถือตะเกียงไต่บันไดหินลงสู่บ่อเก็บน้ำ"
+        }
+      }
+    ],
+    "three-riddles": [
+      {
+        "src": "/images/entities/ghoula.webp",
+        "aspect": "3:4",
+        "afterBlock": -1,
+        "caption": {
+          "ar": "الغولة (ضاوية)",
+          "en": "The Ghoula (Dhawiya)",
+          "id": "Sang Ghoula (Dhawiya)",
+          "th": "กูลาห์ (ดอวิยะฮ์)"
+        }
+      },
+      {
+        "src": "/images/stories/zahra-luminous-tale.webp",
+        "aspect": "16:9",
+        "afterBlock": 20,
+        "caption": {
+          "ar": "الحكاية الضاوية — الكشف",
+          "en": "The Luminous Tale — The Revelation",
+          "id": "Kisah Dhawiya — Penyingkapan",
+          "th": "เรื่องราวของดอวิยะฮ์ — การคลี่คลาย"
+        }
+      },
+      {
+        "src": "/images/stories/zahra-salim-return.webp",
+        "aspect": "16:9",
+        "afterBlock": 23,
+        "caption": {
+          "ar": "عودة المطر وسليم عند الفجر",
+          "en": "The Return of Salim and the First Rain",
+          "id": "Kembalinya Salim dan Hujan Pertama",
+          "th": "การกลับมาของซาลีมและสายฝนแรก"
+        }
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "the-cistern",
+      "order": 1,
+      "free": true,
+      "entityIds": ["umm-al-zaytoun-village", "old-cistern", "zohra"]
+    },
+    {
+      "id": "below-the-water",
+      "order": 2,
+      "free": true,
+      "entityIds": ["old-cistern", "ghoula", "jars-of-names", "zohra"]
+    },
+    {
+      "id": "three-riddles",
+      "order": 3,
+      "free": true,
+      "entityIds": ["ghoula", "jars-of-names", "zohra"]
+    }
+  ]
+}

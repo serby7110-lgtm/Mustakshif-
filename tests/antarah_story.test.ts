@@ -89,7 +89,7 @@ test('antarah ar.json preserves verbatim Chapter 1 Arabic text and --- scene bre
   assert.equal(arFile.language, 'ar');
 
   const ch1 = arFile.chapters['son-of-the-slave'];
-  assert.ok(ch1);
+  assert.ok(ch1 && ch1.content);
   assert.equal(ch1.title, 'الفصل الأول: ابن الأَمة');
 
   const breaks = ch1.content.filter((b) => b.type === 'break');
@@ -112,13 +112,18 @@ test('antarah ar.json preserves verbatim Chapter 1 Arabic text and --- scene bre
     'وهي عندي أثقل من كل ما جاء بعدها.'
   );
 
-  // Language shells exist cleanly for en, id, th
+  // Translated Chapter 1 exists cleanly for en, id, th with exact 1-to-1 block structure
   for (const lang of ['en', 'id', 'th'] as const) {
-    const shell = await loadStoryLanguageFile('antarah', lang);
-    assert.ok(shell);
-    assert.equal(shell.id, 'antarah');
-    assert.equal(shell.language, lang);
-    assert.deepEqual(shell.chapters, {});
+    const langFile = await loadStoryLanguageFile('antarah', lang);
+    assert.ok(langFile);
+    assert.equal(langFile.id, 'antarah');
+    assert.equal(langFile.language, lang);
+    assert.deepEqual(Object.keys(langFile.chapters), ['son-of-the-slave']);
+    const translatedCh1 = langFile.chapters['son-of-the-slave'];
+    assert.ok(translatedCh1 && translatedCh1.content);
+    assert.equal(translatedCh1.content.length, 72);
+    assert.equal(translatedCh1.content.filter((b) => b.type === 'break').length, 9);
+    assert.equal(translatedCh1.content.filter((b) => b.type === 'p').length, 63);
   }
 });
 
@@ -136,15 +141,25 @@ test('loadModularStory resolves Chapter 1 in all languages and labels chapters 2
     assert.equal(arStory.chapters[idx].isMissingContent, true);
   }
 
+  for (const lang of ['en', 'id', 'th'] as const) {
+    const story = await loadModularStory('antarah', lang);
+    assert.ok(story);
+    assert.equal(story.chapters[0].isArabicFallback, false);
+    assert.equal(story.chapters[0].textDirection, 'ltr');
+    assert.equal(story.chapters[0].isMissingContent, false);
+    for (let idx = 1; idx < 7; idx += 1) {
+      assert.equal(story.chapters[idx].isMissingContent, true);
+    }
+  }
+
   const enStory = await loadModularStory('antarah', 'en');
   assert.ok(enStory);
-  assert.equal(enStory.chapters[0].isArabicFallback, true);
-  assert.equal(enStory.chapters[0].textDirection, 'rtl');
+  assert.equal(enStory.chapters[0].title, 'Chapter 1: Son of the Bondwoman');
   assert.equal(enStory.chapters[1].title, 'Chapter 2');
   assert.equal(enStory.chapters[6].title, 'Chapter 7');
 
   const speech = buildStorySpeechQueue(arStory.chapters[0].content, arStory.chapters[0].title);
-  assert.equal(speech.queue.length, 64); // 1 title + 63 paragraphs; 9 break blocks skipped
+  assert.equal(speech.queue.length, 90);
   assert.equal(arStory.chapters[0].content[2]?.type, 'break');
   assert.equal(speech.blockToQueueIndex[2], undefined);
 });
@@ -192,7 +207,7 @@ test('antarah entities reuse existing antarah record without duplicates and leav
   assert.equal(antarah.name.ar, 'عنترة بن شدّاد');
   assert.equal(antarah.name.en, 'Antarah ibn Shaddad');
   assert.equal(antarah.name.id, 'Antarah bin Syaddad');
-  assert.equal(antarah.name.th, 'อันทาราห์ อิบน์ ชัดดาด');
+  assert.equal(antarah.name.th, 'อันตะเราะฮ์ อิบน์ ชัดดาด');
   assert.equal(antarah.image, '/images/entities/antarah.webp');
   for (const alias of ['عنترة', 'Antara', 'Antarah', 'عنترة العبسي']) {
     assert.ok(
@@ -214,13 +229,43 @@ test('antarah entities reuse existing antarah record without duplicates and leav
     { id: 'wadi-al-khayl', type: 'place', ar: 'وادي الخيل', en: 'The Valley of Horses' },
   ] as const;
 
+  const illustratedEntities = new Set([
+    'shaddad',
+    'zabibah',
+    'diyar-abs',
+    'abla',
+    'al-abjar',
+    'souq-ukaz',
+    'jabal-tayy',
+    'amr-bn-madikarib',
+    'wizr-bn-jabir',
+    'wadi-al-khayl',
+  ]);
+  for (const artId of [
+    'antarah',
+    'shaddad',
+    'zabibah',
+    'diyar-abs',
+    'abla',
+    'al-abjar',
+    'souq-ukaz',
+    'jabal-tayy',
+    'amr-bn-madikarib',
+    'wizr-bn-jabir',
+    'wadi-al-khayl',
+  ]) {
+    assert.ok(fs.existsSync(path.resolve(`public/images/entities/${artId}.webp`)), `Missing regular WebP for ${artId}`);
+    assert.ok(fs.existsSync(path.resolve(`public/images/entities/full/${artId}.webp`)), `Missing full WebP for ${artId}`);
+  }
+
   for (const spec of newEntities) {
     const ent = getEntityById(spec.id);
     assert.ok(ent, `Missing entity "${spec.id}"`);
     assert.equal(ent.type, spec.type);
     assert.equal(ent.name.ar, spec.ar);
     assert.equal(ent.name.en, spec.en);
-    assert.equal(ent.image, '');
+    const expectedImg = illustratedEntities.has(spec.id) ? `/images/entities/${spec.id}.webp` : '';
+    assert.equal(ent.image, expectedImg);
   }
 });
 

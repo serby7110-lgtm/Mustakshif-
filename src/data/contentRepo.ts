@@ -314,7 +314,12 @@ export const ContentRepo = {
       let bodyText = '';
       if (!isRestricted) {
         if (item.myth) {
-          bodyText = `${item.myth.summary ?? ''} ${(item.myth.body || []).join(' ')} ${item.myth.region ?? ''}`;
+          const blockTexts = Array.isArray(item.myth.blocks)
+            ? item.myth.blocks
+                .map((b) => (Array.isArray(b.lines) ? b.lines.join(' ') : b.text || ''))
+                .join(' ')
+            : '';
+          bodyText = `${item.myth.summary ?? ''} ${(item.myth.body || []).join(' ')} ${blockTexts} ${item.myth.region ?? ''}`;
         } else if (item.azama) {
           bodyText = `${item.azama.quote ?? ''} ${item.azama.note ?? ''}`;
         }

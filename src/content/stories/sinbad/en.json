@@ -1,5 +1,740 @@
 {
   "id": "sinbad",
   "language": "en",
-  "chapters": {}
+  "chapters": {
+    "prologue": {
+      "title": "Frame Tale: Sinbad the Porter and Sinbad the Sailor",
+      "content": [
+        {
+          "type": "p",
+          "text": "In Baghdad, in the days of Harun al-Rashid, there was a porter named Sinbad who carried heavy burdens upon his head from market to market, sweating from dawn till night and earning no more than his daily bread. One scorching hot day he sat down to rest beside the gate of a spacious mansion, where he saw carpets, servants, scents of perfume, and water sprinkled upon the ground. He raised his head toward heaven and said:"
+        },
+        {
+          "type": "p",
+          "text": "\"O Creator of all things, how vast is the distance between my fortune and the fortune of the master of this house! You have apportioned livelihoods, placing this man in ease and placing me in toil; he owns mansions and orchards, while I own nothing save a load upon my head and cracked feet.\""
+        },
+        {
+          "type": "p",
+          "text": "The master of the house overheard him; his name was also Sinbad, a merchant who had sailed the seven seas. He sent a messenger for him, brought him inside, seated him in the place of honor, and set before him food the like of which he had never seen. Then he said to him: \"Know, my friend, that I did not attain what you see through comfort or inheritance, but through seven voyages whose terrors turn hair white—were they inscribed with needles upon the inner corners of eyes, they would be a lesson to whoever takes heed.\" Then he added: \"Sit with me each day until I recount to you voyage by voyage, and for every day you shall have a hundred dinars.\""
+        },
+        {
+          "type": "p",
+          "text": "The porter asked, \"And whence comes this good fortune to me?\" The merchant replied, \"From your patience in listening, and my patience in telling.\""
+        },
+        {
+          "type": "p",
+          "text": "And thus the compact was sealed: a porter who listens, a merchant who tells, and a hundred dinars as the price of every tale. For the story here is not mere pastime, but a wage for patience—a covenant between one who possesses experience and one who possesses attention. From this one understands that Sinbad narrates to teach, that every voyage is a lesson in survival, and that storytelling is currency paid to whoever remains seated until the end."
+        },
+        {
+          "type": "p",
+          "text": "Each night the merchant would begin with a single phrase: \"Know, my brother, that I…\" and then open one of the doors of the sea. And each morning he paid the porter a hundred dinars and said: \"This is your day's wage, and tomorrow brings another voyage.\" Thus the wealthy Sinbad buys the porter's time with patience, and the porter buys hope with the merchant's tales."
+        }
+      ]
+    },
+    "voyage-1": {
+      "title": "The First Voyage: Whale Island, the King, and the Sea",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad said: Know, my brother, that my father died and left me abundant wealth, which I spent in amusement, drink, and idle company until nothing of it remained. When I came to my senses and looked at my empty hands, I said: \"I shall return to my father's trade, for a man only mends what he has ruined by the very work he neglected.\" So I sold what remained of my clothes and furnishings, bought merchandise, went down to Basra, and boarded a ship with merchants sailing out toward the islands."
+        },
+        {
+          "type": "p",
+          "text": "We sailed for days and nights until we anchored beside an island like a garden: trees, rivers, birds, and fruit. The people went ashore to refresh themselves and kindled a fire for cooking. No sooner did the fire blaze up than the island moved and quaked! Behold, it was a colossal whale sleeping upon the face of the water, upon whose back sand and trees had grown over its long stillness until people mistook it for solid earth. Feeling the heat, it plunged into the sea, leaving the people between drowning and escape. I was among those who leaped into the water; I clung to a large wooden tub from among the ship's vessels, and the waves carried me two days and a night until they cast me ashore upon a high island."
+        },
+        {
+          "type": "p",
+          "text": "Here is the first lesson: do not trust land whose origin you do not know. For the island that is no island drowns whoever builds his fire upon it. And it was the fire that revealed the truth: what the people thought to be firm ground was a living creature asleep. Thus even \"safe ground\" may prove to be a slumbering beast, and the very first act reveals it."
+        },
+        {
+          "type": "p",
+          "text": "When the waves washed me onto the island, I saw an old man tethering a mare on the seashore. I asked him about it, and he said: \"This is the king's mare; we tether her here so that the sea stallion emerges to her, and she conceives from him horses whose like is never seen.\" Scarcely had I heard his words when a black stallion rose thundering from the water and made to mount the mare; the old man shouted, and grooms came running from every side and drove it off. When the king learned of my part in rescuing his mare, he admired me, appointed me master of his harbor and scribe of its cargo, and brought me into his favor."
+        },
+        {
+          "type": "p",
+          "text": "So I began sitting in the king's council and listening to news of merchants, until one day a ship docked and its captain said: \"We lost a merchant named Sinbad early on the voyage, and we still hold his cargo without having delivered it to anyone.\" I cried, \"I am Sinbad!\" He said, \"Who can vouch for you?\" So I named my distinguishing marks and the marks upon my bales, and he handed my cargo over to me intact. I sold it at a great profit, bought other goods, and returned to Baghdad richer than I had been before."
+        },
+        {
+          "type": "p",
+          "text": "And here is the second lesson: cling to the means of rescue, not to the sinking ship. The wooden tub that saved me was neither a vessel nor a sail, merely a small thing that floated. In every perilous sea, deliverance belongs to the one who holds fast to the simplest thing that stays afloat, not the one who grips what goes under."
+        },
+        {
+          "type": "p",
+          "text": "Then I returned to Baghdad, gave the porter a hundred dinars, and said: \"This is your day's wage; tomorrow I will tell you the second voyage, wherein a bird carries off an elephant, and a valley's rim is diamond while its floor swarms with serpents.\""
+        }
+      ]
+    },
+    "voyage-2": {
+      "title": "The Second Voyage: Al-Rukh and the Valley of Diamonds",
+      "content": [
+        {
+          "type": "p",
+          "text": "On the following day, no sooner had dawn broken than Sinbad the Porter stood at the door of the mansion, having brushed the dust from his robe and straightened his turban, feeling that whoever enters a house of stories ought to enter clean. Once the guests had gathered and finished eating, Sinbad the Sailor spoke:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my second voyage, my friends."
+        },
+        {
+          "type": "p",
+          "text": "After returning from the first voyage, I lived a pleasant life in Baghdad, eating, drinking, sitting with friends, and telling them of the whale and the island while they laughed and thought I exaggerated. I would laugh along with them, yet when I withdrew by myself I heard a faint voice calling from beyond the horizon. Do you know that voice? It is the voice of one who has tasted the faraway, so what lies near can no longer satisfy him."
+        },
+        {
+          "type": "p",
+          "text": "I held out for months, then said to myself: 'What good is wealth sleeping in a chest? Wealth was meant to flow.' So I bought merchandise, joined a company of merchants, and we boarded another ship. In those days the sea was gentle; we sailed from island to island, buying and selling."
+        },
+        {
+          "type": "p",
+          "text": "One day we reached a green island filled with fruit-laden trees, abundant blossoms, and streams running with clear water, yet without a house or a human soul. The merchants went ashore and scattered across its grounds, while I took my food and sat beneath a tree beside a stream, eating and drinking, until drowsiness overcame me and I fell asleep."
+        },
+        {
+          "type": "p",
+          "text": "When I opened my eyes, the sun had sunk low and the island was silent. I ran to the shore and found the ship gone. Thinking I had already returned aboard, the merchants had hoisted sail and departed. I stood upon the sand staring at the empty sea and cried, 'How strange! God saved me from the whale only for me to perish lost upon an island!' And I struck my face in remorse for what I had done."
+        },
+        {
+          "type": "p",
+          "text": "Yet I did not surrender. I climbed a tall tree to survey my surroundings, and in every direction saw nothing save water and sky—except toward one quarter, where a large white object loomed like a dome. I climbed down from the tree, took a small portion of food, and walked toward it."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Drawing near, I found it was a colossal white dome, smooth, with neither door nor window. I walked around it and reckoned its circumference at some fifty paces. I tried to climb it and could not, for it was as slippery as polished marble."
+        },
+        {
+          "type": "p",
+          "text": "Suddenly the sky darkened. I thought a thick cloud had covered the sun; then I raised my head and beheld an enormous bird soaring overhead, its wings outstretched like a canopy of night, blotting out the entire light of the sun. My heart trembled as I recalled what I had heard from sailors in the ports: that upon certain islands dwells a bird called Al-Rukh, which carries off elephants in its talons and feeds them to its chicks. At once I realized that this white dome was one of its eggs."
+        },
+        {
+          "type": "p",
+          "text": "The bird settled down upon its egg, spread its wings over it, and began to sleep, one of its legs stretched out upon the ground beside me, as thick as the trunk of a great tree. I sat thinking all night long. I said to myself: 'If I remain on this island, no one will ever come to rescue me, and I shall die of hunger. Whereas tomorrow this bird will fly to some other place—and perhaps that place is a land with people.'"
+        },
+        {
+          "type": "p",
+          "text": "So I unwound my turban, which was long and sturdy, bound my waist tightly to the bird's leg with a firm knot, and waited."
+        },
+        {
+          "type": "p",
+          "text": "At dawn the bird shook itself, let out a cry that rocked the island, and rose into the air with me tied to its leg. It climbed until the earth shrank beneath me like a green carpet, then vanished behind the clouds. I shut my eyes in terror, murmuring whatever prayers I knew by heart."
+        },
+        {
+          "type": "p",
+          "text": "I know not how much time passed. Then I felt the bird descending little by little until suddenly its foot touched the ground. With trembling hands I untied my turban and staggered to my feet. I saw Al-Rukh snatch up a monstrous serpent from the ground in its beak and soar away with it. When I looked around, I realized I had escaped one calamity only to land in a greater one."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "I stood in a deep valley hemmed in by towering mountains whose cliff walls rose straight like ramparts, with no summit visible and no path to climb. Yet the floor of the valley glittered. Stooping to look, I saw it was carpeted with stones sparkling like stars—and every single one was a diamond."
+        },
+        {
+          "type": "p",
+          "text": "Yet that brought me no joy, for at the same moment I saw gigantic serpents slithering among the rocks, each bigger than a palm tree and capable of swallowing an elephant whole. By day they hid from birds of prey, and by night they came out. I said to myself, 'Woe is me! I escaped the whale only to fall into this valley.'"
+        },
+        {
+          "type": "p",
+          "text": "I stuffed my pockets with the finest diamonds I could find, for a drowning man clutches at anything. Then I spotted a small cave, slipped inside, blocked its mouth with a heavy boulder, and sat shivering. All night long I heard hissing and slithering behind the stone until dawn broke and everything fell quiet."
+        },
+        {
+          "type": "p",
+          "text": "In the morning, as I searched for some way of escape, I heard a mighty thud: something heavy hurtled down and struck the ground close beside me. Looking out, I saw a great slab of fresh meat. Then a second piece fell, and a third. Suddenly I remembered what old merchants used to say of the Valley of Diamonds: that diamond dealers stand atop the mountains and hurl meat down into the gorge, so diamonds stick to the flesh; eagles swoop down and carry it up to the peaks to eat, whereupon the merchants shout to frighten them off and gather the diamonds clinging to the meat."
+        },
+        {
+          "type": "p",
+          "text": "An indescribable joy seized me, and I said, 'Here is the way out!' I chose the largest slab, lashed it to my back with my turban, lay flat upon my belly beneath it, and held my breath. Within moments I heard the beat of mighty wings, a huge eagle swooped onto the meat, and lifted me with it into the sky."
+        },
+        {
+          "type": "p",
+          "text": "I rose with the eagle until it reached the mountain peak and alighted there to feed. Instantly there broke out a clamor of shouting and drumming: the merchants were screaming to scare the eagle away. The bird fled, abandoning its prey, leaving me still strapped to the slab, struggling to untie my turban."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "One of the merchants came running to gather the diamonds, saw me, recoiled, and shouted, 'What is this? Who are you, and how did you get here?'"
+        },
+        {
+          "type": "p",
+          "text": "I told him, 'Fear not, sir; I am a human being like yourself. I am a merchant from Baghdad, and I have a long tale to tell.'"
+        },
+        {
+          "type": "p",
+          "text": "He eyed me warily; then the rest came and gathered in a circle around me, and I recounted all that had befallen me—the island, Al-Rukh, the valley, the serpents, and the meat. They marveled and congratulated me, saying, 'No one has ever come out of that valley alive before. You are fortunate indeed!'"
+        },
+        {
+          "type": "p",
+          "text": "Then I drew out from my pockets the diamonds I had collected—a great quantity of the largest stones imaginable. Seeing the merchant who had found me gazing at them in astonishment, I said to him, 'Take whatever you wish of them, for it was your slab of meat that brought me out.' He took a few stones and prayed long for my well-being."
+        },
+        {
+          "type": "p",
+          "text": "I spent that night with them in safety, my heart still pounding from all I had witnessed. Days later I journeyed with them from land to land, buying and selling, until we reached the sea, where I boarded a ship bound for Basra, and from there traveled home to Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "In Baghdad I sold part of the diamonds and became one of the wealthiest merchants in the city. I built homes, gave alms, bought gifts for everyone who had shown me kindness, and the world around me grew calm again as though it had never been terrifying. Sometimes I would look at my turban and smile, thinking how wondrous fate can be: a strip of cloth carried me up to the heavens and brought me safely back to earth!\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"And thus ended my second voyage,\" said Sinbad the Sailor. Then he placed another hundred mithqals into the porter's hand and said, \"Return tomorrow to hear the third voyage, which holds things beyond your dreams.\""
+        }
+      ]
+    },
+    "voyage-3": {
+      "title": "The Third Voyage: Island of the Red-Haired Ones",
+      "content": [
+        {
+          "type": "p",
+          "text": "The next day the porter returned to the mansion, his feet now knowing the way by heart, and sat among the guests as though he were one of them. After dinner Sinbad the Sailor spoke:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my third voyage, which taught me to prize the blessing of solid ground beneath one's feet."
+        },
+        {
+          "type": "p",
+          "text": "When I came back from the second voyage I swore never to travel again, and for months I kept faith with myself. Yet a man, my friends, makes vows whenever he is afraid, and breaks them whenever he feels full. I sat in my house staring at the diamonds in my chest and found no beauty in them—only a question: what comes next? So I bought precious merchandise and boarded a great ship with a band of merchants bound for the lands of India."
+        },
+        {
+          "type": "p",
+          "text": "The first days were fair. Then on a pitch-black night the wind shifted abruptly, the sky turned ink-dark, and a gale struck, hurling the ship as a hand hurls a stone. The captain climbed to the top of the mast, scanned the horizon, then climbed back down pale-faced, slapping his cheeks and tearing his turban as he cried, 'Good people, we have lost our course, and the wind drives us toward the Island of the Red-Haired Ones. Whoever lands there never returns!'"
+        },
+        {
+          "type": "p",
+          "text": "We asked, 'And who dwells there?' He replied, 'Short dwarfs, each a cubit tall, their bodies covered in thick red hair; yet they number in the thousands and move swifter than lightning. Do not resist them—for if you resist, they will destroy us all.'"
+        },
+        {
+          "type": "p",
+          "text": "Scarcely had he finished speaking when we saw the shore carpeted with red throngs. The gale drove our ship onto the sand, and the dwarfs swarmed over it. In moments they scaled the rigging, gnawed through the sails with their teeth, severed the nets, and shrieked in a tongue none of us understood. Not one of us raised a hand against them; we stood paralyzed watching. Then they hauled us ashore one by one, towed our ship away, and we never laid eyes on it again."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "We remained stranded on the beach, hungry and lost. We ate unfamiliar fruits and wild herbs and wandered searching for shelter. Late in the day we spied a massive structure in the distance—a lofty palace whose ebony doors stood flung wide open. Stepping into its broad courtyard, we found a huge mound of bones at the center, flanked by iron roasting spits thick as pillars and vast cauldrons. Terror crept up our spines, yet exhaustion proved stronger than fear, so we sat down to catch our breath."
+        },
+        {
+          "type": "p",
+          "text": "Before we could even think of fleeing, the ground quaked beneath our feet. Through the doorway strode a creature whose likeness I shall never forget as long as I live: black as coal, tall as a date palm, with a single eye burning in the middle of his forehead like a red ember, tusks jutting out like a boar's fangs, and a lower lip hanging down upon his chest. He fixed us with a long gaze, then seized our captain—for he was the plumpest among us—and carried him inside. What we heard thereafter made the blood freeze in our veins."
+        },
+        {
+          "type": "p",
+          "text": "The giant spent the night asleep, snoring as if thunder rolled inside his belly. At dawn he walked out and sealed the doorway behind him with an immense boulder. We stayed trapped until the sun climbed high, then discovered a narrow crevice in the wall and crawled out through it."
+        },
+        {
+          "type": "p",
+          "text": "For two days we wandered wildly across the island looking for an escape, finding nothing save fruit trees, mountains, and silence. When hunger and bitter cold grew unbearable, we were forced to creep back to the palace, as it was the sole place with a roof. In the evening the giant returned, seized another man from among us, and on the night after took a third."
+        },
+        {
+          "type": "p",
+          "text": "At that I gathered the surviving companions and said to them, 'Brothers, we are doomed if we stay, and doomed if we flee upon this island; so let us die trying!' I laid out my plan: we would hew timbers along the beach to fashion rafts of escape, then return to the palace tonight, and once the giant slept, tear his life out through the single eye by which he saw."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "We carried out the plan in silence and precision. We lifted two iron spits and thrust them into the fire until they glowed red as live coals. When night fell and the giant lay snoring with a roar that shook the walls, we crept up on tiptoe and drove the white-hot iron straight into his lone eye with all our might."
+        },
+        {
+          "type": "p",
+          "text": "The palace shook with a scream the like of which I had never heard in my life. The giant leaped up, thrashing blindly, battering the walls and bellowing while seeing nothing. We darted out between his legs and sprinted to the shore where our rafts lay ready."
+        },
+        {
+          "type": "p",
+          "text": "As we shoved the rafts into the surf, the giant appeared on the beach leaning upon a giantess like himself, guiding her by his voice, with another giant behind leading them both. They began hurling boulders the size of mountains at us. The rocks rained down upon the rafts and smashed them to splinters; of all our company, only I and two companions survived aboard a single raft that the current swept beyond the reach of their stones."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The waves carried us a day and a night until a small island appeared, where we landed exhausted and ate of its fruit. When night came we climbed a tall tree to sleep well off the ground. Yet at midnight I heard a loud hiss and watched a colossal serpent rise out of the darkness—larger than anything I had ever beheld, its two eyes gleaming like lanterns. It coiled around the trunk, swallowed one of my two companions whole, and glided away. The next night it returned and took the other."
+        },
+        {
+          "type": "p",
+          "text": "I was left all alone. I had seen enough of life to know that surrender is no answer. By day I gathered planks of driftwood along the shore and lashed them all around my body, head, and legs as though encased in wooden armor; then I climbed back up the tree and waited."
+        },
+        {
+          "type": "p",
+          "text": "Out of the dark came the serpent hissing; it spotted me, opened its jaws, and tried to swallow me. Yet the planks barred its throat so it could not gulp me down. Again and again it clamped shut and coiled tight while I gripped the wood and uttered my testimony of faith, until dawn broke and in weariness it slid away."
+        },
+        {
+          "type": "p",
+          "text": "In the morning a ship appeared on the horizon cutting through the sea. I raced to the water's edge shouting and waving my turban; the captain spotted me and sent a boat to bring me aboard. They heard my story in amazement, fed and clothed me, and the captain said, 'On our ship lies the cargo of a merchant of ours who drowned and left no heir; if you wish, sell it for us and keep half its price.'"
+        },
+        {
+          "type": "p",
+          "text": "I sold the merchandise, and we sailed back to Baghdad with great wealth now in my hands. As I stepped onto the quay I told myself, 'I shall never travel again after today'—and you already know, my friends, how long that oath lasted!\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"And thus ended my third voyage,\" said Sinbad the Sailor. Then he drew out a hundred mithqals, handed them to the porter, and said, \"Come back tomorrow, and I will tell you the hardest ordeal I ever endured.\""
+        }
+      ]
+    },
+    "voyage-4": {
+      "title": "The Fourth Voyage: The Law of Burial",
+      "content": [
+        {
+          "type": "p",
+          "text": "On the fourth day the porter arrived before being called and took his seat, having come to await the tale just as a hungry man awaits bread. When the hall grew quiet, Sinbad the Sailor began:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my fourth voyage, wherein I looked upon death in two guises: the face of the sea and the face of the earth."
+        },
+        {
+          "type": "p",
+          "text": "This time I swore no oath, for I knew myself too well: whoever has tasted the sea never leaves it, and whoever tastes safety soon grows bored of it. I contented myself with saying, 'This is the last voyage'—and you know what that sentence is worth on my lips. I bought goods and sailed with merchants in a new ship, with gentle winds and profitable markets."
+        },
+        {
+          "type": "p",
+          "text": "Then the storm struck, as storms always do whenever man feels secure. Our ship shattered against a reef in the dead of night, and I heard the timbers scream like a living beast. I clung to a broad plank, the waves swept me away, and I knew nothing more until the sea flung me onto the beach of an island."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The shore was calm, and nearby stood burly men clad in nothing save leaves of trees, eyeing me curiously. They did me no harm; instead they welcomed me and pointed to their mouths and then to a large trough filled with a green paste, making me understand they were feeding me. I was starving, yet something in their eyes troubled me—their smiles were far too wide."
+        },
+        {
+          "type": "p",
+          "text": "Before long I noticed a group of shipwrecked men who had reached the island ahead of me, devouring that green paste greedily. No sooner had a short while passed than their eyes changed: they turned hollow, neither seeing nor understanding, and they began trailing behind those burly men like sheep. Morning and evening the men stuffed them with the paste to fatten them up. I pretended to eat, hiding the paste inside my clothes and surviving secretly on palm dates and wild herbs. I never learned what they did to those men once they grew fat—nor did I need to learn."
+        },
+        {
+          "type": "p",
+          "text": "Days went by as I grew thinner and they neglected me, seeing I was unfit for their purpose. One day when the guard looked away, I slipped toward the mountain and ran until my breath gave out without once looking back. I walked for seven days, eating only what I chanced upon and sleeping only hours at a time, until I reached a green plain where men were harvesting peppercorns."
+        },
+        {
+          "type": "p",
+          "text": "They asked who I was, and I told them. Taking pity on me, they fed me real bread and brought me to their city—a large, clean town with a bustling market and a just king."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The king received me, heard my tale, and marveled at it. From three voyages I had learned how to address kings: truthfully and without boasting. My words pleased him; he made me one of his counselors and granted me a house, servants, and a generous stipend. Then one day he said to me, 'Sinbad, today you are one of us, and no man among us lives alone. I shall wed you to a noble woman.'"
+        },
+        {
+          "type": "p",
+          "text": "He married me to a highborn, lovely, and wise young woman; I loved her and she loved me, and we lived happily for a season until I believed I had finally found a home."
+        },
+        {
+          "type": "p",
+          "text": "One day my neighbor's wife died, and I watched the townsfolk march in a mournful procession with my neighbor weeping in their midst. They dressed him in a white shroud and led him toward the mountain, and I followed along. There I saw what I could scarcely credit: a deep pit sunk into the mountainside. They lifted a massive stone from its mouth, lowered the dead woman inside, then lowered the living husband himself along with a jug of water and seven loaves of bread, and rolled the stone back into place."
+        },
+        {
+          "type": "p",
+          "text": "Shuddering, I asked one of them, 'What is this?' He answered, 'This is our law. When a wife dies, her husband is buried alive with her; and when a husband dies, his wife is buried with him. There is no exception.'"
+        },
+        {
+          "type": "p",
+          "text": "I ran to the king and cried, 'O King, this is a cruel custom! Does it apply to a stranger as well?' The king smiled a sad smile and said, 'It applies to us all—and even to me should my wife die. The law spares no one.'"
+        },
+        {
+          "type": "p",
+          "text": "I returned home counting my days like a man counting his final breaths. I saw my wife in pain and knew no way to shield her. Soon she fell ill, and her sickness worsened day by day until she died one quiet night in my arms. I wept over her with honest tears, for she was gentle and it was no fault of hers that she had been born in a city ruled by such a law."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The people came, dressed me in the white shroud, and escorted me up the mountain. I pleaded with them, yet none listened—not out of cruelty, but because they believed they were performing a sacred duty. They raised the stone and lowered me down by a rope beside my wife, together with a jug of water and seven loaves. Then I heard the stone slide back over the opening, and all light was cut off."
+        },
+        {
+          "type": "p",
+          "text": "The darkness was utter; I could not see my own hand. Feeling along the walls, I realized it was an immense cavern. Beneath my feet lay bones, and all around me lay treasures buried with the dead—necklaces, bracelets, and precious gems gleaming between my fingers as though mocking me."
+        },
+        {
+          "type": "p",
+          "text": "I sat down and reflected: I had escaped the whale, Al-Rukh, the giant, and the serpent, only for death to catch me at last by the hand of fellow men. Yet I did not weep. I rationed the seven loaves over many days, eating a single morsel a day and sipping the water drop by drop, counting the days with pebbles in my pocket."
+        },
+        {
+          "type": "p",
+          "text": "Just as the last loaf was nearly gone, I heard a sound—a faint rustle, then breathing, then animal paws padding through the dark. I thought to myself, 'An animal entering the cavern means there must be an outlet!'"
+        },
+        {
+          "type": "p",
+          "text": "I crawled after the sound on hands and knees, the scent of the sea growing stronger with every pace. At the far end of the darkness I glimpsed a pinpoint of light. The beast—perhaps a hyena—slipped out through a narrow cleft in the rock; I squeezed out behind it until a sweeping vista opened before me: the wide sea, a sandy beach, and a blue sky."
+        },
+        {
+          "type": "p",
+          "text": "The mountain stood like a wall between the city and the sea, and the cavern ran all the way through to the shore. I stood upon the sand and wept with joy and gratitude."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "I did not forget what lay inside the cavern. I crawled back in and gathered into a sack all I could carry of the necklaces and jewels buried with their owners, saying, 'They had no use taking them to the grave, while I am alive and have need of them.' My wife lay there; I prayed over her, spoke a farewell, and climbed back out."
+        },
+        {
+          "type": "p",
+          "text": "Days passed along the beach as I lived on fish and drank from a small spring, until a sail appeared on the horizon. I waved my turban; the captain took me aboard, I offered him enough jewels to pay my passage, and he welcomed and honored me."
+        },
+        {
+          "type": "p",
+          "text": "I reached Baghdad bearing fresh wealth, yet my heart was heavier than my gold. I sold some of the gems, gave generously in charity for the soul of my wife, and built a house for orphans. Whoever has looked death closely in the face knows that wealth is only a means, and life itself is the true end.\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"And that was my fourth voyage,\" said Sinbad the Sailor. He gave the porter a hundred mithqals and said, \"Come back tomorrow, for three voyages still remain.\""
+        }
+      ]
+    },
+    "voyage-5": {
+      "title": "The Fifth Voyage: The Old Man of the Sea",
+      "content": [
+        {
+          "type": "p",
+          "text": "On the fifth day the porter was first to arrive, already seated in his place before the master of the house took his own. Once the company was complete, Sinbad the Sailor spoke:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my fifth voyage, wherein I learned that pity may shackle the one who feels it, and greed can bring ruin upon an entire company."
+        },
+        {
+          "type": "p",
+          "text": "After the fourth voyage I stayed in Baghdad a year or more until the old yearning returned. Having ample wealth in hand, this time I bought a ship all for myself, hired sailors and gathered merchants aboard, and we put out to sea."
+        },
+        {
+          "type": "p",
+          "text": "We passed many islands until a small island came into view crowned by a massive white dome. I knew it at first glance, having seen its like on my second voyage: it was the egg of Al-Rukh. The merchants went ashore, and I shouted after them, 'My friends, do not go near it! That is the egg of Al-Rukh, and if you break it, its parents will come and destroy us all!'"
+        },
+        {
+          "type": "p",
+          "text": "No one listened. Seizing axes and stones, they fell upon the egg and battered it until it split open, revealing a huge chick inside like the offspring of giant birds. One of them cried, 'How delicious its meat will be!' They slaughtered it, roasted it, feasted upon it, and laughed while I watched with a trembling heart."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Before long the sky grew dark. Looking up, I saw two colossal birds wheeling above the island, letting out ear-piercing shrieks that shook the chest—the cries of parents seeing what had been done to their young. I screamed, 'Back to the ship! Cut the cables!' Men sprinted and shoved in panic, and we set sail at full speed."
+        },
+        {
+          "type": "p",
+          "text": "We had pulled only a little way offshore when I saw the first Al-Rukh clutching a boulder like a mountain in its talons. It hurled the rock down at us; it plunged into the sea beside the ship, raising a towering wave that hurled us forward. Then the second bird arrived carrying an even larger boulder, which struck the ship squarely amidships and shattered it like glass."
+        },
+        {
+          "type": "p",
+          "text": "Men drowned all around me, their screams ringing in my ears to this day. As for me, I clung to a plank of wood and was swept along by the waves until the sea cast me upon an island like a garden, filled with fruit trees, streams, and singing birds, yet without a trace of any human soul."
+        },
+        {
+          "type": "p",
+          "text": "I ate of the fruit and drank of the water; then on the bank of a stream I noticed an old man sitting, wearing a wrap woven of tree leaves, his skin dark and tough as buffalo hide. I greeted him; he raised a hand in gesture without speaking, then pointed to my shoulders and across to the opposite bank of the stream, letting me understand he wished me to carry him over."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "I said to myself, 'A lonely old man—shall I not carry him across? There is reward in doing good.' So I stooped down, lifted him onto my shoulders, and waded across the stream. On the far bank I said, 'Dismount, sir.'"
+        },
+        {
+          "type": "p",
+          "text": "He did not dismount. Instead he wrapped his legs around my neck with a strength beyond imagining. His legs were black and rough as buffalo leather, and they tightened against my throat until my breath nearly failed, the world went dim before my eyes, and I collapsed unconscious onto the ground."
+        },
+        {
+          "type": "p",
+          "text": "When I came to, I found him still astride my shoulders. He kicked my ribs painfully with his heels, forcing me to rise. Then he steered me wherever he pleased, driving me to fruit trees so he could pluck and eat from atop my shoulders; whenever I tried to stop, he tightened his legs until I choked."
+        },
+        {
+          "type": "p",
+          "text": "I became a beast of burden for another creature. All day I carried him, and all night he slept upon my shoulders without dismounting for a single instant, even to relieve himself. A thousand times a day I cursed my own pity. Weeks passed, then months, my body wasting away and my spirit withering, wishing for death while death refused to come."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "One day, as I walked him among the trees, I spotted large dried gourds lying on the ground. An idea struck me. I picked one up, hollowed out its inside, gathered grapes from a nearby vine, stuffed the gourd full, crushed the grapes inside with my hand while still carrying the man upon my shoulders, and stoppered its mouth. Then I left it sitting in the sun for several days."
+        },
+        {
+          "type": "p",
+          "text": "When I returned to the gourd a week later, the juice had fermented into wine. I drank a little and felt strength return to my legs and hope return to my heart. Watching from atop my shoulders, the old man saw me drinking and signed for me to hand it up; so I passed him the gourd. He drank, relished the taste, drank more, and then more still."
+        },
+        {
+          "type": "p",
+          "text": "Before long he began swaying upon my shoulders, humming and clapping his hands, while his legs gradually went slack. The moment I felt his grip loosen, I bucked with every ounce of strength left in me and threw him off my shoulders onto the ground."
+        },
+        {
+          "type": "p",
+          "text": "He lay sprawled and drunken, helpless to move. I lifted a heavy stone, smashed it down upon his skull, and struck him until he stirred no more. Then I ran to the beach like a man fleeing a nightmare and sat down weeping and laughing all at once."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Days later a ship appeared on the horizon, and watching the sea I caught sight of it. They lowered a boat, picked me up, and asked my story; when I told them, the captain stared in astonishment and said, 'Man, do you know whom you have slain? That was The Old Man of the Sea! No one ever carried him upon his shoulders and lived—not one escaped him before you. Truly God has granted you a second life.'"
+        },
+        {
+          "type": "p",
+          "text": "They took me along to a coastal town where merchants whispered of a place frequented by apes. That town followed a curious custom: when night fell, the townsfolk slept aboard ships out from shore because apes descended from the hills and filled the streets. At morning, merchants filled sacks with pebbles, marched out to the coconut groves, and pelted the apes with stones; enraged, the apes hurled coconuts back down at them from the treetops."
+        },
+        {
+          "type": "p",
+          "text": "I did as they did, gathered great heaps of coconuts, sold them in the market at handsome profit, then used the proceeds to buy pepper, cinnamon, and pearls from divers before boarding a vessel bound home for Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "I arrived in the city bearing more wealth than from all my previous voyages, yet I did not rejoice as before. By night I would wake feeling two rough legs clamping around my throat; I would touch my neck in the dark, smile, and whisper, 'I am free.'\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"And that was my fifth voyage,\" said Sinbad the Sailor. He handed the porter a hundred mithqals and said, \"Come back tomorrow, for two voyages still remain.\""
+        }
+      ]
+    },
+    "voyage-6": {
+      "title": "The Sixth Voyage: The River Beneath the Mountain",
+      "content": [
+        {
+          "type": "p",
+          "text": "On the sixth day the gathering was quieter than before, as though everyone sensed the tale was drawing toward its close. Once the porter had settled into his seat, Sinbad the Sailor spoke:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my sixth voyage, wherein I saw that sometimes survival hides its path in the very heart of death."
+        },
+        {
+          "type": "p",
+          "text": "After the fifth voyage I dwelt in Baghdad for a long stretch, watching caravans and vessels and listening to news from incoming merchants. One day a company of them visited me, inviting me on a distant voyage to lands none of us had ever seen. I said, 'I will not go.' Then I said, 'Yet I will listen.' And soon I found myself loading chests onto the ship, just as a man shoulders his own destiny."
+        },
+        {
+          "type": "p",
+          "text": "We sailed days and nights until we entered a deep sea, and that day our captain was strangely distracted. Suddenly I saw him cry out, tear his turban, and weep. We asked, 'What is the matter?' He answered, 'Good folk, we have lost our bearings, and the currents have swept us into a sea of no return! We are aboard a ship that holds nothing left save prayer.'"
+        },
+        {
+          "type": "p",
+          "text": "Then waves reared up like walls and gales assaulted us from every quarter, until the ship slammed against a mighty coastal mountain and broke apart piece by piece. Those who drowned drowned, and those who survived clung to whatever floated until the sea cast us ashore at the mountain's foot."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "It was an eerie coast: littered with wrecked ships, rotting timbers, and shredded sails, as though every vessel swallowed by the sea in those waters had come here to die. Amid the wreckage lay treasures strewn without a guard—pearls, rubies, precious stones, and ambergris flowing from a spring in the mountain into the sea and solidifying on the beach like wax."
+        },
+        {
+          "type": "p",
+          "text": "We ate whatever provisions had survived among the wrecks, yet what suffices a few cannot sustain many. One by one my companions died of hunger, sickness, and grief, and I buried them in the sand until I alone remained. I buried the very last of them, then sat beside his grave speaking to myself: 'All these riches surround me, while I starve in their midst. How worthless are jewels when there is no bread!'"
+        },
+        {
+          "type": "p",
+          "text": "One morning, while circling the mountain in search of a way out, I spotted a narrow river emerging from beneath the cliffs and plunging straight into a dark cavern, vanishing from sight. I stood watching and said to myself, 'Every river empties somewhere. This river knows its path, and I do not. Let me follow it.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "I built a raft from timbers of the wrecked ships—including planks of precious aloeswood—lashed them together with sturdy ropes, loaded aboard all the pearls, rubies, and ambergris I could fit, and took the little food that remained. Then I pushed the raft onto the river and let the current carry me."
+        },
+        {
+          "type": "p",
+          "text": "We entered the cavern, and step by step the light faded behind me until darkness became total. Lower and lower sank the cavern roof until it scraped my head, forcing me to lie flat upon the raft with my body brushing the stone ceiling. I heard the water roaring through the blackness and felt as though I were inside the belly of another whale, greater than the first."
+        },
+        {
+          "type": "p",
+          "text": "I know not how long we drifted. At times I slept, at times I wept, and at times I sang—for when a man remains alone in darkness long enough, he becomes his own companion. At last a deep sleep overcame me."
+        },
+        {
+          "type": "p",
+          "text": "When I opened my eyes, sunlight flooded my face. Sitting up, I found my raft moored beside a green bank under a noonday sun, surrounded by crowds standing on the shore watching me in wonder. Their faces were brown and smiling, and in their hands they held baskets brimming with fruit."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "A man who spoke Arabic stepped forward and asked, 'Who are you, and whence have you come?' I recounted my tale in a few brief words. They fed me, clothed me, and welcomed me warmly, saying, 'You are in Serendib, and our king loves to hear strangers.'"
+        },
+        {
+          "type": "p",
+          "text": "They brought me to their city, one of the loveliest I had ever seen in my life. Its streets were clean, its houses well proportioned, and in its markets gemstones were sold as freely as bread; nearby towered a lofty mountain visited by pilgrims from everywhere, said to be the very first place upon which the father of humankind set foot when he left Paradise."
+        },
+        {
+          "type": "p",
+          "text": "I stood before the king upon an ivory throne inlaid with jewels, flanked by his viziers and courtiers, with trained elephants on his right and left. He asked of my condition; I told him truthfully all that had passed and showed him my gems. The king marveled and said, 'Only one who has witnessed such things could speak thus. You are truly seasoned in the seas.' Then he asked about Baghdad, its tidings, and its Caliph Harun al-Rashid, and I told him all I knew."
+        },
+        {
+          "type": "p",
+          "text": "My words pleased him; he honored me, lodged me in a small palace, and for days I strolled through the city learning its people's customs. One day the king summoned me and said, 'Sinbad, I wish to send a gift to your master the Caliph, and I would have you travel with my envoy, for none knows the way better than you.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The king prepared a magnificent gift: a goblet carved from a single ruby and filled with precious gems, a carpet woven with threads of gold, rare furs, and a letter inscribed in blue ink upon fine parchment. The king told me, 'Read the letter before it is sealed, so you may know its contents.'"
+        },
+        {
+          "type": "p",
+          "text": "It read: 'From the King of Serendib, before whom stand a thousand elephants and in whose palace lie a thousand rubies, to Harun al-Rashid, the Caliph: Peace be upon you. We send you a modest gift in token of our affection; accept it from us as we accept your gracious word. Within our hearts lies more friendship for you than the sea can hold.'"
+        },
+        {
+          "type": "p",
+          "text": "I sailed with the envoy aboard a sturdy ship, and after weeks we reached Baghdad. Appearing before the Caliph, I presented both gift and letter; he examined them with deep admiration, then looked at me and asked, 'Sinbad, whence do you bring all these tales?' I smiled and replied, 'From the sea, my lord—for it is the most generous of storytellers.'"
+        },
+        {
+          "type": "p",
+          "text": "The Caliph rewarded me richly from his treasuries, and I went home swearing the most solemn oaths never to travel again—and this time I meant every word… or so I believed.\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"And that was my sixth voyage,\" said Sinbad the Sailor. He gave the porter another hundred mithqals and said, \"Come back tomorrow, and you shall hear the last of all that happened—and the strangest.\""
+        }
+      ]
+    },
+    "voyage-7": {
+      "title": "The Seventh Voyage: The Elephant Graveyard",
+      "content": [
+        {
+          "type": "p",
+          "text": "On the seventh day the porter took his seat, his heart beating like one standing on the threshold of the very last door. When the hall fell silent, Sinbad the Sailor spoke:"
+        },
+        {
+          "type": "p",
+          "text": "\"Listen to my seventh voyage, the last of the journeys God ordained for me."
+        },
+        {
+          "type": "p",
+          "text": "After my return from Serendib I swore not to travel, and this time I did not break my oath. I stayed in my mansion enjoying what I had amassed and recounting my journeys to visitors; whenever I heard a ship's whistle from the harbor, I laughed and said, 'You will not tempt me again, O sea!'"
+        },
+        {
+          "type": "p",
+          "text": "Yet destiny asks no permission. One morning the Caliph's chamberlain arrived at my door and said, 'Sinbad, the Commander of the Faithful wishes to repay the gift of the King of Serendib with a like gift, and no one knows the route as you do. He commands you to carry it in person.'"
+        },
+        {
+          "type": "p",
+          "text": "I could not say no, for the command was the Caliph's command, and a man does not refuse such an order. I answered, 'To hear is to obey.' I outfitted a vessel, loaded thoroughbred horses, jewels, silk robes, and priceless gifts upon its deck, and we set sail for Serendib."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "We reached the island safely; the king welcomed me with immense joy, gladly accepted the Caliph's gift, honored me for days, then bade me farewell with countless presents of his own. I embarked once more for Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "For the first days the sea lay calm, as if apologizing for all it had ever put me through. Yet in the third week ships with black sails loomed on the horizon, closing in with uncanny speed. The captain cried, 'Pirates!' And we had nothing to defend ourselves with save prayer."
+        },
+        {
+          "type": "p",
+          "text": "The raiders swarmed onto our vessel like locusts. They bound the crew, plundered the gifts, and carried off whoever stayed alive. I was among the captives, and in a distant market I was sold to a wealthy merchant who read in my face a calm he mistook for fitness."
+        },
+        {
+          "type": "p",
+          "text": "He bought me, lodged me in his house, fed and clothed me, and asked me one day, 'Young man, are you skilled with a bow?' I answered, 'Yes, I learned aboard ship.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "He led me into a dense forest where stood a colossal tree whose branches could hold ten men. He said, 'Climb up with this bow and arrows. Herds of elephants pass this way daily. Shoot one of them, then return and tell me when it dies.'"
+        },
+        {
+          "type": "p",
+          "text": "He left me and departed. I climbed the tree, perched among its leaves, and waited. At sunset I heard the earth rumble, and out from the forest emerged a vast herd—elephants like mountains pacing gently and serenely. I chose the largest, loosed an arrow, and struck it; the whole herd stampeded in terror, and shortly after the wounded beast collapsed."
+        },
+        {
+          "type": "p",
+          "text": "I went back and informed my master, who rejoiced and gave me food. For days the routine repeated: I shot an elephant, the herd fled, and my master came to harvest the ivory."
+        },
+        {
+          "type": "p",
+          "text": "Then came a day when the herd did not flee. Every elephant halted around the tree, standing motionless and gazing upward with sorrowful eyes. The largest and oldest among them stepped forward, wrapped its trunk around the trunk of the tree, shook it mightily until every bough trembled, and wrenched it out of the earth like a twig. I tumbled down with it and squeezed my eyes shut, awaiting death."
+        },
+        {
+          "type": "p",
+          "text": "Yet the huge elephant did not trample me; instead it coiled its trunk around me with astonishing gentleness, lifted me up, and set me upon its back. With the herd pacing silently behind, it carried me for hours through valleys and hills until we reached a broad canyon ringed by towering cliffs."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "The elephant set me down at the canyon's mouth and gestured forward with its trunk. Walking in, I looked around and saw the entire valley blanketed with elephant bones and ivory tusks—thousands upon thousands piled high, gleaming under the sun like mountains of snow."
+        },
+        {
+          "type": "p",
+          "text": "At once I understood what the elephant intended. This was the place elephants come to die, and they wished to tell me: 'There is no need for you to slay us. Here lies ivory without end; take whatever you desire, only let us live.'"
+        },
+        {
+          "type": "p",
+          "text": "I bowed deeply to the elephant in respect; it lifted its trunk as if saluting me, then turned back with the herd following behind, leaving me standing in wonder inside the valley. For hours I lingered scarcely believing my eyes, then walked back to my master on foot, for the elephant had shown me the road."
+        },
+        {
+          "type": "p",
+          "text": "Seeing me, my master cried, 'Boy, I feared the elephants had killed you!' I told him everything. He marveled and asked, 'Where is this valley?' Next morning I guided him there with a train of camels. Beholding those vast treasures of ivory, he wept for joy and said, 'Sinbad, every day I was slaying elephants to obtain what you have found here without shedding blood. You have taught me what my whole lifetime never taught me.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "We loaded the camels with ivory and returned to the city. My master set me free, saying, 'It is not fitting that one who guided me to such goodness should remain a slave.' He gave me ivory and gifts enough for ten merchants and sent me with a caravan to the coast, where I boarded a ship bound for Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "I reached the city having witnessed across seven voyages enough for seventy lifetimes. I sold the ivory, gave away a great share in charity, and said to myself, 'This is enough.' Within my heart dwelt something new—neither longing for the sea nor fear of it, but a peace like a quiet shore after the storm.\""
+        }
+      ]
+    },
+    "epilogue": {
+      "title": "Epilogue: What We Carried",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad the Sailor fell silent, and a long stillness settled over the hall, broken only by the murmur of the fountain. Then he turned to the porter and spoke in a voice brimming with tenderness:"
+        },
+        {
+          "type": "p",
+          "text": "\"This is my story, my brother; judge for yourself now: I carried upon the sea what you carried in the market, save that I carried my burden upon my heart. Each of us bears a load, and nothing helps save finding someone to share its weight.\""
+        },
+        {
+          "type": "p",
+          "text": "The porter stood up, kissed Sinbad's hand, and said with tears in his eyes, \"By God, master, when I complained outside your gate I never knew what mountains lay behind that door. Forgive what I said.\""
+        },
+        {
+          "type": "p",
+          "text": "Sinbad smiled and replied, \"No blame rests upon you; we all speak as we do when we grow weary. Yet from this day onward I wish you to remain with me as a friend, not as a porter—to sit at my table, eat of my food, and trade stories with me whenever evening comes.\""
+        },
+        {
+          "type": "p",
+          "text": "And so Sinbad the Porter remained in the mansion of Sinbad the Sailor, living together in peace and harmony, telling one another all they had seen, until there came to them the destroyer of delights and separator of companions."
+        },
+        {
+          "type": "p",
+          "text": "So ended the tale, and there remained from it what we have learned: true journeys are not measured by the number of seas crossed, but by what we carry home from them within the heart."
+        }
+      ]
+    }
+  }
 }

@@ -1,5 +1,740 @@
 {
   "id": "sinbad",
   "language": "id",
-  "chapters": {}
+  "chapters": {
+    "prologue": {
+      "title": "Kisah Bingkai: Sinbad Si Kuli Panggul dan Sinbad Si Pelaut",
+      "content": [
+        {
+          "type": "p",
+          "text": "Di Baghdad, pada masa Harun ar-Rasyid, ada seorang kuli panggul bernama Sinbad yang memikul beban berat di atas kepalanya dari pasar ke pasar, bermandikan peluh sejak fajar hingga malam namun hanya memperoleh sekadar makanan untuk hari itu. Pada suatu hari yang terik menyengat, ia duduk beristirahat di depan pintu sebuah rumah yang megah, lalu melihat hamparan permadani, para pelayan, semerbak wewangian, serta air yang dipercikkan menyejukkan lantai. Ia menengadah ke langit dan berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Wahai Pencipta segala sesuatu, betapa jauhnya jarak antara nasibku dan nasib pemilik rumah ini! Engkau yang membagi rezeki, lalu Engkau jadikan orang ini dalam kenikmatan dan Engkau jadikan aku dalam kepayahan; ia memiliki rumah megah dan kebun-kebun, sedangkan aku tidak memiliki apa-apa selain beban di atas kepala dan telapak kaki yang pecah-pecah.\""
+        },
+        {
+          "type": "p",
+          "text": "Pemilik rumah itu mendengarnya—namanya juga Sinbad, seorang saudagar yang telah mengarungi tujuh samudra. Ia mengutus seseorang menjemputnya, membawanya masuk, mendudukkannya di tempat kehormatan, lalu menyuguhkan hidangan yang belum pernah dilihatnya seumur hidup. Kemudian ia berkata kepadanya: \"Ketahuilah, sahabatku, bahwa aku tidak meraih apa yang kaulihat melalui kemewahan ataupun warisan, melainkan melalui tujuh pelayaran yang kengeriannya sanggup memutihkan rambut; andai dituliskan dengan jarum di sudut mata, niscaya menjadi pelajaran bagi orang yang mau mengambil ibrah.\" Lalu ia menambahkan: \"Duduklah di sisiku setiap hari hingga aku ceritakan kepadamu pelayaran demi pelayaran, dan bagimu setiap hari seratus dinar.\""
+        },
+        {
+          "type": "p",
+          "text": "Sinbad si Kuli Panggul bertanya: \"Dari mana datangnya keberuntungan sebesar ini bagiku?\" Sang saudagar menjawab: \"Dari kesabaranmu mendengarkan, dan kesabaranku bercerita.\""
+        },
+        {
+          "type": "p",
+          "text": "Demikianlah terjalin kesepakatan itu: seorang kuli yang menyimak, seorang saudagar yang berkisah, dan seratus dinar sebagai upah setiap cerita. Maka kisah di sini bukan sekadar hiburan semata, melainkan ganjaran atas kesabaran, serta perjanjian antara pemilik pengalaman dan pemilik perhatian. Dari sinilah dipahami bahwa Sinbad bercerita untuk mendidik, bahwa setiap pelayaran adalah pelajaran bertahan hidup, dan bahwa cerita adalah mata uang yang dibayarkan kepada siapa saja yang duduk menyimak hingga akhir."
+        },
+        {
+          "type": "p",
+          "text": "Setiap malam sang saudagar selalu memulai dengan satu kalimat: \"Ketahuilah, saudaraku, bahwa aku…\" lalu membukakan satu pintu di antara pintu-pintu lautan. Dan setiap pagi ia menyerahkan seratus dinar kepada si kuli panggul seraya berkata: \"Ini upah harimu, dan esok ada pelayaran lain lagi.\" Maka Sinbad yang kaya membeli waktunya dengan kesabaran si kuli, sementara si kuli membeli harapannya melalui kisah-kisah sang saudagar."
+        }
+      ]
+    },
+    "voyage-1": {
+      "title": "Pelayaran Pertama: Pulau Paus, Raja, dan Lautan",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad berkata: Ketahuilah, saudaraku, bahwa ayahku wafat dan mewariskan harta yang melimpah kepadaku, lalu kuhabiskan untuk bersenang-senang, minum, dan pergaulan bebas hingga tidak tersisa sedikit pun. Ketika aku tersadar dan memandang kedua tanganku yang kosong, aku berkata: \"Aku akan kembali menekuni perniagaan ayahku, sebab seseorang tidak dapat memperbaiki apa yang telah dirusaknya kecuali dengan pekerjaan yang dahulu disia-siakannya.\" Maka kujual sisa pakaian dan perabotku, kubeli barang dagangan, lalu aku turun ke Basra dan naik ke sebuah kapal bersama para saudagar yang hendak berlayar menuju pulau-pulau jauh."
+        },
+        {
+          "type": "p",
+          "text": "Kami berlayar berhari-hari dan bermalam-malam hingga berlabuh di sebuah pulau yang tampak seperti taman indah: penuh pepohonan, sungai, burung-burung, dan buah-buahan. Orang-orang turun ke darat untuk bersenang-senang lalu menyalakan api untuk memasak. Begitu api menyala, pulau itu bergerak dan berguncang! Ternyata itu adalah seekor paus raksasa yang sedang tidur di permukaan air, yang di atas punggungnya telah tumbuh pasir dan pepohonan karena begitu lama diam tak bergerak hingga dikira orang sebagai daratan. Ketika merasakan panasnya api, ia menyelam ke dasar laut, meninggalkan orang-orang antara yang tenggelam dan yang selamat. Aku termasuk di antara yang melompat ke air; aku berpegangan pada sebuah bak kayu besar dari perlengkapan kapal, lalu ombak membawaku dua hari satu malam hingga mendamparkanku ke sebuah pulau yang tinggi."
+        },
+        {
+          "type": "p",
+          "text": "Inilah pelajaran pertama: jangan pernah memercayai daratan yang tidak kauketahui asal-usulnya. Sebab pulau yang bukan pulau sejati akan menenggelamkan siapa saja yang menyalakan api di atasnya. Dan api itulah yang menyingkap kebenaran: apa yang disangka orang sebagai pijakan kokoh ternyata makhluk hidup yang sedang tertidur. Dari sini tampak bahwa \"tanah yang tampak aman\" bisa jadi adalah raksasa yang terlelap, dan tindakan pertama menyingkap wujud aslinya."
+        },
+        {
+          "type": "p",
+          "text": "Ketika ombak mendamparkanku ke pulau itu, aku melihat seorang kakek menambatkan seekor kuda betina di tepi pantai. Aku bertanya kepadanya, maka ia menjawab: \"Ini kuda betina milik sang raja; kami menambatkannya di sini agar keluar kuda jantan laut menghampirinya hingga melahirkan kuda-kuda yang tak ada tandingannya.\" Baru saja aku mendengar ucapannya, tiba-tiba seekor kuda jantan hitam keluar dari dalam air sambil meringkik hebat dan hendak menaiki kuda betina itu; sang kakek berteriak keras, lalu para penjaga kuda berdatangan dari segala penjuru dan mengusirnya. Ketika sang raja mengetahui perbuatanku menyelamatkan kudanya, beliau kagum kepadaku, menjadikanku kepala pelabuhan sekaligus juru tulis muatannya, dan melimpahkan karunia kepadaku."
+        },
+        {
+          "type": "p",
+          "text": "Aku pun mulai duduk di majelis raja dan mendengarkan kabar para saudagar, hingga suatu hari berlabuhlah sebuah kapal dan nakhodanya berkata: \"Kami kehilangan seorang saudagar bernama Sinbad di awal pelayaran, dan kami masih membawa barang dagangannya yang belum kami serahkan kepada siapa pun.\" Aku berseru: \"Akulah Sinbad!\" Ia bertanya: \"Siapa yang dapat membuktikan perkataanmu?\" Maka kusebutkan tanda-tanda diriku dan tanda pada peti daganganku, lalu ia menyerahkan seluruh barangku dengan utuh. Kujual semuanya dan memperoleh keuntungan besar, kubeli barang lain, lalu aku pulang ke Baghdad lebih kaya daripada sebelumnya."
+        },
+        {
+          "type": "p",
+          "text": "Dan inilah pelajaran kedua: berpeganglah pada alat penyelamat, bukan pada kapal yang tenggelam. Bak kayu yang menyelamatkanku bukanlah kapal maupun layar, melainkan sekadar benda kecil yang mengapung. Di setiap lautan dengan segala kengeriannya, keselamatan menjadi milik orang yang menggenggam benda paling sederhana yang mampu mengapung, bukan milik orang yang terus memeluk kapal yang karam."
+        },
+        {
+          "type": "p",
+          "text": "Lalu aku kembali ke Baghdad, memberikan seratus dinar kepada Sinbad si Kuli Panggul, dan berkata: \"Ini upah harimu; besok akan kukisahkan pelayaran kedua, yang di dalamnya ada burung raksasa pembawa gajah serta lembah bertepi berlian yang dasarnya dipenuhi ular.\""
+        }
+      ]
+    },
+    "voyage-2": {
+      "title": "Pelayaran Kedua: Al-Rukh dan Lembah Berlian",
+      "content": [
+        {
+          "type": "p",
+          "text": "Keesokan harinya, begitu fajar menyingsing, Sinbad si Kuli Panggul sudah berdiri di pintu rumah setelah menepiskan debu dari jubahnya dan merapikan sorbannya, karena ia merasa siapa pun yang memasuki rumah kisah-kisah sepatutnya masuk dalam keadaan bersih. Setelah para tamu berkumpul dan selesai menyantap hidangan, Sinbad si Pelaut pun berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran keduaku, wahai sahabat-sahabatku."
+        },
+        {
+          "type": "p",
+          "text": "Setelah pulang dari pelayaran pertama, aku hidup tenang di Baghdad, makan, minum, berbincang dengan kawan-kawan, serta menceritakan kisah paus dan pulau kepada mereka hingga mereka tertawa dan mengira aku melebih-lebihkan. Aku pun ikut tertawa bersama mereka, lalu ketika menyendiri aku mendengar suara lirih memanggil dari balik cakrawala. Tahukah kalian suara itu? Itulah suara orang yang telah mengecap rasa jauhnya perjalanan, sehingga apa yang dekat tak lagi mencukupinya."
+        },
+        {
+          "type": "p",
+          "text": "Aku bersabar berbulan-bulan, lalu berkata kepada diriku sendiri: 'Untuk apa harta berdiam tidur di dalam peti? Harta diciptakan untuk berputar.' Maka kubeli barang dagangan, kukumpulkan sekelompok saudagar, dan kami menaiki kapal lain. Laut pada masa itu terasa ramah; kami berpindah dari pulau ke pulau sambil berjual beli."
+        },
+        {
+          "type": "p",
+          "text": "Suatu hari kami tiba di sebuah pulau hijau yang dipenuhi pepohonan berbuah lebat, bunga bermekaran, dan anak-anak sungai berair jernih, namun tak ada satu rumah pun atau manusia di sana. Para saudagar turun berpencar ke segala penjuru, sementara aku membawa bekalku lalu duduk di bawah sebatang pohon dekat aliran sungai, makan dan minum, hingga rasa kantuk menguasaiku dan aku pun tertidur."
+        },
+        {
+          "type": "p",
+          "text": "Ketika kubuka kedua mataku, matahari telah condong ke barat dan pulau itu sunyi senyap. Aku berlari ke pantai namun tidak mendapati kapal. Rupanya para saudagar mengira aku sudah naik kembali ke kapal, sehingga mereka menaikkan layar dan bertolak pergi. Aku berdiri di atas pasir memandang laut yang kosong seraya berseru: 'Sungguh mengherankan! Allah menyelamatkanku dari ikan paus agar aku tersesat di sebuah pulau!' Aku menepuk wajahku penuh penyesalan atas kelalaianku sendiri."
+        },
+        {
+          "type": "p",
+          "text": "Akan tetapi aku tidak menyerah. Kupanjat sebatang pohon tinggi untuk melihat sekelilingku, namun di semua penjuru tidak tampak apa-apa selain air dan langit, kecuali ke satu arah, tempat terlihat olehku benda putih besar yang menyerupai kubah. Aku turun dari pohon, membawa sedikit bekal, dan berjalan ke arah benda itu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Ketika mendekat, ternyata itu sebuah kubah putih raksasa yang licin, tanpa pintu dan tanpa jendela. Aku mengitarinya dan mendapati kelilingnya sekitar lima puluh langkah. Kucoba memanjatnya namun tidak sanggup, sebab permukaannya licin bagaikan pualam yang digosok halus."
+        },
+        {
+          "type": "p",
+          "text": "Tiba-tiba langit menjadi gelap gulita. Kukira awan tebal telah menutupi matahari, lalu kudongakkan kepala dan kulihat seekor burung raksasa terbang melayang di atasku, kedua sayapnya terbentang bagai atap malam sehingga menutupi seluruh cahaya matahari. Hatiku bergetar dan aku teringat apa yang pernah kudengar dari para pelaut di pelabuhan: bahwa di beberapa pulau terdapat burung bernama Al-Rukh, yang sanggup mengangkat gajah dengan cakarnya untuk diberi makan kepada anak-anaknya. Saat itu juga kusadari bahwa kubah putih ini adalah sebutir telurnya."
+        },
+        {
+          "type": "p",
+          "text": "Burung itu turun mendekam di atas telurnya, membentangkan kedua sayapnya, dan mulai tertidur dengan sebelah kakinya menjulur di tanah tepat di sampingku, sebesar batang pohon tua yang raksasa. Aku duduk berpikir sepanjang malam. Kukatakan pada diriku sendiri: 'Jika aku tetap tinggal di pulau ini, takkan ada yang datang menyelamatkanku dan aku pasti mati kelaparan. Sedangkan burung ini besok pagi akan terbang ke suatu tempat, dan boleh jadi tempat itu adalah daratan yang berpenghuni manusia.'"
+        },
+        {
+          "type": "p",
+          "text": "Maka kulilitkan lepas sorbanku yang panjang dan kuat, lalu kuikatkan pinggangku erat-erat ke kaki burung itu dengan simpul mati, kemudian aku menunggu."
+        },
+        {
+          "type": "p",
+          "text": "Di waktu fajar burung itu mengepakkan diri, memekik dengan pekikan yang menggetarkan pulau, lalu melambung ke angkasa dengan diriku terikat pada kakinya. Ia naik semakin tinggi hingga bumi di bawahku mengecil bagaikan permadani hijau, lalu menghilang di balik awan. Kupejamkan mataku karena ngeri sembari membisikkan doa-doa yang kuhafal."
+        },
+        {
+          "type": "p",
+          "text": "Entah berapa lama waktu berlalu. Kemudian kurasakan burung itu turun perlahan-lahan hingga tiba-tiba kakinya menyentuh tanah. Kulepaskan ikatan sorbanku dengan tangan gemetar, lalu bangkit berdiri sempoyongan. Kulihat Al-Rukh mematuk seekor ular raksasa dari tanah dengan paruhnya lalu terbang menjauh membawanya pergi. Ketika menoleh ke sekeliling, sadarlah aku bahwa aku keluar dari satu musibah justru masuk ke musibah yang lebih besar lagi."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Aku berada di dalam lembah yang dalam di antara gunung-gunung menjulang, dinding-dindingnya tegak laksana benteng, tak tampak puncaknya dan tak ada jalan untuk memanjat naik. Sementara itu dasar lembah tampak berkilauan. Aku membungkuk memandangnya dan mendapati seluruh permukaannya tertutupi batu-batu yang berkelip seperti bintang—dan semuanya adalah berlian."
+        },
+        {
+          "type": "p",
+          "text": "Namun hal itu tidak membuatku gembira, sebab pada saat yang sama kulihat ular-ular raksasa merayap di antara batu, masing-masing lebih besar daripada batang pohon kurma dan sanggup menelan gajah bulat-bulat. Di siang hari ular-ular itu bersembunyi menghindari burung pemangsa, dan pada malam hari mereka keluar. Aku berkata dalam hati: 'Celakalah aku! Selamat dari ikan paus hanya untuk jatuh ke lembah ini.'"
+        },
+        {
+          "type": "p",
+          "text": "Kuisi saku bajuku dengan berlian terindah yang dapat kutemukan, sebab orang yang tenggelam selalu berpegangan pada apa saja. Kemudian kulihat sebuah gua kecil lalu kumasuki, kututup mulut gua dengan batu besar, dan duduk gemetar. Sepanjang malam dari balik batu terdengar desis dan suara merayap hingga fajar menyingsing dan segalanya kembali sunyi."
+        },
+        {
+          "type": "p",
+          "text": "Pada pagi hari, ketika aku berusaha mencari jalan selamat, kudengar suara dentuman keras: sesuatu yang berat jatuh berdebam tidak jauh dariku. Kupandang ternyata itu sebongkah besar daging segar. Lalu jatuh bongkahan kedua, dan ketiga. Tiba-tiba aku teringat cerita para saudagar tua tentang Lembah Berlian: bahwa para pencari berlian berdiri di puncak gunung lalu melemparkan potongan daging ke dasar lembah, sehingga berlian menempel pada daging; burung elang pun menukik turun mengangkutnya ke puncak gunung untuk disantap, lalu para saudagar berteriak mengusir elang-elang itu dan memunguti berlian dari daging."
+        },
+        {
+          "type": "p",
+          "text": "Aku diliputi kegembiraan yang tak terlukiskan dan berseru: 'Inilah jalan keluarnya!' Kupilih bongkahan daging paling besar, kuikatkan ke punggungku dengan sorbanku, kubaringkan tubuhku tengkurap di bawahnya, lalu kutahan napasku. Hanya berselang beberapa saat, kudengar kepakan dua sayap besar, seekor elang perkasa menyambar potongan daging itu, lalu mengangkatku bersamanya ke udara."
+        },
+        {
+          "type": "p",
+          "text": "Aku terangkat bersama elang itu hingga mencapai puncak gunung dan hinggap di sana untuk menyantap mangsanya. Saat itulah terdengar hiruk pikuk teriakan dan tabuhan genderang: para saudagar berteriak menakut-nakuti elang. Burung itu kabur meninggalkan buruannya, sedangkan aku tertinggal terikat pada bongkahan daging sambil berusaha melepaskan sorbanku."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Salah seorang saudagar berlari datang hendak memungut berlian, lalu melihatku; ia tersentak mundur dan berseru: 'Apa ini? Siapa engkau, dan bagaimana engkau bisa sampai ke sini?'"
+        },
+        {
+          "type": "p",
+          "text": "Kujawab: 'Jangan takut, Tuan, aku manusia sama sepertimu. Aku seorang saudagar dari Baghdad, dan aku mengalami kisah yang panjang.'"
+        },
+        {
+          "type": "p",
+          "text": "Ia menatapku penuh kewaspadaan, lalu para saudagar lain berdatangan mengepungku, dan kuceritakan seluruh kejadian yang kualami: pulau itu, Al-Rukh, lembah, ular-ular, dan bongkahan daging. Mereka takjub dan memberiku selamat seraya berkata: 'Belum pernah ada seorang pun keluar dari lembah itu dalam keadaan hidup. Engkau sungguh beruntung!'"
+        },
+        {
+          "type": "p",
+          "text": "Kemudian kukeluarkan dari sakuku berlian-berlian yang telah kukumpulkan—jumlahnya sangat banyak dan batuannya termasuk yang paling besar. Kulihat saudagar yang menemukanku menatapnya dengan takjub, maka kukatakan kepadanya: 'Ambillah sekehendakmu, karena potongan dagingmulah yang mengeluarkanku dari sana.' Ia mengambil beberapa butir lalu mendoakan kebaikan untukku panjang lebar."
+        },
+        {
+          "type": "p",
+          "text": "Malam itu aku bermalam bersama mereka dalam keadaan aman, sementara jantungku masih berdebar kencang mengingat segala yang kusaksikan. Beberapa hari kemudian aku berangkat bersama mereka dari negeri ke negeri, berjual beli, hingga kami mencapai laut; aku menaiki kapal pulang ke Basra, dan dari sana menuju Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "Di Baghdad kujual sebagian berlian sehingga aku menjadi salah seorang saudagar paling kaya. Aku membangun rumah, bersedekah, membelikan hadiah bagi setiap orang yang berbuat baik kepadaku, dan dunia di sekelilingku kembali tenang seakan-akan tidak pernah menakutkan. Sesekali kupandangi sorbanku sambil tersenyum; alangkah ajaibnya takdir: sehelai kain membawaku terbang ke langit lalu menurunkanku kembali ke bumi!\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"Demikianlah pelayaran keduaku berakhir,\" kata Sinbad si Pelaut. Kemudian ia meletakkan seratus mitsqal lagi ke tangan si kuli panggul seraya berkata: \"Kembalilah besok untuk mendengar pelayaran ketiga, dan di dalamnya ada hal-hal yang belum pernah kauimpikan.\""
+        }
+      ]
+    },
+    "voyage-3": {
+      "title": "Pelayaran Ketiga: Pulau Berambut Merah",
+      "content": [
+        {
+          "type": "p",
+          "text": "Keesokan harinya si kuli panggul kembali datang ke rumah itu; kakinya kini sudah hafal jalan, lalu ia duduk di antara para tamu layaknya salah seorang dari mereka. Usai santap malam, Sinbad si Pelaut berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran ketigaku, yang mengajariku untuk menghargai nikmat tanah yang kokoh di bawah telapak kaki."
+        },
+        {
+          "type": "p",
+          "text": "Ketika pulang dari pelayaran kedua, aku bersumpah tidak akan berlayar lagi selamanya, dan aku menepati sumpahku selama berbulan-bulan. Namun manusia, sahabat-sahabatku, bersumpah setiap kali merasa takut, lalu melanggarnya setiap kali merasa kenyang. Aku duduk di rumahku memandangi berlian dalam peti, namun tidak kutemukan keindahan di dalamnya melainkan satu pertanyaan: lalu sesudah ini apa? Maka kubeli barang dagangan berharga dan berlayar bersama serombongan saudagar menumpangi kapal besar menuju negeri India."
+        },
+        {
+          "type": "p",
+          "text": "Hari-hari pertama terasa menyenangkan. Namun pada suatu malam yang gelap gulita, udara berubah mendadak, langit menghitam pekat, dan angin badai bertiup kencang mengempaskan kapal bagaikan tangan melempar batu. Nakhoda memanjat puncak tiang layar memandang cakrawala, lalu turun dengan wajah pucat pasi, menampar pipinya dan merobek sorbannya sambil berseru: 'Wahai sekalian penumpang, kita telah tersesat, dan angin menggiring kita menuju Pulau Berambut Merah. Tiada seorang pun pernah singgah di sana lalu kembali!'"
+        },
+        {
+          "type": "p",
+          "text": "Kami bertanya: 'Siapakah penghuninya?' Ia menjawab: 'Manusia kerdil bertubuh pendek, tinggi masing-masing hanya sehasta dan tubuhnya tertutup rambut merah lebat; jumlah mereka ribuan dan geraknya lebih cepat daripada kilat. Jangan sekali-kali melawan mereka, sebab bila kalian melawan, mereka akan membinasakan kita semua.'"
+        },
+        {
+          "type": "p",
+          "text": "Belum usai ia berucap, tampaklah pantai sudah dipenuhi gerombolan makhluk merah. Angin mengempaskan kapal ke pasir pantai, dan kaum kerdil itu berbondong-bondong menyerbunya. Dalam sekejap mereka memanjat tali-temali, menggerogoti layar dengan gigi mereka, memutus jaring, dan berteriak-teriak dalam bahasa yang tak kami pahami. Tak seorang pun dari kami mengangkat tangan melawan; kami berdiri terpaku tak berdaya. Kemudian mereka mengangkut kami ke darat satu per satu, membawa pergi kapal kami jauh ke laut, dan kami tidak pernah melihatnya lagi setelah itu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Kami terdampar di pantai dalam keadaan lapar dan kebingungan. Kami memakan buah-buahan dan dedaunan liar yang tak kami kenal, lalu berpencar mencari tempat berteduh. Menjelang akhir hari kami melihat bangunan raksasa dari kejauhan—sebuah istana megah yang gerbang kayu eboninya terbuka lebar. Kami memasuki halaman luasnya, dan di tengahnya tampak tumpukan tulang belulang yang menggunung, dikelilingi tusukan panggang dari besi setebal pilar dan baskom-baskom besar. Rasa ngeri merayap di punggung kami, namun kelelahan lebih kuat daripada rasa takut, maka kami pun duduk mengatur napas."
+        },
+        {
+          "type": "p",
+          "text": "Belum sempat kami berpikir untuk melarikan diri, bumi bergetar hebat di bawah kaki kami. Dari ambang pintu masuklah makhluk yang takkan pernah kulupakan sosoknya seumur hidupku: hitam bagaikan arang, tinggi setinggi pohon kurma, bermata satu di tengah dahi yang menyala bagai bara api merah, bertaring mencuat seperti taring babi hutan, dan bibir bawahnya terjuntai menutupi dada. Ia memandangi kami lama sekali, lalu menangkap sang nakhoda karena dialah yang paling gemuk di antara kami, kemudian membawanya ke dalam. Apa yang kami dengar sesudah itu membuat darah membeku di pembuluh nadi kami."
+        },
+        {
+          "type": "p",
+          "text": "Raksasa itu menghabiskan malam dengan tertidur dan mendengkur bagai guntur bergulung di dalam perutnya. Pada waktu fajar ia keluar lalu menutup pintu di belakangnya dengan sebongkah batu raksasa; kami terkurung di dalam hingga matahari meninggi, lalu menemukan celah sempit pada dinding dan merangkak keluar melaluinya."
+        },
+        {
+          "type": "p",
+          "text": "Dua hari penuh kami terhuyung-huyung menjelajahi pulau mencari jalan melarikan diri, namun tidak kutemukan apa pun selain pepohonan buah, pegunungan, dan kesunyian. Ketika lapar dan dingin kian menusuk, kami terpaksa kembali lagi ke istana itu karena hanya itulah satu-satunya tempat beratap. Pada malam hari sang raksasa kembali, menyambar satu orang lagi di antara kami, lalu satu orang ketiga pada malam berikutnya."
+        },
+        {
+          "type": "p",
+          "text": "Maka kukumpulkan sisa kawan-kawanku dan kukatakan kepada mereka: 'Saudara-saudaraku, kita pasti binasa jika tetap tinggal di sini, dan pasti binasa pula bila melarikan diri di pulau ini. Maka marilah kita mati sambil berusaha.' Kujelaskan rencanaku kepada mereka: kami memahat balok-balok kayu di pantai untuk dijadikan rakit penyelamat, lalu kembali ke istana malam itu, dan ketika sang raksasa tertidur lelap kami merenggut nyawanya melalui satu-satunya mata yang ia pakai untuk melihat."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Kami menjalankan rencana itu dengan diam dan cermat. Kami mengangkat dua batang besi pemanggang lalu memasukkannya ke dalam api hingga memerah bagai bara. Ketika malam tiba dan sang raksasa tertidur mendengkur hingga mengguncang dinding, kami mendekatinya dengan berjinjit, lalu menghujamkan besi membara itu ke dalam mata tunggalnya dengan segenap tenaga yang kami miliki."
+        },
+        {
+          "type": "p",
+          "text": "Istana bergetar oleh jeritan yang belum pernah kudengar seumur hidupku. Raksasa itu melompat bangun, meronta-ronta memukuli dinding sambil meraung tanpa melihat apa pun. Kami menyelinap kabur melewati sela kedua kakinya keluar dari istana, lalu berlari sekuat tenaga menuju pantai tempat rakit-rakit kami sudah siap."
+        },
+        {
+          "type": "p",
+          "text": "Ketika kami tengah mendorong rakit ke air, tampaklah sang raksasa muncul di pantai bersandar pada seorang raksasa perempuan yang memandunya dengan suaranya, dan di belakang keduanya ada raksasa lain yang menuntun mereka. Mereka mulai melempari kami dengan batu-batu sebesar bukit. Bebatuan itu menghantam rakit-rakit hingga hancur berkeping-keping; dari seluruh rombongan tak ada yang selamat selain aku dan dua kawan di atas satu rakit yang terseret ombak jauh keluar dari jangkauan lemparan batu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Ombak mendorong kami sehari semalam hingga tampak sebuah pulau kecil; kami mendarat dalam keadaan lelah tak berdaya dan memakan buah-buahannya. Ketika malam tiba kami memanjat sebatang pohon tinggi agar tidur jauh dari tanah. Namun di tengah malam kudengar suara desisan keras, lalu kulihat seekor ular raksasa menjulang dari kegelapan—lebih besar daripada apa pun yang pernah kulihat, kedua matanya bersinar seperti dua lentera. Ular itu membelit batang pohon, menelan salah seorang kawanku bulat-bulat, lalu pergi. Malam berikutnya ia datang lagi dan memangsa kawan yang satunya."
+        },
+        {
+          "type": "p",
+          "text": "Tinggallah aku seorang diri. Aku telah melihat cukup banyak dari kehidupan untuk mengerti bahwa menyerah bukanlah jalan keluar. Pada siang hari kukumpulkan papan-papan kayu di pantai, kuikatkan mengelilingi tubuhku, kepalaku, dan kedua kakiku seolah mengenakan baju zirah dari kayu, lalu kupanjat kembali pohon itu dan menunggu."
+        },
+        {
+          "type": "p",
+          "text": "Ular itu datang dalam kegelapan sambil mendesis; ia melihatku, membuka mulutnya, lalu mencoba menelanku. Akan tetapi papan-papan kayu itu menghalangi kerongkongannya hingga ia tak mampu menelanku. Berkali-kali ia menjepitku dan membelitkan tubuhnya sementara aku menggenggam erat papan kayu dan melafalkan syahadat, sampai fajar terbit hingga ia bosan lalu merayap pergi."
+        },
+        {
+          "type": "p",
+          "text": "Pada pagi harinya tampak di cakrawala sebuah kapal membelah lautan. Aku berlari ke pantai berteriak dan melambaikan sorbanku; nakhoda melihatku lalu menurunkan sekoci menjemputku ke kapal. Mereka mendengar kisahku dengan takjub, memberiku makan dan pakaian, lalu sang nakhoda berkata: 'Di kapal kami ada barang dagangan milik seorang saudagar yang tenggelam tanpa meninggalkan ahli waris; jika engkau bersedia, juallah untuk kami dan bagimu separuh harganya.'"
+        },
+        {
+          "type": "p",
+          "text": "Kujual barang dagangan itu, lalu kami pulang kembali ke Baghdad dengan harta yang banyak di tanganku. Aku berkata dalam hati saat menginjakkan kaki di dermaga: 'Aku tidak akan bepergian lagi setelah hari ini'—dan kalian tentu sudah tahu, sahabat-sahabatku, berapa lama sumpah itu bertahan!\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"Demikianlah berakhir pelayaran ketigaku,\" kata Sinbad si Pelaut. Lalu ia mengeluarkan seratus mitsqal, memberikannya kepada si kuli panggul, dan berkata: \"Kembalilah besok, akan kuceritakan cobaan terberat yang pernah kualami.\""
+        }
+      ]
+    },
+    "voyage-4": {
+      "title": "Pelayaran Keempat: Hukum Penguburan",
+      "content": [
+        {
+          "type": "p",
+          "text": "Pada hari keempat si kuli panggul tiba bahkan sebelum dipanggil, lalu duduk di tempatnya setelah terbiasa menantikan cerita sebagaimana orang lapar menanti roti. Ketika majelis tenang, Sinbad si Pelaut berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran keempatku, yang di dalamnya kulihat maut dari dua wajah: wajah lautan dan wajah daratan."
+        },
+        {
+          "type": "p",
+          "text": "Aku tidak bersumpah kali ini karena aku telah mengenal diriku sendiri: siapa yang telah merasakan lautan takkan sanggup meninggalkannya, dan siapa yang merasakan rasa aman akan merasa jenuh. Aku cukup berkata kepada diriku sendiri: 'Ini pelayaran terakhir'—dan kalian tahu nilai kalimat ini di mulutku. Kubeli barang dagangan, lalu berlayar bersama para saudagar dengan kapal baru; angin bertiup lembut dan pasar-pasar memberi untung."
+        },
+        {
+          "type": "p",
+          "text": "Lalu badai pun bertiup, sebagaimana selalu terjadi tepat ketika manusia merasa tenteram. Kapal kami hancur membentur karang di tengah malam, dan kudengar kayu-kayu menjerit bagaikan jeritan binatang. Aku berpegangan erat pada sebilah papan lebar, ombak menyeretku pergi, hingga aku tidak sadarkan diri sampai lautan menghempaskanku ke pantai sebuah pulau."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Pantai itu tenang, dan tidak jauh dari situ berdiri lelaki-lelaki bertubuh kekar, telanjang kecuali penutup dari dedaunan pohon, memperhatikanku dengan penuh rasa ingin tahu. Mereka tidak menyakitiku; sebaliknya mereka menyambutku lalu menunjuk mulut mereka dan menunjuk bejana besar berisi adonan hijau, sehingga kumengerti bahwa mereka hendak memberiku makan. Aku hampir mati kelaparan, namun ada sesuatu di sorot mata mereka yang menggelisahkannya; senyuman mereka terlalu lebar daripada semestinya."
+        },
+        {
+          "type": "p",
+          "text": "Kulihat sebelum aku sudah ada serombongan korban kapal karam yang sampai ke pulau itu, dan mereka menyantap adonan hijau itu dengan lahap. Tidak lama kemudian berubah jugalah tatapan mata mereka: menjadi kosong, tidak lagi melihat atau mengerti, lalu berjalan mengekor para lelaki kekar itu seperti kawanan domba. Para lelaki kekar itu terus memberi mereka makan adonan tersebut pagi dan sore guna menggemukkan tubuh mereka. Aku sendiri berpura-pura makan sambil menyembunyikan adonan itu di dalam pakaianku, dan secara diam-diam menyambung hidup dengan buah kurma dan dedaunan liar. Aku tidak tahu apa yang mereka perbuat terhadap para tawanan setelah gemuk, dan aku tidak perlu mengetahuinya."
+        },
+        {
+          "type": "p",
+          "text": "Hari demi hari berlalu sementara tubuhku makin kurus sehingga mereka mengabaikanku karena aku tidak sesuai dengan tujuan mereka. Suatu hari ketika penjaga lengah, aku menyelinap kabur ke arah gunung dan berlari hingga napasku putus tanpa menoleh ke belakang. Aku berjalan tujuh hari lamanya hanya memakan apa yang kutemukan dan tidur sekadar beberapa jam, hingga tiba di sebuah dataran hijau tempat orang-orang memetik lada."
+        },
+        {
+          "type": "p",
+          "text": "Mereka bertanya siapa aku, lalu kuceritakan segalanya. Mereka merasa iba kepadaku, memberiku roti sungguhan, dan membawaku ke kota mereka—sebuah kota besar yang bersih dengan pasar yang ramai dan seorang raja yang adil."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Sang raja menerimaku, menyimak kisahku, dan merasa kagum mendengarnya. Dari tiga pelayaran terdahulu aku telah belajar bagaimana berbicara di hadapan para raja: dengan jujur dan tanpa melebih-lebihkan. Tutur kataku memikat hatinya, maka ia menjadikanku salah satu penasihatnya dan memberiku rumah, pelayan, serta nafkah. Kemudian pada suatu hari beliau berkata kepadaku: 'Wahai Sinbad, hari ini engkau telah menjadi bagian dari kami, dan seorang dari kami tidak hidup sendirian. Aku akan menikahkanmu dengan seorang perempuan mulia.'"
+        },
+        {
+          "type": "p",
+          "text": "Beliau menikahkanku dengan seorang gadis berketurunan terhormat, cantik lagi bijaksana; aku mencintainya dan ia mencintaiku, sehingga kami hidup berbahagia sekian lama sampai kusangka aku akhirnya menetap dengan tenang."
+        },
+        {
+          "type": "p",
+          "text": "Suatu hari wafatlah istri tetanggaku, dan kulihat orang-orang berjalan dalam iring-iringan duka sementara sang tetangga menangis di tengah mereka. Mereka memakaikannya kain putih lalu berjalan mengiringinya menuju gunung, maka aku pun ikut di belakang. Di sanalah kusaksikan hal yang nyaris tak kupercaya: sebuah sumur dalam di gunung; mereka mengangkat batu penutupnya yang besar, lalu menurunkan jenazah perempuan itu ke dalam, kemudian menurunkan pula sang tetangga dalam keadaan hidup bersama sekendi air dan tujuh potong roti, lalu menutup kembali mulut sumur dengan batu itu."
+        },
+        {
+          "type": "p",
+          "text": "Aku gemetar dan bertanya kepada salah seorang dari mereka: 'Apa ini?' Ia menjawab: 'Inilah hukum adat kami. Apabila seorang istri meninggal, suaminya dikubur hidup-hidup bersamanya; dan apabila seorang suami meninggal, istrinya dikubur bersamanya. Tidak ada pengecualian dalam hal ini.'"
+        },
+        {
+          "type": "p",
+          "text": "Aku berlari menghadap raja dan berkata: 'Baginda Raja, ini hukum adat yang sangat kejam. Apakah ini juga berlaku bagi orang asing?' Sang raja tersenyum sedih dan menjawab: 'Berlaku bagi kita semua, dan berlaku bagiku juga bila permaisuriku wafat. Hukum ini tidak mengecualikan siapa pun.'"
+        },
+        {
+          "type": "p",
+          "text": "Aku pulang ke rumah sambil menghitung hari seperti orang menghitung sisa napas terakhirnya. Kulihat istriku menanggung sakit tanpa kutahu cara melindunginya. Lalu ia jatuh sakit keras dan penyakitnya kian memburuk hari demi hari, hingga akhirnya ia mengembuskan napas terakhir pada suatu malam yang tenang dalam pelukanku. Aku menangisinya dengan tangisan tulus, karena ia sungguh baik dan bukan salahnya bila ia dilahirkan di kota yang memiliki adat seperti itu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Orang-orang pun datang, mengenakanku kain putih, dan menggiringku menuju gunung. Aku memohon-mohon kepada mereka namun tak seorang pun mendengar—mereka bukanlah orang-orang kejam, melainkan sedang menunaikan kewajiban yang mereka yakini suci. Mereka mengangkat batu penutup dan menurunkanku dengan tali bersama jenazah istriku, dibekali sekendi air serta tujuh buah roti. Lalu kudengar batu besar itu ditutupkan kembali, dan seluruh cahaya pun padam."
+        },
+        {
+          "type": "p",
+          "text": "Kegelapan meliputi segalanya hingga tanganku sendiri tak terlihat. Kuraba dinding sekeliling dan kusadari bahwa tempat itu adalah sebuah gua raksasa. Di bawah kakiku berserakan tulang-belulang, sedangkan di sekitarku berlimpah barang yang ikut dikuburkan bersama orang-orang mati: kalung, gelang, dan batu permata berkilauan di sela jemariku seolah mengejek nasibku."
+        },
+        {
+          "type": "p",
+          "text": "Aku duduk merenung: aku telah lolos dari paus, dari Al-Rukh, dari raksasa, dan dari ular besar, namun akhirnya maut menangkapku melalui tangan sesama manusia. Meski begitu aku tidak menangis. Kubagi tujuh roti itu untuk berhari-hari, memakan sesuap sehari dan meneguk air seteguk demi seteguk, sembari menghitung hari dengan butiran kerikil di dalam sakuku."
+        },
+        {
+          "type": "p",
+          "text": "Ketika roti terakhir hampir habis, kudengar suatu bunyi: gemerisik pelan, lalu suara napas, lalu langkah kaki binatang bergerak dalam gelap. Kukatakan dalam hati: 'Ada binatang masuk ke dalam gua, berarti pasti ada jalan keluar!'"
+        },
+        {
+          "type": "p",
+          "text": "Aku merangkak mengikuti suara itu dengan kedua tangan dan lututku, sementara bau lautan kian kuat seiring setiap langkah. Lalu kulihat titik cahaya di ujung kegelapan. Binatang itu—barangkali seekor dubuk—keluar melalui celah sempit di batu karang; aku pun menyelinap keluar mengekor di belakangnya hingga terbentang di hadapanku pemandangan luas: samudra terbuka, pantai berpasir, dan langit biru."
+        },
+        {
+          "type": "p",
+          "text": "Gunung itu ternyata merupakan dinding pemisah antara kota dan laut, dan gua tersebut berujung tepat ke sana. Aku berdiri di atas pasir dan menangis penuh suka cita serta rasa syukur."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Aku tidak melupakan harta di dalam gua. Aku merangkak kembali masuk, lalu mengumpulkan ke dalam karung sebanyak yang sanggup kubawa berupa kalung dan permata yang dikubur bersama pemiliknya, seraya berkata: 'Mereka tidak membutuhkannya di alam kubur, sedangkan aku masih hidup dan memerlukannya.' Istriku terbaring di sana; aku mendoakannya, mengucapkan kata perpisahan kepadanya, lalu keluar kembali."
+        },
+        {
+          "type": "p",
+          "text": "Berhari-hari aku hidup di pantai memakan ikan dan minum dari mata air kecil, hingga tampak sebuah kapal di cakrawala. Kulambaikan sorbanku, nakhoda menjemputku ke atas kapal, lalu kupersembahkan kepadanya permata sebagai ongkos perjalanan sehingga ia menerimaku dan memuliakanku."
+        },
+        {
+          "type": "p",
+          "text": "Aku tiba di Baghdad membawa kekayaan baru, namun hatiku terasa lebih berat daripadanya. Kujual sebagian permata, kusedekahkan bagian yang besar untuk arwah istriku, dan kubangun sebuah panti bagi anak-anak yatim. Siapa yang pernah menatap kematian dari dekat pasti mengerti bahwa harta hanyalah sarana, sedangkan kehidupanlah tujuannya.\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"Itulah pelayaran keempatku,\" kata Sinbad si Pelaut. Ia memberi si kuli panggul seratus mitsqal dan berkata: \"Kembalilah besok, masih tersisa tiga pelayaran lagi.\""
+        }
+      ]
+    },
+    "voyage-5": {
+      "title": "Pelayaran Kelima: Orang Tua Laut",
+      "content": [
+        {
+          "type": "p",
+          "text": "Pada hari kelima si kuli panggul menjadi orang pertama yang tiba dan sudah duduk di tempatnya sebelum tuan rumah duduk. Setelah hadirin lengkap berkumpul, Sinbad si Pelaut pun berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran kelimaku, yang di dalamnya kupelajari bahwa rasa iba dapat membelenggu pemiliknya, dan keserakahan mampu membinasakan seluruh rombongan."
+        },
+        {
+          "type": "p",
+          "text": "Setelah pelayaran keempat aku menetap di Baghdad setahun atau lebih, lalu kerinduan lama itu kembali datang. Di tanganku ada cukup banyak harta, maka kali ini kubeli sebuah kapal untuk diriku sendiri, kukumpulkan awak pelaut dan para saudagar, lalu kami berlayar menuju lautan."
+        },
+        {
+          "type": "p",
+          "text": "Kami melewati banyak pulau hingga tampak di hadapan kami sebuah pulau kecil dengan kubah putih raksasa di atasnya. Aku langsung mengenalinya pada pandangan pertama karena pernah melihat yang serupa pada pelayaran keduaku: itu telur Al-Rukh. Para saudagar turun ke pulau, maka aku berteriak kepada mereka: 'Wahai kawan-kawan, jangan mendekatinya! Itu telur Al-Rukh, bila kalian memecahkannya maka kedua induknya akan datang membinasakan kita semua!'"
+        },
+        {
+          "type": "p",
+          "text": "Tak seorang pun mendengar. Mereka mengambil kapak dan batu-batu lalu menghantam telur itu hingga pecah, dan keluarlah dari dalamnya seekor anak burung raksasa bagai anak burung pemangsa raksasa. Salah seorang dari mereka berkata: 'Alangkah lezat dagingnya!' Lalu mereka menyembelihnya, memanggangnya, menyantapnya sambil tertawa-tawa, sementara aku memandangi mereka dengan hati bergetar."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Tidak berselang lama langit menjadi gelap gulita. Kudongakkan kepala dan tampaklah dua burung raksasa berputar-putar di atas pulau, memekik dengan pekikan memekakkan telinga dan menggetarkan dada—jeritan sepasang induk yang menyaksikan nasib anak mereka. Aku berteriak: 'Naik ke kapal! Putuskan tali tambat!' Orang-orang berlarian berdesak-desakan, dan kami pun berlayar cepat-cepat."
+        },
+        {
+          "type": "p",
+          "text": "Kami baru menjauh sedikit ketika kulihat Al-Rukh pertama mencengkeram batu sebesar bukit di antara cakarnya. Ia menjatuhkannya ke arah kami hingga jatuh di samping kapal, membangkitkan gelombang tinggi yang melontarkan kami ke depan. Lalu datang induk kedua membawa batu yang lebih besar lagi, tepat menghantam bagian tengah kapal sehingga hancur luluh bagaikan kaca pecah."
+        },
+        {
+          "type": "p",
+          "text": "Orang-orang tenggelam di sekitarku, dan jeritan mereka masih terngiang di telingaku. Adapun aku, aku berpegangan pada sebilah papan kayu dan dihanyutkan gelombang hingga laut mendamparkanku ke tepi sebuah pulau yang tampak laksana taman. Di sana banyak pohon berbuah, anak-anak sungai, dan burung berkicau, namun tak kutemukan satu pun jejak manusia."
+        },
+        {
+          "type": "p",
+          "text": "Aku memakan buah-buahan dan meminum air sungai, lalu kulihat di tepi salah satu aliran air seorang lelaki tua sedang duduk mengenakan semacam kain sarung dari dedaunan pohon, kulitnya gelap dan keras seperti kulit kerbau. Kusapa ia; ia mengangkat tangan memberi isyarat tanpa berbicara. Kemudian ia menunjuk kedua bahuku lalu menunjuk ke seberang sungai, sehingga kumengerti ia ingin agar aku menggendongnya menyeberang."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Aku berkata dalam hati: 'Seorang kakek tua sebatang kara, tidakkah sebaiknya kugendong? Berbuat baik ada pahalanya.' Maka aku membungkuk, menggendongnya di atas kedua bahuku, dan menyeberanginya melintasi sungai. Sesampainya di seberang kukatakan kepadanya: 'Turunlah, Tuan.'"
+        },
+        {
+          "type": "p",
+          "text": "Ia tidak turun. Ia malah membelitkan kedua kakinya erat-erat di leherku dengan tenaga yang tak pernah kubayangkan. Kedua kakinya hitam dan kasar seperti kulit kerbau, menjepit tenggorokanku hingga napasku nyaris putus, dunia gelap di depan mataku, dan aku pun jatuh pingsan ke tanah."
+        },
+        {
+          "type": "p",
+          "text": "Ketika tersadar, kudapati ia masih bertengger di atas kedua bahuku. Ia menendang rusukku dengan keras sehingga aku terpaksa bangkit berdiri. Lalu ia mulai mengendalikanku ke mana pun ia suka, menggiringku ke pohon-pohon untuk memetik buah dan makan dari atas bahuku, dan bila aku mencoba berhenti ia mencekikku dengan kedua kakinya hingga aku tercekik."
+        },
+        {
+          "type": "p",
+          "text": "Aku berubah menjadi binatang tunggangan bagi makhluk lain. Seharian penuh aku berjalan membawanya, dan semalaman ia tidur di atas bahuku tanpa turun barang sekejap pun, bahkan untuk buang hajat sekalipun. Ribuan kali sehari kukutuk rasa ibaku sendiri. Berminggu-minggu berlalu, lalu berbulan-bulan, tubuhku makin kurus kering dan jiwaku merana, berharap kematian datang menjemput namun maut tak kunjung tiba."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Suatu hari, ketika aku membawanya berjalan di antara pepohonan, kulihat labu-labu kering berukuran besar tergeletak di tanah. Terlintas satu gagasan di benakku. Kuambil satu labu dan kukosongkan bagian dalamnya, lalu kupetik anggur dari pohon rambat di dekat situ dan kupenuhi labu tersebut, kuperas buah anggur itu dengan tanganku sambil tetap menggendong orang itu di bahuku, lalu kusumbat mulut labu. Setelah itu kubiarkan terjemur di bawah sinar matahari selama beberapa hari."
+        },
+        {
+          "type": "p",
+          "text": "Ketika aku kembali ke labu itu seminggu kemudian, sari buahnya telah terfermentasi menjadi arak anggur. Kuminum sedikit dan kurasakan kekuatan kembali mengalir ke kedua kakiku serta harapan kembali ke hatiku. Orang tua itu mengawasiku dari atas bahu; begitu melihatku minum ia memberi isyarat agar aku memberikannya, maka kuserahkan labu itu kepadanya. Ia meminumnya dan menyukai rasanya, lalu minum lagi lebih banyak, dan lebih banyak lagi."
+        },
+        {
+          "type": "p",
+          "text": "Tidak lama berselang ia mulai bergoyang-goyang di atas bahuku, bersenandung, bertepuk tangan, sementara cengkeraman kedua kakinya perlahan melemah. Begitu kurasakan pegangannya mengendur, aku mengentakkan tubuh dengan segenap sisa kekuatanku dan mencampakkannya dari bahuku ke tanah."
+        },
+        {
+          "type": "p",
+          "text": "Ia terjatuh dalam keadaan mabuk berat dan tak berdaya bergerak. Kuambil sebongkah batu besar dan kuhantamkan ke kepalanya, lalu kupukul hingga ia tidak bergerak lagi. Setelah itu aku berlari ke pantai seperti orang lari dari mimpi buruk, lalu duduk menangis sekaligus tertawa dalam satu waktu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Beberapa hari kemudian tampak sebuah kapal di cakrawala ketika aku sedang memandangi lautan. Mereka menurunkan perahu kecil, menjemputku, lalu menanyakan kisahku; maka kuceritakan semuanya kepada mereka. Sang nakhoda menatapku dengan heran dan berkata: 'Hai sahabat, tahukah engkau siapa yang telah kaubunuh? Dialah Orang Tua Laut. Belum pernah ada seorang pun yang ditunggangi bahunya lalu tetap hidup, dan belum pernah ada seorang pun lolos darinya sebelummu. Sungguh Allah telah menuliskan umur baru bagimu.'"
+        },
+        {
+          "type": "p",
+          "text": "Mereka membawaku serta menuju sebuah kota pesisir tempat para saudagar berbisik-bisik tentang suatu tempat berkumpulnya kawanan kera. Kota itu memiliki kebiasaan unik: apabila malam tiba, penduduknya tidur di atas kapal-kapal jauh dari pantai karena kawanan kera turun dari pegunungan memenuhi kota. Di pagi hari para saudagar mengisi karung mereka dengan kerikil, lalu berangkat ke hutan kelapa dan melempari kera-kera itu dengan batu hingga kawanan kera murka dan membalas melempar buah kelapa dari atas pohon."
+        },
+        {
+          "type": "p",
+          "text": "Kulakukan hal yang sama seperti mereka sehingga terkumpul kelapa dalam jumlah besar, lalu kujual di pasar dengan laba berlimpah; uangnya kubelikan lada, kayu manis, dan mutiara dari para penyelam, kemudian aku naik kapal pulang menuju Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "Aku tiba di kota membawa kekayaan lebih besar daripada semua pelayaran sebelumnya, namun aku tidak bersuka cita seperti dahulu. Pada malam hari aku sering terbangun merasakan sepasang kaki kasar melilit leherku, lalu kuraba leherku dalam gelap, tersenyum, dan berkata: 'Aku sudah bebas.'\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"Inilah pelayaran kelimaku,\" kata Sinbad si Pelaut. Ia menyerahkan seratus mitsqal kepada si kuli panggul dan berkata: \"Kembalilah besok, masih tersisa dua pelayaran bagiku.\""
+        }
+      ]
+    },
+    "voyage-6": {
+      "title": "Pelayaran Keenam: Sungai di Bawah Gunung",
+      "content": [
+        {
+          "type": "p",
+          "text": "Pada hari keenam suasana majelis tampak lebih hening daripada sebelumnya, seakan-akan semua orang menyadari bahwa kisah ini kian mendekati akhirnya. Setelah si kuli panggul duduk mantap di tempatnya, Sinbad si Pelaut pun berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran keenamku, yang di dalamnya kusaksikan bahwa keselamatan terkadang memiliki jalan di jantung kematian itu sendiri."
+        },
+        {
+          "type": "p",
+          "text": "Seusai pelayaran kelima aku tinggal lama di Baghdad, mengamati kafilah dan kapal serta mendengarkan kabar dari para saudagar yang datang. Suatu hari sekelompok dari mereka mendatangiku mengajak berlayar jauh ke negeri yang belum pernah dikunjungi seorang pun di antara kami; maka kukatakan: 'Aku tidak akan pergi.' Lalu kukatakan: 'Namun aku mau mendengarkan.' Akhirnya kudapati diriku kembali mengangkat peti-peti ke kapal, sebagaimana seseorang memanggul takdirnya sendiri."
+        },
+        {
+          "type": "p",
+          "text": "Kami berlayar berhari-hari dan bermalam-malam hingga tiba di lautan yang sangat dalam, dan pada hari itu nakhoda tampak linglung pikirannya. Tiba-tiba kulihat ia berteriak, merobek sorbannya, dan menangis. Kami bertanya: 'Ada apa gerangan?' Ia berkata: 'Saudara-saudara, kita telah tersesat, dan arus laut menyeret kita menuju samudra tanpa jalan pulang. Kita berada di atas kapal yang tak lagi punya apa-apa selain doa.'"
+        },
+        {
+          "type": "p",
+          "text": "Lalu gelombang membubung tinggi laksana tembok, dan badai menerjang kami dari segala penjuru hingga kapal membentur gunung karang raksasa di pantai dan pecah berkeping-keping. Yang tenggelam telah tenggelam, sedangkan yang tersisa berpegangan pada apa saja yang ditemukan, sampai laut mendamparkan kami ke pantai di kaki gunung itu."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Pantai itu tampak ganjil: dipenuhi bangkai kapal, kayu lapuk yang remuk, dan layar-layar tercabik, seolah-olah seluruh kapal yang ditelan lautan di kawasan itu datang untuk mati di sana. Di sela-sela puing berserakan harta karun tanpa penjaga: mutiara, batu delima, permata berharga, dan ambar yang mengalir dari mata air di gunung menuju laut lalu membeku di pantai bagaikan lilin."
+        },
+        {
+          "type": "p",
+          "text": "Kami memakan bekal yang selamat di antara puing kapal, namun apa yang cukup bagi sedikit orang takkan mencukupi banyak orang. Kawan-kawanku meninggal satu demi satu karena lapar, penyakit, dan kesedihan, dan akulah yang menguburkan mereka di pasir hingga akhirnya aku tinggal seorang diri. Kukuburkan kawan terakhirku lalu kududuk di sisi makamnya berbicara kepada diriku sendiri: 'Segala kekayaan ini mengelilingiku, sementara aku mati kelaparan di tengah-tengahnya. Alangkah murahnya permata ketika roti tak tersedia!'"
+        },
+        {
+          "type": "p",
+          "text": "Suatu pagi, ketika aku menyusuri gunung mencari jalan keluar, kulihat sebuah sungai kecil muncul dari bawah gunung lalu masuk ke dalam sebuah gua gelap dan menghilang. Aku berdiri mengamati dan berkata dalam hati: 'Setiap sungai pasti bermuara di suatu tempat. Sungai ini tahu jalannya, sedangkan aku tidak tahu. Maka biarlah kuikuti arusnya.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Kubuat sebuah rakit dari balok-balok kapal yang hancur—di antaranya terdapat pula kayu gaharu yang amat berharga. Kuikat erat dengan tali yang kuat, kumuatkan ke atasnya sebanyak yang sanggup kubawa dari mutiara, delima, dan ambar, serta sedikit sisa perbekalan. Lalu kudorong rakit itu ke sungai dan kubiarkan arus membawaku."
+        },
+        {
+          "type": "p",
+          "text": "Kami memasuki gua, dan cahaya di belakangku padam sedikit demi sedikit hingga kegelapan menjadi pekat sempurna. Atap gua kian lama kian merendah hingga nyaris menggores kepalaku, maka aku berbaring telentang di atas rakit sementara tubuhku menyentuh langit-langit batu. Kudengar gemuruh air bergulung dalam gelap dan kurasakan seakan aku berada di dalam perut paus lain, lebih besar daripada yang pertama."
+        },
+        {
+          "type": "p",
+          "text": "Aku tidak tahu berapa lama waktu berlalu bagi kami. Kadang aku tidur, kadang aku menangis, dan kadang aku bersenandung, sebab apabila manusia terlalu lama sendiri dalam kegelapan ia menjadi teman bagi dirinya sendiri. Pada suatu saat aku pun tertidur amat pulas."
+        },
+        {
+          "type": "p",
+          "text": "Ketika kubuka kedua mataku, cahaya matahari memenuhi wajahku. Aku bangkit berdiri lalu kudapati rakit itu bersandar di tepian hijau yang teduh, matahari tepat di tengah langit, dan di sekelilingku berkerumun orang-orang berdiri di tepi sungai memperhatikanku dengan heran. Wajah mereka berkulit sawo matang ramah tersenyum, dan di tangan mereka terdapat keranjang-keranjang penuh buah-buahan."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Seorang di antara mereka yang fasih berbahasa Arab maju mendekat dan bertanya: 'Siapakah engkau, dan dari mana engkau datang?' Kuceritakan kisahku dalam beberapa patah kata. Mereka memberiku makan, memakaikanku baju baru, menyambutku dengan hangat, lalu berkata: 'Engkau berada di Serendib, dan raja kami gemar mendengarkan kisah para pendatang.'"
+        },
+        {
+          "type": "p",
+          "text": "Mereka membawaku ke ibu kota, dan tampaklah olehku negeri terindah yang pernah kusaksikan seumur hidup. Jalan-jalannya bersih, rumah-rumahnya tertata serasi, di pasar-pasarnya batu permata dijual layaknya roti, dan tidak jauh dari situ menjulang gunung tinggi yang megah, yang didatangi peziarah dari segala penjuru karena diyakini sebagai tempat pertama yang dipijak bapak seluruh umat manusia ketika keluar dari surga."
+        },
+        {
+          "type": "p",
+          "text": "Aku berdiri menghadap raja yang duduk di atas singgasana gading bertatahkan permata, dikelilingi para menteri dan pengawalnya, serta gajah-gajah terlatih di kanan dan kirinya. Beliau menanyakan keadaanku, maka kuceritakan dengan jujur segala yang terjadi dan kuperlihatkan permata-permataku. Sang raja takjub lalu berkata: 'Tutur kata seperti ini hanya diucapkan oleh orang yang benar-benar menyaksikan. Sungguh engkau lelaki yang berpengalaman di lautan.' Kemudian beliau bertanya tentang Baghdad, kabar beritanya, serta Khalifahnya Harun ar-Rasyid, lalu kukabarkan segala yang kuketahui."
+        },
+        {
+          "type": "p",
+          "text": "Ucapan-ucapanku memikat hatinya; beliau memuliakanku dan menempatkanku di sebuah istana kecil, dan aku tinggal di sana beberapa hari berkeliling kota mempelajari adat penduduknya. Pada suatu hari sang raja memanggilku dan berkata: 'Sinbad, aku hendak mengirimkan hadiah kepada junjungan kalian sang Khalifah, dan aku senang bila engkau berangkat bersama utusanku, karena engkaulah yang paling mengetahui jalannya.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Sang raja menyiapkan hadiah agung: sebuah piala yang dipahat dari sebutir batu delima utuh berisi permata-permata indah, sehelai permadani bertenun benang emas, bulu-bulu langka, serta sepucuk surat yang ditulis di atas kulit tipis dengan tinta biru. Raja berkata kepadaku: 'Bacalah surat ini sebelum disegel agar engkau mengetahui isinya.'"
+        },
+        {
+          "type": "p",
+          "text": "Isinya berbunyi: 'Dari Raja Serendib, yang di hadapannya berbaris seribu ekor gajah dan di istananya tersimpan seribu permata delima, kepada Harun ar-Rasyid, sang Khalifah. Salam sejahtera atasmu. Kami mengirimkan kepadamu hadiah sederhana sekadar ukuran cinta kasih kami; terimalah ia dari kami sebagaimana kami menerima tutur katamu yang mulia. Sesungguhnya di hati kami tersimpan rasa cinta kepadamu yang tak sanggup dipikul lautan.'"
+        },
+        {
+          "type": "p",
+          "text": "Aku berlayar bersama sang utusan menumpangi kapal yang tangguh, dan setelah berminggu-minggu kami tiba di Baghdad. Kami menghadap di hadapan Khalifah, kupersembahkan hadiah dan surat tersebut, dan beliau memandang keduanya dengan penuh kekaguman. Lalu beliau menatapku dan bertanya: 'Wahai Sinbad, dari mana engkau memperoleh semua kisah ini?' Aku tersenyum dan menjawab: 'Dari lautan, Paduka Tuanku, sebab dialah pencerita yang paling pemurah.'"
+        },
+        {
+          "type": "p",
+          "text": "Sang Khalifah memuliakanku dan menganugerahiku harta dari perbendaharaannya; aku pun pulang ke rumah sambil bersumpah dengan sumpah paling berat tidak akan bepergian lagi setelah hari ini—dan kali ini aku sungguh-sungguh bersikap jujur… atau begitulah sangkaku.\""
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "\"Inilah pelayaran keenamku,\" kata Sinbad si Pelaut. Ia memberi si kuli panggul seratus mitsqal lagi dan berkata: \"Kembalilah besok, engkau akan mendengar peristiwa terakhir dan yang paling ganjil dari semuanya.\""
+        }
+      ]
+    },
+    "voyage-7": {
+      "title": "Pelayaran Ketujuh: Kuburan Para Gajah",
+      "content": [
+        {
+          "type": "p",
+          "text": "Pada hari ketujuh si kuli panggul duduk di tempatnya, dan jantungnya berdebar bagaikan orang berdiri di ambang pintu terakhir. Ketika majelis telah tenang, Sinbad si Pelaut pun berkata:"
+        },
+        {
+          "type": "p",
+          "text": "\"Dengarkanlah pelayaran ketujuhku, yang merupakan perjalanan terakhir yang ditakdirkan Allah bagiku."
+        },
+        {
+          "type": "p",
+          "text": "Sekembalinya dari Serendib aku bersumpah tidak akan berlayar lagi, dan kali ini aku tidak melanggar sumpahku. Aku duduk di rumahku menikmati harta yang telah kukumpulkan dan menceritakan pelayaranku kepada orang-orang; setiap kali kudengar tiupan peluit kapal dari arah pelabuhan, aku tertawa dan berkata: 'Engkau takkan menggoda diriku lagi, wahai lautan.'"
+        },
+        {
+          "type": "p",
+          "text": "Akan tetapi takdir tidak pernah meminta izin. Pada suatu pagi datanglah pengawal istana Khalifah kepadaku dan berkata: 'Sinbad, Amirul Mukminin hendak membalas hadiah Raja Serendib dengan hadiah yang sepadan, dan tidak ada seorang pun yang mengetahui jalannya sebaik dirimu. Beliau memerintahkan engkau membawanya sendiri.'"
+        },
+        {
+          "type": "p",
+          "text": "Aku tidak dapat berkata tidak, karena perintah itu datang dari Khalifah, dan seseorang tidak mungkin menolak perintah demikian. Maka kukatakan: 'Aku mendengar dan menaati.' Kusiapkan kapal, kami muatkan ke atas geladaknya kuda-kuda berdarah murni, permata, pakaian sutra, dan hadiah-hadiah berharga, lalu kami berlayar menuju Serendib."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Kami tiba di pulau itu dengan selamat; sang raja menyambutku dengan suka cita yang besar, menerima hadiah Khalifah dengan gembira, menjamuku selama berhari-hari, lalu melepas kepergianku dengan menganugerahkan hadiah yang tak terhitung banyaknya. Aku pun naik kapal bertolak pulang menuju Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "Laut pada hari-hari pertama terasa tenang seakan meminta maaf atas segala yang pernah diperbuatnya kepadaku. Namun pada minggu ketiga tampaklah di cakrawala kapal-kapal berlayar hitam mendekat dengan kecepatan aneh. Nakhoda berteriak: 'Bajak laut!' Dan kami tidak punya apa pun untuk membela diri selain doa."
+        },
+        {
+          "type": "p",
+          "text": "Para perampok itu melompat naik ke kapal kami bagaikan kawanan belalang. Mereka mengikat para awak, merampas hadiah-hadiah, dan menawan siapa saja yang masih hidup. Aku termasuk yang selamat, lalu di sebuah pasar jauh aku dijual kepada seorang saudagar kaya yang melihat ketenangan di wajahku dan mengira itu kecakapan."
+        },
+        {
+          "type": "p",
+          "text": "Ia membeliku, menempatkanku di rumahnya, memberiku makan dan pakaian, lalu pada suatu hari berkata kepadaku: 'Hai anak muda, apakah engkau mahir memanah?' Kujawab: 'Ya, aku mempelajarinya di atas geladak kapal.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Ia membawaku ke dalam hutan lebat tempat kulihat sebatang pohon raksasa yang dahan-dahannya mampu menampung sepuluh orang. Ia berkata: 'Panjatlah pohon ini dengan membawa busur dan anak panah ini. Kawanan gajah melintasi tempat ini setiap hari. Panahlah seekor di antaranya, lalu pulanglah dan beritahu aku apabila ia telah mati.'"
+        },
+        {
+          "type": "p",
+          "text": "Kemudian ia meninggalkanku dan pergi. Kupanjat pohon itu, duduk di antara dedaunan, dan menunggu. Menjelang senja kudengar bumi bergemuruh, dan muncullah kawanan gajah raksasa keluar dari hutan—gajah-gajah sebesar bukit berjalan tenang penuh wibawa. Kupilih yang paling besar lalu kulepaskan anak panah dan tepat mengenainya; seluruh kawanan pun lari tunggang-langgang ketakutan, dan tak lama kemudian gajah yang terluka itu pun roboh."
+        },
+        {
+          "type": "p",
+          "text": "Aku pulang melapor kepada tuanku, maka ia sangat gembira dan memberiku makan. Kegiatan itu berulang berhari-hari: aku memanah seekor gajah, kawanan lari, dan tuanku datang mengambil gadingnya."
+        },
+        {
+          "type": "p",
+          "text": "Lalu tibalah suatu hari ketika kawanan itu tidak melarikan diri. Semua gajah berhenti mengepung pohon itu, tak bergerak, menatap ke atas dengan mata yang pilu. Yang paling besar dan tertua maju ke depan, melingkarkan belalainya pada batang pohon, mengguncangnya dengan hebat hingga cabang-cabangnya bergetar, lalu mencabutnya dari tanah bagaikan mencabut sebatang ranting. Aku terjatuh bersamanya dan memejamkan mata menanti kematian."
+        },
+        {
+          "type": "p",
+          "text": "Akan tetapi gajah raksasa itu tidak menginjakku; ia justru melingkarkan belalainya di sekeliling tubuhku dengan kelembutan yang ganjil, mengangkatku, dan mendudukkanku di atas punggungnya. Ia berjalan membawaku sementara kawanan gajah mengikutinya dalam diam selama berjam-jam lamanya melintasi lembah dan pegunungan, hingga kami tiba di suatu lembah luas yang dikelilingi tebing-tebing tinggi."
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Gajah itu menurunkanku di mulut lembah dan menunjuk ke depan dengan belalainya. Aku masuk dan memandang, ternyata seluruh lembah itu tertutup tulang-belulang gajah beserta gading-gading gadingnya, ribuan dan ribuan jumlahnya bertumpuk-tumpuk, berkilau di bawah sinar matahari laksana gunung salju."
+        },
+        {
+          "type": "p",
+          "text": "Tiba-tiba aku pun mengerti maksud gajah itu. Inilah tempat yang didatangi para gajah saat ajal menjemput, dan mereka ingin berkata kepadaku: 'Engkau tidak perlu membunuh kami. Di sini tersedia gading yang takkan pernah habis. Ambillah sekehendakmu, tetapi biarkanlah kami tetap hidup.'"
+        },
+        {
+          "type": "p",
+          "text": "Aku membungkuk memberi hormat kepada gajah itu; ia mengangkat belalainya seolah membalas salamku, lalu berbalik pergi diikuti kawanan gajah lainnya, meninggalkan aku merenung di lembah. Berjam-jam aku terpaku hampir tak percaya pada apa yang kulihat, lalu berjalan kaki kembali menemui tuanku karena gajah itu telah menunjukkan jalan pulang kepadaku."
+        },
+        {
+          "type": "p",
+          "text": "Begitu tuanku melihatku ia berseru: 'Hai anak muda, kukira gajah-gajah telah membunuhmu!' Kuceritakan segala-galanya kepadanya. Ia terheran-heran dan bertanya: 'Di manakah lembah itu?' Keesokan harinya aku mengantarnya ke sana bersama banyak sekali unta. Ketika ia melihat harta gading yang berlimpah ruah itu, ia menangis gembira dan berkata: 'Sinbad, setiap hari aku membunuh gajah demi memperoleh apa yang kautemukan di sini tanpa susah payah. Engkau telah mengajariku hal yang belum pernah diajarkan seluruh umurku.'"
+        },
+        {
+          "type": "break"
+        },
+        {
+          "type": "p",
+          "text": "Kami memuatkan gading ke atas punggung unta lalu kembali ke kota. Tuanku pun memerdekakanku seraya berkata: 'Tidak pantas orang yang menunjukkanku pada kebaikan sebesar ini tetap menjadi hamba sahaya.' Ia memberiku gading dan hadiah yang cukup bagi sepuluh orang saudagar, lalu mengirimku bersama kafilah menuju pantai tempat aku menaiki kapal ke Baghdad."
+        },
+        {
+          "type": "p",
+          "text": "Aku tiba di kota setelah menyaksikan dalam tujuh pelayaran pengalaman yang cukup bagi tujuh puluh orang. Kujual gading itu, kusedekahkan bagian yang besar, dan kukatakan pada diriku sendiri: 'Cukup bagiku sampai di sini.' Di dalam hatiku tumbuh suatu rasa baru—bukan kerinduan kepada laut dan bukan pula ketakutan kepadanya, melainkan kedamaian yang bagaikan pantai tenang seusai badai.\""
+        }
+      ]
+    },
+    "epilogue": {
+      "title": "Epilog: Apa yang Kita Bawa",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad si Pelaut terdiam, dan kesunyian panjang menyelimuti aula, tidak terputus kecuali oleh gemericik air mancur. Kemudian ia menoleh kepada si kuli panggul dan berkata dengan suara penuh kasih sayang:"
+        },
+        {
+          "type": "p",
+          "text": "\"Inilah kisahku, saudaraku, maka nilailah olehmu sekarang: aku memikul di lautan beban seberat yang kaupikul di pasar, bedanya aku memikulnya di atas hatiku. Sesungguhnya setiap orang dari kita memikul beban masing-masing, dan tiada yang lebih melegakan selain menemukan sahabat yang ikut menanggungnya.\""
+        },
+        {
+          "type": "p",
+          "text": "Sinbad si Kuli Panggul berdiri, mencium tangan Sinbad, dan berkata dengan air mata berlinang: \"Demi Allah, Tuanku, ketika aku mengeluh di depan pintumu, aku tidak pernah tahu bahwa di balik pintu ini terbentang gunung-gunung cobaan sebesar itu. Maafkanlah ucapanku.\""
+        },
+        {
+          "type": "p",
+          "text": "Sinbad tersenyum dan berkata: \"Tidak ada yang perlu dipermasalahkan. Kita semua mengucapkan kata-kata seperti itu tatkala lelah. Namun mulai hari ini aku ingin engkau tinggal bersamaku sebagai sahabat, bukan lagi sebagai kuli panggul—duduk di meja makanku, menyantap makananku, dan bertukar kisah denganku setiap kali senja tiba.\""
+        },
+        {
+          "type": "p",
+          "text": "Demikianlah Sinbad si Kuli Panggul menetap di kediaman Sinbad si Pelaut; mereka hidup berdampingan dalam ketenteraman dan keakraban, saling berkisah tentang segala yang telah mereka lihat, hingga datang kepada keduanya sang pemutus kenikmatan dan pemisah perkumpulan."
+        },
+        {
+          "type": "p",
+          "text": "Kisah pun berakhir, dan yang tersisa darinya adalah pelajaran yang telah kita petik bersama: bahwa perjalanan sejati tidak diukur dari banyaknya lautan yang diseberangi, melainkan dari apa yang kita bawa pulang di dalam hati."
+        }
+      ]
+    }
+  }
 }

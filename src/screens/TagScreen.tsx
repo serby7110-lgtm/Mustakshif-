@@ -23,6 +23,7 @@ import {
 } from '../content/catalog';
 import { getCrossCulturalTagComparison } from '../utils/catalogFilters';
 import { resolveHeroImageUrl } from '../utils/assets';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
 
 export interface TagScreenProps {
   tagKey: string;
@@ -42,6 +43,24 @@ export const TagScreen: React.FC<TagScreenProps> = ({
   const comparison = useMemo(
     () => getCrossCulturalTagComparison(CONTENT_CATALOG, tagKey),
     [tagKey]
+  );
+
+  const tagGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        comparison.groups.flatMap((group) =>
+          group.items.map((item) =>
+            item.image
+              ? {
+                  id: item.id,
+                  src: resolveHeroImageUrl(item.image) ?? item.image,
+                  caption: item.title[lang] || item.title.ar,
+                }
+              : null
+          )
+        )
+      ),
+    [comparison, lang]
   );
 
   return (
@@ -169,11 +188,18 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                   {group.items.map((item) => {
                     const isLocked = Boolean(item.isPremium) && !storage.hasPremiumMonthly();
                     return (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       data-testid={`tag-story-${item.id}`}
                       onClick={() => onSelectStoryById(item.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          onSelectStoryById(item.id);
+                        }
+                      }}
                       style={{
                         backgroundColor: tokens.card,
                         borderColor: tokens.borderSubtle,
@@ -187,6 +213,8 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                         <LockedHeroImage
                           src={item.image}
                           alt={item.title[lang] || item.title.ar}
+                          entityId={item.id}
+                          galleryItems={tagGalleryItems}
                           isLocked={isLocked}
                           compact
                         />
@@ -216,7 +244,7 @@ export const TagScreen: React.FC<TagScreenProps> = ({
                         </div>
                       </div>
                       <ChevronLeft size={16} style={{ color: tokens.deepAccent }} className={dir === 'ltr' ? 'rotate-180 shrink-0' : 'shrink-0'} />
-                    </button>
+                    </div>
                     );
                   })}
                 </div>

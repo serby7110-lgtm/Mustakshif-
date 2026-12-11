@@ -8,24 +8,36 @@
 
 import type { AppLang } from '../i18n';
 import entitiesJson from './entities.json';
+import imageHashesJson from './entityImageHashes.json';
 import mythsJson from '../../app/src/main/assets/content/myths.json';
 import longFormJson from '../../app/src/main/assets/content/longform.json';
 import storiesJson from '../../app/src/main/assets/content/stories.json';
+import sinbadMetaJson from './stories/sinbad/meta.json';
+import antarahMetaJson from './stories/antarah/meta.json';
+import cityOfBrassMetaJson from './stories/city-of-brass/meta.json';
+import zohraMetaJson from './stories/zohra-and-the-ghoula/meta.json';
+import sabaMaribMetaJson from './stories/saba-marib/meta.json';
+import samawalMetaJson from './stories/samawal/meta.json';
+import amrMetaJson from './stories/amr/meta.json';
+import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
 import { PUBLIC_DOMAIN_STORIES } from './publicDomainStories';
+import {
+  getSafeEntities,
+  ID_REDIRECTS,
+  type EntityRecord,
+  type EntityType,
+} from './entities';
 
-export type EntityType = 'creature' | 'deity' | 'hero' | 'place' | 'object' | 'concept';
+export type { EntityRecord, EntityType };
+export { ID_REDIRECTS };
 
-export interface EntityRecord {
-  id: string;
-  type: EntityType;
-  name: Record<AppLang, string>;
-  aliases: Record<AppLang, string[]>;
-  cultures: string[];
-  image: string;
-  related: string[];
-}
+const isDevEnv = Boolean((import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV);
 
-export const ENTITIES: EntityRecord[] = entitiesJson as unknown as EntityRecord[];
+export const ENTITIES: EntityRecord[] = getSafeEntities(
+  entitiesJson as unknown as EntityRecord[],
+  imageHashesJson as Record<string, string>,
+  isDevEnv
+);
 
 export const ENTITY_BY_ID = new Map<string, EntityRecord>(ENTITIES.map((e) => [e.id, e]));
 
@@ -35,86 +47,27 @@ interface RawMythRef {
   entityIds?: string[];
 }
 
+interface RawModularMeta {
+  id: string;
+  chapters?: Array<{ entityIds?: string[] }>;
+}
+
 const RAW_MYTHS = mythsJson as unknown as RawMythRef[];
 const RAW_LONGFORM = longFormJson as unknown as RawMythRef[];
 const RAW_STORIES = storiesJson as unknown as Record<string, { entityIds?: string[] }>;
+const MODULAR_METAS: RawModularMeta[] = [
+  sinbadMetaJson as unknown as RawModularMeta,
+  antarahMetaJson as unknown as RawModularMeta,
+  cityOfBrassMetaJson as unknown as RawModularMeta,
+  zohraMetaJson as unknown as RawModularMeta,
+  sabaMaribMetaJson as unknown as RawModularMeta,
+  samawalMetaJson as unknown as RawModularMeta,
+  amrMetaJson as unknown as RawModularMeta,
+  kulaybWailMetaJson as unknown as RawModularMeta,
+];
 
 const DIRECT_ENTITY_ALIASES: Record<string, string> = {
-  // Creature catalog ids
-  'being-allat': 'allat',
-  'being-hubal': 'hubal',
-  'being-dewi-sri': 'dewi-sri',
-  'being-wadd': 'wadd',
-  'being-jinn': 'jinn',
-  'being-kinnari': 'kinnari',
-  'being-malik': 'celestial-spheres-keeper',
-  'being-hama': 'hama',
-  'being-anqa': 'anqa',
-  'being-ghul': 'ghul',
-  'being-humbaba': 'humbaba',
-  'being-naga-air': 'water-naga',
-  'being-phoenix': 'phoenix',
-  'being-simurgh': 'simurgh',
-  'being-bennu': 'bennu',
-  'being-rukh': 'rukh',
-  'roc': 'rukh',
-  // Legacy myth / story aliases
-  'al-ghul': 'ghul',
-  'al-anqa': 'anqa',
-  'iram-dhat-al-imad': 'irm',
-  'al-lat': 'allat',
-  'al-jinn': 'jinn',
-  'al-uzza': 'aluzza',
-  'myth-al-uzza': 'aluzza',
-  'al-si-la': 'saqlaba',
-  'al-sila': 'saqlaba',
-  'nasnas': 'nasanis',
-  'al-hama': 'hama',
-  'al-ifrit': 'ifrit',
-  'al-marid': 'marid',
-  'myth-umm_duwais': 'umm-duwais',
-  'umm_duwais': 'umm-duwais',
-  'myth-wad_abqar': 'wad-abqar',
-  'wad_abqar': 'wad-abqar',
-  'wadi-abqar': 'wad-abqar',
-  'myth-qaf': 'jabal-qaf',
-  'qaf': 'jabal-qaf',
-  'myth-city_copper': 'city-of-brass',
-  'myth-city-of-brass': 'city-of-brass',
-  'city_copper': 'city-of-brass',
-  'myth-bahr_rih': 'bahr-rih',
-  'bahr_rih': 'bahr-rih',
-  'myth-val_waqwaq': 'val-waqwaq',
-  'val_waqwaq': 'val-waqwaq',
-  'waq-waq': 'val-waqwaq',
-  'myth-zir_salem': 'zir-salem',
-  'zir_salem': 'zir-salem',
-  'al-zeer-salem': 'zir-salem',
-  'sayf-dhi-yazan': 'sayf',
-  'myth-harut_marut': 'harut-marut',
-  'harut_marut': 'harut-marut',
-  'myth-iyafa': 'iyafa',
-  'myth-al-iyafa-wa-al-zajar': 'iyafa',
-  'kahana-arrafa': 'kahana',
-  'myth-qamar_saba': 'qamar-saba',
-  'qamar_saba': 'qamar-saba',
-  'myth-ain_zumurrud': 'ain-zumurrud',
-  'ain_zumurrud': 'ain-zumurrud',
-  'myth-samud': 'people-of-thamud',
-  'samud': 'people-of-thamud',
-  'myth-sad': 'people-of-aad',
-  'sad': 'people-of-aad',
-  'al-sada': 'people-of-aad',
-  'myth-bahr_zulumat': 'bahr-zulumat',
-  'bahr_zulumat': 'bahr-zulumat',
-  'sulayk': 'al-sulayk',
-  'myth-sulayk': 'al-sulayk',
-  'jadhima-al-abrash': 'jadhima',
-  'al-shiqq': 'shiqq-satih',
-  'pd-cedar-forest': 'humbaba',
-  'pd-celestial-spheres': 'seven-spheres',
-  'pd-dewi-sri': 'dewi-sri',
-  'pd-manohara-kinnari': 'kinnari',
+  ...ID_REDIRECTS,
 };
 
 const MYTH_ID_TO_ENTITY_ID = new Map<string, string>();
@@ -142,9 +95,14 @@ export function resolveEntityId(idOrAlias?: string | null): string | undefined {
   const trimmed = idOrAlias.trim();
   if (!trimmed) return undefined;
   if (ENTITY_BY_ID.has(trimmed)) return trimmed;
-  if (DIRECT_ENTITY_ALIASES[trimmed] && ENTITY_BY_ID.has(DIRECT_ENTITY_ALIASES[trimmed])) {
-    return DIRECT_ENTITY_ALIASES[trimmed];
+
+  const redirected = DIRECT_ENTITY_ALIASES[trimmed];
+  if (redirected) {
+    if (ENTITY_BY_ID.has(redirected)) return redirected;
+    const chained = DIRECT_ENTITY_ALIASES[redirected];
+    if (chained && ENTITY_BY_ID.has(chained)) return chained;
   }
+
   if (MYTH_ID_TO_ENTITY_ID.has(trimmed)) {
     return MYTH_ID_TO_ENTITY_ID.get(trimmed);
   }
@@ -152,7 +110,12 @@ export function resolveEntityId(idOrAlias?: string | null): string | undefined {
   if (ENTITY_BY_ID.has(stripped)) return stripped;
   const kebab = stripped.replace(/_/g, '-');
   if (ENTITY_BY_ID.has(kebab)) return kebab;
-  if (DIRECT_ENTITY_ALIASES[stripped]) return DIRECT_ENTITY_ALIASES[stripped];
+  if (DIRECT_ENTITY_ALIASES[stripped] && ENTITY_BY_ID.has(DIRECT_ENTITY_ALIASES[stripped])) {
+    return DIRECT_ENTITY_ALIASES[stripped];
+  }
+  if (DIRECT_ENTITY_ALIASES[kebab] && ENTITY_BY_ID.has(DIRECT_ENTITY_ALIASES[kebab])) {
+    return DIRECT_ENTITY_ALIASES[kebab];
+  }
   return undefined;
 }
 
@@ -185,26 +148,37 @@ export function getEntitiesForStory(
   explicitEntityIds?: string[]
 ): EntityRecord[] {
   const ids: string[] = [];
+  const redirectedStoryId = ID_REDIRECTS[storyId] ?? storyId;
+  const candidateStoryIds = Array.from(new Set([storyId, redirectedStoryId]));
+
   if (Array.isArray(explicitEntityIds) && explicitEntityIds.length > 0) {
     ids.push(...explicitEntityIds);
   } else {
-    const pd = PUBLIC_DOMAIN_STORIES.find((s) => s.id === storyId);
-    if (pd?.entityIds?.length) {
-      ids.push(...pd.entityIds);
-    }
-    const deep = RAW_STORIES[storyId];
-    if (deep?.entityIds?.length) {
-      ids.push(...deep.entityIds);
-    }
-    const lf = RAW_LONGFORM.find((item) => item.id === storyId);
-    if (lf?.entityIds?.length) {
-      ids.push(...lf.entityIds);
-    }
-    const myth = RAW_MYTHS.find((item) => item.id === storyId);
-    if (myth?.entityIds?.length) {
-      ids.push(...myth.entityIds);
-    } else if (myth?.entityId) {
-      ids.push(myth.entityId);
+    for (const sid of candidateStoryIds) {
+      const pd = PUBLIC_DOMAIN_STORIES.find((s) => s.id === sid);
+      if (pd?.entityIds?.length) {
+        ids.push(...pd.entityIds);
+      }
+      const modMeta = MODULAR_METAS.find((m) => m.id === sid);
+      if (modMeta?.chapters?.length) {
+        for (const ch of modMeta.chapters) {
+          if (ch.entityIds?.length) ids.push(...ch.entityIds);
+        }
+      }
+      const deep = RAW_STORIES[sid];
+      if (deep?.entityIds?.length) {
+        ids.push(...deep.entityIds);
+      }
+      const lf = RAW_LONGFORM.find((item) => item.id === sid);
+      if (lf?.entityIds?.length) {
+        ids.push(...lf.entityIds);
+      }
+      const myth = RAW_MYTHS.find((item) => item.id === sid);
+      if (myth?.entityIds?.length) {
+        ids.push(...myth.entityIds);
+      } else if (myth?.entityId) {
+        ids.push(myth.entityId);
+      }
     }
   }
 

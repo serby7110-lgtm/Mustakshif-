@@ -1,5 +1,5 @@
 import type { AppLang } from '../i18n';
-import type { MythChapter, MythEntry, MythSource, MythTimelinePoint } from '../data/types';
+import type { MythChapter, MythContentBlock, MythEntry, MythSource, MythTimelinePoint } from '../data/types';
 import type { Civilization, CivilizationChapter } from '../data/civTypes';
 import type { DeepStory, DeepQuote, DeepChapter } from '../data/storyTypes';
 import type { LongFormEntryData } from '../data/longForm';
@@ -21,9 +21,11 @@ export interface LocalizedMythTranslation {
   name?: string;
   typeLabel?: string;
   entryType?: string;
+  period?: string;
   region?: string;
   summary?: string;
   body?: string[];
+  blocks?: MythContentBlock[];
   sources?: MythSource[];
   timeline?: MythTimelinePoint[];
   mythTradition?: string;
@@ -105,6 +107,25 @@ const TAG_MAP: Record<string, Record<AppLang, string>> = {
   sea: { ar: 'البحر', en: 'Sea', id: 'Lautan', th: 'ท้องทะเล' },
   adventure: { ar: 'مغامرة', en: 'Adventure', id: 'Petualangan', th: 'การผจญภัย' },
   monsters: { ar: 'وحوش وعجائب', en: 'Monsters', id: 'Monster & Keajaiban', th: 'อสุรกายและความอัศจรรย์' },
+  'lost-city': { ar: 'مدينة مفقودة', en: 'Lost City', id: 'Kota Hilang', th: 'นครที่สาบสูญ' },
+  desert: { ar: 'الصحراء', en: 'Desert', id: 'Gurun', th: 'ทะเลทราย' },
+  jinn: { ar: 'الجن والعفاريت', en: 'Jinn & Spirits', id: 'Jin & Roh', th: 'ญินและวิญญาณ' },
+  treasure: { ar: 'الكنوز', en: 'Treasure', id: 'Harta Karun', th: 'ขุมทรัพย์' },
+  warning: { ar: 'عبرة وموعظة', en: 'Warning & Reflection', id: 'Peringatan & Hikmah', th: 'คติเตือนใจ' },
+  ghoul: { ar: 'الغول والغولة', en: 'Ghoul & Ghoula', id: 'Ghul & Ghoula', th: 'ฆูลและกูลาห์' },
+  cistern: { ar: 'الماجل والبئر', en: 'Cistern & Well', id: 'Waduk & Sumur', th: 'บ่อเก็บน้ำโบราณ' },
+  riddles: { ar: 'الألغاز والذكاء', en: 'Riddles', id: 'Teka-Teki', th: 'ปริศนาคำทาย' },
+  drought: { ar: 'سنة الجفاف', en: 'Drought', id: 'Kemarau', th: 'ภัยแล้ง' },
+  courage: { ar: 'الشجاعة', en: 'Courage', id: 'Keberanian', th: 'ความกล้าหาญ' },
+  dam: { ar: 'السدّ والعمارة', en: 'Dam & Engineering', id: 'Bendungan', th: 'เขื่อนและชลประทาน' },
+  flood: { ar: 'الطوفان والسيل', en: 'Flood', id: 'Banjir Besar', th: 'มหาอุทกภัย' },
+  gratitude: { ar: 'الشكر والنعمة', en: 'Gratitude', id: 'Syukur & Nikmat', th: 'ความกตัญญูและคุณค่า' },
+  migration: { ar: 'الهجرة والتفرّق', en: 'Migration', id: 'Migrasi & Diaspora', th: 'การอพยพพลัดถิ่น' },
+  loyalty: { ar: 'الوفاء', en: 'Loyalty', id: 'Kesetiaan', th: 'ความซื่อสัตย์' },
+  trust: { ar: 'الأمانة', en: 'Trust', id: 'Amanah', th: 'การรักษาสัญญา' },
+  honor: { ar: 'المروءة والشرف', en: 'Honor', id: 'Kehormatan', th: 'เกียรติยศ' },
+  siege: { ar: 'الحصار', en: 'Siege', id: 'Pengepungan', th: 'การปิดล้อม' },
+  'pre-islamic': { ar: 'الجاهلية', en: 'Pre-Islamic Arabia', id: 'Arab Pra-Islam', th: 'ยุคก่อนอิสลาม' },
 };
 
 const ERA_MAP: Record<string, Record<AppLang, string>> = {
@@ -112,6 +133,7 @@ const ERA_MAP: Record<string, Record<AppLang, string>> = {
   'الجاهلية': { ar: 'الجاهلية', en: 'Pre-Islamic Era', id: 'Era Pra-Islam', th: 'ยุคก่อนอิสลาม' },
   'صدر الإسلام': { ar: 'صدر الإسلام', en: 'Early Islam', id: 'Awal Islam', th: 'ยุคต้นอิสลาม' },
   'العصر العباسي': { ar: 'العصر العباسي', en: 'Abbasid Era', id: 'Era Abbasiyah', th: 'ยุคอับบาซียะฮ์' },
+  'عصر التدوين': { ar: 'عصر التدوين', en: 'Classical Compilation Era', id: 'Era Kodifikasi Klasik', th: 'ยุคบันทึกวรรณกรรมคลาสสิก' },
 };
 
 const EVIDENCE_LABEL_MAP: Record<string, Record<AppLang, string>> = {
@@ -159,6 +181,18 @@ const EVIDENCE_LABEL_MAP: Record<string, Record<AppLang, string>> = {
     en: 'Creative Tools',
     id: 'Perangkat Kreatif',
     th: 'เครื่องมือสร้างสรรค์',
+  },
+  'سيرة نبوية': {
+    ar: 'سيرة نبوية',
+    en: 'Prophetic Biography (Sirah)',
+    id: 'Sirah Nabawiyah',
+    th: 'ซีเราะฮ์ (ชีวประวัติท่านศาสดา)',
+  },
+  'أثر تاريخي': {
+    ar: 'أثر تاريخي',
+    en: 'Historical Chronicle',
+    id: 'Catatan Sejarah',
+    th: 'บันทึกประวัติศาสตร์',
   },
 };
 
@@ -257,8 +291,8 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
     const titles: Record<AppLang, string> = {
       ar: 'السندباد البحري',
       en: 'Sinbad the Sailor',
-      id: 'Sindbad si Pelaut',
-      th: 'สินแบดนักเดินเรือ',
+      id: 'Sinbad si Pelaut',
+      th: 'ซินแบดนักเดินเรือ',
     };
     const regions: Record<AppLang, string> = {
       ar: 'البصرة وبغداد — الخليج العربي',
@@ -269,8 +303,8 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
     const summaries: Record<AppLang, string> = {
       ar: 'السندباد الحمّال يلتقي السندباد البحري في بغداد، وتبدأ الرحلة الأولى من البصرة نحو الجزيرة التي كانت حوتاً ومملكة مِهرجان.',
       en: 'Sinbad the Porter meets Sinbad the Sailor in Baghdad, opening the first voyage from Basra to the whale-island and the Kingdom of Mihrajan.',
-      id: 'Sindbad si Pengangkut bertemu Sindbad si Pelaut di Baghdad, membuka pelayaran pertama dari Basra menuju pulau paus dan Kerajaan Mihrajan.',
-      th: 'สินแบดคนหาบของพบสินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
+      id: 'Sinbad si Pengangkut bertemu Sinbad si Pelaut di Baghdad, membuka pelayaran pertama dari Basra menuju pulau paus dan Kerajaan Mihrajan.',
+      th: 'ซินแบดคนหาบของพบซินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
     };
     const storyTypeLabels: Record<AppLang, string> = {
       ar: 'قصة',
@@ -278,18 +312,27 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       id: 'Kisah',
       th: 'นิทาน',
     };
-    const sourceTitles: Record<AppLang, string> = {
-      ar: 'ألف ليلة وليلة — حكايات السندباد البحري',
-      en: 'One Thousand and One Nights — Voyages of Sinbad',
-      id: 'Seribu Satu Malam — Pelayaran Sindbad',
-      th: 'อาหรับราตรี — การเดินทางของสินแบด',
-    };
-    const sourceAuthors: Record<AppLang, string> = {
-      ar: 'التراث العربي الكلاسيكي',
-      en: 'Classical Arabic Heritage',
-      id: 'Warisan Arab Klasik',
-      th: 'มรดกวรรณกรรมอาหรับคลาสสิก',
-    };
+    if (lang === 'ar') {
+      return {
+        ...entry,
+        name: titles.ar,
+        typeLabel: storyTypeLabels.ar,
+        entryType: storyTypeLabels.ar,
+        region: regions.ar,
+        summary: summaries.ar,
+        hasMissingTranslation: false,
+      };
+    }
+    const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.en;
+    const legacyLf = bundle.myths?.['lf-sinbad'];
+    const localizedSources: MythSource[] =
+      Array.isArray(legacyLf?.sources) && legacyLf.sources.length > 0
+        ? legacyLf.sources
+        : entry.sources;
+    const localizedTimeline: MythTimelinePoint[] =
+      Array.isArray(legacyLf?.timeline) && legacyLf.timeline.length > 0
+        ? legacyLf.timeline
+        : entry.timeline;
     return {
       ...entry,
       name: titles[lang] || entry.name,
@@ -297,17 +340,8 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       entryType: storyTypeLabels[lang] || entry.typeLabel,
       region: regions[lang] || entry.region,
       summary: summaries[lang] || entry.summary,
-      timeline: (entry.timeline ?? []).map((pt, idx) => ({
-        ...pt,
-        note: idx === 0 ? (summaries[lang] || pt.note) : pt.note,
-      })),
-      sources: [
-        {
-          title: sourceTitles[lang] || sourceTitles.ar,
-          author: sourceAuthors[lang] || sourceAuthors.ar,
-          year: '9th–10th CE',
-        },
-      ],
+      timeline: localizedTimeline,
+      sources: localizedSources,
       hasMissingTranslation: false,
     };
   }
@@ -317,7 +351,7 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       ar: 'عنترة بن شدّاد',
       en: 'Antarah ibn Shaddad',
       id: 'Antarah bin Syaddad',
-      th: 'อันทาราห์ อิบน์ ชัดดาด',
+      th: 'อันตะเราะฮ์ อิบน์ ชัดดาด',
     };
     const regions: Record<AppLang, string> = {
       ar: 'ديار بني عبس — نجد',
@@ -329,7 +363,7 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       ar: 'سيرة الفارس والشاعر عنترة بن شدّاد العبسي: من العبودية ورعي الإبل في ديار بني عبس إلى الحرية والمجد وحب عبلة.',
       en: 'The heroic saga of Antarah ibn Shaddad al-Absi: from bondage and tending camels in Banu Abs to freedom, chivalry, and Abla.',
       id: 'Kisah kepahlawanan Antarah bin Syaddad al-Absi: dari perbudakan di tanah Bani Abs menuju kemerdekaan, kehormatan, dan Abla.',
-      th: 'มหากาพย์วีรบุรุษแห่งอันทาราห์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
+      th: 'มหากาพย์วีรบุรุษแห่งอันตะเราะฮ์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
     };
     const typeLabels: Record<AppLang, string> = {
       ar: 'سيرة بطولية',
@@ -337,17 +371,121 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       id: 'Biografi Kepahlawanan',
       th: 'ชีวประวัติวีรบุรุษ',
     };
-    const sourceTitles: Record<AppLang, string> = {
-      ar: 'سيرة عنترة بن شدّاد وديوانه',
-      en: 'Sirat Antarah & Diwan',
-      id: 'Sirat Antarah & Diwan',
-      th: 'ซีเราะฮ์อันทาราห์และดีวาน',
+    if (lang === 'ar') {
+      return {
+        ...entry,
+        name: titles.ar,
+        typeLabel: typeLabels.ar,
+        entryType: typeLabels.ar,
+        region: regions.ar,
+        summary: summaries.ar,
+        hasMissingTranslation: false,
+      };
+    }
+    const bundle = CONTENT_BY_LANG[lang] ?? CONTENT_BY_LANG.en;
+    const legacyAntarah = bundle.myths?.['myth-antarah'];
+    const localizedSources: MythSource[] =
+      Array.isArray(legacyAntarah?.sources) && legacyAntarah.sources.length > 0
+        ? legacyAntarah.sources
+        : entry.sources;
+    const localizedTimeline: MythTimelinePoint[] =
+      Array.isArray(legacyAntarah?.timeline) && legacyAntarah.timeline.length > 0
+        ? legacyAntarah.timeline
+        : entry.timeline;
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimeline,
+      sources: localizedSources,
+      hasMissingTranslation: false,
     };
-    const sourceAuthors: Record<AppLang, string> = {
-      ar: 'شعر موثّق وسيرة شعبية',
-      en: 'Classical Arabic Heritage',
-      id: 'Warisan Arab Klasik',
-      th: 'มรดกวรรณกรรมอาหรับคลาสสิก',
+  }
+
+  if (entry.id === 'city-of-brass') {
+    const titles: Record<AppLang, string> = {
+      ar: 'مدينة النحاس',
+      en: 'The City of Brass',
+      id: 'Kota Tembaga',
+      th: 'เมืองทองเหลือง',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'موقع أسطوري تقريبي',
+      en: 'Approximate Legendary Location',
+      id: 'Lokasi Legendaris Perkiraan',
+      th: 'ตำแหน่งในตำนานโดยประมาณ',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'رحلة موسى بن نصير والشيخ عبد الصمد من القيروان عبر الصحراء الكبرى: من الفارس الحجري والجنّي المحبوس في العمود الأسود إلى أسوار مدينة النحاس الصامتة ولوح الملكة تدمر.',
+      en: 'Musa ibn Nusayr and Sheikh Abd al-Samad journey from Qayrawan across the Sahara—past the Stone Horseman and the Jinni in the black pillar to the silent walls of brass and Queen Tadmur’s tablet.',
+      id: 'Ekspedisi Musa bin Nusayr dan Syekh Abdus Samad dari Qairawan melintasi gurun—melewati Penunggang Kuda Batu dan Jin di tiang hitam menuju Kota Tembaga dan prasasti Ratu Tadmur.',
+      th: 'การเดินทางของมูซา อิบน์ นุศ็อยร์ และชัยค์ อับดุลซอมาดจากกอยร็อวานข้ามทะเลทราย—ผ่านอัศวินหินและญินในเสาดำสู่กำแพงทองเหลืองอันเงียบงันและแผ่นจารึกของราชินีทัดมูร์',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'فلكلور',
+      en: 'Folklore',
+      id: 'Cerita Rakyat',
+      th: 'คติชน',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        {
+          title: 'حكاية من ألف ليلة وليلة (إعادة صياغة أصلية) — Tale from One Thousand and One Nights',
+          author: 'Classical Arabic Folklore',
+          year: '9th–10th CE',
+        },
+      ],
+      id: [
+        {
+          title: 'حكاية من ألف ليلة وليلة (إعادة صياغة أصلية) — Kisah dari Seribu Satu Malam',
+          author: 'Cerita Rakyat Arab Klasik',
+          year: 'Abad ke-9–10 M',
+        },
+      ],
+      th: [
+        {
+          title: 'حكاية من ألف ليلة وليلة (إعادة صياغة أصلية) — นิทานจากพันหนึ่งราตรี',
+          author: 'คติชนอาหรับคลาสสิก',
+          year: 'คริสต์ศตวรรษที่ 9–10',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'صدر الإسلام',
+          note: 'Literary setting: Governor Musa ibn Nusayr and Sheikh Abd al-Samad depart from Qayrawan toward the western Sahara.',
+        },
+        {
+          era: 'العصر العباسي',
+          note: 'Recorded in One Thousand and One Nights as a reflective desert parable on vanity and mortality.',
+        },
+      ],
+      id: [
+        {
+          era: 'صدر الإسلام',
+          note: 'Latar kisah: Musa bin Nusayr dan Syekh Abdus Samad bertolak dari Qairawan menuju gurun barat.',
+        },
+        {
+          era: 'العصر العباسي',
+          note: 'Dibukukan dalam Seribu Satu Malam sebagai hikayat perenungan tentang kefanaan dunia.',
+        },
+      ],
+      th: [
+        {
+          era: 'صدر الإسلام',
+          note: 'ฉากหลังในเรื่องเล่า: มูซา อิบน์ นุศ็อยร์ และชัยค์ อับดุลซอมาดออกเดินทางจากเมืองกอยร็อวานสู่ทะเลทรายตะวันตก',
+        },
+        {
+          era: 'العصر العباسي',
+          note: 'บันทึกไว้ในนิทานพันหนึ่งราตรีในฐานะอุทาหรณ์ว่าด้วยความไม่จีรังของอำนาจและทรัพย์สมบัติ',
+        },
+      ],
     };
     return {
       ...entry,
@@ -356,17 +494,501 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       entryType: typeLabels[lang] || entry.entryType,
       region: regions[lang] || entry.region,
       summary: summaries[lang] || entry.summary,
-      timeline: (entry.timeline ?? []).map((pt, idx) => ({
-        ...pt,
-        note: idx === 0 ? (summaries[lang] || pt.note) : pt.note,
-      })),
-      sources: [
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'zohra-and-the-ghoula') {
+    const titles: Record<AppLang, string> = {
+      ar: 'زهرة والغولة',
+      en: 'Zohra and the Ghoula',
+      id: 'Zohra dan Sang Ghoula',
+      th: 'ซอห์ราและกูลาห์',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'قرية خيالية على الساحل التونسي',
+      en: 'Fictional village on the Tunisian coast',
+      id: 'Desa fiktif di pesisir Tunisia',
+      th: 'หมู่บ้านสมมติบนชายฝั่งตูนิเซีย',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'في قرية أمّ الزيتون زمن الجفاف، تنزل زهرة إلى الماجل القديم لاسترداد اسم أخيها سليم من الغولة، فتواجه ثلاثة ألغاز وتكتشف حكاية ضاوية.',
+      en: 'In the olive-grove village of Umm al-Zaytun during a bitter drought, twelve-year-old Zohra descends into the old stone cistern to reclaim her little brother’s stolen name from the Ghoula through three riddles and quiet compassion.',
+      id: 'Di desa pesisir Umm al-Zaitun saat kemarau panjang, Zohra menuruni waduk batu tua (Majel) demi merebut kembali nama adiknya dari Sang Ghoula melalui tiga teka-teki dan janji yang setia.',
+      th: 'ในหมู่บ้านริมชายฝั่งอุมมุซซัยตูนยามแห้งแล้ง ซอห์ราไต่ลงสู่บ่อเก็บน้ำโบราณเพื่อทวงคืนชื่อของน้องชายจากกูลาห์ด้วยปริศนาสามข้อและความเห็นใจ',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'فلكلور',
+      en: 'Folklore',
+      id: 'Cerita Rakyat',
+      th: 'คติชน',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
         {
-          title: sourceTitles[lang] || sourceTitles.ar,
-          author: sourceAuthors[lang] || sourceAuthors.ar,
-          year: '6th CE',
+          title: 'حكاية على روح الفلكلور المغاربي (صياغة أصلية) — Original Maghrebi Folklore Tale',
+          author: 'Maghrebi Folklore Inspiration',
+          year: 'Original Composition',
         },
       ],
+      id: [
+        {
+          title: 'حكاية على روح الفلكلور المغاربي (صياغة أصلية) — Kisah Cerita Rakyat Maghribi',
+          author: 'Inspirasi Cerita Rakyat Maghribi',
+          year: 'Karya Asli',
+        },
+      ],
+      th: [
+        {
+          title: 'حكاية على روح الفلكلور المغاربي (صياغة أصلية) — นิทานพื้นบ้านมัฆริบ',
+          author: 'แรงบันดาลใจจากคติชนมัฆริบ',
+          year: 'ประพันธ์ขึ้นใหม่',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'Maghrebi Folklore',
+          note: 'Inspired by Tunisian and Maghrebi oral tales of the Ghoula, subterranean cisterns (Majel), and folk riddles.',
+        },
+      ],
+      id: [
+        {
+          era: 'Cerita Rakyat Maghribi',
+          note: 'Terinspirasi dari tradisi lisan Tunisia dan Maghribi tentang Ghoula, waduk batu Majel, dan teka-teki rakyat.',
+        },
+      ],
+      th: [
+        {
+          era: 'คติชนมัฆริบ',
+          note: 'ได้รับแรงบันดาลใจจากนิทานมุขปาฐะของตูนิเซียและมัฆริบว่าด้วยกูลาห์ บ่อเก็บน้ำมาเจล และปริศนาพื้นบ้าน',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'saba-marib') {
+    const titles: Record<AppLang, string> = {
+      ar: 'سبأ ومأرب',
+      en: 'Saba and the Marib Dam',
+      id: 'Saba dan Bendungan Marib',
+      th: 'สะบะอ์และเขื่อนมาริบ',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'مأرب (موقع حقيقي)',
+      en: 'Marib (Real Historical Site)',
+      id: 'Marib (Situs Bersejarah Asli)',
+      th: 'มาริบ (สถานที่จริงทางประวัติศาสตร์)',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'قصة مملكة سبأ وجنّتيها في مأرب، ونبوءة طريفة الكاهنة برؤية عمرو بن عامر للجرذ في السدّ، ثم سيل العرم وتفرّق القبائل أيدي سبأ.',
+      en: 'The chronicle of Saba and its two lush gardens at Marib: Tarifa the Seeress’s warning, Amr ibn Amir spotting the rat in the dam wall, the Flood of al-Arim, and the dispersion of the tribes.',
+      id: 'Kisah Kerajaan Saba dan dua kebun subur di Marib: mimpi Tarifah sang Peramal, Amr bin Amir melihat tikus bendungan, banjir Al-‘Arim, hingga berpencarnya suku-suku Saba.',
+      th: 'เรื่องเล่าแห่งอาณาจักรสะบะอ์และสวนสองฝั่งที่มาริบ คำทำนายของตะรีฟะฮ์ อัมร์ บิน อามิรกับหนูแห่งเขื่อน อุทกภัยอัลอะริม และการกระจัดกระจายของชนเผ่า',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'فلكلور',
+      en: 'Folklore',
+      id: 'Cerita Rakyat',
+      th: 'คติชน',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        {
+          title: 'Verses from Surah Saba (34:15–16) & traditional chronicles; the Marib Dam is a real archaeological site in Yemen',
+          author: 'Noble Qur’an & Classical Arabic Chronicles',
+          year: 'Historical Heritage',
+        },
+      ],
+      id: [
+        {
+          title: 'Ayat Surah Saba’ (15–16) & riwayat kitab akhbar; Bendungan Marib adalah situs arkeologi nyata di Yaman',
+          author: 'Al-Qur’an & Kitab Akhbar Klasik',
+          year: 'Warisan Sejarah',
+        },
+      ],
+      th: [
+        {
+          title: 'โองการซูเราะฮ์สะบะอ์ (15-16) และบันทึกทางประวัติศาสตร์ โดยเขื่อนมาริบเป็นโบราณสถานจริงในเยเมน',
+          author: 'อัลกุรอานและบันทึกประวัติศาสตร์อาหรับ',
+          year: 'มรดกทางประวัติศาสตร์',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'جاهلية',
+          note: 'Rise of the Kingdom of Saba at Marib, Queen Bilqis’s era of counsel, and construction of the Great Dam between two mountains.',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'Recalled in Surah Saba (34:15–16) as a lasting historical sign of gratitude, stewardship, and the dispersion after the Flood of al-Arim.',
+        },
+      ],
+      id: [
+        {
+          era: 'جاهلية',
+          note: 'Kejayaan Kerajaan Saba di Marib, kepemimpinan Ratu Bilqis, dan pembangunan Bendungan Marib di antara dua gunung.',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'Diabadikan dalam Surah Saba’ (15–16) sebagai pelajaran tentang syukur, amanah, dan berpencarnya kaum setelah banjir Al-‘Arim.',
+        },
+      ],
+      th: [
+        {
+          era: 'جاهلية',
+          note: 'ยุคเรืองอำนาจของอาณาจักรสะบะอ์ที่มาริบ รัชสมัยราชินีบิลกีส และการสร้างเขื่อนยักษ์ระหว่างหุบเขา',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'ถูกกล่าวถึงในซูเราะฮ์สะบะอ์ (15-16) เป็นอุทาหรณ์เรื่องความกตัญญูและมหาอุทกภัยอัลอะริม',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'samawal') {
+    const titles: Record<AppLang, string> = {
+      ar: 'السموأل بن عادياء',
+      en: "Samaw'al ibn Adiya",
+      id: "Samau'al bin 'Adiya",
+      th: 'สะมะวัล อิบน์ อะดียา',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'تيماء (موقع حقيقي)',
+      en: 'Tayma (Real Historical Site)',
+      id: 'Tayma (Situs Bersejarah Asli)',
+      th: 'ไตมา (สถานที่จริงทางประวัติศาสตร์)',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'قصة السموأل بن عاديا في حصن الأبلق بتيماء وحفظه لأمانة دروع امرئ القيس أمام حصار الحارث بن أبي شمر الغسّاني حتى صار مثلاً في الوفاء. (ملاحظة: تيماء موقع حقيقي، أما الموضع الدقيق لحصن الأبلق فغير محدد على وجه اليقين).',
+      en: "The story of Samaw'al ibn Adiya at the Fortress of al-Ablaq in Tayma, guarding Imru' al-Qais's entrusted armor through siege. (Note: Tayma is a real oasis, while the exact spot of al-Ablaq is uncertain.)",
+      id: "Kisah Samau'al bin 'Adiya di Benteng Al-Ablaq, Tayma, yang menjaga baju zirah amanah Imru' al-Qais meski dikepung. (Catatan: Tayma situs nyata, sedangkan lokasi pasti Al-Ablaq belum dipastikan.)",
+      th: 'เรื่องราวของสะมะวัล อิบน์ อะดียา ณ ป้อมอัลอับลักในไตมา ผู้รักษาเกราะที่อิมรุอุลก็อยส์ฝากไว้จนเป็นตำนานแห่งความซื่อสัตย์ (หมายเหตุ: ไตมาเป็นสถานที่จริง แต่ตำแหน่งแน่ชัดของป้อมอัลอับลักยังไม่เป็นที่ยืนยัน)',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'قصة',
+      en: 'Story',
+      id: 'Kisah',
+      th: 'นิทาน',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        {
+          title: 'Accounts from classical Arabic literature and chronicles (varying in some details); Tayma is a real archaeological site in northern Hijaz',
+          author: 'Classical Arabic Literature & Chronicles',
+          year: 'Pre-Islamic Heritage',
+        },
+      ],
+      id: [
+        {
+          title: 'Riwayat dari kitab sastra dan sejarah Arab klasik (berbeda dalam sejumlah rincian); Tayma adalah situs arkeologi nyata di Hijaz utara',
+          author: 'Sastra & Kitab Akhbar Klasik',
+          year: 'Warisan Pra-Islam',
+        },
+      ],
+      th: [
+        {
+          title: 'เรื่องเล่าจากวรรณกรรมและบันทึกประวัติศาสตร์อาหรับโบราณ (แตกต่างกันในบางรายละเอียด) โดยไตมาเป็นโบราณสถานจริงในฮิญาซตอนเหนือ',
+          author: 'วรรณกรรมและพงศาวดารอาหรับโบราณ',
+          year: 'มรดกก่อนอิสลาม',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'جاهلية',
+          note: "Samaw'al ibn Adiya holds the Fortress of al-Ablaq in Tayma, receives Imru' al-Qais's entrusted armor, and endures siege without breaking his oath.",
+        },
+        {
+          era: 'عصر التدوين',
+          note: 'The proverb "More faithful than Samaw’al" enters classical Arabic literature and chronicles.',
+        },
+      ],
+      id: [
+        {
+          era: 'جاهلية',
+          note: "Samau'al bin 'Adiya menjaga Benteng Al-Ablaq di Tayma, menerima amanah baju zirah Imru' al-Qais, dan bertahan dalam pengepungan demi memegang janji.",
+        },
+        {
+          era: 'عصر التدوين',
+          note: "Peribahasa Arab 'Lebih setia daripada Samau'al' dicatat luas dalam kitab sastra klasik.",
+        },
+      ],
+      th: [
+        {
+          era: 'جاهلية',
+          note: 'สะมะวัล อิบน์ อะดียา ครองป้อมอัลอับลักในไตมา รับฝากเกราะจากอิมรุอุลก็อยส์ และยืนหยัดรักษาคำมั่นระหว่างถูกปิดล้อม',
+        },
+        {
+          era: 'عصر التدوين',
+          note: 'สำนวน "ซื่อสัตย์ยิ่งกว่าสะมะวัล" ถูกบันทึกไว้ในวรรณกรรมอาหรับคลาสสิก',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'amr') {
+    const titles: Record<AppLang, string> = {
+      ar: 'عمرو بن عبد ودّ',
+      en: 'Amr ibn Abd Wudd',
+      id: 'Amr bin Abd Wudd',
+      th: 'อัมร์ อิบน์ อับด์วุดด',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'الخندق — المدينة المنورة',
+      en: 'The Trench — Madinah',
+      id: 'Khandaq — Madinah',
+      th: 'สนามเพลาะคานดัก — มะดีนะฮ์',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'قصة عمرو بن عبد ودّ العامري يوم الخندق: حفر الخندق بمشورة سلمان الفارسي، واقتحام فرسان قريش، ومبارزة عليّ بن أبي طالب.',
+      en: 'The historical account of Amr ibn Abd Wudd at the Battle of the Trench: Salman al-Farisi’s defensive trench, the cavalry breach, and the duel with Ali ibn Abi Talib.',
+      id: 'Kisah sejarah Amr bin Abd Wudd pada Perang Khandaq: strategi parit Salman al-Farisi, penyeberangan kavaleri Quraisy, dan duel melawan Ali bin Abi Thalib.',
+      th: 'เรื่องราวทางประวัติศาสตร์ของอัมร์ อิบน์ อับด์วุดด ในสงครามสนามเพลาะ กลยุทธ์การขุดสนามเพลาะของซัลมาน อัลฟาริซี และการดวลกับอะลี อิบน์ อะบีฏอลิบ',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'فارس تاريخي',
+      en: 'Historical Knight',
+      id: 'Kesatria Sejarah',
+      th: 'นักรบในประวัติศาสตร์',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        {
+          title: 'Classical Sirah & Maghazi Chronicles (Ibn Hisham, al-Waqidi, Ibn Sa‘d)',
+          author: 'Classical Historical Sources',
+          year: '5 AH / 627 CE',
+        },
+      ],
+      id: [
+        {
+          title: 'Kitab Sirah & Maghazi Klasik (Ibnu Hisyam, al-Waqidi, Ibnu Sa‘d)',
+          author: 'Sumber Sejarah Klasik',
+          year: '5 H / 627 M',
+        },
+      ],
+      th: [
+        {
+          title: 'บันทึกซีเราะฮ์และมะฆอซีคลาสสิก (อิบน์ ฮิชาม, อัลวาดี, อิบน์ สะอด์)',
+          author: 'แหล่งข้อมูลประวัติศาสตร์คลาสสิก',
+          year: 'ฮ.ศ. 5 / ค.ศ. 627',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'الجاهلية',
+          note: 'Amr ibn Abd Wudd al-Amiri gains renown as a veteran champion of Quraysh.',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'Battle of the Trench (5 AH) in Madinah: Salman al-Farisi counsels digging the trench, followed by the duel between Amr and Ali ibn Abi Talib.',
+        },
+      ],
+      id: [
+        {
+          era: 'الجاهلية',
+          note: 'Amr bin Abd Wudd al-Amiri dikenal luas sebagai salah satu kesatria utama Quraisy.',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'Perang Khandaq (5 H) di Madinah: usulan parit Salman al-Farisi diikuti duel antara Amr dan Ali bin Abi Thalib.',
+        },
+      ],
+      th: [
+        {
+          era: 'الجاهلية',
+          note: 'อัมร์ อิบน์ อับด์วุดด แห่งบนูอามิรเป็นที่เลื่องลือในฐานะยอดนักรบแห่งกุร็อยช์',
+        },
+        {
+          era: 'صدر الإسلام',
+          note: 'สงครามสนามเพลาะ (ฮ.ศ. 5) ที่มะดีนะฮ์ การขุดสนามเพลาะตามคำแนะนำของซัลมาน อัลฟาริซี และการดวลกับอะลี อิบน์ อะบีฏอลิบ',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
+  if (entry.id === 'kulayb-wail') {
+    const titles: Record<AppLang, string> = {
+      ar: 'كليب وائل وحرب البسوس',
+      en: "Kulayb Wa'il and the War of al-Basus",
+      id: 'Kulaib Wail dan Perang Al-Basus',
+      th: 'คุลัยบ์ วาอิล และสงครามอัลบะซูส',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'نجد وشبه الجزيرة العربية (تقريبي)',
+      en: 'Najd and the Arabian Peninsula (approximate)',
+      id: 'Najd dan Jazirah Arab (perkiraan)',
+      th: 'นัจญด์และคาบสมุทรอาหรับ (โดยประมาณ)',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'قصة كليب بن ربيعة التغلبي وحماه وناقة سراب وطعنة جسّاس بن مرّة التي أشعلت حرب البسوس بين تغلب وبكر بن وائل.',
+      en: "The story of Kulayb ibn Rabi'ah, his protected pasture, the camel Sarab, and Jassas ibn Murra's spear that ignited the War of al-Basus between Taghlib and Bakr.",
+      id: "Kisah Kulaib bin Rabi'ah, padang lindungannya, unta Sarab, dan tombak Jassas bin Murrah yang menyulut Perang Al-Basus antara Taghlib dan Bakr.",
+      th: 'เรื่องราวของคุลัยบ์ อิบน์ เราะบีอะฮ์ ทุ่งหญ้าหวงห้าม อูฐซะรอบ และหอกของญัสซาส อิบน์ มุรเราะฮ์ ที่จุดชนวนสงครามอัลบะซูสระหว่างเผ่าตะฆลิบและบักร์',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'تاريخ وأخبار العرب',
+      en: 'Arab History & Akhbar',
+      id: 'Sejarah & Akhbar Arab',
+      th: 'ประวัติศาสตร์และบันทึกอัคบารอาหรับ',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        {
+          title: 'Al-Kamil fi al-Tarikh',
+          author: 'Ibn al-Athir',
+          year: 'd. 630 AH',
+        },
+        {
+          title: 'Al-Iqd al-Farid & Kitab al-Aghani',
+          author: 'Ibn Abd Rabbih & Abu al-Faraj al-Isfahani',
+          year: '4th century AH',
+        },
+        {
+          title: "Majma' al-Amthal & Ayyam al-Arab Chronicles",
+          author: 'Al-Maydani & Classical Chroniclers',
+          year: 'Late 5th century CE (approximate)',
+        },
+      ],
+      id: [
+        {
+          title: 'Al-Kamil fi al-Tarikh',
+          author: 'Ibnu al-Atsir',
+          year: 'w. 630 H',
+        },
+        {
+          title: 'Al-Iqd al-Farid & Kitab al-Aghani',
+          author: 'Ibnu Abd Rabbih & Abu al-Faraj al-Isfahani',
+          year: 'Abad ke-4 H',
+        },
+        {
+          title: "Majma' al-Amtsal & Kitab Ayyam al-Arab",
+          author: 'Al-Maidani & Para Penutur Klasik',
+          year: 'Akhir abad ke-5 M (perkiraan)',
+        },
+      ],
+      th: [
+        {
+          title: 'อัลกามิล ฟิ อัตตารีค',
+          author: 'อิบน์ อัลอะซีร์',
+          year: 'ฮ.ศ. 630',
+        },
+        {
+          title: 'อัลอิกด์ อัลฟะรีด และ กิตาบ อัลอะฆอนี',
+          author: 'อิบน์ อับด์ ร็อบบิฮ์ และ อัลอิศฟะฮานี',
+          year: 'ศตวรรษที่ 4 ฮ.ศ.',
+        },
+        {
+          title: 'มัจมะอ์ อัลอัมซาล และบันทึกอัยยามุลอะร็อบ',
+          author: 'อัลมัยดานี และนักประวัติศาสตร์คลาสสิก',
+          year: 'ปลายศตวรรษที่ 5 (โดยประมาณ)',
+        },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'جاهلية',
+          note: "Kulayb ibn Rabi'ah rises as leader of Taghlib after the Day of Khazaz, protects his hima pasture, and weds Jalila bint Murra of Bakr.",
+        },
+        {
+          era: 'حرب البسوس',
+          note: "The shooting of Sarab and Jassas's spear spark forty years of conflict between Taghlib and Bakr, drawing in al-Zir Salem and al-Harith ibn Abbad.",
+        },
+      ],
+      id: [
+        {
+          era: 'جاهلية',
+          note: "Kulaib bin Rabi'ah memimpin Taghlib setelah Hari Khazaz, menjaga tanah larangannya, dan menikahi Jalilah binti Murrah dari Bakr.",
+        },
+        {
+          era: 'حرب البسوس',
+          note: 'Panah terhadap unta Sarab dan tombak Jassas menyulut perang puluhan tahun antara Taghlib dan Bakr yang melibatkan Muhalhil dan al-Harits bin Abbad.',
+        },
+      ],
+      th: [
+        {
+          era: 'جاهلية',
+          note: 'คุลัยบ์ อิบน์ เราะบีอะฮ์ ขึ้นเป็นผู้นำเผ่าตะฆลิบหลังศึกค็อซซาซและสมรสกับญะลีละฮ์ บินต์ มุรเราะฮ์ แห่งบักร์',
+        },
+        {
+          era: 'حرب البسوس',
+          note: 'เหตุการณ์ยิงอูฐซะรอบและหอกของญัสซาสจุดชนวนสงครามอัลบะซูสอันยาวนานระหว่างตะฆลิบและบักร์',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
       hasMissingTranslation: false,
     };
   }
@@ -444,6 +1066,23 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
       })
     : undefined;
 
+  const mergedBlocks: MythContentBlock[] | undefined = Array.isArray(entry.blocks)
+    ? entry.blocks.map((blk, idx) => {
+        const trBlk = Array.isArray(tr.blocks) ? tr.blocks[idx] : undefined;
+        if (!trBlk) {
+          markMissing();
+          return blk;
+        }
+        return {
+          ...blk,
+          text: blk.text ? nonEmptyStr(trBlk.text, blk.text, markMissing) : blk.text,
+          lines: Array.isArray(blk.lines)
+            ? mergeStringArray(trBlk.lines, blk.lines, markMissing)
+            : blk.lines,
+        };
+      })
+    : undefined;
+
   return {
     ...entry,
     name: nonEmptyStr(tr.name, entry.name, markMissing),
@@ -451,9 +1090,11 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
     entryType: entry.entryType
       ? nonEmptyStr(tr.entryType ?? tr.typeLabel, entry.entryType, markMissing)
       : undefined,
+    period: entry.period ? nonEmptyStr(tr.period, entry.period, markMissing) : undefined,
     region: nonEmptyStr(tr.region, entry.region, markMissing),
     summary: nonEmptyStr(tr.summary, entry.summary, markMissing),
     body: mergeStringArray(tr.body, entry.body, markMissing),
+    blocks: mergedBlocks,
     sources: mergedSources,
     timeline: mergedTimeline,
     mythTradition: entry.mythTradition

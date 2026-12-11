@@ -8,6 +8,7 @@ import {
   Award,
   RotateCcw,
   Check,
+  Copy,
 } from 'lucide-react';
 import { Card } from '../primitives/Card';
 import {
@@ -28,6 +29,8 @@ import {
 } from '../../services/subscription';
 import { useI18n } from '../../i18n/i18n';
 import { isDocumentedEvidenceLabel } from '../../content';
+import { copyFormattedTextAsync } from '../../utils/clipboard';
+import { formatChapterCopyText, countCopyWords } from '../../utils/copyTemplates';
 
 export interface LongFormReaderSectionProps {
   entry: LongFormEntryData;
@@ -52,6 +55,14 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
 
   const [subDetails, setSubDetails] = useState(() => storage.getSubscriptionDetails());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [copiedChapterId, setCopiedChapterId] = useState<string | null>(null);
+  const copyTimerRef = React.useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const entryId = entry?.id ?? '';
   const isPartial = entry?.status === 'PARTIAL';
@@ -140,6 +151,48 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
     setLocalHasPremiumMonthly(activeNow);
     setSubDetails(storage.getSubscriptionDetails());
     onPremiumChange?.(activeNow);
+  };
+
+  const handleCopyChapter = async (
+    ch: LongFormChapter,
+    chIndex: number,
+    chId: string,
+    chEvidence: string,
+    unlocked: boolean,
+    isCompleteChapter: boolean
+  ) => {
+    if (!unlocked || !isCompleteChapter) return;
+    const paragraphs = Array.isArray(ch?.paragraphs) ? ch.paragraphs.filter(Boolean) : [];
+    if (paragraphs.length === 0) return;
+
+    let copiedWords = 0;
+    const ok = await copyFormattedTextAsync(() => {
+      const bodyText = paragraphs.join('\n\n');
+      copiedWords = countCopyWords(bodyText);
+      return formatChapterCopyText({
+        chapterIndex: chIndex,
+        title: ch?.title ?? '',
+        text: bodyText,
+        evidenceLabel: chEvidence,
+      });
+    });
+
+    if (ok) {
+      if (copyTimerRef.current !== null) clearTimeout(copyTimerRef.current);
+      setCopiedChapterId(chId);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedChapterId(null);
+        copyTimerRef.current = null;
+      }, 2000);
+      setToastMessage(t('article.copiedChapterToast'));
+      logAnalyticsEvent('copy_chapter', {
+        entry_id: entryId,
+        chapter_index: chIndex,
+        words: copiedWords,
+      });
+    } else {
+      setToastMessage(t('article.copyErrorToast'));
+    }
   };
 
   const getEvidenceColors = (label: string) => {
@@ -370,13 +423,56 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
                 </div>
               </div>
 
-              {/* Chapter Title */}
-              <h4
-                style={{ color: tokens.deepAccent }}
-                className="font-['Aref_Ruqaa',serif] text-lg font-bold leading-snug"
-              >
-                {chapter?.title ?? ''}
-              </h4>
+              {/* Chapter Title & Chapter Copy Action */}
+              <div className="flex items-center gap-2 flex-wrap">
+                <span
+                  style={{
+                    backgroundColor: tokens.surface,
+                    color: tokens.textSecondary,
+                    borderColor: tokens.borderSubtle,
+                  }}
+                  className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full border shrink-0"
+                >
+                  #{chIndex + 1}
+                </span>
+                {!unlocked ? (
+                  <Lock
+                    size={14}
+                    strokeWidth={1.9}
+                    style={{ color: '#4A90D9' }}
+                    className="shrink-0"
+                    aria-label={t('longForm.lockedBadge')}
+                  />
+                ) : isCompleteChapter && paragraphs.length > 0 ? (
+                  <button
+                    type="button"
+                    data-testid={`long-copy-chapter-btn-${chId}`}
+                    onClick={() =>
+                      handleCopyChapter(chapter, chIndex, chId, chEvidence, unlocked, isCompleteChapter)
+                    }
+                    aria-label={t('article.copyChapter')}
+                    title={t('article.copyChapter')}
+                    style={{
+                      backgroundColor: tokens.surface,
+                      borderColor: tokens.border,
+                      color: tokens.deepAccent,
+                    }}
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-xl border shadow-2xs hover:opacity-85 active:scale-95 transition-all cursor-pointer shrink-0"
+                  >
+                    {copiedChapterId === chId ? (
+                      <Check size={15} strokeWidth={1.9} style={{ color: tokens.deepAccent }} />
+                    ) : (
+                      <Copy size={15} strokeWidth={1.9} />
+                    )}
+                  </button>
+                ) : null}
+                <h4
+                  style={{ color: tokens.deepAccent }}
+                  className="font-['Aref_Ruqaa',serif] text-lg font-bold leading-snug"
+                >
+                  {chapter?.title ?? ''}
+                </h4>
+              </div>
 
               {/* Per-Chapter Progress Bar */}
               {chProgress > 0 && (

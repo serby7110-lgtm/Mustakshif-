@@ -372,7 +372,7 @@ export const CREATURES_CATALOG: CreatureEntry[] = [
     id: 'being-naga-air',
     entityId: 'water-naga',
     kind: 'creature',
-    culture: 'indonesian',
+    culture: 'southeast_asian',
     name: {
       ar: 'ناغا الينابيع والغابات',
       en: 'Water Naga',
@@ -500,11 +500,11 @@ export const CREATURES_CATALOG: CreatureEntry[] = [
     id: 'being-rukh',
     entityId: 'rukh',
     kind: 'creature',
-    culture: 'arabian',
+    culture: 'indian_ocean',
     name: {
       ar: 'طائر الرُخ',
-      en: 'The Roc (Al-Rukh)',
-      id: 'Burung Rukh',
+      en: 'Al-Rukh',
+      id: 'Al-Rukh',
       th: 'นกรุคห์',
     },
     epithet: {
@@ -526,6 +526,6 @@ export const CREATURES_CATALOG: CreatureEntry[] = [
       th: ['การเดินทางของซินแบด', 'หมู่เกาะมหาสมุทรอินเดีย', 'ไข่มหึมา'],
     },
     image: '/images/entities/rukh.webp',
-    storyIds: ['lf-sinbad', 'myth-anqa'],
+    storyIds: ['sinbad', 'myth-anqa'],
   },
 ];

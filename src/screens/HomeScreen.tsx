@@ -49,6 +49,7 @@ import { getEstimatedReadingTime, formatReadingTime } from '../utils/readingTime
 import { useTheme } from '../theme/ThemeContext';
 import { EntityMedia } from '../components/primitives/EntityMedia';
 import { SurpriseMeButton } from '../components/primitives/SurpriseMeButton';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
 
 const ANQA_BANNER_IMG = '/images/stories/anqa-oasis-banner.webp';
 import { logAnalyticsEvent } from '../lib/firebase';
@@ -57,9 +58,11 @@ import { getLocalizedEntry, getLocalizedCivilization, localizeTag } from '../con
 import {
   CONTENT_CATALOG,
   getCultureLabel,
+  getModularStoryChapterOutlines,
   getTagLabel,
   getTypeLabel,
 } from '../content/catalog';
+import type { StoryPartId } from '../content/storyParser';
 import type { ContentType } from '../content/catalogTypes';
 import {
   filterContentItems,
@@ -88,7 +91,12 @@ const CrystalBallIcon = ({ size = 20, className = '' }: { size?: number; classNa
 );
 
 export interface HomeScreenProps {
-  onSelectEntry: (entry: MythEntry, chapterIndex?: number, paragraphIndex?: number) => void;
+  onSelectEntry: (
+    entry: MythEntry,
+    chapterIndex?: number,
+    paragraphIndex?: number,
+    partId?: StoryPartId
+  ) => void;
   onOpenProfile?: () => void;
   onSelectCategoryFilter?: (category: MythCategory) => void;
   savedIds: string[];
@@ -119,7 +127,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const { t, lang, dir } = useI18n();
   const { tokens, isDark } = useTheme();
   const effectivePremium = isPremiumActive ?? storage.hasPremiumMonthly();
-  const azamaCount = useMemo(() => ContentRepo.getAzamaEntries().length, []);
+  const azamaEntries = useMemo(() => ContentRepo.getAzamaEntries(), []);
+  const azamaCount = azamaEntries.length;
   const taxonomyCategories = useMemo(() => ContentRepo.getTaxonomyMythCategories(), []);
   const azamaCollectionMeta = useMemo(() => ContentRepo.getTaxonomyCollections().azama, []);
 
@@ -206,6 +215,55 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       .map((e) => getLocalizedEntry(e, lang));
     return showAllMostRead ? selected : selected.slice(0, 3);
   }, [showAllMostRead, lang]);
+
+  const explorerGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        filteredCatalog.slice(0, 6).map((item) =>
+          item.image
+            ? {
+                id: item.id,
+                src: item.image,
+                caption: item.title[lang] || item.title.ar,
+              }
+            : null
+        )
+      ),
+    [filteredCatalog, lang]
+  );
+
+  const civStripGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        allCivilizations.map((civ) => {
+          const civImg = getCivImageUrl(civ.id);
+          return civImg
+            ? {
+                id: civ.id,
+                src: civImg,
+                caption: civ.name ?? '',
+              }
+            : null;
+        })
+      ),
+    [allCivilizations]
+  );
+
+  const mostReadGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        mostReadEntries.map((entry) =>
+          entry.heroImage
+            ? {
+                id: entry.id,
+                src: resolveHeroImageUrl(entry.heroImage) ?? entry.heroImage,
+                caption: entry.name ?? '',
+              }
+            : null
+        )
+      ),
+    [mostReadEntries]
+  );
 
   const rawAllEntries = useMemo(() => getAllEntries() ?? [], []);
   const allEntries = useMemo(
@@ -459,6 +517,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   className="text-xs font-['Cairo',sans-serif] mt-0.5 truncate"
                 >
                   {lastRead.chapterTitle || t('home.previousChapter')}
+                  {lastRead.lastPartId
+                    ? ` • ${
+                        lastRead.lastPartId === 'emotional'
+                          ? t('story.partEmotional')
+                          : t('story.partSira')
+                      }`
+                    : ''}
                 </p>
 
                 {/* Progress bar */}
@@ -478,7 +543,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
               <button
                 type="button"
-                onClick={() => onSelectEntry(lastReadEntry, safeChapterIdx, lastRead.paragraphIndex)}
+                onClick={() =>
+                  onSelectEntry(
+                    lastReadEntry,
+                    safeChapterIdx,
+                    lastRead.paragraphIndex,
+                    lastRead.lastPartId
+                  )
+                }
                 style={{
                   backgroundColor: tokens.primaryMint,
                   color: '#0E5C4D',
@@ -726,6 +798,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 {/* 2. Myth entries results */}
                 {searchResults.map(({ entry, matchedField, snippet }) => {
                   const isLocked = Boolean(entry.isPremium) && !effectivePremium;
+                  const outlines = getModularStoryChapterOutlines(entry.id);
                   return (
                     <div
                       key={`myth-${entry.id}`}
@@ -734,87 +807,143 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                         onSelectEntry(entry);
                       }}
                       style={{ borderColor: tokens.borderSubtle }}
-                      className="p-3.5 hover:opacity-90 transition-colors cursor-pointer flex items-center justify-between gap-3 text-start"
+                      className="p-3.5 hover:opacity-90 transition-colors cursor-pointer space-y-2.5 text-start"
                     >
-                      <div
-                        style={{
-                          backgroundColor: tokens.surface,
-                          borderColor: tokens.borderSubtle,
-                        }}
-                        className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
-                      >
-                        <LockedHeroImage
-                          src={entry.heroImage}
-                          alt={entry.name}
-                          isLocked={isLocked}
-                          compact
+                      <div className="flex items-center justify-between gap-3">
+                        <div
+                          style={{
+                            backgroundColor: tokens.surface,
+                            borderColor: tokens.borderSubtle,
+                          }}
+                          className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border"
+                        >
+                          <LockedHeroImage
+                            src={entry.heroImage}
+                            alt={entry.name}
+                            entityId={entry.id}
+                            isLocked={isLocked}
+                            compact
+                          />
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                            <span
+                              style={{ color: tokens.textPrimary }}
+                              className="font-bold text-sm font-['Aref_Ruqaa',serif]"
+                            >
+                              {renderHighlighted(entry?.name ?? '', searchQuery)}
+                            </span>
+                            {!entry.isLongForm && (entry.hasDeepStory || hasDeepStory(entry.id)) && (
+                              <span
+                                style={{
+                                  backgroundColor: tokens.primaryMint,
+                                  color: '#0E5C4D',
+                                }}
+                                className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-0.5"
+                              >
+                                <Sparkles size={9} />
+                                <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
+                              </span>
+                            )}
+                            {entry.isPremium && <PremiumPill />}
+                            {entry.status === 'PARTIAL' && <PartialPill />}
+                            <span
+                              style={{
+                                color: tokens.deepAccent,
+                                backgroundColor: isDark ? 'rgba(127, 209, 174, 0.2)' : 'rgba(127, 209, 174, 0.25)',
+                              }}
+                              className="text-[10px] px-1.5 py-0.5 rounded-md font-semibold"
+                            >
+                              {entry.typeLabel}
+                            </span>
+                            <span
+                              style={{
+                                color: tokens.textSecondary,
+                                backgroundColor: tokens.coolBlueTint,
+                              }}
+                              className="text-[10px] px-1.5 py-0.5 rounded-md font-mono"
+                            >
+                              {getMatchedFieldLabel(matchedField)}
+                            </span>
+                            <span
+                              style={{
+                                color: tokens.deepAccent,
+                                backgroundColor: tokens.surface,
+                              }}
+                              className="text-[10px] px-1.5 py-0.5 rounded-md font-mono border"
+                            >
+                              {formatReadingTime(getEstimatedReadingTime(entry), lang)}
+                            </span>
+                          </div>
+
+                          <p
+                            style={{ color: tokens.textSecondary }}
+                            className="text-xs line-clamp-1 leading-relaxed"
+                          >
+                            {renderHighlighted(snippet || entry.summary, searchQuery)}
+                          </p>
+                        </div>
+
+                        <ChevronLeft
+                          size={16}
+                          style={{ color: tokens.coolBlueAccent }}
+                          className={`shrink-0 ${dir === 'ltr' ? 'rotate-180' : ''}`}
                         />
                       </div>
 
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                          <span
-                            style={{ color: tokens.textPrimary }}
-                            className="font-bold text-sm font-['Aref_Ruqaa',serif]"
-                          >
-                            {renderHighlighted(entry?.name ?? '', searchQuery)}
-                          </span>
-                          {!entry.isLongForm && (entry.hasDeepStory || hasDeepStory(entry.id)) && (
-                            <span
-                              style={{
-                                backgroundColor: tokens.primaryMint,
-                                color: '#0E5C4D',
-                              }}
-                              className="px-2 py-0.5 rounded-full text-[10px] font-bold inline-flex items-center gap-0.5"
-                            >
-                              <Sparkles size={9} />
-                              <span>{t('library.fullStory') || 'حكاية عميقة'}</span>
-                            </span>
-                          )}
-                          {entry.isPremium && <PremiumPill />}
-                          {entry.status === 'PARTIAL' && <PartialPill />}
-                          <span
-                            style={{
-                              color: tokens.deepAccent,
-                              backgroundColor: isDark ? 'rgba(127, 209, 174, 0.2)' : 'rgba(127, 209, 174, 0.25)',
-                            }}
-                            className="text-[10px] px-1.5 py-0.5 rounded-md font-semibold"
-                          >
-                            {entry.typeLabel}
-                          </span>
-                          <span
-                            style={{
-                              color: tokens.textSecondary,
-                              backgroundColor: tokens.coolBlueTint,
-                            }}
-                            className="text-[10px] px-1.5 py-0.5 rounded-md font-mono"
-                          >
-                            {getMatchedFieldLabel(matchedField)}
-                          </span>
-                          <span
-                            style={{
-                              color: tokens.deepAccent,
-                              backgroundColor: tokens.surface,
-                            }}
-                            className="text-[10px] px-1.5 py-0.5 rounded-md font-mono border"
-                          >
-                            {formatReadingTime(getEstimatedReadingTime(entry), lang)}
-                          </span>
-                        </div>
-
-                        <p
-                          style={{ color: tokens.textSecondary }}
-                          className="text-xs line-clamp-1 leading-relaxed"
+                      {outlines.length > 0 && (
+                        <div
+                          data-testid={`home-search-chapters-${entry.id}`}
+                          className="ps-2 space-y-1.5 border-s-2"
+                          style={{ borderColor: tokens.borderSubtle }}
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          {renderHighlighted(snippet || entry.summary, searchQuery)}
-                        </p>
-                      </div>
-
-                      <ChevronLeft
-                        size={16}
-                        style={{ color: tokens.coolBlueAccent }}
-                        className={`shrink-0 ${dir === 'ltr' ? 'rotate-180' : ''}`}
-                      />
+                          {outlines.map((ch) => (
+                            <div
+                              key={ch.id}
+                              className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]"
+                            >
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSearchQuery('');
+                                  onSelectEntry(entry, ch.order - 1, 0);
+                                }}
+                                style={{ color: tokens.textPrimary }}
+                                className="font-bold hover:underline text-start cursor-pointer"
+                              >
+                                {ch.order}. {ch.title}
+                              </button>
+                              <div className="flex items-center gap-1 flex-wrap">
+                                {ch.parts.map((part) => (
+                                  <button
+                                    key={`${ch.id}-${part.id}`}
+                                    type="button"
+                                    data-testid={`home-search-part-${ch.id}-${part.id}`}
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSearchQuery('');
+                                      onSelectEntry(entry, ch.order - 1, 0, part.id);
+                                    }}
+                                    style={{
+                                      backgroundColor: tokens.surface,
+                                      borderColor: tokens.border,
+                                      color: tokens.deepAccent,
+                                    }}
+                                    className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                  >
+                                    {part.id === 'emotional'
+                                      ? t('story.partEmotional')
+                                      : t('story.partSira')}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -833,13 +962,21 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
         <div className="grid grid-cols-2 gap-3 mt-3">
           {taxonomyCategories.map((cat) => {
-            const catCount = getEntriesByCategory(cat.key).length;
+            const catEntries = getEntriesByCategory(cat.key);
+            const catCount = catEntries.length;
             const accentHex = cat.accentHex || '#4A90D9';
             const tileTint = cat.tileTint || '#F2FBF7';
             const needsContrastInk = accentHex.toUpperCase() === '#2FD8E8';
             const inkColor = isDark
               ? (accentHex.toUpperCase() === '#147F6E' ? '#7FD1AE' : accentHex)
               : (needsContrastInk ? '#0E5C4D' : accentHex);
+            const dynamicCategorySub =
+              (cat.key === 'seers' || cat.key === 'sa3aleek') && catEntries.length > 0
+                ? catEntries
+                    .slice(0, 3)
+                    .map((entryItem) => getLocalizedEntry(entryItem, lang).name)
+                    .join(lang === 'ar' ? '، ' : ', ')
+                : null;
 
             const renderCatIcon = () => {
               switch (cat.icon) {
@@ -908,10 +1045,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                     {lang === 'ar' ? cat.label : t(`cat.${cat.key}`, { defaultValue: cat.label })}
                   </span>
                   <span
+                    data-testid={`home-category-sub-${cat.key}`}
                     style={{ color: tokens.textSecondary }}
-                    className="text-[11px] font-['Cairo',sans-serif] font-medium"
+                    className="text-[11px] font-['Cairo',sans-serif] font-medium line-clamp-1 block"
                   >
-                    {lang === 'ar' ? cat.subLabel : t(`cat.${cat.key}Sub`, { defaultValue: cat.subLabel })}
+                    {dynamicCategorySub || (lang === 'ar' ? cat.subLabel : t(`cat.${cat.key}Sub`, { defaultValue: cat.subLabel }))}
                   </span>
                 </div>
               </button>
@@ -993,14 +1131,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           className="relative z-10 rounded-[22px] overflow-hidden shadow-md border cursor-pointer group transition-all duration-300"
         >
           <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-black/40">
-            <img
+            <EntityMedia
               src={ANQA_BANNER_IMG}
-              alt={t('home.heroAlt')}
+              alt={t('home.heroTitle')}
+              entityId="anqa-oasis-banner"
+              entityType="creature"
               className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
-              decoding="async"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end p-5 text-white">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent flex flex-col justify-end p-5 text-white pointer-events-none">
+              <div className="pointer-events-auto flex flex-col justify-end">
               <span
                 style={{
                   color: isDark ? tokens.background : tokens.deepAccent,
@@ -1040,6 +1180,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                 <span className="text-[11px] text-white/90 font-medium">
                   {formatReadingTime(getEstimatedReadingTime(anqaEntry), lang)}
                 </span>
+              </div>
               </div>
             </div>
           </div>
@@ -1109,6 +1250,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               <LockedHeroImage
                 src={storyOfDayItem.image}
                 alt={storyOfDayItem.title[lang] || storyOfDayItem.title.ar}
+                entityId={storyOfDayItem.id}
                 entityType={storyOfDayItem.type === 'story' ? 'hero' : storyOfDayItem.type === 'cosmology' ? 'concept' : 'creature'}
                 isLocked={Boolean(storyOfDayItem.isPremium) && !effectivePremium}
                 className="w-full h-full object-cover"
@@ -1118,7 +1260,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   backgroundColor: '#4A90D9',
                   color: '#FFFFFF',
                 }}
-                className="absolute top-2.5 end-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs"
+                className="absolute top-2.5 end-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-xs pointer-events-none"
               >
                 {t('discover.storyOfDay')}
               </span>
@@ -1288,6 +1430,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <LockedHeroImage
                     src={item.image}
                     alt={item.title[lang] || item.title.ar}
+                    entityId={item.id}
+                    galleryItems={explorerGalleryItems}
                     entityType={item.type === 'story' ? 'hero' : item.type === 'cosmology' ? 'concept' : 'creature'}
                     isLocked={isLocked}
                     compact
@@ -1393,12 +1537,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                       <EntityMedia
                         src={civImg}
                         alt={civ.name}
+                        entityId={civ.id}
+                        galleryItems={civStripGalleryItems}
                         entityType="place"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <div className="absolute top-2 start-2">
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent pointer-events-none" />
+                      <div className="absolute top-2 start-2 pointer-events-none">
                         <span
                           style={{
                             backgroundColor: isDark ? 'rgba(74, 144, 217, 0.4)' : 'rgba(232, 241, 251, 0.95)',
@@ -1410,7 +1556,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                           <span>{civ.era || t('common.undated')}</span>
                         </span>
                       </div>
-                      <div className="absolute bottom-2 inset-x-2.5 flex items-center justify-between text-white text-xs">
+                      <div className="absolute bottom-2 inset-x-2.5 flex items-center justify-between text-white text-xs pointer-events-none">
                         <span className="font-['Aref_Ruqaa',serif] text-base font-bold drop-shadow-sm">
                           {civ.name ?? ''}
                         </span>
@@ -1547,6 +1693,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   <LockedHeroImage
                     src={resolveHeroImageUrl(entry.heroImage)}
                     alt={entry.name}
+                    entityId={entry.id}
+                    galleryItems={mostReadGalleryItems}
                     isLocked={isLocked}
                     compact
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -1582,12 +1730,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   >
                     {entry.summary ?? ''}
                   </p>
-                  <span
-                    style={{ color: tokens.deepAccent }}
-                    className="text-[10px] font-medium mt-1 block"
-                  >
-                    {entry.region ?? ''}
-                  </span>
                 </div>
 
                 {/* End side: Tag pill & reading time */}

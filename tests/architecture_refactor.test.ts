@@ -37,10 +37,10 @@ describe('Mustakshif Single-Source & Modular Architecture Refactor', () => {
       assert.equal(fs.existsSync(path.join(ROOT, rel)), false, `Duplicate asset still exists: ${rel}`);
     }
 
-    assert.equal((mythsJson as unknown[]).length, 62);
+    assert.equal((mythsJson as unknown[]).length, 78);
     assert.equal(Object.keys(storiesJson as Record<string, unknown>).length, 18);
     assert.equal((longformJson as unknown[]).length, 3);
-    assert.equal((azamaJson as unknown[]).length, 85);
+    assert.equal((azamaJson as unknown[]).length, 103);
   });
 
   it('2. Creates every module in app/src/main/java/com/sink/mustakshif/ matching the clean layered architecture', () => {

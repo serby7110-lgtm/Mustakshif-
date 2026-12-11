@@ -1,0 +1,95 @@
+{
+  "id": "amr",
+  "category": "heroes",
+  "type": "story",
+  "culture": "arabian",
+  "cultureKey": "arabian",
+  "origin": {
+    "name": "الخندق — المدينة المنورة",
+    "lat": 24.487,
+    "lng": 39.596
+  },
+  "tags": [
+    "تاريخ"
+  ],
+  "titles": {
+    "ar": "عمرو بن عبد ودّ",
+    "en": "Amr ibn Abd Wudd",
+    "id": "Amr bin Abd Wudd",
+    "th": "อัมร์ อิบน์ อับด์วุดด"
+  },
+  "isPremium": false,
+  "isHistorical": true,
+  "entryType": "فارس تاريخي",
+  "targetWords": 2400,
+  "evidenceLabels": [
+    "سيرة نبوية",
+    "أثر تاريخي"
+  ],
+  "sources": "كتب السيرة والمغازي (ابن هشام، الواقدي، ابن سعد) وموقع الخندق في المدينة المنورة",
+  "chapterImages": {
+    "the-knight-and-trench": "/images/stories/amr-knight-and-trench.webp",
+    "the-duel": "/images/stories/amr-the-duel.webp",
+    "what-the-invaders-did": "/images/stories/amr-what-invaders-did.webp",
+    "breaking-of-the-siege": "/images/stories/amr-siege-broken.webp",
+    "what-remains": "/images/stories/amr-what-remains.webp"
+  },
+  "chapters": [
+    {
+      "id": "the-knight-and-trench",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "amr-ibn-abd-wudd",
+        "khandaq",
+        "salman-al-farisi"
+      ]
+    },
+    {
+      "id": "the-duel",
+      "order": 2,
+      "free": true,
+      "entityIds": [
+        "ali-ibn-abi-talib",
+        "dhu-al-fiqar"
+      ]
+    },
+    {
+      "id": "after-the-blade",
+      "order": 3,
+      "free": true,
+      "entityIds": [
+        "hind-bint-athatha",
+        "khandaq"
+      ]
+    },
+    {
+      "id": "what-the-invaders-did",
+      "order": 4,
+      "free": true,
+      "entityIds": [
+        "amr-ibn-abd-wudd",
+        "khandaq"
+      ]
+    },
+    {
+      "id": "breaking-of-the-siege",
+      "order": 5,
+      "free": true,
+      "entityIds": [
+        "khandaq",
+        "salman-al-farisi"
+      ]
+    },
+    {
+      "id": "what-remains",
+      "order": 6,
+      "free": true,
+      "entityIds": [
+        "amr-ibn-abd-wudd",
+        "ali-ibn-abi-talib",
+        "khandaq"
+      ]
+    }
+  ]
+}

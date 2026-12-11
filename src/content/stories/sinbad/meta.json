@@ -17,15 +17,18 @@
   "titles": {
     "ar": "السندباد البحري",
     "en": "Sinbad the Sailor",
-    "id": "Sindbad si Pelaut",
-    "th": "สินแบดนักเดินเรือ"
+    "id": "Sinbad si Pelaut",
+    "th": "ซินแบดนักเดินเรือ"
   },
+  "status": "COMPLETE",
+  "isComplete": true,
   "chapters": [
     {
       "id": "prologue",
       "order": 0,
       "free": true,
       "entityIds": [
+        "sinbad",
         "baghdad"
       ]
     },
@@ -45,7 +48,7 @@
       "order": 2,
       "free": true,
       "entityIds": [
-        "roc",
+        "rukh",
         "valley-of-diamonds",
         "valley-serpents",
         "baghdad"
@@ -79,7 +82,7 @@
       "order": 5,
       "free": true,
       "entityIds": [
-        "roc",
+        "rukh",
         "old-man-of-the-sea",
         "island-of-the-old-man",
         "island-of-the-coconut-apes",
@@ -95,6 +98,25 @@
         "underground-river",
         "serendib",
         "king-of-serendib",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "voyage-7",
+      "order": 7,
+      "free": true,
+      "entityIds": [
+        "serendib",
+        "king-of-serendib",
+        "elephant-graveyard",
+        "baghdad"
+      ]
+    },
+    {
+      "id": "epilogue",
+      "order": 8,
+      "free": true,
+      "entityIds": [
         "baghdad"
       ]
     }

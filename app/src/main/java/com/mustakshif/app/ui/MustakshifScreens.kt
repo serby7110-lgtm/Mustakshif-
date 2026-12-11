@@ -27,10 +27,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Layers
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.NotificationsActive
@@ -86,6 +88,8 @@ import com.mustakshif.app.notifications.DailyMythPicker
 import com.mustakshif.app.notifications.DailyMythScheduler
 import com.mustakshif.app.notifications.NotificationHelper
 import com.mustakshif.app.storage.LongFormProgressStore
+import com.mustakshif.app.utils.CopyManager
+import kotlinx.coroutines.launch
 import com.mustakshif.app.theme.CoolBlueAccent
 import com.mustakshif.app.theme.CoolBlueTint
 import com.mustakshif.app.theme.DarkCoolBlueAccent
@@ -398,6 +402,7 @@ fun MustakshifHomeScreen(
 @Composable
 fun MustakshifAzamaScreen(
     repository: MythRepository,
+    initialCategoryId: String? = null,
     onOpenAzamaDetail: (String) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -406,7 +411,7 @@ fun MustakshifAzamaScreen(
     val categories = remember(repository) { repository.getAzamaCategories() }
     val categoryCounts = remember(repository) { repository.getAzamaCategoryCounts() }
     val allEntries = remember(repository) { repository.getAzamaEntries() }
-    var selectedCategoryId by remember { mutableStateOf<String?>(null) }
+    var selectedCategoryId by remember(initialCategoryId) { mutableStateOf(initialCategoryId) }
 
     val visibleEntries = remember(allEntries, selectedCategoryId) {
         if (selectedCategoryId == null) allEntries
@@ -498,6 +503,14 @@ fun MustakshifAzamaScreen(
                 }
             }
 
+            if (selectedCategoryId == "ashrat") {
+                item {
+                    AzamaCautionBanner(
+                        caution = "مادّة هذا القسم تنبؤاتٌ أثرية بلا إسناد صحيح، وفيها روايتان متعارضتان جمع بينهما الجامع دون ترجيح. تُعرض كوثيقةٍ أدبية عن المخيال الأُخروي، لا كإخبارٍ عن المستقبل."
+                    )
+                }
+            }
+
             items(visibleEntries, key = { "azama_${it.id}" }) { entry ->
                 val cat = categories.find { it.id == entry.categoryId }
                 val catColor = parseColorSafely(
@@ -545,14 +558,14 @@ fun MustakshifAzamaScreen(
 
                         if (AccessPolicy.isAzamaRestricted(entry) && !entry.caution.isNullOrBlank()) {
                             AzamaCautionBanner(caution = entry.caution!!)
+                        } else if (!AccessPolicy.isAzamaRestricted(entry)) {
+                            Text(
+                                text = entry.quote,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = textSecondary,
+                                maxLines = 3
+                            )
                         }
-
-                        Text(
-                            text = entry.quote,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = textSecondary,
-                            maxLines = 3
-                        )
                         Text(
                             text = "${cat?.label ?: entry.categoryId} • ص ${entry.page}",
                             style = MaterialTheme.typography.labelSmall,
@@ -573,6 +586,8 @@ fun MustakshifAzamaDetailScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
     val isDark = isSystemInDarkTheme()
     val entry: AzamaEntry? = remember(azamaId, repository) { azamaId?.let { repository.getAzamaById(it) } }
     val categories = remember(repository) { repository.getAzamaCategories() }
@@ -591,20 +606,60 @@ fun MustakshifAzamaDetailScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = "رجوع",
-                        tint = accentEmerald
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = "رجوع",
+                            tint = accentEmerald
+                        )
+                    }
+                    Text(
+                        text = entry?.title ?: Routes.AZAMA_DETAIL.titleAr,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = accentEmerald
                     )
                 }
-                Text(
-                    text = entry?.title ?: Routes.AZAMA_DETAIL.titleAr,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = accentEmerald
-                )
+
+                if (entry != null) {
+                    IconButton(
+                        onClick = {
+                            coroutineScope.launch {
+                                val copied = CopyManager.copyOffMainThread(
+                                    context = context,
+                                    label = entry.title,
+                                    successToast = CopyManager.TOAST_ENTRY_COPIED
+                                ) {
+                                    CopyManager.formatAzamaEntryCopyText(
+                                        title = entry.title,
+                                        quote = entry.quote,
+                                        note = entry.note,
+                                        page = entry.page
+                                    )
+                                }
+                                if (copied) {
+                                    AnalyticsManager.logCopyEntry(entry.id)
+                                }
+                            }
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.ContentCopy,
+                            contentDescription = stringResource(R.string.copy_entry),
+                            tint = accentEmerald,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
             }
 
             if (entry == null) {
@@ -644,12 +699,47 @@ fun MustakshifAzamaDetailScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text(
-                        text = "النص المقتبس",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = accentEmerald
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "النص المقتبس",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = accentEmerald
+                        )
+                        OutlinedButton(
+                            onClick = {
+                                coroutineScope.launch {
+                                    CopyManager.copyOffMainThread(
+                                        context = context,
+                                        label = entry.title,
+                                        successToast = CopyManager.TOAST_QUOTE_COPIED
+                                    ) {
+                                        "${entry.title}\n«${entry.quote}»\n— كتاب العظمة (العالم ${entry.world} • ص ${entry.page})"
+                                    }
+                                }
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            border = BorderStroke(1.dp, borderColor),
+                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.ContentCopy,
+                                contentDescription = stringResource(R.string.copy_quote),
+                                tint = accentEmerald,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.copy_quote),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = accentEmerald
+                            )
+                        }
+                    }
                     Text(
                         text = entry.quote,
                         style = MaterialTheme.typography.bodyLarge,
@@ -756,6 +846,7 @@ fun MustakshifArticleScreen(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    val coroutineScope = rememberCoroutineScope()
     val isDark = isSystemInDarkTheme()
     val hasPremium by EntitlementManager.hasPremiumMonthly.collectAsState()
     val localizedPrice by EntitlementManager.formattedPrice.collectAsState()
@@ -763,6 +854,7 @@ fun MustakshifArticleScreen(
 
     val longEntry = remember(mythId, repository) { mythId?.let { repository.getLongFormEntryById(it) } }
     val mythModel = remember(mythId, repository) { mythId?.let { repository.getMythById(it) } }
+    val deepStory = remember(mythId, repository) { mythId?.let { repository.getDeepStory(it) } }
     val chapterProgressMap by LongFormProgressStore.chapterProgress.collectAsState()
     val resumeStates by LongFormProgressStore.resumeStates.collectAsState()
 
@@ -823,57 +915,180 @@ fun MustakshifArticleScreen(
                 }
 
                 if (mythModel != null || longEntry != null) {
-                    OutlinedButton(
-                        onClick = {
-                            if (isSpeaking) {
-                                ttsManager?.stop()
-                                isSpeaking = false
-                            } else {
-                                val textToSpeak = when {
-                                    longEntry != null -> {
-                                        val chapter = longEntry.chapters.getOrNull(activeChapterIndex)
-                                        val unlocked = longEntry.isChapterUnlocked(activeChapterIndex, hasPremium)
-                                        if (chapter != null && unlocked) {
-                                            chapter.paragraphs.joinToString("\n")
-                                        } else {
-                                            longEntry.chapters.firstOrNull()?.paragraphs?.joinToString("\n")
-                                                ?: longEntry.summary
-                                        }
-                                    }
-                                    mythModel != null -> {
-                                        if (mythModel.isPremium && !hasPremium) {
-                                            mythModel.body.firstOrNull() ?: mythModel.summary
-                                        } else {
-                                            mythModel.body.joinToString("\n")
-                                        }
-                                    }
-                                    else -> ""
-                                }
-                                if (textToSpeak.isNotBlank()) {
-                                    isSpeaking = true
-                                    ttsManager?.speak(
-                                        text = textToSpeak,
-                                        utteranceId = mythId ?: "article",
-                                        mythId = mythId
-                                    )
-                                }
-                            }
-                        },
-                        shape = RoundedCornerShape(999.dp),
-                        border = BorderStroke(1.dp, borderColor)
+                    val isEntrySensitive = (longEntry?.sensitive == true) || (mythModel?.sensitive == true)
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(
-                            imageVector = if (isSpeaking) Icons.Rounded.Stop else Icons.Rounded.VolumeUp,
-                            contentDescription = null,
-                            tint = accentEmerald,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = if (isSpeaking) "إيقاف" else "استمع",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = accentEmerald
-                        )
+                        if (!isEntrySensitive || sensitiveConfirmed) {
+                            IconButton(
+                                onClick = {
+                                    val entryIdValue = longEntry?.id ?: mythModel?.id ?: mythId.orEmpty()
+                                    val titleValue = longEntry?.name ?: mythModel?.name ?: ""
+                                    var totalWordsCopied = 0
+                                    coroutineScope.launch {
+                                        val copied = CopyManager.copyOffMainThread(
+                                            context = context,
+                                            label = titleValue,
+                                            successToast = CopyManager.TOAST_STORY_COPIED
+                                        ) {
+                                            when {
+                                                longEntry != null -> {
+                                                    val cleanChapters = longEntry.chapters.filter { ch ->
+                                                        val chTitle = ch.title.trim()
+                                                        ch.id != "dq-app-b" &&
+                                                            !ch.id.endsWith("dq-app-b") &&
+                                                            chTitle != "عدّة المبدع" &&
+                                                            chTitle != "عدة المبدع" &&
+                                                            chTitle != "Creator Kit"
+                                                    }
+                                                    val payloads = cleanChapters.map { ch ->
+                                                        val unlocked = longEntry.isChapterUnlocked(ch.index, hasPremium) && !ch.contentPending
+                                                        val text = if (unlocked) ch.paragraphs.joinToString("\n\n") else ""
+                                                        totalWordsCopied += CopyManager.countWords(text)
+                                                        CopyManager.CopyChapterPayload(
+                                                            index = ch.index,
+                                                            title = ch.title,
+                                                            text = text,
+                                                            evidenceLabel = ch.evidenceLabel,
+                                                            isUnlocked = unlocked,
+                                                            isFree = ch.isFree || ch.index == 0
+                                                        )
+                                                    }
+                                                    CopyManager.formatStoryCopyText(
+                                                        title = titleValue,
+                                                        evidenceLabels = longEntry.evidenceLabels,
+                                                        chapters = payloads,
+                                                        isPremium = longEntry.isPremium,
+                                                        isUnlocked = hasPremium,
+                                                        sourceKind = CopyManager.StorySourceKind.LONG_FORM
+                                                    )
+                                                }
+                                                deepStory != null && deepStory.chapters.isNotEmpty() -> {
+                                                    val storyIsPremium = (mythModel?.isPremium == true) || deepStory.isPremium
+                                                    val cleanChapters = deepStory.chapters.filter { ch ->
+                                                        val chTitle = ch.title.trim()
+                                                        chTitle != "عدّة المبدع" && chTitle != "عدة المبدع" && chTitle != "Creator Kit"
+                                                    }
+                                                    val payloads = cleanChapters.mapIndexed { idx, ch ->
+                                                        val unlocked = !storyIsPremium || ch.isFree || idx == 0 || hasPremium
+                                                        val text = if (unlocked) ch.text else ""
+                                                        totalWordsCopied += CopyManager.countWords(text)
+                                                        CopyManager.CopyChapterPayload(
+                                                            index = idx,
+                                                            title = ch.title,
+                                                            text = text,
+                                                            evidenceLabel = ch.evidence.label,
+                                                            isUnlocked = unlocked,
+                                                            isFree = ch.isFree || idx == 0
+                                                        )
+                                                    }
+                                                    CopyManager.formatStoryCopyText(
+                                                        title = titleValue,
+                                                        evidenceLabels = deepStory.evidenceLabels.ifEmpty { mythModel?.evidenceLabels ?: emptyList() },
+                                                        chapters = payloads,
+                                                        isPremium = storyIsPremium,
+                                                        isUnlocked = hasPremium,
+                                                        sourceKind = CopyManager.StorySourceKind.DEEP_STORY,
+                                                        sources = mythModel?.sources ?: emptyList(),
+                                                        fallbackSource = deepStory.source
+                                                    )
+                                                }
+                                                mythModel != null -> {
+                                                    val isBodyLocked = mythModel.isPremium && !hasPremium
+                                                    val bodyText = (if (isBodyLocked) mythModel.body.take(1) else mythModel.body)
+                                                        .filter { it.isNotBlank() }
+                                                        .joinToString("\n\n")
+                                                    totalWordsCopied = CopyManager.countWords(bodyText)
+                                                    CopyManager.formatStoryCopyText(
+                                                        title = titleValue,
+                                                        evidenceLabels = mythModel.evidenceLabels,
+                                                        chapters = listOf(
+                                                            CopyManager.CopyChapterPayload(
+                                                                index = 0,
+                                                                title = mythModel.typeLabel,
+                                                                text = bodyText,
+                                                                evidenceLabel = mythModel.evidenceLabels.firstOrNull() ?: "",
+                                                                isUnlocked = true,
+                                                                isFree = true
+                                                            )
+                                                        ),
+                                                        isPremium = mythModel.isPremium,
+                                                        isUnlocked = hasPremium,
+                                                        sourceKind = CopyManager.StorySourceKind.MYTH,
+                                                        sources = mythModel.sources
+                                                    )
+                                                }
+                                                else -> ""
+                                            }
+                                        }
+                                        if (copied && entryIdValue.isNotBlank()) {
+                                            AnalyticsManager.logCopyStory(entryIdValue, totalWordsCopied)
+                                        }
+                                    }
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.ContentCopy,
+                                    contentDescription = stringResource(R.string.copy_full_story),
+                                    tint = accentEmerald,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                if (isSpeaking) {
+                                    ttsManager?.stop()
+                                    isSpeaking = false
+                                } else {
+                                    val textToSpeak = when {
+                                        longEntry != null -> {
+                                            val chapter = longEntry.chapters.getOrNull(activeChapterIndex)
+                                            val unlocked = longEntry.isChapterUnlocked(activeChapterIndex, hasPremium)
+                                            if (chapter != null && unlocked) {
+                                                chapter.paragraphs.joinToString("\n")
+                                            } else {
+                                                longEntry.chapters.firstOrNull()?.paragraphs?.joinToString("\n")
+                                                    ?: longEntry.summary
+                                            }
+                                        }
+                                        mythModel != null -> {
+                                            if (mythModel.isPremium && !hasPremium) {
+                                                mythModel.body.firstOrNull() ?: mythModel.summary
+                                            } else {
+                                                mythModel.body.joinToString("\n")
+                                            }
+                                        }
+                                        else -> ""
+                                    }
+                                    if (textToSpeak.isNotBlank()) {
+                                        isSpeaking = true
+                                        ttsManager?.speak(
+                                            text = textToSpeak,
+                                            utteranceId = mythId ?: "article",
+                                            mythId = mythId
+                                        )
+                                    }
+                                }
+                            },
+                            shape = RoundedCornerShape(999.dp),
+                            border = BorderStroke(1.dp, borderColor)
+                        ) {
+                            Icon(
+                                imageVector = if (isSpeaking) Icons.Rounded.Stop else Icons.Rounded.VolumeUp,
+                                contentDescription = null,
+                                tint = accentEmerald,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = if (isSpeaking) "إيقاف" else "استمع",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = accentEmerald
+                            )
+                        }
                     }
                 }
             }
@@ -1025,6 +1240,35 @@ fun MustakshifArticleScreen(
                             if (canPurchaseLong) {
                                 EntitlementManager.restorePurchases(context)
                             }
+                        },
+                        onCopyChapter = if (unlocked && !currentChapter.contentPending && currentChapter.paragraphs.isNotEmpty()) {
+                            {
+                                coroutineScope.launch {
+                                    val bodyText = currentChapter.paragraphs.joinToString("\n\n")
+                                    val wordsCount = CopyManager.countWords(bodyText)
+                                    val copied = CopyManager.copyOffMainThread(
+                                        context = context,
+                                        label = currentChapter.title,
+                                        successToast = CopyManager.TOAST_CHAPTER_COPIED
+                                    ) {
+                                        CopyManager.formatChapterCopyText(
+                                            chapterIndex = currentChapter.index,
+                                            title = currentChapter.title,
+                                            text = bodyText,
+                                            evidenceLabel = currentChapter.evidenceLabel
+                                        )
+                                    }
+                                    if (copied) {
+                                        AnalyticsManager.logCopyChapter(
+                                            entryId = longEntry.id,
+                                            chapterIndex = currentChapter.index,
+                                            words = wordsCount
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            null
                         }
                     )
                 }
@@ -1086,6 +1330,115 @@ fun MustakshifArticleScreen(
                                     }
                                 }
                             )
+                        }
+                    }
+                }
+
+                if (deepStory != null && deepStory.chapters.isNotEmpty()) {
+                    val storyIsPremium = mythModel.isPremium || deepStory.isPremium
+                    val deepChapters = remember(deepStory) {
+                        deepStory.chapters.filter { ch ->
+                            val chTitle = ch.title.trim()
+                            chTitle != "عدّة المبدع" && chTitle != "عدة المبدع" && chTitle != "Creator Kit"
+                        }
+                    }
+                    if (deepChapters.isNotEmpty()) {
+                        Text(
+                            text = deepStory.title.ifBlank { "الحكاية الكاملة" },
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = accentEmerald
+                        )
+                        deepChapters.forEachIndexed { idx, chapter ->
+                            val isChapterLocked = storyIsPremium && idx > 0 && !chapter.isFree && !hasPremium
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(16.dp),
+                                colors = CardDefaults.cardColors(containerColor = surfaceColor),
+                                border = BorderStroke(1.dp, borderColor)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(16.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    ) {
+                                        Text(
+                                            text = "#${idx + 1}",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = FontWeight.Bold,
+                                            color = textSecondary
+                                        )
+                                        if (isChapterLocked) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Lock,
+                                                contentDescription = stringResource(R.string.long_form_locked_badge),
+                                                tint = CoolBlueAccent,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        } else {
+                                            IconButton(
+                                                onClick = {
+                                                    coroutineScope.launch {
+                                                        val wordsCount = CopyManager.countWords(chapter.text)
+                                                        val copied = CopyManager.copyOffMainThread(
+                                                            context = context,
+                                                            label = chapter.title,
+                                                            successToast = CopyManager.TOAST_CHAPTER_COPIED
+                                                        ) {
+                                                            CopyManager.formatChapterCopyText(
+                                                                chapterIndex = idx,
+                                                                title = chapter.title,
+                                                                text = chapter.text,
+                                                                evidenceLabel = chapter.evidence.label
+                                                            )
+                                                        }
+                                                        if (copied) {
+                                                            AnalyticsManager.logCopyChapter(
+                                                                entryId = mythModel.id,
+                                                                chapterIndex = idx,
+                                                                words = wordsCount
+                                                            )
+                                                        }
+                                                    }
+                                                },
+                                                modifier = Modifier.size(32.dp)
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.Outlined.ContentCopy,
+                                                    contentDescription = stringResource(R.string.copy_chapter),
+                                                    tint = accentEmerald,
+                                                    modifier = Modifier.size(18.dp)
+                                                )
+                                            }
+                                        }
+                                        Text(
+                                            text = chapter.title,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold,
+                                            color = textPrimary,
+                                            modifier = Modifier.weight(1f)
+                                        )
+                                    }
+
+                                    if (isChapterLocked) {
+                                        Text(
+                                            text = stringResource(R.string.long_form_unlock_prompt),
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = textSecondary
+                                        )
+                                    } else {
+                                        Text(
+                                            text = chapter.text,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = textPrimary
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
                 }

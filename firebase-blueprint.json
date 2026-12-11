@@ -50,6 +50,25 @@
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
       "required": ["id", "title", "content", "createdAt"]
+    },
+    "audioManifestStory": {
+      "title": "AudioManifestStory",
+      "description": "Tracks which chapters, languages, and voices have pre-generated neural narration audio.",
+      "type": "object",
+      "properties": {
+        "chapters": { "type": "object" }
+      },
+      "required": ["chapters"]
+    },
+    "subscriptionEntitlement": {
+      "title": "SubscriptionEntitlement",
+      "description": "Server-managed subscription token verification record for gated chapter audio streaming.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "expiresAtMs": { "type": "integer" }
+      },
+      "required": ["active"]
     }
   },
   "firestore": {
@@ -68,6 +87,14 @@
     "/users/{userId}/notes/{noteId}": {
       "schema": { "$ref": "#/entities/userCreativeNote" },
       "description": "Subcollection storing user-created story ideas and notes."
+    },
+    "/audioManifest/{storyId}": {
+      "schema": { "$ref": "#/entities/audioManifestStory" },
+      "description": "Public read-only neural audio manifest metadata; writes restricted to admin Cloud Functions / serby7110@gmail.com."
+    },
+    "/subscriptions/{tokenId}": {
+      "schema": { "$ref": "#/entities/subscriptionEntitlement" },
+      "description": "Server-only subscription entitlement verification records (client read/write denied)."
     }
   }
 }

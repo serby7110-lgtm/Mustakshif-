@@ -14,6 +14,98 @@ import type { ContentItem, ContentType, LocalizedText } from './catalogTypes';
 import { PUBLIC_DOMAIN_STORIES } from './publicDomainStories';
 import { CREATURES_CATALOG } from './creaturesCatalog';
 import { getLocalizedEntry } from './index';
+import { resolveStoryCoverImage } from './storyCovers';
+import amrArJson from './stories/amr/ar.json';
+import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
+import kulaybWailArJson from './stories/kulayb-wail/ar.json';
+
+type RawStoryBlock = { type?: string; text?: string; lines?: string[] };
+type RawStoryChapter = {
+  title?: string;
+  content?: RawStoryBlock[];
+  parts?: Record<string, { title?: string; content?: RawStoryBlock[] }>;
+};
+
+function collectBlockTexts(blocks: RawStoryBlock[] | undefined, out: string[]) {
+  for (const block of blocks ?? []) {
+    if (typeof block?.text === 'string' && block.text.trim()) {
+      out.push(block.text.trim());
+    }
+    if (Array.isArray(block?.lines)) {
+      const joined = block.lines.filter(Boolean).join(' ').trim();
+      if (joined) out.push(joined);
+    }
+  }
+}
+
+function extractModularStorySearchTexts(storyJson: {
+  chapters?: Record<string, RawStoryChapter>;
+}): string[] {
+  const out: string[] = [];
+  const chapters = storyJson?.chapters ?? {};
+  for (const ch of Object.values(chapters)) {
+    if (ch?.title?.trim()) out.push(ch.title.trim());
+    collectBlockTexts(ch?.content, out);
+    if (ch?.parts) {
+      for (const part of Object.values(ch.parts)) {
+        if (part?.title?.trim()) out.push(part.title.trim());
+        collectBlockTexts(part?.content, out);
+      }
+    }
+  }
+  return out;
+}
+
+const AMR_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(amrArJson as { chapters?: Record<string, RawStoryChapter> });
+const KULAYB_WAIL_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(kulaybWailArJson as { chapters?: Record<string, RawStoryChapter> });
+
+export interface StoryChapterOutlinePart {
+  id: 'emotional' | 'sira';
+  type: 'literary' | 'reports';
+  title: Record<AppLang, string>;
+  searchTexts: string[];
+}
+
+export interface StoryChapterOutline {
+  id: string;
+  order: number;
+  free: boolean;
+  title: string;
+  parts: StoryChapterOutlinePart[];
+}
+
+const KULAYB_WAIL_CHAPTER_OUTLINES: StoryChapterOutline[] = [...(kulaybWailMetaJson.chapters ?? [])]
+  .sort((a, b) => a.order - b.order)
+  .map((desc) => {
+    const arCh = (kulaybWailArJson.chapters as Record<string, RawStoryChapter> | undefined)?.[desc.id];
+    const parts: StoryChapterOutlinePart[] = (desc.parts ?? []).map((p) => {
+      const partId = p.id as 'emotional' | 'sira';
+      const partTexts: string[] = [];
+      const partData = arCh?.parts?.[partId];
+      if (partData?.title) partTexts.push(partData.title);
+      collectBlockTexts(partData?.content, partTexts);
+      return {
+        id: partId,
+        type: p.type as 'literary' | 'reports',
+        title: p.title as Record<AppLang, string>,
+        searchTexts: partTexts,
+      };
+    });
+    return {
+      id: desc.id,
+      order: desc.order,
+      free: Boolean(desc.free),
+      title: arCh?.title || desc.id,
+      parts,
+    };
+  });
+
+export function getModularStoryChapterOutlines(storyId: string): StoryChapterOutline[] {
+  if (storyId === 'kulayb-wail') {
+    return KULAYB_WAIL_CHAPTER_OUTLINES;
+  }
+  return [];
+}
 
 export const CONTENT_TYPE_META: Record<ContentType, { label: LocalizedText; accent: string; tint: string }> = {
   story: {
@@ -120,7 +212,7 @@ export const CULTURE_META: Record<string, LocalizedText> = {
     th: 'เอเชียตะวันออกเฉียงใต้',
   },
   indian_ocean: {
-    ar: 'جزر المحيط الهندي',
+    ar: 'المحيط الهندي',
     en: 'Indian Ocean',
     id: 'Samudra Hindia',
     th: 'มหาสมุทรอินเดีย',
@@ -130,6 +222,36 @@ export const CULTURE_META: Record<string, LocalizedText> = {
     en: 'Arabic / One Thousand and One Nights',
     id: 'Arab / Seribu Satu Malam',
     th: 'อาหรับ / พันหนึ่งราตรี',
+  },
+  'Arabic (One Thousand and One Nights)': {
+    ar: 'العربية (ألف ليلة وليلة)',
+    en: 'Arabic (One Thousand and One Nights)',
+    id: 'Arab (Seribu Satu Malam)',
+    th: 'อาหรับ (พันหนึ่งราตรี)',
+  },
+  maghrebi_arabian: {
+    ar: 'التراث العربي المغاربي',
+    en: 'Maghrebi Arab Heritage',
+    id: 'Warisan Arab Maghribi',
+    th: 'มรดกอาหรับมัฆริบ',
+  },
+  'Maghrebi (Tunisia)': {
+    ar: 'المغاربي (تونس)',
+    en: 'Maghrebi (Tunisia)',
+    id: 'Maghribi (Tunisia)',
+    th: 'มัฆริบ (ตูนิเซีย)',
+  },
+  'Arabic (South Arabia)': {
+    ar: 'العربية (جنوب الجزيرة العربية)',
+    en: 'Arabic (South Arabia)',
+    id: 'Arab (Arab Selatan)',
+    th: 'อาหรับ (อาระเบียใต้)',
+  },
+  'Arabic (Pre-Islamic Arabia, Tayma)': {
+    ar: 'العربية (شمال الجزيرة، تيماء)',
+    en: 'Arabic (Pre-Islamic Arabia, Tayma)',
+    id: 'Arab (Pra-Islam, Tayma)',
+    th: 'อาหรับ (ยุคก่อนอิสลาม, ไตมา)',
   },
 };
 
@@ -315,6 +437,246 @@ export const STORY_TAG_META: Record<string, TagMeta> = {
       th: 'อสุรกายใต้ทะเลลึกและสัตว์มหัศจรรย์ในบันทึกการเดินทางโบราณ',
     },
   },
+  'lost-city': {
+    key: 'lost-city',
+    label: { ar: 'مدينة مفقودة', en: 'Lost City', id: 'Kota Hilang', th: 'นครที่สาบสูญ' },
+    description: {
+      ar: 'حواضر غابرة ومدن أسطورية تطويها الصحارى في المخيال التراثي.',
+      en: 'Vanished capitals and legendary cities veiled by shifting sands.',
+      id: 'Kota-kota legendaris yang hilang dan tersembunyi di balik padang pasir.',
+      th: 'นครในตำนานที่สาบสูญและถูกซ่อนไว้กลางผืนทะเลทราย',
+    },
+  },
+  desert: {
+    key: 'desert',
+    label: { ar: 'الصحراء', en: 'Desert', id: 'Gurun', th: 'ทะเลทราย' },
+    description: {
+      ar: 'مسالك الفلوات والقفار ومواضع الاختبار والرحيل.',
+      en: 'Vast wildernesses, caravans, and silent desert horizons.',
+      id: 'Bentangan padang pasir luas, jalur kafilah, dan pengembaraan.',
+      th: 'ผืนทะเลทรายอันกว้างใหญ่ เส้นทางคาราวาน และการเดินทางอันเงียบงัน',
+    },
+  },
+  jinn: {
+    key: 'jinn',
+    label: { ar: 'الجن والعفاريت', en: 'Jinn & Spirits', id: 'Jin & Roh', th: 'ญินและวิญญาณ' },
+    description: {
+      ar: 'حكايات الجن والمردة والعوالم الخفية في المرويات الشعبية.',
+      en: 'Accounts of jinn, trapped spirits, and unseen realms in classical lore.',
+      id: 'Kisah tentang jin, marid, dan alam gaib dalam cerita rakyat klasik.',
+      th: 'เรื่องราวของญินและโลกเร้นลับในคติชนโบราณ',
+    },
+  },
+  treasure: {
+    key: 'treasure',
+    label: { ar: 'الكنوز', en: 'Treasure', id: 'Harta Karun', th: 'ขุมทรัพย์' },
+    description: {
+      ar: 'ذخائر الممالك القديمة وما تتركه من عبرة بعد رحيل أصحابها.',
+      en: 'Fabled hoards of ancient kings that outlast mortal ambition.',
+      id: 'Harta kerajaan masa lampau yang menjadi cermin kefanaan.',
+      th: 'ทรัพย์สมบัติแห่งกษัตริย์โบราณที่เป็นบทเรียนเรื่องความไม่จีรัง',
+    },
+  },
+  warning: {
+    key: 'warning',
+    label: { ar: 'عبرة وموعظة', en: 'Warning & Reflection', id: 'Peringatan & Hikmah', th: 'คติเตือนใจ' },
+    description: {
+      ar: 'نقوش وألواح تذكّر بعاقبة الغرور وزوال الملك.',
+      en: 'Inscribed warnings reflecting on mortality, humility, and passing empires.',
+      id: 'Prasasti peringatan tentang kesombongan, kefanaan, dan keruntuhan takhta.',
+      th: 'จารึกเตือนสติถึงความไม่เที่ยงแห่งอำนาจและความเย่อหยิ่ง',
+    },
+  },
+  ghoul: {
+    key: 'ghoul',
+    label: { ar: 'الغول والغولة', en: 'Ghoul & Ghoula', id: 'Ghul & Ghoula', th: 'ฆูลและกูลาห์' },
+    description: {
+      ar: 'حكايات الكائنات الليلية بين المشرق والمغرب وعلاقتها بالنداء والوحدة.',
+      en: 'Desert and cistern-dwelling night creatures across Mashriqi and Maghrebi folklore.',
+      id: 'Makhluk malam dalam cerita rakyat Arab dan Maghribi yang memanggil lewat suara akrab.',
+      th: 'อมนุษย์ยามค่ำคืนในคติชนอาหรับและมัฆริบที่ล่อลวงด้วยเสียงเรียก',
+    },
+  },
+  cistern: {
+    key: 'cistern',
+    label: { ar: 'الماجل والبئر', en: 'Cistern & Well', id: 'Waduk & Sumur', th: 'บ่อเก็บน้ำโบราณ' },
+    description: {
+      ar: 'خزانات المياه القديمة والماجل المغاربي بوصفها عتباتٍ للأسرار.',
+      en: 'Ancient subterranean water cisterns (Majel) and wells where memory and myth endure.',
+      id: 'Waduk batu bawah tanah (Majel) dan sumur tua sebagai ruang kisah rakyat.',
+      th: 'บ่อเก็บน้ำหินโบราณและบ่อน้ำลึกอันเป็นประตูสู่โลกแห่งตำนาน',
+    },
+  },
+  riddles: {
+    key: 'riddles',
+    label: { ar: 'الألغاز والذكاء', en: 'Riddles', id: 'Teka-Teki', th: 'ปริศนาคำทาย' },
+    description: {
+      ar: 'اختبارات الفطنة والبديهة الشعبية التي تحلّ العقد في الحكايات.',
+      en: 'Folk riddles testing clarity of mind, empathy, and quick wit.',
+      id: 'Ujian kecerdikan dan teka-teki rakyat yang membuka jalan keselamatan.',
+      th: 'ปริศนาพื้นบ้านที่ทดสอบไหวพริบและความเข้าใจชีวิต',
+    },
+  },
+  drought: {
+    key: 'drought',
+    label: { ar: 'سنة الجفاف', en: 'Drought', id: 'Kemarau', th: 'ภัยแล้ง' },
+    description: {
+      ar: 'أزمنة القحط والجدب التي تختبر تضامن القرى والذاكرة الجماعية.',
+      en: 'Years of scarcity and parched soil that test community solidarity and compassion.',
+      id: 'Masa kekeringan yang menguji solidaritas warga dan ingatan kolektif.',
+      th: 'ปีแห่งความแห้งแล้งที่ทดสอบน้ำใจและความสามัคคีของชุมชน',
+    },
+  },
+  courage: {
+    key: 'courage',
+    label: { ar: 'الشجاعة', en: 'Courage', id: 'Keberanian', th: 'ความกล้าหาญ' },
+    description: {
+      ar: 'مواجهة الخوف بثبات القلب والوفاء بالوعد.',
+      en: 'Steadfast bravery grounded in empathy, honesty, and keeping one’s word.',
+      id: 'Keberanian tenang yang bertumpu pada kasih sayang dan kesetiaan pada janji.',
+      th: 'ความกล้าหาญที่ตั้งมั่นบนความเมตตาและการรักษาคำมั่นสัญญา',
+    },
+  },
+  dam: {
+    key: 'dam',
+    label: { ar: 'السدّ والعمارة', en: 'Dam & Engineering', id: 'Bendungan', th: 'เขื่อนและชลประทาน' },
+    description: {
+      ar: 'هندسة المياه القديمة وحفظ السيول في الذاكرة العربية واليمنية.',
+      en: 'Ancient waterworks and stone dams that turned desert valleys into gardens.',
+      id: 'Rekayasa air dan bendungan kuno yang menyuburkan lembah gurun.',
+      th: 'วิศวกรรมชลประทานโบราณและเขื่อนหินที่เปลี่ยนหุบเขาแห้งแล้งให้เป็นสวนอุดมสมบูรณ์',
+    },
+  },
+  flood: {
+    key: 'flood',
+    label: { ar: 'الطوفان والسيل', en: 'Flood', id: 'Banjir Besar', th: 'มหาอุทกภัย' },
+    description: {
+      ar: 'حكايات السيول العارمة وتحوّل الديار بعد انهيار السدود.',
+      en: 'Narratives of sudden deluges and landscapes transformed after water barriers break.',
+      id: 'Kisah banjir bah yang mengubah wajah negeri setelah jebolnya penahan air.',
+      th: 'เรื่องเล่าแห่งสายน้ำหลากที่เปลี่ยนแปลงชะตากรรมของบ้านเมืองหลังเขื่อนพังทลาย',
+    },
+  },
+  gratitude: {
+    key: 'gratitude',
+    label: { ar: 'الشكر والنعمة', en: 'Gratitude', id: 'Syukur & Nikmat', th: 'ความกตัญญูและคุณค่า' },
+    description: {
+      ar: 'الوعي بحفظ النعم ورعايتها قبل زوالها في التراث الحكائي.',
+      en: 'Reflections on stewardship, gratitude, and caring for blessings before they pass.',
+      id: 'Renungan tentang rasa syukur dan menjaga nikmat sebelum sirna.',
+      th: 'คติเตือนใจเรื่องการรู้คุณและการดูแลรักษาสิ่งล้ำค่าก่อนจะสูญหาย',
+    },
+  },
+  migration: {
+    key: 'migration',
+    label: { ar: 'الهجرة والتفرّق', en: 'Migration', id: 'Migrasi & Diaspora', th: 'การอพยพพลัดถิ่น' },
+    description: {
+      ar: 'ارتحال القبائل وتفرّق الشعوب في الآفاق بحثاً عن أرضٍ جديدة.',
+      en: 'Tribal migrations and historic dispersions across regions in search of new homes.',
+      id: 'Perpindahan kabilah dan penyebaran kaum ke berbagai penjuru negeri.',
+      th: 'การอพยพของชนเผ่าและการเดินทางสู่ดินแดนใหม่ในประวัติศาสตร์',
+    },
+  },
+  loyalty: {
+    key: 'loyalty',
+    label: { ar: 'الوفاء', en: 'Loyalty', id: 'Kesetiaan', th: 'ความซื่อสัตย์' },
+    description: {
+      ar: 'حكايات الثبات على العهد وحفظ الذمام رغم الشدائد.',
+      en: 'Accounts of unwavering fidelity and keeping one’s pledge under trial.',
+      id: 'Kisah keteguhan memegang janji di tengah ujian berat.',
+      th: 'เรื่องราวการรักษาคำมั่นสัญญาอย่างมั่นคงท่ามกลางบททดสอบ',
+    },
+  },
+  trust: {
+    key: 'trust',
+    label: { ar: 'الأمانة', en: 'Trust', id: 'Amanah', th: 'การรักษาสัญญา' },
+    description: {
+      ar: 'صون الودائع والعهود في القيم العربية القديمة.',
+      en: 'Safeguarding entrusted possessions and sacred pledges in classical lore.',
+      id: 'Menjaga titipan dan kepercayaan dalam tradisi Arab klasik.',
+      th: 'การปกป้องสิ่งที่ได้รับฝากไว้และความไว้วางใจในตำนานอาหรับโบราณ',
+    },
+  },
+  honor: {
+    key: 'honor',
+    label: { ar: 'المروءة والشرف', en: 'Honor', id: 'Kehormatan', th: 'เกียรติยศ' },
+    description: {
+      ar: 'مكارم الأخلاق وحفظ الكرامة في المرويات التراثية.',
+      en: 'Chivalry, noble conduct, and moral steadfastness across heritage tales.',
+      id: 'Kemuliaan akhlak dan keteguhan kehormatan dalam kisah warisan.',
+      th: 'คุณธรรมอันสูงส่งและเกียรติยศในเรื่องเล่าโบราณ',
+    },
+  },
+  siege: {
+    key: 'siege',
+    label: { ar: 'الحصار', en: 'Siege', id: 'Pengepungan', th: 'การปิดล้อม' },
+    description: {
+      ar: 'مواقف الصمود في الحصون والقلاع المحاصَرة.',
+      en: 'Moments of resilience behind besieged fortress walls.',
+      id: 'Ketangguhan di balik dinding benteng yang terkepung.',
+      th: 'การยืนหยัดหลังกำแพงป้อมปราการที่ถูกปิดล้อม',
+    },
+  },
+  'pre-islamic': {
+    key: 'pre-islamic',
+    label: { ar: 'الجاهلية', en: 'Pre-Islamic Arabia', id: 'Arab Pra-Islam', th: 'ยุคก่อนอิสลาม' },
+    description: {
+      ar: 'أخبار العرب وشعرهم وأيامهم قبل الإسلام.',
+      en: 'Traditions, poetry, and accounts of pre-Islamic Arabia.',
+      id: 'Kisah, syair, dan tradisi Jazirah Arab pra-Islam.',
+      th: 'เรื่องราว บทกวี และเหตุการณ์ในคาบสมุทรอาหรับยุคก่อนอิสลาม',
+    },
+  },
+  الكبرياء: {
+    key: 'الكبرياء',
+    label: { ar: 'الكبرياء', en: 'Pride', id: 'Keangkuhan & Harga Diri', th: 'ความหยิ่งทระนง' },
+    description: {
+      ar: 'حين يختلط العزّ بالكبرياء فيبدّل مجرى القبائل والعلاقات.',
+      en: 'When dignity turns into unbending pride and reshapes tribal destiny.',
+      id: 'Ketika kehormatan berubah menjadi kesombongan yang memicu pertikaian.',
+      th: 'เมื่อศักดิ์ศรีแปรเปลี่ยนเป็นความหยิ่งทระนงและจุดชนวนความขัดแย้ง',
+    },
+  },
+  الجوار: {
+    key: 'الجوار',
+    label: { ar: 'الجوار', en: 'Protection Covenant', id: 'Jaminan Perlindungan', th: 'พันธะการคุ้มครอง' },
+    description: {
+      ar: 'حرمة الجار والمستجير في أعراف العرب قبل الإسلام.',
+      en: 'The sacred bond of sanctuary and protection in pre-Islamic Arab custom.',
+      id: 'Kehormatan melindungi tamu dan tetangga dalam adat Arab klasik.',
+      th: 'พันธะศักดิ์สิทธิ์ในการคุ้มครองแขกและผู้มาขอพึ่งพิงในประเพณีอาหรับโบราณ',
+    },
+  },
+  الثأر: {
+    key: 'الثأر',
+    label: { ar: 'الثأر', en: 'Vengeance', id: 'Balas Dendam', th: 'การล้างแค้น' },
+    description: {
+      ar: 'سلسلة الثأر المتواصل التي حوّلت خصومةً واحدة إلى حرب طويلة.',
+      en: 'Cycles of blood vengeance turning a single wound into decades of strife.',
+      id: 'Lingkaran pembalasan dendam yang memperpanjang konflik antarkabilah.',
+      th: 'วังวนแห่งการล้างแค้นที่แปรเปลี่ยนบาดแผลหนึ่งให้เป็นสงครามยาวนาน',
+    },
+  },
+  حرب_البسوس: {
+    key: 'حرب_البسوس',
+    label: { ar: 'حرب البسوس', en: 'War of al-Basus', id: 'Perang Al-Basus', th: 'สงครามอัลบะซูส' },
+    description: {
+      ar: 'أشهر أيام العرب وحروبهم في الجاهلية بين تغلب وبكر بن وائل.',
+      en: 'The famed prolonged conflict between Taghlib and Bakr ibn Wa’il.',
+      id: 'Perang berkepanjangan paling terkenal antara Taghlib dan Bakr bin Wail.',
+      th: 'สงครามระหว่างเผ่าตะฆลิบและบักร์ อิบน์ วาอิล ที่ยืดเยื้อยาวนานที่สุดเรื่องหนึ่ง',
+    },
+  },
+  تغلب_وبكر: {
+    key: 'تغلب_وبكر',
+    label: { ar: 'تغلب وبكر', en: 'Taghlib & Bakr', id: 'Taghlib & Bakr', th: 'ตะฆลิบและบักร์' },
+    description: {
+      ar: 'أبناء وائل الذين جمعتهم القرابة وفرّقتهم وقائع حرب البسوس.',
+      en: 'Sister tribes of Banu Wa’il torn apart by the War of al-Basus.',
+      id: 'Dua kabilah serumpun Bani Wail yang terpecah oleh Perang Al-Basus.',
+      th: 'สองเผ่าพี่น้องแห่งบนูวาอิลที่แตกแยกกันในสงครามอัลบะซูส',
+    },
+  },
 };
 
 const LEGACY_LAT_LNG: Record<string, { lat: number; lng: number }> = {
@@ -342,6 +704,22 @@ const LEGACY_LAT_LNG: Record<string, { lat: number; lng: number }> = {
   'myth-qaf': { lat: 36.1, lng: 52.1 },
   'myth-city_copper': { lat: 31.1, lng: -4.0 },
   'myth-zarqa-al-yamama': { lat: 24.15, lng: 47.3 },
+  'myth-khanafir-al-himyari': { lat: 14.2, lng: 44.4 },
+  'myth-al-afa-al-jurhumi': { lat: 17.49, lng: 44.13 },
+  'myth-arraf-al-yamama': { lat: 24.12, lng: 47.25 },
+  'myth-arraf-najd': { lat: 25.3, lng: 44.8 },
+  'myth-sawad-ibn-qarib': { lat: 19.95, lng: 41.45 },
+  'myth-sajah-bint-al-harith': { lat: 34.4, lng: 43.8 },
+  'myth-fatima-bint-murr': { lat: 21.42, lng: 39.83 },
+  'myth-musaylima-ibn-habib': { lat: 24.63, lng: 46.71 },
+  'myth-tulayha-ibn-khuwaylid': { lat: 26.48, lng: 42.12 },
+  'myth-al-aswad-al-ansi': { lat: 15.37, lng: 44.19 },
+  'myth-amr-ibn-barraq': { lat: 16.9, lng: 43.9 },
+  'myth-abu-khirash-al-hudhali': { lat: 21.15, lng: 40.35 },
+  'myth-malik-ibn-al-rayb': { lat: 25.8, lng: 45.4 },
+  'myth-hajiz-al-azdi': { lat: 19.8, lng: 41.5 },
+  'myth-qays-ibn-al-haddadiyya': { lat: 21.35, lng: 39.95 },
+  'myth-sakhr-al-ghayy-al-hudhali': { lat: 21.2, lng: 40.45 },
   'lf-dhul-qarnayn': { lat: 38.5, lng: 48.2 },
   'lf-sinbad': { lat: 30.51, lng: 47.82 },
   'lf-ibn-battuta': { lat: 35.76, lng: -5.83 },
@@ -488,7 +866,7 @@ function buildLocalizedLegacyItem(rawMyth: MythEntry): ContentItem {
   };
 }
 
-export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
+const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
   {
     id: 'sinbad',
     type: 'story',
@@ -507,14 +885,14 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
     title: {
       ar: 'السندباد البحري',
       en: 'Sinbad the Sailor',
-      id: 'Sindbad si Pelaut',
-      th: 'สินแบดนักเดินเรือ',
+      id: 'Sinbad si Pelaut',
+      th: 'ซินแบดนักเดินเรือ',
     },
     summary: {
       ar: 'السندباد الحمّال يلتقي السندباد البحري في بغداد، وتبدأ الرحلة الأولى من البصرة نحو الجزيرة التي كانت حوتاً ومملكة مِهرجان.',
       en: 'Sinbad the Porter meets Sinbad the Sailor in Baghdad, opening the first voyage from Basra to the whale-island and the Kingdom of Mihrajan.',
-      id: 'Sindbad si Pengangkut bertemu Sindbad si Pelaut di Baghdad, membuka pelayaran pertama dari Basra menuju pulau paus dan Kerajaan Mihrajan.',
-      th: 'สินแบดคนหาบของพบสินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
+      id: 'Sinbad si Pengangkut bertemu Sinbad si Pelaut di Baghdad, membuka pelayaran pertama dari Basra menuju pulau paus dan Kerajaan Mihrajan.',
+      th: 'ซินแบดคนหาบของพบซินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
     },
     text: {
       ar: [],
@@ -526,8 +904,8 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
       title: {
         ar: 'ألف ليلة وليلة — حكايات السندباد البحري',
         en: 'One Thousand and One Nights — Voyages of Sinbad',
-        id: 'Seribu Satu Malam — Pelayaran Sindbad',
-        th: 'อาหรับราตรี — การเดินทางของสินแบด',
+        id: 'Seribu Satu Malam — Pelayaran Sinbad',
+        th: 'อาหรับราตรี — การเดินทางของซินแบด',
       },
       author: {
         ar: 'التراث العربي الكلاسيكي',
@@ -538,7 +916,19 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
       year: '9th–10th CE',
     },
     image: '/images/entities/sinbad.webp',
-    entityIds: ['baghdad', 'whale-island', 'sea-stallion', 'mihrajan-kingdom', 'basra'],
+    entityIds: [
+      'sinbad',
+      'rukh',
+      'baghdad',
+      'whale-island',
+      'sea-stallion',
+      'mihrajan-kingdom',
+      'basra',
+      'valley-of-diamonds',
+      'valley-serpents',
+      'old-man-of-the-sea',
+      'serendib',
+    ],
     legacyCategory: 'heroes',
     isPublicDomain: true,
     isAvailable: true,
@@ -546,7 +936,7 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
   {
     id: 'antarah',
     type: 'story',
-    culture: 'Arabic / Sirat Antarah',
+    culture: 'arabian',
     region: {
       lat: 27.5,
       lng: 41.7,
@@ -562,13 +952,13 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
       ar: 'عنترة بن شدّاد',
       en: 'Antarah ibn Shaddad',
       id: 'Antarah bin Syaddad',
-      th: 'อันทาราห์ อิบน์ ชัดดาด',
+      th: 'อันตะเราะฮ์ อิบน์ ชัดดาด',
     },
     summary: {
       ar: 'سيرة الفارس والشاعر عنترة بن شدّاد العبسي: من العبودية ورعي الإبل في ديار بني عبس إلى الحرية والمجد وحب عبلة.',
       en: 'The heroic saga of Antarah ibn Shaddad al-Absi: from bondage and tending camels in Banu Abs to freedom, chivalry, and Abla.',
       id: 'Kisah kepahlawanan Antarah bin Syaddad al-Absi: dari perbudakan di tanah Bani Abs menuju kemerdekaan, kehormatan, dan Abla.',
-      th: 'มหากาพย์วีรบุรุษแห่งอันทาราห์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
+      th: 'มหากาพย์วีรบุรุษแห่งอันตะเราะฮ์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
     },
     text: {
       ar: [],
@@ -581,7 +971,7 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
         ar: 'سيرة عنترة بن شدّاد وديوانه',
         en: 'Sirat Antarah & Diwan',
         id: 'Sirat Antarah & Diwan',
-        th: 'ซีเราะฮ์อันทาราห์และดีวาน',
+        th: 'ซีเราะฮ์อันตะเราะฮ์และดีวาน',
       },
       author: {
         ar: 'شعر موثّق وسيرة شعبية',
@@ -611,7 +1001,385 @@ export const MODULAR_STORY_SUMMARIES: ContentItem[] = [
     requiredSubscription: 'premium_monthly',
     isAvailable: true,
   },
+  {
+    id: 'city-of-brass',
+    type: 'folklore',
+    culture: 'Arabic (One Thousand and One Nights)',
+    region: {
+      lat: 25.0,
+      lng: -5.0,
+      label: {
+        ar: 'موقع أسطوري تقريبي',
+        en: 'Approximate Legendary Location',
+        id: 'Lokasi Legendaris Perkiraan',
+        th: 'ตำแหน่งในตำนานโดยประมาณ',
+      },
+    },
+    tags: ['lost-city', 'desert', 'jinn', 'treasure', 'warning'],
+    title: {
+      ar: 'مدينة النحاس',
+      en: 'The City of Brass',
+      id: 'Kota Tembaga',
+      th: 'เมืองทองเหลือง',
+    },
+    summary: {
+      ar: 'رحلة موسى بن نصير والشيخ عبد الصمد من القيروان عبر الصحراء الكبرى: من الفارس الحجري والجنّي المحبوس في العمود الأسود إلى أسوار مدينة النحاس الصامتة ولوح الملكة تدمر.',
+      en: 'Musa ibn Nusayr and Sheikh Abd al-Samad journey from Qayrawan across the Sahara—past the Stone Horseman and the Jinni in the black pillar to the silent walls of brass and Queen Tadmur’s tablet.',
+      id: 'Ekspedisi Musa bin Nusayr dan Syekh Abdus Samad dari Qairawan melintasi gurun—melewati Penunggang Kuda Batu dan Jin di tiang hitam menuju Kota Tembaga dan prasasti Ratu Tadmur.',
+      th: 'การเดินทางของมูซา อิบน์ นุศ็อยร์ และชัยค์ อับดุลซอมาดจากกอยร็อวานข้ามทะเลทราย—ผ่านอัศวินหินและญินในเสาดำสู่กำแพงทองเหลืองอันเงียบงันและแผ่นจารึกของราชินีทัดมูร์',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'حكاية من ألف ليلة وليلة (إعادة صياغة أصلية)',
+        en: 'A Tale from One Thousand and One Nights (Original Retelling)',
+        id: 'Kisah dari Seribu Satu Malam (Penulisan Ulang Asli)',
+        th: 'นิทานจากพันหนึ่งราตรี (เรียบเรียงใหม่ฉบับดั้งเดิม)',
+      },
+      author: {
+        ar: 'التراث الشعبي العربي',
+        en: 'Classical Arabic Folklore',
+        id: 'Cerita Rakyat Arab Klasik',
+        th: 'คติชนอาหรับคลาสสิก',
+      },
+      year: '9th–10th CE',
+    },
+    image: '/images/entities/city-of-brass.webp',
+    entityIds: [
+      'musa-ibn-nusayr',
+      'sheikh-abd-al-samad',
+      'stone-horseman',
+      'pillar-jinn',
+      'city-of-brass',
+      'queen-tadmur',
+    ],
+    legacyCategory: 'places',
+    isPublicDomain: true,
+    isAvailable: true,
+  },
+  {
+    id: 'zohra-and-the-ghoula',
+    type: 'folklore',
+    culture: 'Maghrebi (Tunisia)',
+    region: {
+      lat: 34.74,
+      lng: 10.76,
+      label: {
+        ar: 'قرية خيالية على الساحل التونسي',
+        en: 'Fictional village on the Tunisian coast',
+        id: 'Desa fiktif di pesisir Tunisia',
+        th: 'หมู่บ้านสมมติบนชายฝั่งตูนิเซีย',
+      },
+    },
+    tags: ['ghoul', 'cistern', 'riddles', 'drought', 'courage'],
+    title: {
+      ar: 'زهرة والغولة',
+      en: 'Zohra and the Ghoula',
+      id: 'Zohra dan Sang Ghoula',
+      th: 'ซอห์ราและกูลาห์',
+    },
+    summary: {
+      ar: 'في قرية أمّ الزيتون زمن الجفاف، تنزل زهرة إلى الماجل القديم لاسترداد اسم أخيها سليم من الغولة، فتواجه ثلاثة ألغاز وتكتشف حكاية ضاوية.',
+      en: 'In the olive-grove village of Umm al-Zaytun during a bitter drought, twelve-year-old Zohra descends into the old stone cistern to reclaim her little brother’s stolen name from the Ghoula through three riddles and quiet compassion.',
+      id: 'Di desa pesisir Umm al-Zaitun saat kemarau panjang, Zohra menuruni waduk batu tua (Majel) demi merebut kembali nama adiknya dari Sang Ghoula melalui tiga teka-teki dan janji yang setia.',
+      th: 'ในหมู่บ้านริมชายฝั่งอุมมุซซัยตูนยามแห้งแล้ง ซอห์ราไต่ลงสู่บ่อเก็บน้ำโบราณเพื่อทวงคืนชื่อของน้องชายจากกูลาห์ด้วยปริศนาสามข้อและความเห็นใจ',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'حكاية على روح الفلكلور المغاربي (صياغة أصلية)',
+        en: 'A Tale in the Spirit of Maghrebi Folklore (Original Composition)',
+        id: 'Kisah Bergaya Cerita Rakyat Maghribi (Karya Asli)',
+        th: 'นิทานตามจิตวิญญาณคติชนมัฆริบ (ประพันธ์ขึ้นใหม่)',
+      },
+      author: {
+        ar: 'صياغة تراثية مغاربية',
+        en: 'Maghrebi Folklore Inspiration',
+        id: 'Inspirasi Cerita Rakyat Maghribi',
+        th: 'แรงบันดาลใจจากคติชนมัฆริบ',
+      },
+      year: '2026',
+    },
+    image: '/images/stories/zohra-and-the-ghoula.webp',
+    entityIds: ['umm-al-zaytoun-village', 'old-cistern', 'ghoula', 'jars-of-names', 'zohra'],
+    legacyCategory: 'creatures',
+    isPublicDomain: true,
+    isAvailable: true,
+  },
+  {
+    id: 'saba-marib',
+    type: 'folklore',
+    culture: 'Arabic (South Arabia)',
+    region: {
+      lat: 15.4682,
+      lng: 45.3256,
+      label: {
+        ar: 'مأرب (موقع حقيقي)',
+        en: 'Marib (Real Historical Site)',
+        id: 'Marib (Situs Bersejarah Asli)',
+        th: 'มาริบ (สถานที่จริงทางประวัติศาสตร์)',
+      },
+    },
+    tags: ['lost-city', 'dam', 'flood', 'gratitude', 'migration'],
+    title: {
+      ar: 'سبأ ومأرب',
+      en: 'Saba and the Marib Dam',
+      id: 'Saba dan Bendungan Marib',
+      th: 'สะบะอ์และเขื่อนมาริบ',
+    },
+    summary: {
+      ar: 'قصة مملكة سبأ وجنّتيها في مأرب، ونبوءة طريفة الكاهنة برؤية عمرو بن عامر للجرذ في السدّ، ثم سيل العرم وتفرّق القبائل أيدي سبأ.',
+      en: 'The chronicle of Saba and its two lush gardens at Marib: Tarifa the Seeress’s warning, Amr ibn Amir spotting the rat in the dam wall, the Flood of al-Arim, and the dispersion of the tribes.',
+      id: 'Kisah Kerajaan Saba dan dua kebun subur di Marib: mimpi Tarifah sang Peramal, Amr bin Amir melihat tikus bendungan, banjir Al-‘Arim, hingga berpencarnya suku-suku Saba.',
+      th: 'เรื่องเล่าแห่งอาณาจักรสะบะอ์และสวนสองฝั่งที่มาริบ คำทำนายของตะรีฟะฮ์ อัมร์ บิน อามิรกับหนูแห่งเขื่อน อุทกภัยอัลอะริม และการกระจัดกระจายของชนเผ่า',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'آيات سورة سبأ (15-16)، وروايات تراثية في كتب الأخبار (تختلف في تفاصيلها)؛ وسد مأرب موقع أثري حقيقي في اليمن',
+        en: 'Verses from Surah Saba (34:15–16) and traditional chronicles (varying in detail); the Marib Dam is a real archaeological site in Yemen',
+        id: 'Ayat Surah Saba’ (15–16) dan riwayat tradisi dalam kitab akhbar; Bendungan Marib adalah situs arkeologi nyata di Yaman',
+        th: 'โองการจากซูเราะฮ์สะบะอ์ (15-16) และบันทึกทางประวัติศาสตร์ (มีรายละเอียดต่างกัน) โดยเขื่อนมาริบเป็นโบราณสถานจริงในเยเมน',
+      },
+      author: {
+        ar: 'القرآن الكريم وكتب الأخبار التراثية',
+        en: 'Noble Qur’an & Classical Arabic Chronicles',
+        id: 'Al-Qur’an & Kitab Akhbar Klasik',
+        th: 'อัลกุรอานและบันทึกประวัติศาสตร์อาหรับ',
+      },
+      year: 'Classical Heritage',
+    },
+    image: '/images/stories/saba-marib.webp',
+    entityIds: [
+      'civ-saba',
+      'marib-dam',
+      'balqis',
+      'awwam-temple',
+      'incense-road',
+      'amr-ibn-muzayqiya',
+      'tarifa-the-seeress',
+      'the-dam-rat',
+      'great-flood-of-arim',
+      'saba-dispersal',
+    ],
+    legacyCategory: 'places',
+    isPublicDomain: true,
+    isAvailable: true,
+  },
+  {
+    id: 'samawal',
+    type: 'story',
+    culture: 'Arabic (Pre-Islamic Arabia, Tayma)',
+    region: {
+      lat: 27.628,
+      lng: 38.544,
+      label: {
+        ar: 'تيماء (موقع حقيقي)',
+        en: 'Tayma (Real Historical Site)',
+        id: 'Tayma (Situs Bersejarah Asli)',
+        th: 'ไตมา (สถานที่จริงทางประวัติศาสตร์)',
+      },
+    },
+    tags: ['loyalty', 'trust', 'honor', 'siege', 'pre-islamic'],
+    title: {
+      ar: 'السموأل بن عادياء',
+      en: "Samaw'al ibn Adiya",
+      id: "Samau'al bin 'Adiya",
+      th: 'สะมะวัล อิบน์ อะดียา',
+    },
+    summary: {
+      ar: 'قصة السموأل بن عاديا في حصن الأبلق بتيماء وحفظه لأمانة دروع امرئ القيس أمام حصار الحارث بن أبي شمر الغسّاني حتى صار مثلاً في الوفاء. (ملاحظة: تيماء موقع حقيقي، أما الموضع الدقيق لحصن الأبلق فغير محدد على وجه اليقين).',
+      en: "The story of Samaw'al ibn Adiya at the Fortress of al-Ablaq in Tayma, guarding Imru' al-Qais's entrusted armor through siege. (Note: Tayma is a real oasis, while the exact spot of al-Ablaq is uncertain.)",
+      id: "Kisah Samau'al bin 'Adiya di Benteng Al-Ablaq, Tayma, yang menjaga baju zirah amanah Imru' al-Qais meski dikepung. (Catatan: Tayma situs nyata, sedangkan lokasi pasti Al-Ablaq belum dipastikan.)",
+      th: 'เรื่องราวของสะมะวัล อิบน์ อะดียา ณ ป้อมอัลอับลักในไตมา ผู้รักษาเกราะที่อิมรุอุลก็อยส์ฝากไว้จนเป็นตำนานแห่งความซื่อสัตย์ (หมายเหตุ: ไตมาเป็นสถานที่จริง แต่ตำแหน่งแน่ชัดของป้อมอัลอับลักยังไม่เป็นที่ยืนยัน)',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'روايات من كتب الأدب والأخبار القديمة (تختلف في بعض التفاصيل)؛ وتيماء موقع أثري حقيقي في شمال الحجاز',
+        en: 'Accounts from classical Arabic literature and chronicles (varying in some details); Tayma is a real archaeological site in northern Hijaz',
+        id: 'Riwayat dari kitab sastra dan sejarah Arab klasik (berbeda dalam sejumlah rincian); Tayma adalah situs arkeologi nyata di Hijaz utara',
+        th: 'เรื่องเล่าจากวรรณกรรมและบันทึกประวัติศาสตร์อาหรับโบราณ (แตกต่างกันในบางรายละเอียด) โดยไตมาเป็นโบราณสถานจริงในฮิญาซตอนเหนือ',
+      },
+      author: {
+        ar: 'كتب الأدب والأخبار التراثية',
+        en: 'Classical Arabic Literature & Chronicles',
+        id: 'Sastra & Kitab Akhbar Klasik',
+        th: 'วรรณกรรมและพงศาวดารอาหรับโบราณ',
+      },
+      year: 'Pre-Islamic Heritage',
+    },
+    image: '/images/stories/samawal.webp',
+    entityIds: [
+      'tayma',
+      'al-ablaq-fortress',
+      'al-samawal',
+      'imru-al-qais',
+      'trusted-armor',
+      'al-harith-ibn-abi-shamir',
+    ],
+    legacyCategory: 'kings',
+    isPublicDomain: true,
+    isAvailable: true,
+  },
+  {
+    id: 'amr',
+    type: 'story',
+    culture: 'arabian',
+    region: {
+      lat: 24.487,
+      lng: 39.596,
+      label: {
+        ar: 'الخندق — المدينة المنورة',
+        en: 'The Trench — Madinah',
+        id: 'Khandaq — Madinah',
+        th: 'สนามเพลาะคานดัก — มะดีนะฮ์',
+      },
+    },
+    tags: ['تاريخ'],
+    title: {
+      ar: 'عمرو بن عبد ودّ',
+      en: 'Amr ibn Abd Wudd',
+      id: 'Amr bin Abd Wudd',
+      th: 'อัมร์ อิบน์ อับด์วุดด',
+    },
+    summary: {
+      ar: 'قصة عمرو بن عبد ودّ العامري يوم الخندق: حفر الخندق بمشورة سلمان الفارسي، واقتحام فرسان قريش، ومبارزة عليّ بن أبي طالب.',
+      en: 'The historical account of Amr ibn Abd Wudd at the Battle of the Trench: Salman al-Farisi’s defensive trench, the cavalry breach, and the duel with Ali ibn Abi Talib.',
+      id: 'Kisah sejarah Amr bin Abd Wudd pada Perang Khandaq: strategi parit Salman al-Farisi, penyeberangan kavaleri Quraisy, dan duel melawan Ali bin Abi Thalib.',
+      th: 'เรื่องราวทางประวัติศาสตร์ของอัมร์ อิบน์ อับด์วุดด ในสงครามสนามเพลาะ กลยุทธ์การขุดสนามเพลาะของซัลมาน อัลฟาริซี และการดวลกับอะลี อิบน์ อะบีฏอลิบ',
+    },
+    text: {
+      ar: AMR_SEARCH_PARAGRAPHS,
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'كتب السيرة والمغازي (ابن هشام، الواقدي، ابن سعد)',
+        en: 'Classical Sirah & Maghazi Chronicles (Ibn Hisham, al-Waqidi, Ibn Sa‘d)',
+        id: 'Kitab Sirah & Maghazi Klasik (Ibnu Hisyam, al-Waqidi, Ibnu Sa‘d)',
+        th: 'บันทึกซีเราะฮ์และมะฆอซีคลาสสิก (อิบน์ ฮิชาม, อัลวาดี, อิบน์ สะอด์)',
+      },
+      author: {
+        ar: 'كتب السيرة النبوية والتاريخ',
+        en: 'Classical Sirah & Historical Chronicles',
+        id: 'Sumber Sirah & Sejarah Klasik',
+        th: 'แหล่งข้อมูลซีเราะฮ์และประวัติศาสตร์คลาสสิก',
+      },
+      year: '5 AH / 627 CE',
+    },
+    image: '/images/stories/amr.webp',
+    entityIds: [
+      'amr-ibn-abd-wudd',
+      'khandaq',
+      'salman-al-farisi',
+      'ali-ibn-abi-talib',
+      'dhu-al-fiqar',
+      'hind-bint-athatha',
+    ],
+    legacyCategory: 'heroes',
+    isPublicDomain: true,
+    isPremium: false,
+    isAvailable: true,
+  },
+  {
+    id: 'kulayb-wail',
+    type: 'story',
+    culture: 'arabian',
+    region: {
+      lat: 26.2,
+      lng: 43.6,
+      label: {
+        ar: 'نجد وشبه الجزيرة العربية (تقريبي)',
+        en: 'Najd and the Arabian Peninsula (approximate)',
+        id: 'Najd dan Jazirah Arab (perkiraan)',
+        th: 'นัจญด์และคาบสมุทรอาหรับ (โดยประมาณ)',
+      },
+    },
+    tags: ['الكبرياء', 'الجوار', 'الثأر', 'حرب_البسوس', 'تغلب_وبكر'],
+    title: {
+      ar: 'كليب وائل وحرب البسوس',
+      en: "Kulayb Wa'il and the War of al-Basus",
+      id: 'Kulaib Wail dan Perang Al-Basus',
+      th: 'คุลัยบ์ วาอิล และสงครามอัลบะซูส',
+    },
+    summary: {
+      ar: 'قصة كليب بن ربيعة التغلبي وحماه وناقة سراب وطعنة جسّاس بن مرّة التي أشعلت حرب البسوس بين تغلب وبكر بن وائل.',
+      en: "The story of Kulayb ibn Rabi'ah, his protected pasture, the camel Sarab, and Jassas ibn Murra's spear that ignited the War of al-Basus between Taghlib and Bakr.",
+      id: "Kisah Kulaib bin Rabi'ah, padang lindungannya, unta Sarab, dan tombak Jassas bin Murrah yang menyulut Perang Al-Basus antara Taghlib dan Bakr.",
+      th: 'เรื่องราวของคุลัยบ์ อิบน์ เราะบีอะฮ์ ทุ่งหญ้าหวงห้าม อูฐซะรอบ และหอกของญัสซาส อิบน์ มุรเราะฮ์ ที่จุดชนวนสงครามอัลบะซูสระหว่างเผ่าตะฆลิบและบักร์',
+    },
+    text: {
+      ar: KULAYB_WAIL_SEARCH_PARAGRAPHS,
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'ابن الأثير «الكامل في التاريخ»، ابن عبد ربه «العقد الفريد»، الأصفهاني «الأغاني»، الميداني «مجمع الأمثال»، كتب «أيام العرب في الجاهلية»',
+        en: "Ibn al-Athir (al-Kamil), Ibn Abd Rabbih (al-Iqd al-Farid), al-Isfahani (al-Aghani), al-Maydani (Majma al-Amthal), and Ayyam al-Arab chronicles",
+        id: 'Ibnu al-Atsir (al-Kamil), Ibnu Abd Rabbih (al-Iqd al-Farid), al-Isfahani (al-Aghani), al-Maidani (Majma al-Amtsal), dan kitab Ayyam al-Arab',
+        th: 'อิบน์ อัลอะซีร์, อิบน์ อับด์ ร็อบบิฮ์, อัลอิศฟะฮานี, อัลมัยดานี และบันทึกอัยยามุลอะร็อบ',
+      },
+      author: {
+        ar: 'كتب الأدب وأخبار العرب في الجاهلية',
+        en: 'Classical Arabic Akhbar & Ayyam al-Arab Chronicles',
+        id: 'Kitab Akhbar & Ayyam al-Arab Klasik',
+        th: 'บันทึกอัคบารและอัยยามุลอะร็อบคลาสสิก',
+      },
+      year: 'Late 5th century CE (approximate; sources differ)',
+    },
+    image: '/images/stories/kulayb-wail.webp',
+    entityIds: [
+      'kulayb',
+      'jalila-bint-murra',
+      'yamama-bint-kulayb',
+      'hajras-ibn-kulayb',
+      'zir-salem',
+      'taghlib',
+      'al-basus-bint-munqidh',
+      'jassas-ibn-murra',
+      'hammam-ibn-murra',
+      'imru-al-qais',
+      'al-harith-ibn-abbad',
+      'bakr-shayban',
+      'bujayr-ibn-al-harith',
+    ],
+    legacyCategory: 'personalities',
+    isPublicDomain: true,
+    isPremium: true,
+    requiredSubscription: 'premium_monthly',
+    isAvailable: true,
+  },
 ];
+
+export const MODULAR_STORY_SUMMARIES: ContentItem[] = RAW_MODULAR_STORY_SUMMARIES.map((story) => ({
+  ...story,
+  image: resolveStoryCoverImage(story.id, story.image),
+}));
 
 const publicIds = new Set([
   ...PUBLIC_DOMAIN_STORIES.map((s) => s.id),

@@ -11,7 +11,7 @@
  * - Grid & List view toggle persisted in storage
  */
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   X,
@@ -47,21 +47,37 @@ import { useDebounce } from '../hooks/useDebounce';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
 
+export const ASHRAT_SECTION_NOTICE =
+  'مادّة هذا القسم تنبؤاتٌ أثرية بلا إسناد صحيح، وفيها روايتان متعارضتان جمع بينهما الجامع دون ترجيح. تُعرض كوثيقةٍ أدبية عن المخيال الأُخروي، لا كإخبارٍ عن المستقبل.';
+
 export interface AzamaScreenProps {
   onSelectEntry: (entry: AzamaEntry) => void;
   showSectionHeading?: boolean;
+  initialCategory?: AzamaCategory | 'all';
+  categoryTriggerNonce?: number;
 }
 
 export const AzamaScreen: React.FC<AzamaScreenProps> = ({
   onSelectEntry,
   showSectionHeading = true,
+  initialCategory,
+  categoryTriggerNonce,
 }) => {
   const { t, dir } = useI18n();
   const { tokens, isDark } = useTheme();
 
   const [searchQuery, setSearchQuery] = useState('');
   const debouncedQuery = useDebounce(searchQuery, 250);
-  const [selectedCategory, setSelectedCategory] = useState<AzamaCategory | 'all'>('all');
+  const [selectedCategory, setSelectedCategory] = useState<AzamaCategory | 'all'>(
+    () => initialCategory ?? 'all'
+  );
+
+  useEffect(() => {
+    if (initialCategory) {
+      setSelectedCategory(initialCategory);
+    }
+  }, [initialCategory, categoryTriggerNonce]);
+
   const [sortBy, setSortBy] = useState<AzamaSortOption>('world');
   const [viewMode, setViewModeState] = useState<ViewMode>(() => storage.getAzamaViewMode());
 
@@ -302,6 +318,32 @@ export const AzamaScreen: React.FC<AzamaScreenProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Section-level notice bar for الأشراط والملحم (ashrat) */}
+      {selectedCategory === 'ashrat' && (
+        <div
+          data-testid="azama-ashrat-notice-bar"
+          role="note"
+          lang="ar"
+          dir="rtl"
+          style={{
+            backgroundColor: isDark ? 'rgba(74, 144, 217, 0.16)' : '#E8F1FB',
+            borderColor: '#4A90D9',
+            color: isDark ? '#DDF3EC' : '#0E5C4D',
+          }}
+          className="p-3.5 rounded-[18px] border-2 flex items-start gap-2.5 text-start shadow-2xs"
+        >
+          <Info
+            size={18}
+            strokeWidth={2.1}
+            style={{ color: '#4A90D9' }}
+            className="shrink-0 mt-0.5"
+          />
+          <p className="text-xs sm:text-sm font-bold leading-relaxed font-['Cairo',sans-serif]">
+            {ASHRAT_SECTION_NOTICE}
+          </p>
+        </div>
+      )}
 
       {/* Results Area */}
       {filteredEntries.length === 0 ? (

@@ -37,6 +37,7 @@ data class MythModel(
     val evidenceLabels: List<String> = emptyList(),
     val targetWords: Int = 0,
     val sourcesCount: Int = 0,
+    val sources: List<String> = emptyList(),
     val isPartial: Boolean = false,
     val caution: String? = null,
     val sensitive: Boolean = false
@@ -135,6 +136,9 @@ class MythRepository(context: Context) {
             evidenceLabels = evLabels,
             targetWords = longForm?.targetWords ?: wordCount,
             sourcesCount = maxOf(sources.size, if (Badges.isDocumentedEvidence(evidence)) 1 else 0),
+            sources = sources.map { src ->
+                if (src.author.isNotBlank()) "${src.title} — ${src.author}" else src.title
+            }.filter { it.isNotBlank() },
             isPartial = status == Status.PARTIAL,
             caution = caution,
             sensitive = sensitive

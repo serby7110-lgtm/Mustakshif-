@@ -15,6 +15,7 @@ import {
   Share2,
   Bookmark,
   Volume2,
+  Headphones,
   Play,
   Pause,
   BookOpen,
@@ -35,6 +36,7 @@ import {
   CheckCircle2,
   RotateCcw,
   ShieldAlert,
+  ShieldCheck,
   Eye,
   Moon,
   Sun,
@@ -51,10 +53,16 @@ import { canPurchasePremium, getLongFormEntryById } from '../data/longForm';
 import { ContentRepo } from '../data/contentRepo';
 import { LongFormReaderSection } from '../components/longform/LongFormReaderSection';
 import { StructuredStoryReader } from '../components/reader/StructuredStoryReader';
-import { isModularStoryId, type ResolvedStoryChapter } from '../content/storyLoader';
-import type { StorySpeechQueue } from '../content/storyParser';
+import { isModularStoryId, loadModularStory, type ResolvedStoryChapter } from '../content/storyLoader';
+import type { StoryPartId, StorySpeechQueue } from '../content/storyParser';
 import { getDeepStory } from '../data/storyTypes';
-import { storage, FontSize, ArabicFontId, EnglishFontId } from '../data/storage';
+import {
+  READER_SETTINGS_EVENT,
+  storage,
+  FontSize,
+  ArabicFontId,
+  EnglishFontId,
+} from '../data/storage';
 import { logAnalyticsEvent } from '../lib/firebase';
 import {
   SUBSCRIPTION_BENEFITS,
@@ -80,7 +88,15 @@ import {
 } from '../utils/readingProgress';
 import { useTheme } from '../theme/ThemeContext';
 import { useSpeechReader, SpeechReaderState } from '../hooks/useSpeechReader';
+import { useGeminiAudioReader } from '../hooks/useGeminiAudioReader';
 import { SpeechReaderBar } from '../components/reader/SpeechReaderBar';
+import type { StorySpeechQueueItem } from '../content/storyParser';
+import {
+  buildArticleTtsPlan,
+  buildChapterTtsPlan,
+  type ChapterTtsPlan,
+} from '../utils/geminiTtsUtils';
+import type { NeuralVoiceGender } from '../content/ttsConfig';
 import {
   getCreatureCatalogIdForEntity,
   getEntitiesForStory,
@@ -96,7 +112,14 @@ import { MethodologyScreen } from './MethodologyScreen';
 import { useI18n } from '../i18n/i18n';
 import type { AppLang } from '../i18n';
 import { resolveHeroImageUrl } from '../utils/assets';
-import { copyTextSafely } from '../utils/clipboard';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
+import { copyTextSafely, copyFormattedTextAsync } from '../utils/clipboard';
+import {
+  formatStoryCopyText,
+  formatChapterCopyText,
+  formatStoryBlocksPlainText,
+  countCopyWords,
+} from '../utils/copyTemplates';
 import {
   getLocalizedEntry,
   getLocalizedLongFormEntry,
@@ -105,6 +128,11 @@ import {
   localizeEra,
   localizeEvidenceLabel,
 } from '../content';
+import {
+  clearRuntimeDuplicateSectionWarning,
+  findDuplicateSectionTitles,
+  recordRuntimeDuplicateSectionWarning,
+} from '../content/entityValidation';
 export interface ArticleScreenProps {
   entryId: string;
   onBack: () => void;
@@ -113,6 +141,7 @@ export interface ArticleScreenProps {
   onToggleSave?: (id: string) => void;
   initialChapterIndex?: number;
   initialParagraphIndex?: number;
+  initialPartId?: StoryPartId;
   onSelectCivilization?: (civId: string) => void;
   onOpenMethodology?: () => void;
   isPremiumActive?: boolean;
@@ -132,6 +161,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   onToggleSave,
   initialChapterIndex,
   initialParagraphIndex,
+  initialPartId,
   onSelectCivilization,
   onOpenMethodology,
   isPremiumActive,
@@ -157,8 +187,10 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   const resolvedEntryId = entry?.id ?? '';
   const isModularStory = isModularStoryId(resolvedEntryId);
   const [sensitiveConfirmed, setSensitiveConfirmed] = useState(false);
+  const [selectedEntityModal, setSelectedEntityModal] = useState<EntityRecord | null>(null);
   useEffect(() => {
     setSensitiveConfirmed(false);
+    setSelectedEntityModal(null);
   }, [resolvedEntryId]);
 
   // Long-form premium entry data (Chapter 1 free teaser + locked Chapters 2+)
@@ -204,7 +236,14 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
   const handleOpenEntityRecord = (entityItem: EntityRecord) => {
     const target = getNavigationTargetForEntity(entityItem.id);
-    if (!target) return;
+    const shouldOpenModal =
+      !target ||
+      (resolvedEntryId === 'city-of-brass' && entityItem.id === 'city-of-brass') ||
+      (resolvedEntryId === 'samawal' && entityItem.id === 'al-samawal');
+    if (shouldOpenModal) {
+      setSelectedEntityModal(entityItem);
+      return;
+    }
     if (target.kind === 'civilization') {
       onSelectCivilization?.(target.targetId);
       return;
@@ -238,7 +277,12 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
   // Reading progress state (bar pinned at top of ArticleScreen)
   const [readingProgress, setReadingProgress] = useState(0);
+  const [isReaderFocusMode, setIsReaderFocusMode] = useState(false);
   const articleRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    setIsReaderFocusMode(false);
+  }, [resolvedEntryId, isModularStory]);
 
   // Active chapter tracking for sticky chapter chips & per-chapter progress
   const [activeChapterIndex, setActiveChapterIndex] = useState(0);
@@ -285,16 +329,22 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     return () => window.removeEventListener(FONT_SETTINGS_EVENT, syncFonts);
   }, []);
 
-  // Quote copy state
+  // Quote & story copy state
   const [copiedQuoteIdx, setCopiedQuoteIdx] = useState<number | null>(null);
+  const [copiedStory, setCopiedStory] = useState(false);
+  const [copiedDeepChapterIdx, setCopiedDeepChapterIdx] = useState<number | null>(null);
   const quoteTimerRef = useRef<number | null>(null);
   const shareTimerRef = useRef<number | null>(null);
+  const storyCopyTimerRef = useRef<number | null>(null);
+  const deepChapterCopyTimerRef = useRef<number | null>(null);
   const lastSavedScrollRef = useRef<{ entryId: string; progress: number; chapterIdx: number } | null>(null);
 
   useEffect(() => {
     return () => {
       if (quoteTimerRef.current !== null) clearTimeout(quoteTimerRef.current);
       if (shareTimerRef.current !== null) clearTimeout(shareTimerRef.current);
+      if (storyCopyTimerRef.current !== null) clearTimeout(storyCopyTimerRef.current);
+      if (deepChapterCopyTimerRef.current !== null) clearTimeout(deepChapterCopyTimerRef.current);
     };
   }, []);
 
@@ -302,9 +352,25 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
   const eras: readonly MythEra[] = ['جاهلية', 'صدر الإسلام', 'العصر العباسي'];
   const normalizeEra = (raw?: string): MythEra => {
     if (!raw) return 'جاهلية';
-    if (raw === 'الجاهلية' || raw === 'جاهلية') return 'جاهلية';
-    if (raw === 'صدر الإسلام') return 'صدر الإسلام';
-    if (raw === 'العصر العباسي') return 'العصر العباسي';
+    const trimmed = raw.trim();
+    if (trimmed === 'الجاهلية' || trimmed === 'جاهلية') return 'جاهلية';
+    if (
+      trimmed === 'صدر الإسلام' ||
+      trimmed === 'Early Islam' ||
+      trimmed === 'Awal Islam' ||
+      trimmed === 'ยุคต้นอิสลาม'
+    ) {
+      return 'صدر الإسلام';
+    }
+    if (
+      trimmed === 'العصر العباسي' ||
+      trimmed === 'Abbasid Era' ||
+      trimmed === 'Era Abbasiyah' ||
+      trimmed === 'ยุคอับบาซียะฮ์' ||
+      /abbasid|abbasiyah|อับบาซียะฮ์/i.test(trimmed)
+    ) {
+      return 'العصر العباسي';
+    }
     return 'جاهلية';
   };
   const [activeEra, setActiveEra] = useState<MythEra>('جاهلية');
@@ -340,7 +406,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     if (!showMythDualSection) return null;
 
     return (
-      <section aria-label={t('article.historicalReading') || 'القراءة التاريخية'} className="space-y-3 pt-1">
+      <section
+        data-testid="article-historical-reading"
+        aria-label={t('article.historicalReading') || 'القراءة التاريخية'}
+        className="space-y-3 pt-1"
+      >
         <div className="flex items-center justify-between pb-0.5">
           <div className="flex items-center gap-2">
             <h3
@@ -549,6 +619,45 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     }
   };
 
+  // Development-only guard: warn if any section title is rendered more than once on the same story page
+  useEffect(() => {
+    if (!import.meta.env?.DEV || !resolvedEntryId) return;
+    const rafId = window.requestAnimationFrame(() => {
+      const container = articleRef.current;
+      if (!container) return;
+      const headingEls = Array.from(container.querySelectorAll('h2, h3')).filter(
+        (el) => !el.closest('[role="dialog"]')
+      );
+      const titles = headingEls
+        .map((el) => el.textContent?.trim() ?? '')
+        .filter((text) => text.length > 0);
+      const duplicateTitles = findDuplicateSectionTitles(titles);
+      if (duplicateTitles.length > 0) {
+        console.warn('[Mustakshif Story Section Guard]', {
+          entryId: resolvedEntryId,
+          lang,
+          duplicateTitles,
+        });
+        recordRuntimeDuplicateSectionWarning({
+          entryId: resolvedEntryId,
+          lang,
+          duplicateTitles,
+        });
+      } else {
+        clearRuntimeDuplicateSectionWarning(resolvedEntryId, lang);
+      }
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [
+    resolvedEntryId,
+    lang,
+    sensitiveConfirmed,
+    effectivePremium,
+    isModularStory,
+    showMythDualSection,
+    isMethodologyOpen,
+  ]);
+
   // Reset scroll position cleanly when navigating to a different article
   useEffect(() => {
     lastSavedScrollRef.current = null;
@@ -716,26 +825,146 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     isSupported,
     currentIndex: ttsCurrentIndex,
     totalItems: ttsTotalItems,
+    activeBlockIndex: ttsActiveBlockIndex,
     speechLang,
+    sleepTimerMinutes,
+    sleepRemainingSeconds,
+    setSleepTimer,
   } = useSpeechReader(lang);
+
+  const geminiReader = useGeminiAudioReader(lang);
+
+  const bodyParagraphRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const lastScrolledBodyParaRef = useRef<number>(-1);
+  const [articleParagraphMenu, setArticleParagraphMenu] = useState<{
+    blockIndex: number;
+  } | null>(null);
+  const articleLongPressTimerRef = useRef<number | null>(null);
+  const articlePressOriginRef = useRef<{ x: number; y: number } | null>(null);
+
+  const [readNotesInTts, setReadNotesInTts] = useState<boolean>(() =>
+    Boolean(storage.getReaderSettings().readNotesInTts)
+  );
+
+  useEffect(() => {
+    const syncReadNotes = () => {
+      setReadNotesInTts(Boolean(storage.getReaderSettings().readNotesInTts));
+    };
+    window.addEventListener(READER_SETTINGS_EVENT, syncReadNotes);
+    return () => {
+      window.removeEventListener(READER_SETTINGS_EVENT, syncReadNotes);
+    };
+  }, []);
+
+  const [activeModularChapterState, setActiveModularChapterState] = useState<{
+    chapter: ResolvedStoryChapter | null;
+    speechQueue: StorySpeechQueue;
+    langOverride?: AppLang;
+    onChapterComplete?: () => void;
+    activePart?: {
+      id: StoryPartId;
+      label: string;
+      hasTwoParts: boolean;
+      switchPart: (partId: StoryPartId) => void;
+    };
+  }>({
+    chapter: null,
+    speechQueue: {
+      queue: [],
+      items: [],
+      queueToBlockIndex: [],
+      blockToQueueIndex: {},
+      skippedQuranBlockIndices: [],
+    },
+  });
 
   const modularSpeechRef = useRef<{
     queue: string[];
+    items: StorySpeechQueueItem[];
+    blockToQueueIndex: Record<number, number>;
+    chapterId?: string;
     langOverride?: AppLang;
-  }>({ queue: [] });
+    onChapterComplete?: () => void;
+    activePart?: {
+      id: StoryPartId;
+      label: string;
+      hasTwoParts: boolean;
+      switchPart: (partId: StoryPartId) => void;
+    };
+  }>({ queue: [], items: [], blockToQueueIndex: {} });
 
   const handleSyncModularChapter = React.useCallback(
-    (chapter: ResolvedStoryChapter | null, sq: StorySpeechQueue, speechLangOverride?: AppLang) => {
+    (
+      chapter: ResolvedStoryChapter | null,
+      sq: StorySpeechQueue,
+      speechLangOverride?: AppLang,
+      _chapterIdx?: number,
+      onChapterComplete?: () => void,
+      activePartState?: {
+        id: StoryPartId;
+        label: string;
+        hasTwoParts: boolean;
+        switchPart: (partId: StoryPartId) => void;
+      }
+    ) => {
       modularSpeechRef.current = {
         queue: sq.queue,
+        items: sq.items,
+        blockToQueueIndex: sq.blockToQueueIndex,
+        chapterId: chapter?.descriptor.id,
         langOverride: speechLangOverride,
+        onChapterComplete,
+        activePart: activePartState,
       };
-      if (chapter && !chapter.isArabicFallback && ttsState !== 'idle') {
-        // Keep playback intact unless user changed chapters explicitly
-      }
+      setActiveModularChapterState({
+        chapter,
+        speechQueue: sq,
+        langOverride: speechLangOverride,
+        onChapterComplete,
+        activePart: activePartState,
+      });
     },
-    [ttsState]
+    []
   );
+
+  useEffect(() => {
+    setActiveModularChapterState({
+      chapter: null,
+      speechQueue: {
+        queue: [],
+        items: [],
+        queueToBlockIndex: [],
+        blockToQueueIndex: {},
+        skippedQuranBlockIndices: [],
+      },
+    });
+  }, [resolvedEntryId]);
+
+  const modularSpeechLang: AppLang =
+    activeModularChapterState.langOverride ??
+    (activeModularChapterState.chapter?.isArabicFallback ? 'ar' : lang);
+
+  const isWebSpeechActiveNow = ttsState !== 'idle';
+  const isGeminiActiveNow = !isWebSpeechActiveNow && geminiReader.state !== 'idle';
+  const playerMode: 'neural' | 'web-speech' = isWebSpeechActiveNow ? 'web-speech' : 'neural';
+
+  const activeSpeechState: SpeechReaderState = isWebSpeechActiveNow
+    ? ttsState
+    : geminiReader.state;
+  const activeSpeechSpeed = playerMode === 'neural' ? geminiReader.speed : speechSpeed;
+  const activeCurrentIndex = isWebSpeechActiveNow
+    ? ttsCurrentIndex
+    : geminiReader.currentIndex;
+  const activeTotalItems = isWebSpeechActiveNow
+    ? ttsTotalItems
+    : geminiReader.totalItems;
+  const activeBlockIdx = isWebSpeechActiveNow
+    ? ttsActiveBlockIndex
+    : geminiReader.activeBlockIndex;
+  const activeSleepTimerMinutes =
+    playerMode === 'neural' ? geminiReader.sleepTimerMinutes : sleepTimerMinutes;
+  const activeSleepRemainingSeconds =
+    playerMode === 'neural' ? geminiReader.sleepRemainingSeconds : sleepRemainingSeconds;
 
   const [copiedShare, setCopiedShare] = useState(false);
 
@@ -748,29 +977,30 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     }
   }, [entry]);
 
-  // Stop speech synthesis when navigating away or switching entry
+  // Stop speech & Gemini readers when navigating away or switching entry
   useEffect(() => {
     return () => {
       stop();
+      geminiReader.stop();
     };
-  }, [stop, entryId]);
+  }, [stop, geminiReader.stop, entryId]);
 
-  const handleToggleSpeech = () => {
-    if (!entry) return;
-    if (ttsState === 'idle') {
-      if (isModularStory && modularSpeechRef.current.queue.length > 0) {
-        speak(modularSpeechRef.current.queue, 0, modularSpeechRef.current.langOverride);
-        return;
+  const buildStandardArticleTtsPlan = React.useCallback(
+    (includeIntro: boolean): ChapterTtsPlan => {
+      if (!entry) {
+        return buildArticleTtsPlan({ paragraphs: [], introSegments: [] });
       }
       const hasChapters =
         (Array.isArray(deepStory?.chapters) && deepStory.chapters.length > 0) ||
         (Array.isArray(longFormEntry?.chapters) && longFormEntry.chapters.length > 0);
       const isSingleBodyLockedNow =
         Boolean(rawEntry?.isPremium) && !effectivePremium && !hasChapters && (entry.body?.length ?? 0) > 1;
+      const rawBlocks = Array.isArray(entry.blocks) && entry.blocks.length > 0 ? entry.blocks : undefined;
       const rawParagraphs = Array.isArray(entry.body)
         ? entry.body.filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
         : [];
-      const paragraphs = isSingleBodyLockedNow ? rawParagraphs.slice(0, 1) : rawParagraphs;
+      const bodyParagraphs = isSingleBodyLockedNow ? rawParagraphs.slice(0, 1) : rawParagraphs;
+
       const chapterParagraphs = Array.isArray(deepStory?.chapters)
         ? deepStory.chapters
             .filter(
@@ -780,13 +1010,358 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             )
             .map((ch) => `${ch.title ?? ''}. ${ch.text ?? ''}`)
         : [];
-      speak([entry.name ?? '', entry.summary ?? '', ...paragraphs, ...chapterParagraphs]);
-    } else if (ttsState === 'playing') {
-      pause();
-    } else if (ttsState === 'paused') {
-      resume();
+
+      const introSegments = includeIntro ? [entry.name ?? '', entry.summary ?? ''] : [];
+      if (rawBlocks && chapterParagraphs.length === 0) {
+        return buildArticleTtsPlan({
+          paragraphs: bodyParagraphs,
+          blocks: isSingleBodyLockedNow ? rawBlocks.slice(0, 1) : rawBlocks,
+          introSegments,
+        });
+      }
+      return buildArticleTtsPlan({
+        paragraphs: [...bodyParagraphs, ...chapterParagraphs],
+        introSegments,
+      });
+    },
+    [entry, deepStory?.chapters, longFormEntry?.chapters, rawEntry?.isPremium, effectivePremium, isDeepStoryPremiumGate]
+  );
+
+  // Auto-scroll (only when Follow Along is ON) and save paragraph position during standard article playback
+  useEffect(() => {
+    if (isModularStory) return;
+    if (activeSpeechState !== 'playing') {
+      if (activeSpeechState === 'idle') lastScrolledBodyParaRef.current = -1;
+      return;
+    }
+    if (activeBlockIdx < 0) return;
+    if (lastScrolledBodyParaRef.current !== activeBlockIdx) {
+      lastScrolledBodyParaRef.current = activeBlockIdx;
+      const el = bodyParagraphRefs.current[activeBlockIdx];
+      if (geminiReader.followAlong && el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (entry?.id) {
+        storage.setLastReadChapter({
+          mythId: entry.id,
+          mythName: entry.name ?? '',
+          chapterIndex: 0,
+          chapterTitle: entry.typeLabel ?? '',
+          progressPercent: Math.round(readingProgress),
+          paragraphIndex: activeBlockIdx,
+          timestamp: Date.now(),
+        });
+      }
+    }
+  }, [
+    isModularStory,
+    activeSpeechState,
+    activeBlockIdx,
+    geminiReader.followAlong,
+    entry?.id,
+    entry?.name,
+    entry?.typeLabel,
+    readingProgress,
+  ]);
+
+  const startModularGeminiFromBlock = React.useCallback(
+    (blockIndex: number, voiceOverride?: NeuralVoiceGender): boolean => {
+      const ch = activeModularChapterState.chapter;
+      if (!ch || ch.isMissingContent || (!ch.descriptor.free && !effectivePremium)) {
+        return false;
+      }
+      const plan = buildChapterTtsPlan({
+        blocks: ch.content,
+        chapterTitle: ch.title,
+        includeNotes: readNotesInTts,
+      });
+      if (plan.chunks.length === 0) return false;
+
+      stop();
+      const chosenVoice = voiceOverride ?? geminiReader.preferredVoice;
+      const activePartState = activeModularChapterState.activePart;
+
+      geminiReader.playChapter(plan, {
+        startBlockIndex: blockIndex >= 0 ? blockIndex : undefined,
+        langOverride: modularSpeechLang,
+        cacheKeyMeta: {
+          partId: activePartState?.id,
+          includeNotes: readNotesInTts,
+        },
+        metadata: {
+          storyTitle: entry?.name ?? '',
+          chapterTitle: activePartState?.hasTwoParts
+            ? `${ch.title} — ${activePartState.label}`
+            : ch.title,
+          narratorLabel: chosenVoice === 'female' ? t('speech.genderWoman') : t('speech.genderMan'),
+        },
+        onComplete: activeModularChapterState.onChapterComplete,
+      });
+      return true;
+    },
+    [
+      activeModularChapterState.activePart,
+      activeModularChapterState.chapter,
+      activeModularChapterState.onChapterComplete,
+      effectivePremium,
+      entry?.name,
+      geminiReader,
+      modularSpeechLang,
+      readNotesInTts,
+      stop,
+      t,
+    ]
+  );
+
+  const handleListenBothParts = React.useCallback(() => {
+    const ch = activeModularChapterState.chapter;
+    const activePartState = activeModularChapterState.activePart;
+    if (!ch || !activePartState?.hasTwoParts) return;
+    if (!ch.descriptor.free && !effectivePremium) return;
+
+    const emotionalPart = ch.parts?.find((p) => p.id === 'emotional');
+    const siraPart = ch.parts?.find((p) => p.id === 'sira');
+    if (!emotionalPart || !siraPart) return;
+    if (emotionalPart.isMissingContent || siraPart.isMissingContent) return;
+
+    const chosenVoice = geminiReader.preferredVoice;
+    const narratorLabel =
+      chosenVoice === 'female' ? t('speech.genderWoman') : t('speech.genderMan');
+
+    const emotionalPlan = buildChapterTtsPlan({
+      blocks: emotionalPart.content,
+      chapterTitle: ch.title,
+      includeNotes: readNotesInTts,
+    });
+    const siraPlan = buildChapterTtsPlan({
+      blocks: siraPart.content,
+      chapterTitle: ch.title,
+      includeNotes: readNotesInTts,
+    });
+    if (emotionalPlan.chunks.length === 0 || siraPlan.chunks.length === 0) return;
+
+    const emotionalLang: AppLang = emotionalPart.isArabicFallback ? 'ar' : lang;
+    const siraLang: AppLang = siraPart.isArabicFallback ? 'ar' : lang;
+
+    stop();
+    activePartState.switchPart('emotional');
+
+    geminiReader.playChapter(emotionalPlan, {
+      langOverride: emotionalLang,
+      cacheKeyMeta: { partId: 'emotional', includeNotes: readNotesInTts },
+      metadata: {
+        storyTitle: entry?.name ?? '',
+        chapterTitle: `${ch.title} — ${emotionalPart.label}`,
+        narratorLabel,
+      },
+      forceOnComplete: true,
+      completeDelayMs: 1500,
+      onComplete: () => {
+        activePartState.switchPart('sira');
+        geminiReader.playChapter(siraPlan, {
+          langOverride: siraLang,
+          cacheKeyMeta: { partId: 'sira', includeNotes: readNotesInTts },
+          metadata: {
+            storyTitle: entry?.name ?? '',
+            chapterTitle: `${ch.title} — ${siraPart.label}`,
+            narratorLabel,
+          },
+          onComplete: activeModularChapterState.onChapterComplete,
+        });
+      },
+    });
+  }, [
+    activeModularChapterState.activePart,
+    activeModularChapterState.chapter,
+    activeModularChapterState.onChapterComplete,
+    effectivePremium,
+    entry?.name,
+    geminiReader,
+    lang,
+    readNotesInTts,
+    stop,
+    t,
+  ]);
+
+  const handleStartModularFromBlock = React.useCallback(
+    (blockIndex: number) => {
+      if (!isWebSpeechActiveNow && geminiReader.state !== 'idle') {
+        geminiReader.seekToParagraph(blockIndex);
+        return;
+      }
+      startModularGeminiFromBlock(blockIndex);
+    },
+    [geminiReader, isWebSpeechActiveNow, startModularGeminiFromBlock]
+  );
+
+  const handleToggleSpeech = () => {
+    if (!entry) return;
+
+    if (isGeminiActiveNow) {
+      if (geminiReader.state === 'playing') {
+        geminiReader.pause();
+      } else if (geminiReader.state === 'paused') {
+        geminiReader.resume();
+      }
+      return;
+    }
+
+    if (isWebSpeechActiveNow) {
+      if (ttsState === 'playing') {
+        pause();
+      } else if (ttsState === 'paused') {
+        resume();
+      }
+      return;
+    }
+
+    if (isModularStory && activeModularChapterState.chapter) {
+      if (startModularGeminiFromBlock(-1)) {
+        return;
+      }
+    }
+
+    const plan = buildStandardArticleTtsPlan(true);
+    if (plan.chunks.length === 0) return;
+
+    geminiReader.playChapter(plan, {
+      langOverride: entry.hasMissingTranslation ? 'ar' : lang,
+      metadata: {
+        storyTitle: entry.name ?? '',
+        chapterTitle: entry.typeLabel ?? '',
+        narratorLabel:
+          geminiReader.preferredVoice === 'female' ? t('speech.genderWoman') : t('speech.genderMan'),
+      },
+    });
+  };
+
+  const handleStopAudio = () => {
+    geminiReader.stop();
+    stop();
+  };
+
+  const handleSkipPrevAudio = () => {
+    if (isGeminiActiveNow) {
+      geminiReader.skipPrev();
+    } else {
+      skipPrev();
     }
   };
+
+  const handleSkipNextAudio = () => {
+    if (isGeminiActiveNow) {
+      geminiReader.skipNext();
+    } else {
+      skipNext();
+    }
+  };
+
+  const handleChangeSpeedAudio = (nextSpeed: number) => {
+    geminiReader.setSpeed(nextSpeed);
+    setSpeechSpeed(nextSpeed);
+  };
+
+  const handleChangeSleepTimerAudio = (mins: typeof sleepTimerMinutes) => {
+    if (playerMode === 'neural') {
+      geminiReader.setSleepTimer(mins);
+    } else {
+      setSleepTimer(mins);
+    }
+  };
+
+  const handleChangeGeminiVoice = (nextVoice: NeuralVoiceGender) => {
+    const resumeBlock = activeBlockIdx >= 0 ? activeBlockIdx : 0;
+    const wasActive = isGeminiActiveNow || isWebSpeechActiveNow;
+    geminiReader.setPreferredVoice(nextVoice);
+
+    if (!wasActive) {
+      return;
+    }
+
+    geminiReader.stop();
+    stop();
+
+    if (isModularStory && activeModularChapterState.chapter) {
+      startModularGeminiFromBlock(resumeBlock, nextVoice);
+      return;
+    }
+
+    if (entry) {
+      const plan = buildStandardArticleTtsPlan(false);
+      if (plan.chunks.length > 0) {
+        geminiReader.playChapter(plan, {
+          startBlockIndex: resumeBlock,
+          langOverride: entry.hasMissingTranslation ? 'ar' : lang,
+          metadata: {
+            storyTitle: entry.name ?? '',
+            chapterTitle: entry.typeLabel ?? '',
+            narratorLabel: nextVoice === 'female' ? t('speech.genderWoman') : t('speech.genderMan'),
+          },
+        });
+      }
+    }
+  };
+
+  const handlePlayModularSpeechQueue = React.useCallback(
+    (
+      queueOrItems: StorySpeechQueueItem[] | string[],
+      startIdx: number,
+      langOverride?: AppLang,
+      _onChapterComplete?: () => void
+    ) => {
+      const blockFromItem =
+        typeof queueOrItems[startIdx] === 'object'
+          ? (queueOrItems[startIdx] as StorySpeechQueueItem).blockIndex
+          : 0;
+      if (startModularGeminiFromBlock(Math.max(0, blockFromItem))) {
+        return;
+      }
+      geminiReader.stop();
+      speak(queueOrItems, startIdx, {
+        langOverride: langOverride ?? modularSpeechLang,
+        onComplete: _onChapterComplete,
+      });
+    },
+    [geminiReader, modularSpeechLang, speak, startModularGeminiFromBlock]
+  );
+
+  const clearArticleLongPress = React.useCallback(() => {
+    if (articleLongPressTimerRef.current !== null) {
+      clearTimeout(articleLongPressTimerRef.current);
+      articleLongPressTimerRef.current = null;
+    }
+    articlePressOriginRef.current = null;
+  }, []);
+
+  const makeArticleLongPressHandlers = React.useCallback(
+    (blockIdx: number) => ({
+      onPointerDown: (e: React.PointerEvent) => {
+        if (e.button === 2) return;
+        clearArticleLongPress();
+        articlePressOriginRef.current = { x: e.clientX, y: e.clientY };
+        articleLongPressTimerRef.current = window.setTimeout(() => {
+          setArticleParagraphMenu({ blockIndex: blockIdx });
+          articleLongPressTimerRef.current = null;
+        }, 480);
+      },
+      onPointerMove: (e: React.PointerEvent) => {
+        if (!articlePressOriginRef.current || articleLongPressTimerRef.current === null) return;
+        const dx = Math.abs(e.clientX - articlePressOriginRef.current.x);
+        const dy = Math.abs(e.clientY - articlePressOriginRef.current.y);
+        if (dx > 10 || dy > 10) {
+          clearArticleLongPress();
+        }
+      },
+      onPointerUp: () => clearArticleLongPress(),
+      onPointerCancel: () => clearArticleLongPress(),
+      onContextMenu: (e: React.MouseEvent) => {
+        e.preventDefault();
+        clearArticleLongPress();
+        setArticleParagraphMenu({ blockIndex: blockIdx });
+      },
+    }),
+    [clearArticleLongPress]
+  );
 
   const handleShare = async () => {
     if (!entry) return;
@@ -948,13 +1523,59 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     safeBody.length > 1;
   const safeSources = Array.isArray(entry.sources) ? entry.sources : [];
   const safeRelatedIds = Array.isArray(entry.related) ? entry.related : [];
+  const effectiveRelatedIds =
+    resolvedEntryId === 'myth-kulayb' && !safeRelatedIds.includes('kulayb-wail')
+      ? ['kulayb-wail', ...safeRelatedIds]
+      : safeRelatedIds;
   const shownCrossCultureIds = new Set(relatedAcrossCultures.map((item) => item.id));
-  const extraRelatedIds = safeRelatedIds.filter((relId) => {
+  const extraRelatedIds = effectiveRelatedIds.filter((relId) => {
     const rawRel = getEntryById(relId);
     if (!rawRel) return false;
+    if (relId === 'kulayb-wail') return true;
     const relEntity = getEntityById(rawRel.entityId ?? rawRel.id);
     return !relEntity || !shownCrossCultureIds.has(relEntity.id);
   });
+
+  const articleGalleryItems: ImageViewerItem[] = dedupeGalleryItems([
+    heroImageUrl
+      ? {
+          id: currentEntity?.id ?? resolvedEntryId,
+          src: heroImageUrl,
+          caption: entry.name ?? '',
+        }
+      : null,
+    ...storyEntities.map((e) =>
+      e.image
+        ? {
+            id: e.id,
+            src: e.image,
+            caption: getEntityDisplayName(e, lang),
+          }
+        : null
+    ),
+    ...relatedAcrossCultures.map((relEntity) =>
+      relEntity.image
+        ? {
+            id: relEntity.id,
+            src: relEntity.image,
+            caption: getEntityDisplayName(relEntity, lang),
+          }
+        : null
+    ),
+    ...extraRelatedIds.map((relId) => {
+      const rawRel = getEntryById(relId);
+      if (!rawRel) return null;
+      const rel = getLocalizedEntry(rawRel, lang);
+      const relUrl = resolveHeroImageUrl(rel.heroImage);
+      return relUrl
+        ? {
+            id: rawRel.entityId ?? rel.id,
+            src: relUrl,
+            caption: rel.name ?? '',
+          }
+        : null;
+    }),
+  ]);
 
   const handleActivateSingleBodyPremium = () => {
     logAnalyticsEvent('paywall_view', { source: `entry:${resolvedEntryId}` });
@@ -974,6 +1595,181 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
     setLocalHasPremiumMonthly(activeNow);
     setSubDetails(storage.getSubscriptionDetails());
     onPremiumChange?.(activeNow);
+  };
+
+  const handleCopyFullStory = async () => {
+    let copiedWords = 0;
+    const ok = await copyFormattedTextAsync(async () => {
+      if (isModularStory) {
+        const modular = await loadModularStory(resolvedEntryId, lang);
+        const storyIsPremium = Boolean(
+          modular?.meta?.isPremium || rawEntry.isPremium || entry.isPremium
+        );
+        const modularChapters = (modular?.chapters ?? []).map((ch, idx) => {
+          const isUnlockedChapter = ch.descriptor.free || !storyIsPremium || effectivePremium;
+          const plain =
+            isUnlockedChapter && !ch.isMissingContent
+              ? formatStoryBlocksPlainText(ch.content)
+              : '';
+          copiedWords += countCopyWords(plain);
+          return {
+            index: idx,
+            title: ch.title,
+            text: plain,
+            evidenceLabel: modular?.meta?.evidenceLabels?.[0] || entry.evidenceLabels?.[0] || '',
+            isUnlocked: isUnlockedChapter,
+            isFree: ch.descriptor.free,
+          };
+        });
+
+        return formatStoryCopyText({
+          title: entry.name ?? '',
+          evidenceLabels: modular?.meta?.evidenceLabels ?? entry.evidenceLabels,
+          chapters: modularChapters,
+          isPremium: storyIsPremium,
+          isUnlocked: effectivePremium,
+          sourceKind: 'longForm',
+        });
+      }
+
+      if (useLongFormPartialReader || (longFormEntry && visibleDeepChapters.length === 0)) {
+        const lf = longFormEntry!;
+        const lfChaptersAll = (Array.isArray(lf.chapters) ? lf.chapters : []).filter(
+          (ch) => !isCreatorKitChapter(ch)
+        );
+        const lfChapters = lfChaptersAll.map((ch, idx) => {
+          const chIndex = ch.index ?? idx;
+          const isUnlockedChapter = !lf.isPremium || chIndex === 0 || ch.isFree === true || effectivePremium;
+          const paragraphs =
+            isUnlockedChapter && Array.isArray(ch.paragraphs)
+              ? ch.paragraphs.filter((p) => typeof p === 'string' && p.trim().length > 0 && !p.includes('contentPending'))
+              : [];
+          const text = paragraphs.join('\n\n');
+          copiedWords += countCopyWords(text);
+          return {
+            index: chIndex,
+            title: ch.title ?? '',
+            text,
+            evidenceLabel: ch.evidenceLabel,
+            isUnlocked: isUnlockedChapter,
+            isFree: ch.isFree || chIndex === 0,
+          };
+        });
+
+        return formatStoryCopyText({
+          title: entry.name ?? lf.name ?? '',
+          evidenceLabels: lf.evidenceLabels ?? entry.evidenceLabels,
+          chapters: lfChapters,
+          isPremium: Boolean(lf.isPremium),
+          isUnlocked: effectivePremium,
+          sourceKind: 'longForm',
+        });
+      }
+
+      if (visibleDeepChapters.length > 0) {
+        const isLongFormSourceKind = Boolean(rawEntry.isLongForm || longFormEntry);
+        const chaptersInput = visibleDeepChapters.map((ch, idx) => {
+          const isUnlockedChapter =
+            !isDeepStoryPremium || idx === 0 || ch.isFree === true || effectivePremium;
+          const text = isUnlockedChapter ? (ch.text ?? '') : '';
+          copiedWords += countCopyWords(text);
+          return {
+            index: idx,
+            title: ch.title ?? '',
+            text,
+            evidenceLabel: ch.evidenceLabel,
+            isUnlocked: isUnlockedChapter,
+            isFree: ch.isFree || idx === 0,
+          };
+        });
+
+        return formatStoryCopyText({
+          title: entry.name ?? '',
+          evidenceLabels: deepStory?.evidenceLabels ?? entry.evidenceLabels,
+          chapters: chaptersInput,
+          isPremium: isDeepStoryPremium,
+          isUnlocked: effectivePremium,
+          sourceKind: isLongFormSourceKind ? 'longForm' : 'deepStory',
+          sources: safeSources,
+          fallbackSource: deepStory?.source,
+        });
+      }
+
+      const bodyParagraphs = (isSingleBodyLocked ? safeBody.slice(0, 1) : safeBody).filter(
+        (p): p is string => typeof p === 'string' && p.trim().length > 0
+      );
+      const bodyText = bodyParagraphs.join('\n\n');
+      copiedWords += countCopyWords(bodyText);
+
+      return formatStoryCopyText({
+        title: entry.name ?? '',
+        evidenceLabels: entry.evidenceLabels,
+        chapters: [
+          {
+            index: 0,
+            title: entry.typeLabel || t('article.narrativeTitle'),
+            text: bodyText,
+            evidenceLabel: entry.evidenceLabels?.[0],
+            isUnlocked: true,
+            isFree: true,
+          },
+        ],
+        isPremium: Boolean(rawEntry?.isPremium),
+        isUnlocked: effectivePremium,
+        sourceKind: 'myth',
+        sources: safeSources,
+      });
+    });
+
+    if (ok) {
+      if (storyCopyTimerRef.current !== null) clearTimeout(storyCopyTimerRef.current);
+      setCopiedStory(true);
+      storyCopyTimerRef.current = window.setTimeout(() => {
+        setCopiedStory(false);
+        storyCopyTimerRef.current = null;
+      }, 2000);
+      showToast(t('article.copiedStoryToast'));
+      logAnalyticsEvent('copy_story', { entry_id: resolvedEntryId, words: copiedWords });
+    } else {
+      showToast(t('article.copyErrorToast'));
+    }
+  };
+
+  const handleCopyDeepChapter = async (
+    chapter: { title?: string; text?: string; evidenceLabel?: string },
+    idx: number,
+    chEvLabel: string,
+    isChapterLocked: boolean
+  ) => {
+    if (isChapterLocked) return;
+    let copiedWords = 0;
+    const ok = await copyFormattedTextAsync(() => {
+      const chText = chapter.text ?? '';
+      copiedWords = countCopyWords(chText);
+      return formatChapterCopyText({
+        chapterIndex: idx,
+        title: chapter.title ?? '',
+        text: chText,
+        evidenceLabel: chEvLabel || deepStory?.evidenceLabels?.[0] || entry.evidenceLabels?.[0],
+      });
+    });
+
+    if (ok) {
+      if (deepChapterCopyTimerRef.current !== null) clearTimeout(deepChapterCopyTimerRef.current);
+      setCopiedDeepChapterIdx(idx);
+      deepChapterCopyTimerRef.current = window.setTimeout(() => {
+        setCopiedDeepChapterIdx(null);
+        deepChapterCopyTimerRef.current = null;
+      }, 2000);
+      showToast(t('article.copiedChapterToast'));
+      logAnalyticsEvent('copy_chapter', {
+        entry_id: resolvedEntryId,
+        chapter_index: idx,
+        words: copiedWords,
+      });
+    } else {
+      showToast(t('article.copyErrorToast'));
+    }
   };
 
   return (
@@ -998,7 +1794,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         </div>
       )}
 
-      {/* Reading-progress bar fixed at top of ArticleScreen */}
+      {/* Reading-progress bar fixed at top of ArticleScreen (modular stories render their own chapter bar) */}
       <div
         role="progressbar"
         aria-label={t('article.readingProgressLabel')}
@@ -1007,7 +1803,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         aria-valuenow={Math.round(readingProgress)}
         data-testid="article-reading-progress"
         dir={dir}
-        className="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-md z-50 pointer-events-none"
+        className={
+          isModularStory
+            ? 'hidden fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-md z-50 pointer-events-none'
+            : 'fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-md z-50 pointer-events-none'
+        }
       >
         <div
           className="h-1.5 w-full overflow-hidden backdrop-blur-xs"
@@ -1049,7 +1849,8 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         </div>
       )}
 
-      {/* 1. Top Bar */}
+      {/* 1. Top Bar (hidden cleanly when modular reader enters Focus Mode) */}
+      {!(isModularStory && isReaderFocusMode) && (
       <nav
         aria-label={t('article.narrativeTitle')}
         className="flex flex-col gap-2.5 pt-1"
@@ -1088,25 +1889,42 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
               onClick={() => onToggleSave?.(entry.id)}
             />
 
-            {isSupported && (
+            {(!rawEntry.sensitive || sensitiveConfirmed) && (
+              <IconButton
+                data-testid="article-copy-story-btn"
+                icon={
+                  copiedStory ? (
+                    <Check size={18} strokeWidth={1.9} style={{ color: tokens.deepAccent }} />
+                  ) : (
+                    <Copy size={18} strokeWidth={1.9} />
+                  )
+                }
+                label={t('article.copyFullStory')}
+                variant="surface"
+                size="md"
+                onClick={handleCopyFullStory}
+              />
+            )}
+
+            {(isSupported || playerMode === 'neural') && (
               <IconButton
                 icon={
-                  ttsState === 'playing' ? (
-                    <Pause size={18} style={{ color: tokens.deepAccent }} className="animate-pulse" />
-                  ) : ttsState === 'paused' ? (
-                    <Play size={18} style={{ color: tokens.deepAccent }} />
+                  activeSpeechState === 'playing' ? (
+                    <Pause size={18} className="animate-pulse" />
+                  ) : activeSpeechState === 'paused' ? (
+                    <Play size={18} />
                   ) : (
                     <Volume2 size={18} />
                   )
                 }
                 label={
-                  ttsState === 'playing'
+                  activeSpeechState === 'playing'
                     ? t('article.audioPause')
-                    : ttsState === 'paused'
+                    : activeSpeechState === 'paused'
                     ? t('article.audioResume')
                     : t('article.audioPlay')
                 }
-                variant={ttsState !== 'idle' ? 'primary' : 'surface'}
+                variant={activeSpeechState !== 'idle' ? 'primary' : 'surface'}
                 size="md"
                 onClick={handleToggleSpeech}
               />
@@ -1201,21 +2019,49 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           </div>
         </div>
       </nav>
+      )}
 
-      {/* Web Speech Audio Reader Bar (UI Language + Play/Pause/Skip/Stop + Speed) */}
-      <SpeechReaderBar
-        state={ttsState}
-        speed={speechSpeed}
-        speechLang={speechLang}
-        isSupported={isSupported}
-        currentIndex={ttsCurrentIndex}
-        totalItems={ttsTotalItems}
-        onPlayPause={handleToggleSpeech}
-        onStop={stop}
-        onSkipPrev={skipPrev}
-        onSkipNext={skipNext}
-        onChangeSpeed={setSpeechSpeed}
-      />
+      {/* Whole-Chapter Mini Player (modular stories place it inside each chapter header) */}
+      {(() => {
+        const readerBarElement = (
+          <SpeechReaderBar
+            mode={playerMode}
+            state={activeSpeechState}
+            isPreparing={geminiReader.isPreparing}
+            isMergedPlayback={geminiReader.isMergedPlayback}
+            errorState={geminiReader.errorState}
+            onRetryChunk={geminiReader.retryFailedChunk}
+            onDismissError={geminiReader.clearError}
+            fallbackNotice={geminiReader.fallbackNotice}
+            onDismissFallbackNotice={geminiReader.dismissFallbackNotice}
+            speed={activeSpeechSpeed}
+            speechLang={isModularStory ? modularSpeechLang : speechLang}
+            isSupported={isSupported || playerMode === 'neural'}
+            elapsedSeconds={geminiReader.elapsedSeconds}
+            totalEstimatedSeconds={geminiReader.totalEstimatedSeconds}
+            readyChunksCount={geminiReader.readyChunksCount}
+            currentIndex={activeCurrentIndex}
+            totalItems={activeTotalItems}
+            onSeekToTime={playerMode === 'neural' ? geminiReader.seekToTime : undefined}
+            followAlong={geminiReader.followAlong}
+            onToggleFollowAlong={geminiReader.setFollowAlong}
+            autoPlayNextChapter={geminiReader.autoPlayNextChapter}
+            onToggleAutoPlayNextChapter={geminiReader.setAutoPlayNextChapter}
+            showAutoPlayNext={isModularStory}
+            sleepTimerMinutes={activeSleepTimerMinutes}
+            sleepRemainingSeconds={activeSleepRemainingSeconds}
+            preferredVoice={geminiReader.preferredVoice}
+            onChangeVoice={handleChangeGeminiVoice}
+            onPlayPause={handleToggleSpeech}
+            onStop={handleStopAudio}
+            onSkipPrev={handleSkipPrevAudio}
+            onSkipNext={handleSkipNextAudio}
+            onChangeSpeed={handleChangeSpeedAudio}
+            onChangeSleepTimer={handleChangeSleepTimerAudio}
+          />
+        );
+        return !isModularStory ? readerBarElement : null;
+      })()}
 
       {/* 2. Hero Image Framed */}
       <div
@@ -1270,14 +2116,16 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           <EntityMedia
             src={heroImageUrl}
             alt={entry.name ?? ''}
+            entityId={currentEntity?.id ?? resolvedEntryId}
             entityType={currentEntity?.type ?? (isModularStory ? 'hero' : 'creature')}
             className="w-full h-full object-cover object-center"
             loading="lazy"
+            galleryItems={articleGalleryItems}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
           {/* Region Badge */}
-          <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-xs text-white">
+          <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-xs text-white pointer-events-none">
             <span className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full text-[11px] font-medium border border-white/20">
               <MapPin size={12} style={{ color: tokens.primaryMint }} />
               <span>{entry.region ?? ''}</span>
@@ -1301,7 +2149,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
         </h1>
 
         {/* Small progress hint text under the title while playing */}
-        {ttsState === 'playing' && (
+        {activeSpeechState === 'playing' && (
           <p
             dir={dir}
             style={{ color: tokens.textSecondary }}
@@ -1325,6 +2173,61 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           </span>
 
           {rawEntry.status === 'PARTIAL' && <PartialPill className="py-1 px-3 text-xs" />}
+
+          {entry.reliability && (
+            <span
+              data-testid={`article-reliability-${entry.reliability}`}
+              style={{
+                backgroundColor:
+                  entry.reliability === 'historical'
+                    ? isDark
+                      ? 'rgba(127, 209, 174, 0.2)'
+                      : '#E6F8F0'
+                    : entry.reliability === 'reported-in-sources'
+                    ? isDark
+                      ? 'rgba(74, 144, 217, 0.2)'
+                      : '#E8F1FB'
+                    : isDark
+                    ? 'rgba(142, 123, 232, 0.2)'
+                    : '#F2EDFC',
+                borderColor: tokens.border,
+                color:
+                  entry.reliability === 'historical'
+                    ? tokens.deepAccent
+                    : entry.reliability === 'reported-in-sources'
+                    ? tokens.coolBlueAccent
+                    : isDark
+                    ? '#D2C6FA'
+                    : '#5B459E',
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold font-['Cairo',sans-serif] shadow-xs min-h-[32px]"
+            >
+              <ShieldCheck size={13} />
+              <span>
+                {entry.reliability === 'historical'
+                  ? t('article.reliabilityHistorical')
+                  : entry.reliability === 'reported-in-sources'
+                  ? t('article.reliabilityReported')
+                  : t('article.reliabilityLegendary')}
+              </span>
+            </span>
+          )}
+
+          {entry.period && (
+            <span
+              data-testid="article-period-badge"
+              style={{
+                backgroundColor: tokens.surface,
+                borderColor: tokens.borderSubtle,
+                color: tokens.textSecondary,
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-semibold font-['Cairo',sans-serif] shadow-2xs min-h-[32px]"
+            >
+              <span>
+                {t('article.periodLabel')}: {entry.period}
+              </span>
+            </span>
+          )}
 
           <span
             style={{
@@ -1437,6 +2340,45 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             </button>
           </div>
         )}
+
+        {/* Direct link CTA from existing Kulayb entity page to the full modular story */}
+        {resolvedEntryId === 'myth-kulayb' && (() => {
+          const fullKulaybStory = getEntryById('kulayb-wail');
+          if (!fullKulaybStory) return null;
+          const localizedFullStory = getLocalizedEntry(fullKulaybStory, lang);
+          return (
+            <div className="pt-1.5 px-1 max-w-md mx-auto">
+              <button
+                type="button"
+                data-testid="article-read-full-story-btn"
+                onClick={() => onSelectRelated(fullKulaybStory)}
+                style={{
+                  backgroundColor: isDark ? 'rgba(127, 209, 174, 0.16)' : '#E8F8F2',
+                  borderColor: isDark ? 'rgba(127, 209, 174, 0.4)' : '#9FE8CC',
+                  color: tokens.deepAccent,
+                }}
+                className="w-full p-3 rounded-2xl border shadow-2xs hover:opacity-95 transition-all cursor-pointer flex items-center justify-between gap-2.5 text-start"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span
+                    style={{ backgroundColor: tokens.primaryMint, color: '#0E5C4D' }}
+                    className="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 inline-flex items-center gap-1"
+                  >
+                    <BookOpen size={10} />
+                    <span>{localizedFullStory.typeLabel || 'قصة'}</span>
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold truncate font-['Cairo',sans-serif]">
+                    {localizedFullStory.name}
+                  </span>
+                </div>
+                <span className="text-[11px] font-bold shrink-0 inline-flex items-center gap-1">
+                  <span>{t('map.readFullStory') || 'اقرأ القصة الكاملة'}</span>
+                  <ArrowLeft size={13} />
+                </span>
+              </button>
+            </div>
+          );
+        })()}
 
         {/* Cross-link: Mint banner card under the summary */}
         {relatedCivilization && (
@@ -1596,6 +2538,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           bodyTextSizeClass={bodyTextSizeClass}
           initialChapterIndex={initialChapterIndex}
           initialParagraphIndex={initialParagraphIndex}
+          initialPartId={initialPartId}
           onOpenSubscription={onOpenSubscription}
           onPremiumChange={(active) => {
             setLocalHasPremiumMonthly(active);
@@ -1604,12 +2547,60 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           }}
           onEntityClick={handleOpenEntityRecord}
           onToast={showToast}
-          ttsState={ttsState}
-          ttsCurrentIndex={ttsCurrentIndex}
-          onPlaySpeechQueue={(queue, startIdx, langOverride) => {
-            speak(queue, startIdx, langOverride);
-          }}
+          onFocusModeChange={setIsReaderFocusMode}
+          ttsState={activeSpeechState}
+          ttsCurrentIndex={activeCurrentIndex}
+          ttsActiveBlockIndex={activeBlockIdx}
+          followAlong={geminiReader.followAlong}
+          chapterPlayerBar={
+            <SpeechReaderBar
+              mode={playerMode}
+              state={activeSpeechState}
+              isPreparing={geminiReader.isPreparing}
+              isMergedPlayback={geminiReader.isMergedPlayback}
+              errorState={geminiReader.errorState}
+              onRetryChunk={geminiReader.retryFailedChunk}
+              onDismissError={geminiReader.clearError}
+              fallbackNotice={geminiReader.fallbackNotice}
+              onDismissFallbackNotice={geminiReader.dismissFallbackNotice}
+              speed={activeSpeechSpeed}
+              speechLang={modularSpeechLang}
+              isSupported={isSupported || playerMode === 'neural'}
+              elapsedSeconds={geminiReader.elapsedSeconds}
+              totalEstimatedSeconds={geminiReader.totalEstimatedSeconds}
+              readyChunksCount={geminiReader.readyChunksCount}
+              currentIndex={activeCurrentIndex}
+              totalItems={activeTotalItems}
+              onSeekToTime={playerMode === 'neural' ? geminiReader.seekToTime : undefined}
+              followAlong={geminiReader.followAlong}
+              onToggleFollowAlong={geminiReader.setFollowAlong}
+              autoPlayNextChapter={geminiReader.autoPlayNextChapter}
+              onToggleAutoPlayNextChapter={geminiReader.setAutoPlayNextChapter}
+              showAutoPlayNext
+              sleepTimerMinutes={activeSleepTimerMinutes}
+              sleepRemainingSeconds={activeSleepRemainingSeconds}
+              preferredVoice={geminiReader.preferredVoice}
+              onChangeVoice={handleChangeGeminiVoice}
+              onPlayPause={handleToggleSpeech}
+              onStop={handleStopAudio}
+              onSkipPrev={handleSkipPrevAudio}
+              onSkipNext={handleSkipNextAudio}
+              onChangeSpeed={handleChangeSpeedAudio}
+              onChangeSleepTimer={handleChangeSleepTimerAudio}
+              activePartLabel={
+                activeModularChapterState.activePart?.hasTwoParts
+                  ? activeModularChapterState.activePart.label
+                  : undefined
+              }
+              showListenBothParts={Boolean(activeModularChapterState.activePart?.hasTwoParts)}
+              onListenBothParts={handleListenBothParts}
+            />
+          }
+          onStartFromBlock={handleStartModularFromBlock}
+          onManualChapterChange={handleStopAudio}
+          onPlaySpeechQueue={handlePlayModularSpeechQueue}
           onActiveChapterSync={handleSyncModularChapter}
+          storyGalleryItems={articleGalleryItems}
         />
       ) : (
       <Card
@@ -1632,20 +2623,250 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
             style={{ color: tokens.textSecondary }}
             className="text-[11px] font-medium"
           >
-            {t('article.paragraphsCount', { count: safeBody.length })}
+            {t('article.paragraphsCount', {
+              count:
+                Array.isArray(entry.blocks) && entry.blocks.length > 0
+                  ? entry.blocks.length
+                  : safeBody.length,
+            })}
           </span>
         </div>
 
-        {safeBody.length > 0 ? (
+        {(Array.isArray(entry.blocks) && entry.blocks.length > 0) || safeBody.length > 0 ? (
           <div
             style={{ color: tokens.textPrimary }}
-            className="space-y-4 reader-body-text font-['Cairo',sans-serif]"
+            className="space-y-3 reader-body-text font-['Cairo',sans-serif]"
           >
-            {(isSingleBodyLocked ? safeBody.slice(0, 1) : safeBody).map((paragraph, index) => (
-              <p key={index} className={`text-start ${bodyTextSizeClass}`}>
-                {paragraph ?? ''}
-              </p>
-            ))}
+            {Array.isArray(entry.blocks) && entry.blocks.length > 0
+              ? (isSingleBodyLocked ? entry.blocks.slice(0, 1) : entry.blocks).map((blk, index) => {
+                  const isActiveTts = activeSpeechState !== 'idle' && activeBlockIdx === index;
+                  if (blk.type === 'note') {
+                    return (
+                      <div
+                        role="note"
+                        key={index}
+                        ref={(el) => {
+                          bodyParagraphRefs.current[index] = el;
+                        }}
+                        data-testid={`article-body-paragraph-${index}`}
+                        data-block-type="note"
+                        data-active-tts={isActiveTts ? 'true' : 'false'}
+                        {...makeArticleLongPressHandlers(index)}
+                        style={{
+                          backgroundColor: isActiveTts
+                            ? isDark
+                              ? 'rgba(74, 144, 217, 0.24)'
+                              : '#D9EAFB'
+                            : isDark
+                            ? 'rgba(74, 144, 217, 0.1)'
+                            : '#F2F7FD',
+                          borderColor: isActiveTts
+                            ? tokens.coolBlueAccent
+                            : isDark
+                            ? 'rgba(74, 144, 217, 0.36)'
+                            : 'rgba(74, 144, 217, 0.35)',
+                        }}
+                        className={`rounded-2xl p-3.5 sm:p-4 border transition-all select-text space-y-1.5 ${
+                          isActiveTts ? 'ring-2 ring-[#7FD1AE]/70 shadow-2xs' : ''
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <Info size={14} style={{ color: tokens.coolBlueAccent }} className="shrink-0" />
+                          <span
+                            style={{ color: tokens.coolBlueAccent }}
+                            className="text-xs font-bold font-['Cairo',sans-serif]"
+                          >
+                            {t('story.narrationDifferenceLabel') || 'اختلاف الروايات'}
+                          </span>
+                        </div>
+                        <p className={`text-start ${bodyTextSizeClass}`}>
+                          {blk.text ?? ''}
+                        </p>
+                      </div>
+                    );
+                  }
+                  if (blk.type === 'verse') {
+                    const verseLines = Array.isArray(blk.lines) && blk.lines.length > 0 ? blk.lines : [blk.text ?? ''];
+                    return (
+                      <div
+                        key={index}
+                        ref={(el) => {
+                          bodyParagraphRefs.current[index] = el;
+                        }}
+                        data-testid={`article-body-paragraph-${index}`}
+                        data-block-type="verse"
+                        data-active-tts={isActiveTts ? 'true' : 'false'}
+                        {...makeArticleLongPressHandlers(index)}
+                        style={{
+                          backgroundColor: isActiveTts
+                            ? isDark
+                              ? 'rgba(127, 209, 174, 0.22)'
+                              : '#DCF5EA'
+                            : isDark
+                            ? 'rgba(127, 209, 174, 0.08)'
+                            : '#F6FBF9',
+                          borderColor: isActiveTts ? tokens.deepAccent : tokens.borderSubtle,
+                        }}
+                        className={`rounded-2xl p-3.5 border text-center space-y-1 transition-all select-text ${
+                          isActiveTts ? 'ring-2 ring-[#7FD1AE]/70 shadow-2xs' : ''
+                        }`}
+                      >
+                        {verseLines.map((line, lIdx) => (
+                          <p key={lIdx} className={`font-['Amiri',serif] ${bodyTextSizeClass}`}>
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  }
+                  return (
+                    <div
+                      key={index}
+                      ref={(el) => {
+                        bodyParagraphRefs.current[index] = el;
+                      }}
+                      data-testid={`article-body-paragraph-${index}`}
+                      data-block-type="p"
+                      data-active-tts={isActiveTts ? 'true' : 'false'}
+                      {...makeArticleLongPressHandlers(index)}
+                      style={{
+                        backgroundColor: isActiveTts
+                          ? isDark
+                            ? 'rgba(127, 209, 174, 0.2)'
+                            : '#DCF5EA'
+                          : 'transparent',
+                        borderColor: isActiveTts ? tokens.deepAccent : 'transparent',
+                      }}
+                      className={`rounded-2xl px-2.5 py-2 border transition-all select-text ${
+                        isActiveTts ? 'ring-2 ring-[#7FD1AE]/70 shadow-2xs' : ''
+                      }`}
+                    >
+                      <p className={`text-start ${bodyTextSizeClass}`}>
+                        {blk.text ?? ''}
+                      </p>
+                    </div>
+                  );
+                })
+              : (isSingleBodyLocked ? safeBody.slice(0, 1) : safeBody).map((paragraph, index) => {
+                  const isActiveTts = activeSpeechState !== 'idle' && activeBlockIdx === index;
+                  return (
+                    <div
+                      key={index}
+                      ref={(el) => {
+                        bodyParagraphRefs.current[index] = el;
+                      }}
+                      data-testid={`article-body-paragraph-${index}`}
+                      data-active-tts={isActiveTts ? 'true' : 'false'}
+                      {...makeArticleLongPressHandlers(index)}
+                      style={{
+                        backgroundColor: isActiveTts
+                          ? isDark
+                            ? 'rgba(127, 209, 174, 0.2)'
+                            : '#DCF5EA'
+                          : 'transparent',
+                        borderColor: isActiveTts ? tokens.deepAccent : 'transparent',
+                      }}
+                      className={`rounded-2xl px-2.5 py-2 border transition-all select-text ${
+                        isActiveTts ? 'ring-2 ring-[#7FD1AE]/70 shadow-2xs' : ''
+                      }`}
+                    >
+                      <p className={`text-start ${bodyTextSizeClass}`}>
+                        {paragraph ?? ''}
+                      </p>
+                    </div>
+                  );
+                })}
+
+            {articleParagraphMenu !== null && (
+              <div
+                data-testid="article-paragraph-menu-backdrop"
+                onClick={() => setArticleParagraphMenu(null)}
+                className="fixed inset-0 z-50 bg-black/25 flex items-end sm:items-center justify-center p-4"
+              >
+                <div
+                  data-testid="article-paragraph-menu"
+                  dir={dir}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    backgroundColor: tokens.card,
+                    borderColor: tokens.border,
+                    color: tokens.textPrimary,
+                  }}
+                  className="w-full max-w-xs rounded-2xl border shadow-xl p-2 space-y-1.5"
+                >
+                  <button
+                    type="button"
+                    data-testid="article-menu-listen-from-here"
+                    onClick={() => {
+                      const idx = articleParagraphMenu.blockIndex;
+                      setArticleParagraphMenu(null);
+                      storage.setLastReadChapter({
+                        mythId: entry.id,
+                        mythName: entry.name ?? '',
+                        chapterIndex: 0,
+                        chapterTitle: entry.typeLabel ?? '',
+                        progressPercent: Math.round(readingProgress),
+                        paragraphIndex: idx,
+                        timestamp: Date.now(),
+                      });
+                      if (!isWebSpeechActiveNow && geminiReader.state !== 'idle') {
+                        geminiReader.seekToParagraph(idx);
+                        return;
+                      }
+                      const plan = buildStandardArticleTtsPlan(false);
+                      if (plan.chunks.length === 0) return;
+                      geminiReader.playChapter(plan, {
+                        startBlockIndex: idx,
+                        langOverride: lang,
+                        metadata: {
+                          storyTitle: entry.name ?? '',
+                          chapterTitle: entry.typeLabel ?? '',
+                          narratorLabel:
+                            geminiReader.preferredVoice === 'female'
+                              ? t('speech.genderWoman')
+                              : t('speech.genderMan'),
+                        },
+                      });
+                    }}
+                    style={{
+                      backgroundColor: tokens.primaryMint,
+                      color: '#0E5C4D',
+                    }}
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+                  >
+                    <Headphones size={15} />
+                    <span>{t('story.startListeningFromHere')}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-testid="article-menu-save-spot"
+                    onClick={() => {
+                      const idx = articleParagraphMenu.blockIndex;
+                      setArticleParagraphMenu(null);
+                      storage.setLastReadChapter({
+                        mythId: entry.id,
+                        mythName: entry.name ?? '',
+                        chapterIndex: 0,
+                        chapterTitle: entry.typeLabel ?? '',
+                        progressPercent: Math.round(readingProgress),
+                        paragraphIndex: idx,
+                        timestamp: Date.now(),
+                      });
+                      showToast(t('story.paragraphSaved'));
+                    }}
+                    style={{
+                      backgroundColor: tokens.surface,
+                      color: tokens.deepAccent,
+                    }}
+                    className="w-full px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer min-h-[44px]"
+                  >
+                    <Bookmark size={15} />
+                    <span>{t('story.saveReadingSpot')}</span>
+                  </button>
+                </div>
+              </div>
+            )}
 
             {isSingleBodyLocked && (
               <div
@@ -2063,12 +3284,51 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                             style={{ borderColor: tokens.borderSubtle }}
                             className="border-b pb-2 flex items-center justify-between gap-2 flex-wrap"
                           >
-                            <h4
-                              style={{ color: tokens.deepAccent }}
-                              className="font-['Aref_Ruqaa',serif] text-lg sm:text-xl font-bold leading-snug"
-                            >
-                              {chapter.title ?? ''}
-                            </h4>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span
+                                style={{ color: tokens.textSecondary }}
+                                className="text-[11px] font-mono shrink-0"
+                              >
+                                #{idx + 1}
+                              </span>
+                              {isChapterLocked ? (
+                                <Lock
+                                  size={14}
+                                  strokeWidth={1.9}
+                                  style={{ color: '#4A90D9' }}
+                                  className="shrink-0"
+                                  aria-label={t('longForm.lockedBadge')}
+                                />
+                              ) : (
+                                <button
+                                  type="button"
+                                  data-testid={`deep-copy-chapter-btn-${idx}`}
+                                  onClick={() =>
+                                    handleCopyDeepChapter(chapter, idx, chEvLabel, isChapterLocked)
+                                  }
+                                  aria-label={t('article.copyChapter')}
+                                  title={t('article.copyChapter')}
+                                  style={{
+                                    backgroundColor: tokens.surface,
+                                    borderColor: tokens.border,
+                                    color: tokens.deepAccent,
+                                  }}
+                                  className="inline-flex items-center justify-center w-8 h-8 rounded-xl border shadow-2xs hover:opacity-85 active:scale-95 transition-all cursor-pointer shrink-0"
+                                >
+                                  {copiedDeepChapterIdx === idx ? (
+                                    <Check size={15} strokeWidth={1.9} style={{ color: tokens.deepAccent }} />
+                                  ) : (
+                                    <Copy size={15} strokeWidth={1.9} />
+                                  )}
+                                </button>
+                              )}
+                              <h4
+                                style={{ color: tokens.deepAccent }}
+                                className="font-['Aref_Ruqaa',serif] text-lg sm:text-xl font-bold leading-snug"
+                              >
+                                {chapter.title ?? ''}
+                              </h4>
+                            </div>
                             <div className="flex items-center gap-2 shrink-0">
                               {isDeepStoryPremium && (
                                 <span
@@ -2102,12 +3362,6 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                                   )}
                                 </span>
                               )}
-                              <span
-                                style={{ color: tokens.textSecondary }}
-                                className="text-[11px] font-mono"
-                              >
-                                #{idx + 1}
-                              </span>
                             </div>
                           </div>
 
@@ -2433,14 +3687,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
               </div>
             </div>
           )}
-
-          {/* Dual-narrative mode (after quotes): الرواية الشعبية / التحليل التاريخي */}
-          {renderDualNarrativeSection()}
         </section>
       )}
 
-      {/* Fallback for entries without quotes section */}
-      {(!rawEntry.sensitive || sensitiveConfirmed) && !Boolean(deepStory && deepStory.quotes && deepStory.quotes.length > 0) && renderDualNarrativeSection()}
+      {/* Dual-narrative mode (after story content & quotes, before timeline/sources/related entities) */}
+      {(!rawEntry.sensitive || sensitiveConfirmed) && renderDualNarrativeSection()}
 
       {/* 5. Decorative Divider */}
       <div className="flex items-center justify-center my-6 gap-3" aria-hidden="true">
@@ -2677,27 +3928,33 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
           <div data-testid="story-linked-entities" className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {storyEntities.map((entityItem) => {
-              const target = getNavigationTargetForEntity(entityItem.id);
               const legacyCreatureId = getCreatureCatalogIdForEntity(entityItem.id);
               const cultureLabel = entityItem.cultures?.[0]
                 ? getCultureLabel(entityItem.cultures[0], lang)
                 : '';
+              const entityNote = entityItem.note?.[lang] || entityItem.note?.ar;
               return (
-                <button
+                <div
                   key={entityItem.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   data-testid={
                     legacyCreatureId
                       ? `article-creature-${legacyCreatureId}`
                       : `story-entity-${entityItem.id}`
                   }
-                  disabled={!target}
-                  onClick={() => target && handleOpenEntityRecord(entityItem)}
+                  onClick={() => handleOpenEntityRecord(entityItem)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenEntityRecord(entityItem);
+                    }
+                  }}
                   style={{
                     backgroundColor: tokens.card,
                     borderColor: tokens.border,
                   }}
-                  className="flex items-center gap-3 p-3 rounded-2xl border shadow-xs hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer disabled:cursor-default disabled:opacity-80 text-start min-h-[64px]"
+                  className="flex items-center gap-3 p-3 rounded-2xl border shadow-xs hover:opacity-90 active:scale-[0.99] transition-all cursor-pointer text-start min-h-[64px]"
                 >
                   <div
                     style={{
@@ -2709,9 +3966,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                     <EntityMedia
                       src={entityItem.image}
                       alt={getEntityDisplayName(entityItem, lang)}
+                      entityId={entityItem.id}
                       entityType={entityItem.type}
                       compact
-                      loading="eager"
+                      loading="lazy"
+                      galleryItems={articleGalleryItems}
                     />
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">
@@ -2737,8 +3996,13 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                         {cultureLabel}
                       </p>
                     )}
+                    {entityNote && (
+                      <p style={{ color: tokens.deepAccent }} className="text-[11px] font-semibold line-clamp-2">
+                        {entityNote}
+                      </p>
+                    )}
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -2767,22 +4031,27 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
 
           <div className="flex items-center gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar -mx-1 px-1">
             {relatedAcrossCultures.map((relEntity) => {
-              const target = getNavigationTargetForEntity(relEntity.id);
               const cultureLabel = relEntity.cultures?.[0]
                 ? getCultureLabel(relEntity.cultures[0], lang)
                 : '';
               return (
-                <button
+                <div
                   key={relEntity.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   data-testid={`related-entity-${relEntity.id}`}
-                  disabled={!target}
-                  onClick={() => target && handleOpenEntityRecord(relEntity)}
+                  onClick={() => handleOpenEntityRecord(relEntity)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleOpenEntityRecord(relEntity);
+                    }
+                  }}
                   style={{
                     backgroundColor: tokens.card,
                     borderColor: tokens.border,
                   }}
-                  className="flex items-center gap-3 p-2.5 px-3 rounded-2xl border shadow-xs transition-all duration-200 cursor-pointer disabled:cursor-default disabled:opacity-80 shrink-0 text-start group min-h-[56px]"
+                  className="flex items-center gap-3 p-2.5 px-3 rounded-2xl border shadow-xs transition-all duration-200 cursor-pointer shrink-0 text-start group min-h-[56px]"
                 >
                   <div
                     style={{
@@ -2794,9 +4063,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                     <EntityMedia
                       src={relEntity.image}
                       alt={getEntityDisplayName(relEntity, lang)}
+                      entityId={relEntity.id}
                       entityType={relEntity.type}
                       compact
-                      loading="eager"
+                      loading="lazy"
+                      galleryItems={articleGalleryItems}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
@@ -2814,7 +4085,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                       {cultureLabel}
                     </span>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -2845,10 +4116,17 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
               const relHeroUrl = resolveHeroImageUrl(rel.heroImage);
 
               return (
-                <button
+                <div
                   key={rel.id}
-                  type="button"
+                  role="button"
+                  tabIndex={0}
                   onClick={() => onSelectRelated(rawRel)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onSelectRelated(rawRel);
+                    }
+                  }}
                   style={{
                     backgroundColor: tokens.card,
                     borderColor: tokens.border,
@@ -2865,9 +4143,11 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                     <EntityMedia
                       src={relHeroUrl}
                       alt={rel.name ?? ''}
+                      entityId={rawRel.entityId ?? rel.id}
                       entityType={getEntityById(rawRel.entityId ?? rel.id)?.type ?? 'creature'}
                       compact
                       loading="lazy"
+                      galleryItems={articleGalleryItems}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                     />
                   </div>
@@ -2886,7 +4166,7 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
                       {rel.typeLabel ?? ''}
                     </span>
                   </div>
-                </button>
+                </div>
               );
             })}
           </div>
@@ -2908,6 +4188,245 @@ export const ArticleScreen: React.FC<ArticleScreenProps> = ({
           <span>{dir === 'rtl' ? '←' : '→'} {t('article.backHome')}</span>
         </button>
       </div>
+
+      {/* Modal: Entity Detail Sheet (neutral cards, Qayrawan origin note & cross-cultural links) */}
+      {selectedEntityModal && (() => {
+        const modalAliases =
+          selectedEntityModal.aliases?.[lang]?.length
+            ? selectedEntityModal.aliases[lang]
+            : selectedEntityModal.aliases?.ar ?? [];
+        const modalNote = selectedEntityModal.note?.[lang] || selectedEntityModal.note?.ar;
+        const modalRelated = getRelatedEntitiesAcrossCultures(selectedEntityModal.id);
+        const modalNavTarget = getNavigationTargetForEntity(selectedEntityModal.id);
+        const modalGalleryItems: ImageViewerItem[] = dedupeGalleryItems([
+          selectedEntityModal.image
+            ? {
+                id: selectedEntityModal.id,
+                src: selectedEntityModal.image,
+                caption: getEntityDisplayName(selectedEntityModal, lang),
+              }
+            : null,
+          ...modalRelated.map((rel) =>
+            rel.image
+              ? {
+                  id: rel.id,
+                  src: rel.image,
+                  caption: getEntityDisplayName(rel, lang),
+                }
+              : null
+          ),
+        ]);
+
+        return (
+          <div
+            data-testid="entity-detail-modal"
+            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 animate-in fade-in duration-200"
+            dir={dir}
+            onClick={() => setSelectedEntityModal(null)}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                backgroundColor: tokens.card,
+                borderColor: tokens.border,
+              }}
+              className="w-full max-w-md max-h-[88vh] overflow-y-auto rounded-t-[28px] sm:rounded-[26px] p-5 sm:p-6 shadow-2xl border space-y-4 animate-in slide-in-from-bottom-4 text-start"
+            >
+              <div
+                style={{ borderColor: tokens.borderSubtle }}
+                className="flex items-start justify-between gap-3 pb-3 border-b"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    style={{
+                      backgroundColor: tokens.surface,
+                      borderColor: tokens.borderSubtle,
+                    }}
+                    className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 border"
+                  >
+                    <EntityMedia
+                      src={selectedEntityModal.image}
+                      alt={getEntityDisplayName(selectedEntityModal, lang)}
+                      entityId={selectedEntityModal.id}
+                      entityType={selectedEntityModal.type}
+                      compact
+                      loading="lazy"
+                      galleryItems={modalGalleryItems}
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <h3
+                      style={{ color: tokens.deepAccent }}
+                      className="font-['Aref_Ruqaa',serif] text-xl font-bold leading-snug"
+                    >
+                      {getEntityDisplayName(selectedEntityModal, lang)}
+                    </h3>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span
+                        style={{
+                          backgroundColor: tokens.coolBlueTint,
+                          color: tokens.coolBlueAccent,
+                        }}
+                        className="text-[10px] font-bold px-2.5 py-0.5 rounded-full"
+                      >
+                        {t(`entityTypes.${selectedEntityModal.type}`) || selectedEntityModal.type}
+                      </span>
+                      {selectedEntityModal.reliability && (
+                        <span
+                          data-testid="entity-detail-reliability"
+                          style={{
+                            backgroundColor: isDark ? 'rgba(127, 209, 174, 0.16)' : '#F2FBF7',
+                            borderColor: tokens.primaryMint,
+                            color: tokens.deepAccent,
+                          }}
+                          className="text-[10px] font-bold px-2.5 py-0.5 rounded-full border"
+                        >
+                          {t('story.entityReliabilityLabel')}:{' '}
+                          {t(`entityReliability.${selectedEntityModal.reliability}`)}
+                        </span>
+                      )}
+                      {selectedEntityModal.cultures?.map((cult) => (
+                        <span
+                          key={cult}
+                          style={{
+                            backgroundColor: tokens.surface,
+                            borderColor: tokens.borderSubtle,
+                            color: tokens.textSecondary,
+                          }}
+                          className="text-[10px] font-semibold px-2 py-0.5 rounded-full border"
+                        >
+                          {getCultureLabel(cult, lang)}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-testid="entity-detail-close"
+                  onClick={() => setSelectedEntityModal(null)}
+                  style={{ color: tokens.textSecondary }}
+                  aria-label={t('common.close')}
+                  className="p-2 rounded-xl hover:opacity-80 cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center shrink-0"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              {modalNote && (
+                <div
+                  data-testid="entity-detail-note"
+                  style={{
+                    backgroundColor: isDark ? 'rgba(127, 209, 174, 0.14)' : '#F2FBF7',
+                    borderColor: tokens.primaryMint,
+                  }}
+                  className="p-3.5 rounded-2xl border space-y-1"
+                >
+                  <span style={{ color: tokens.deepAccent }} className="block text-[11px] font-bold">
+                    {t('story.entityNoteLabel')}
+                  </span>
+                  <p style={{ color: tokens.textPrimary }} className="text-xs sm:text-sm leading-relaxed font-['Cairo',sans-serif]">
+                    {modalNote}
+                  </p>
+                </div>
+              )}
+
+              {Array.isArray(selectedEntityModal.sources) && selectedEntityModal.sources.length > 0 && (
+                <div
+                  data-testid="entity-detail-sources"
+                  style={{
+                    backgroundColor: tokens.surface,
+                    borderColor: tokens.borderSubtle,
+                  }}
+                  className="p-3 rounded-2xl border space-y-1"
+                >
+                  <span style={{ color: tokens.textSecondary }} className="block text-[11px] font-bold">
+                    {t('story.entitySourcesLabel')}
+                  </span>
+                  <p style={{ color: tokens.textPrimary }} className="text-xs leading-relaxed">
+                    {selectedEntityModal.sources.join('، ')}
+                  </p>
+                </div>
+              )}
+
+              {modalAliases.length > 0 && (
+                <div className="space-y-1.5">
+                  <span style={{ color: tokens.textSecondary }} className="block text-[11px] font-bold">
+                    {t('story.entityAliasesLabel')}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {modalAliases.map((alias) => (
+                      <span
+                        key={alias}
+                        style={{
+                          backgroundColor: tokens.surface,
+                          borderColor: tokens.borderSubtle,
+                          color: tokens.textPrimary,
+                        }}
+                        className="text-xs px-2.5 py-1 rounded-full border font-medium"
+                      >
+                        {alias}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {modalRelated.length > 0 && (
+                <div className="space-y-2 pt-1">
+                  <span style={{ color: tokens.textSecondary }} className="block text-[11px] font-bold">
+                    {t('article.related')}
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {modalRelated.map((rel) => (
+                      <button
+                        key={rel.id}
+                        type="button"
+                        onClick={() => handleOpenEntityRecord(rel)}
+                        style={{
+                          backgroundColor: tokens.surface,
+                          borderColor: tokens.border,
+                          color: tokens.textPrimary,
+                        }}
+                        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold hover:opacity-90 cursor-pointer"
+                      >
+                        <span>{getEntityDisplayName(rel, lang)}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {modalNavTarget && modalNavTarget.targetId !== resolvedEntryId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = selectedEntityModal;
+                    setSelectedEntityModal(null);
+                    if (modalNavTarget.kind === 'civilization') {
+                      onSelectCivilization?.(modalNavTarget.targetId);
+                    } else if (modalNavTarget.kind === 'myth') {
+                      const myth = getEntryById(modalNavTarget.targetId);
+                      if (myth) onSelectRelated(myth);
+                    } else if (modalNavTarget.kind === 'creature') {
+                      onOpenCreature?.(modalNavTarget.targetId);
+                    } else {
+                      setSelectedEntityModal(current);
+                    }
+                  }}
+                  style={{
+                    backgroundColor: tokens.primaryMint,
+                    color: '#0E5C4D',
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold shadow-xs hover:opacity-90 cursor-pointer min-h-[44px]"
+                >
+                  {t('story.entityOpenEntry')}
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Modal: Reader Font Size & Arabic / English Typefaces */}
       {isFontPickerOpen && (

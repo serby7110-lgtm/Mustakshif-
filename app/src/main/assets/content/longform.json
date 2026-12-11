@@ -541,8 +541,9 @@
         "paragraphs": []
       }
     ],
-    "isAvailable": true,
-    "status": "PARTIAL",
+    "isAvailable": false,
+    "status": "STRUCTURE",
+    "mergedInto": "sinbad",
     "entityId": "sinbad",
     "entityIds": [
       "sinbad",

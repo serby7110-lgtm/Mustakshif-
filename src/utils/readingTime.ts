@@ -29,9 +29,16 @@ export function countWords(text?: string | null): number {
 export function getEstimatedReadingTime(entry?: MythEntry | null): number {
   if (!entry) return 1;
 
-  // Words from standard entry body
+  // Words from standard entry body or structured blocks (prefers blocks if richer)
   const safeBody = Array.isArray(entry.body) ? entry.body : [];
-  const bodyWords = safeBody.reduce((acc, p) => acc + countWords(p), 0);
+  const safeBlocks = Array.isArray(entry.blocks) ? entry.blocks : [];
+  const bodyWords =
+    safeBlocks.length > 0
+      ? safeBlocks.reduce(
+          (acc, b) => acc + countWords(b?.text) + (Array.isArray(b?.lines) ? b.lines.reduce((s, l) => s + countWords(l), 0) : 0),
+          0
+        )
+      : safeBody.reduce((acc, p) => acc + countWords(p), 0);
 
   // Words from ALL deep story chapters and quotes if present
   let deepWords = 0;

@@ -1,0 +1,100 @@
+{
+  "id": "antarah",
+  "category": "أبطال و ملحم ",
+  "type": "story",
+  "culture": "arabian",
+  "cultureKey": "arabian",
+  "origin": {
+    "name": "ديار بني عبس",
+    "lat": 27.5,
+    "lng": 41.7
+  },
+  "tags": [
+    "history",
+    "legend"
+  ],
+  "titles": {
+    "ar": "عنترة بن شدّاد",
+    "en": "Antarah ibn Shaddad",
+    "id": "Antarah bin Syaddad",
+    "th": "อันตะเราะฮ์ อิบน์ ชัดดาด"
+  },
+  "isPremium": true,
+  "isHistorical": true,
+  "requiredSubscription": "premium_monthly",
+  "entryType": "سيرة بطولية",
+  "targetWords": 15000,
+  "evidenceLabels": [
+    "شعر موثّق",
+    "سيرة شعبية",
+    "إعادة تخيل أدبي"
+  ],
+  "chapters": [
+    {
+      "id": "son-of-the-slave",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "antarah",
+        "shaddad",
+        "zabibah",
+        "diyar-abs"
+      ]
+    },
+    {
+      "id": "abla",
+      "order": 2,
+      "free": false,
+      "entityIds": [
+        "abla",
+        "diyar-abs"
+      ]
+    },
+    {
+      "id": "abjar",
+      "order": 3,
+      "free": false,
+      "entityIds": [
+        "al-abjar",
+        "jabal-tayy"
+      ]
+    },
+    {
+      "id": "ukaz",
+      "order": 4,
+      "free": false,
+      "entityIds": [
+        "souq-ukaz",
+        "antarah"
+      ]
+    },
+    {
+      "id": "the-knights",
+      "order": 5,
+      "free": false,
+      "entityIds": [
+        "amr-bn-madikarib",
+        "jabal-tayy"
+      ]
+    },
+    {
+      "id": "the-dowry",
+      "order": 6,
+      "free": false,
+      "entityIds": [
+        "abla",
+        "al-abjar",
+        "diyar-abs"
+      ]
+    },
+    {
+      "id": "the-arrow",
+      "order": 7,
+      "free": false,
+      "entityIds": [
+        "wizr-bn-jabir",
+        "wadi-al-khayl"
+      ]
+    }
+  ]
+}

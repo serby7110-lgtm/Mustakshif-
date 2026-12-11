@@ -2,10 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { Compass, Crown, Gem, MapPin, Orbit, Sparkles } from 'lucide-react';
 import { resolveHeroImageUrl } from '../../utils/imageUrl';
 import type { EntityType } from '../../content/entityCatalog';
+import { useImageViewer, type ImageViewerItem } from './ImageViewer';
+import { useI18n } from '../../i18n/i18n';
+import {
+  getRuntimeStoryCoverOverride,
+  subscribeStoryCoverUpdates,
+} from '../../content/storyCovers';
 
 export interface EntityMediaProps {
   src?: string | null;
   alt?: string | null;
+  entityId?: string;
   entityType?: EntityType;
   className?: string;
   placeholderClassName?: string;
@@ -13,6 +20,12 @@ export interface EntityMediaProps {
   loading?: 'lazy' | 'eager';
   style?: React.CSSProperties;
   onLoad?: React.ReactEventHandler<HTMLImageElement>;
+  /** Enables tapping the image to open the full-screen ImageViewer (default: true). Never enables on neutral placeholders. */
+  viewerEnabled?: boolean;
+  /** Optional caption override shown in the ImageViewer (defaults to alt). */
+  viewerCaption?: string;
+  /** Optional gallery items when image belongs to a story or entity page gallery. */
+  galleryItems?: Array<ImageViewerItem | null | undefined>;
 }
 
 const TYPE_PLACEHOLDER_STYLE: Record<
@@ -68,6 +81,7 @@ function renderTypeIcon(entityType: EntityType, compact: boolean) {
 export const EntityMedia: React.FC<EntityMediaProps> = ({
   src,
   alt,
+  entityId,
   entityType = 'creature',
   className = 'w-full h-full object-cover',
   placeholderClassName = 'w-full h-full flex items-center justify-center',
@@ -75,16 +89,48 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
   loading = 'lazy',
   style,
   onLoad,
+  viewerEnabled = true,
+  viewerCaption,
+  galleryItems,
 }) => {
-  const resolvedSrc = resolveHeroImageUrl(src);
+  const [runtimeCoverOverride, setRuntimeCoverOverride] = useState<string>(() =>
+    getRuntimeStoryCoverOverride(entityId)
+  );
+  useEffect(() => {
+    setRuntimeCoverOverride(getRuntimeStoryCoverOverride(entityId));
+    return subscribeStoryCoverUpdates(() => {
+      setRuntimeCoverOverride(getRuntimeStoryCoverOverride(entityId));
+    });
+  }, [entityId]);
+
+  const resolvedSrc = resolveHeroImageUrl(runtimeCoverOverride || src);
   const [hasError, setHasError] = useState(false);
+  const viewer = useImageViewer();
+  const { t } = useI18n();
 
   useEffect(() => {
     setHasError(false);
   }, [resolvedSrc]);
 
   if (resolvedSrc && !hasError) {
-    return (
+    const canOpen = Boolean(viewerEnabled && viewer);
+    const caption = (viewerCaption ?? alt ?? '').trim();
+
+    const handleOpenViewer = (e: React.SyntheticEvent) => {
+      if (!canOpen || !viewer) return;
+      e.stopPropagation();
+      viewer.openImage(
+        {
+          id: entityId,
+          src: resolvedSrc,
+          caption,
+          alt: (alt ?? caption) || '',
+        },
+        galleryItems
+      );
+    };
+
+    const imgEl = (
       <img
         src={resolvedSrc}
         alt={alt ?? ''}
@@ -97,8 +143,29 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
         onError={() => setHasError(true)}
       />
     );
+
+    if (!canOpen) {
+      return imgEl;
+    }
+
+    const viewLabel = caption
+      ? `${t('imageViewer.openImage')}: ${caption}`
+      : t('imageViewer.openImage');
+
+    return (
+      <button
+        type="button"
+        data-testid={entityId ? `entity-media-trigger-${entityId}` : 'entity-media-trigger'}
+        onClick={handleOpenViewer}
+        aria-label={viewLabel}
+        className="w-full h-full block p-0 m-0 border-0 bg-transparent cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#7FD1AE]"
+      >
+        {imgEl}
+      </button>
+    );
   }
 
+  // Neutral placeholder cards have no image and MUST NOT be clickable for the image viewer
   const palette = TYPE_PLACEHOLDER_STYLE[entityType] ?? TYPE_PLACEHOLDER_STYLE.creature;
   return (
     <div

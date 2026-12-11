@@ -18,8 +18,27 @@ import {
   normalizeEnglishFont,
   applyTypographyToDocument,
 } from '../utils/typography';
+import {
+  DEFAULT_READER_SETTINGS,
+  type ReaderArabicFontId,
+  type ReaderLineHeightId,
+  type ReaderSettings,
+  type ReaderThemeId,
+  normalizeReaderArabicFont,
+  normalizeReaderLineHeight,
+  normalizeReaderTheme,
+} from '../utils/readerSettings';
 
-export type { FontSize, ArabicFontId, EnglishFontId };
+export type {
+  FontSize,
+  ArabicFontId,
+  EnglishFontId,
+  ReaderSettings,
+  ReaderThemeId,
+  ReaderLineHeightId,
+  ReaderArabicFontId,
+};
+export const READER_SETTINGS_EVENT = 'mustakshif:reader-settings-changed';
 import { resolveCanonicalId } from './types';
 
 const STORAGE_KEYS = {
@@ -47,9 +66,17 @@ const STORAGE_KEYS = {
   DAILY_MYTH_NOTIFICATION_ENABLED: 'mustakshif_daily_myth_notif_enabled_v1',
   DAILY_MYTH_LAST_FIRED_DATE: 'mustakshif_daily_myth_last_fired_date_v1',
   STORY_PARAGRAPH_PROGRESS: 'mustakshif_story_paragraph_progress_v1',
+  READER_THEME: 'mustakshif_reader_theme_v1',
+  READER_LINE_HEIGHT: 'mustakshif_reader_line_height_v1',
+  READER_ARABIC_FONT: 'mustakshif_reader_arabic_font_v1',
+  READER_KEEP_SCREEN_ON: 'mustakshif_reader_keep_screen_on_v1',
+  READER_DISCLAIMER_COLLAPSED: 'mustakshif_reader_disclaimer_collapsed_v1',
+  READER_READ_NOTES_IN_TTS: 'mustakshif_reader_read_notes_tts_v1',
+  STORY_ACTIVE_PART: 'mustakshif_story_active_part_v1',
 } as const;
 
 export type ThemeMode = 'light' | 'dark' | 'darkTeal';
+export type StoredStoryPartId = 'emotional' | 'sira';
 
 export interface LastReadChapter {
   mythId: string;
@@ -58,6 +85,7 @@ export interface LastReadChapter {
   chapterTitle: string;
   progressPercent: number;
   paragraphIndex?: number;
+  lastPartId?: StoredStoryPartId;
   timestamp?: number;
 }
 
@@ -68,6 +96,7 @@ export interface LongFormResumeState {
   lastChapterTitle: string;
   chapterProgressPercent: number;
   lastParagraphIndex?: number;
+  lastPartId?: StoredStoryPartId;
   updatedAt: number;
 }
 
@@ -75,6 +104,16 @@ const DEFAULT_BOOKMARKS = ['myth-anqa', 'myth-ghul', 'myth-irm'];
 const DEFAULT_HISTORY = ['myth-anqa', 'myth-ghul', 'myth-jinn', 'myth-allat'];
 const DEFAULT_FAVORITE_QUOTES = ['myth-ghul_quote_0', 'myth-anqa_quote_1'];
 const DEFAULT_READ_CHAPTERS = ['myth-ghul_0', 'myth-ghul_1', 'myth-irm_0', 'myth-anqa_0'];
+const DELETED_ENTITY_IDS = new Set(['dihya-al-kahina', 'myth-dihya-al-kahina']);
+
+function isDeletedEntityId(id: string): boolean {
+  return DELETED_ENTITY_IDS.has(id);
+}
+
+function getCompoundPrefix(key: string, separator: string): string {
+  const idx = key.indexOf(separator);
+  return idx > 0 ? key.slice(0, idx) : key;
+}
 const DEFAULT_MYTH_PROGRESS: Record<string, number> = {
   'myth-ghul': 65,
   'myth-anqa': 100,
@@ -151,6 +190,14 @@ function parseNonNegInt(raw: string | null, fallback: number, label: string): nu
   return parsed;
 }
 
+function normalizeCompoundKey(key: string, separator: string): string {
+  const idx = key.indexOf(separator);
+  if (idx <= 0) return key;
+  const prefix = key.slice(0, idx);
+  const rest = key.slice(idx);
+  return `${resolveCanonicalId(prefix)}${rest}`;
+}
+
 // In-memory fallback for environments without window.localStorage (e.g. Node tests, SSR)
 const memoryStore = new Map<string, string>();
 
@@ -182,13 +229,27 @@ export const storage = {
   getBookmarks: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.BOOKMARKS);
     const list = parseStringArray(data, DEFAULT_BOOKMARKS, STORAGE_KEYS.BOOKMARKS);
-    return Array.from(new Set(list.map((id) => resolveCanonicalId(id))));
+    return Array.from(
+      new Set(
+        list
+          .filter((id) => !isDeletedEntityId(id))
+          .map((id) => resolveCanonicalId(id))
+          .filter((id) => !isDeletedEntityId(id))
+      )
+    );
   },
 
   setBookmarks: (ids: string[]) => {
     try {
       const safeIds = Array.isArray(ids)
-        ? Array.from(new Set(ids.filter((id): id is string => typeof id === 'string' && id.trim().length > 0).map((id) => resolveCanonicalId(id))))
+        ? Array.from(
+            new Set(
+              ids
+                .filter((id): id is string => typeof id === 'string' && id.trim().length > 0 && !isDeletedEntityId(id))
+                .map((id) => resolveCanonicalId(id))
+                .filter((id) => !isDeletedEntityId(id))
+            )
+          )
         : [];
       safeStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(safeIds));
     } catch (err) {
@@ -199,7 +260,14 @@ export const storage = {
   getHistory: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.HISTORY);
     const list = parseStringArray(data, DEFAULT_HISTORY, STORAGE_KEYS.HISTORY);
-    return Array.from(new Set(list.map((id) => resolveCanonicalId(id))));
+    return Array.from(
+      new Set(
+        list
+          .filter((id) => !isDeletedEntityId(id))
+          .map((id) => resolveCanonicalId(id))
+          .filter((id) => !isDeletedEntityId(id))
+      )
+    );
   },
 
   setHistory: (ids: string[]) => {
@@ -343,8 +411,15 @@ export const storage = {
         typeof parsed.chapterIndex === 'number' &&
         Number.isFinite(parsed.chapterIndex)
       ) {
+        if (isDeletedEntityId(parsed.mythId)) {
+          return null;
+        }
+        const canonicalMythId = resolveCanonicalId(parsed.mythId);
+        if (isDeletedEntityId(canonicalMythId)) {
+          return null;
+        }
         return {
-          mythId: parsed.mythId,
+          mythId: canonicalMythId,
           mythName: typeof parsed.mythName === 'string' ? parsed.mythName : '',
           chapterIndex: parsed.chapterIndex,
           chapterTitle: typeof parsed.chapterTitle === 'string' ? parsed.chapterTitle : '',
@@ -355,6 +430,10 @@ export const storage = {
           paragraphIndex:
             typeof parsed.paragraphIndex === 'number' && Number.isFinite(parsed.paragraphIndex)
               ? Math.max(0, Math.round(parsed.paragraphIndex))
+              : undefined,
+          lastPartId:
+            parsed.lastPartId === 'emotional' || parsed.lastPartId === 'sira'
+              ? parsed.lastPartId
               : undefined,
           timestamp: typeof parsed.timestamp === 'number' ? parsed.timestamp : undefined,
         };
@@ -369,7 +448,11 @@ export const storage = {
 
   setLastReadChapter: (data: LastReadChapter) => {
     try {
-      safeStorage.setItem(STORAGE_KEYS.LAST_READ, JSON.stringify(data));
+      const normalized = {
+        ...data,
+        mythId: resolveCanonicalId(data.mythId) || data.mythId,
+      };
+      safeStorage.setItem(STORAGE_KEYS.LAST_READ, JSON.stringify(normalized));
     } catch (err) {
       warnStorage('setLastReadChapter failed', err);
     }
@@ -385,12 +468,28 @@ export const storage = {
 
   getFavoriteHooks: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.STUDIO_FAVORITES);
-    return parseStringArray(data, [], STORAGE_KEYS.STUDIO_FAVORITES);
+    const list = parseStringArray(data, [], STORAGE_KEYS.STUDIO_FAVORITES);
+    return Array.from(
+      new Set(
+        list
+          .filter((id) => !isDeletedEntityId(getCompoundPrefix(id, '_')))
+          .map((id) => normalizeCompoundKey(id, '_'))
+          .filter((id) => !isDeletedEntityId(getCompoundPrefix(id, '_')))
+      )
+    );
   },
 
   setFavoriteHooks: (ids: string[]) => {
     try {
-      const safeIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+      const safeIds = Array.isArray(ids)
+        ? Array.from(
+            new Set(
+              ids
+                .filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+                .map((id) => normalizeCompoundKey(id, '_'))
+            )
+          )
+        : [];
       safeStorage.setItem(STORAGE_KEYS.STUDIO_FAVORITES, JSON.stringify(safeIds));
     } catch (err) {
       warnStorage('setFavoriteHooks failed', err);
@@ -399,12 +498,28 @@ export const storage = {
 
   getFavoriteQuotes: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.FAVORITE_QUOTES);
-    return parseStringArray(data, DEFAULT_FAVORITE_QUOTES, STORAGE_KEYS.FAVORITE_QUOTES);
+    const list = parseStringArray(data, DEFAULT_FAVORITE_QUOTES, STORAGE_KEYS.FAVORITE_QUOTES);
+    return Array.from(
+      new Set(
+        list
+          .filter((id) => !isDeletedEntityId(getCompoundPrefix(id, '_quote_')))
+          .map((id) => normalizeCompoundKey(id, '_quote_'))
+          .filter((id) => !isDeletedEntityId(getCompoundPrefix(id, '_quote_')))
+      )
+    );
   },
 
   setFavoriteQuotes: (ids: string[]) => {
     try {
-      const safeIds = Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : [];
+      const safeIds = Array.isArray(ids)
+        ? Array.from(
+            new Set(
+              ids
+                .filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+                .map((id) => normalizeCompoundKey(id, '_quote_'))
+            )
+          )
+        : [];
       safeStorage.setItem(STORAGE_KEYS.FAVORITE_QUOTES, JSON.stringify(safeIds));
     } catch (err) {
       warnStorage('setFavoriteQuotes failed', err);
@@ -416,7 +531,9 @@ export const storage = {
     const map = parseNumberMap(data, DEFAULT_MYTH_PROGRESS, STORAGE_KEYS.MYTH_PROGRESS);
     const normalized: Record<string, number> = {};
     for (const [k, v] of Object.entries(map)) {
+      if (isDeletedEntityId(k)) continue;
       const canonical = resolveCanonicalId(k);
+      if (isDeletedEntityId(canonical)) continue;
       normalized[canonical] = Math.max(normalized[canonical] ?? 0, v);
       normalized[k] = v;
     }
@@ -505,15 +622,24 @@ export const storage = {
 
   getReadChapters: (): string[] => {
     const data = safeStorage.getItem(STORAGE_KEYS.READ_CHAPTERS);
-    return parseStringArray(data, DEFAULT_READ_CHAPTERS, STORAGE_KEYS.READ_CHAPTERS);
+    const list = parseStringArray(data, DEFAULT_READ_CHAPTERS, STORAGE_KEYS.READ_CHAPTERS);
+    return Array.from(
+      new Set(
+        list
+          .filter((key) => !isDeletedEntityId(getCompoundPrefix(key, '_')))
+          .map((key) => normalizeCompoundKey(key, '_'))
+          .filter((key) => !isDeletedEntityId(getCompoundPrefix(key, '_')))
+      )
+    );
   },
 
   markChapterRead: (chapterKey: string) => {
     if (!chapterKey) return;
     try {
+      const canonicalKey = normalizeCompoundKey(chapterKey, '_');
       const current = storage.getReadChapters();
-      if (!current.includes(chapterKey)) {
-        current.push(chapterKey);
+      if (!current.includes(canonicalKey)) {
+        current.push(canonicalKey);
         safeStorage.setItem(STORAGE_KEYS.READ_CHAPTERS, JSON.stringify(current));
       }
     } catch (err) {
@@ -723,14 +849,24 @@ export const storage = {
 
   getLongFormChapterProgressMap: (): Record<string, number> => {
     const raw = safeStorage.getItem('mustakshif_long_form_chapter_progress_v1');
-    return parseNumberMap(raw, {}, 'mustakshif_long_form_chapter_progress_v1');
+    const map = parseNumberMap(raw, {}, 'mustakshif_long_form_chapter_progress_v1');
+    const normalized: Record<string, number> = {};
+    for (const [k, v] of Object.entries(map)) {
+      const canonicalKey = normalizeCompoundKey(k, ':');
+      normalized[canonicalKey] = Math.max(normalized[canonicalKey] ?? 0, v);
+      if (canonicalKey !== k) {
+        normalized[k] = v;
+      }
+    }
+    return normalized;
   },
 
   getStoryParagraphIndex: (entryId: string, chapterId: string): number => {
     if (!entryId || !chapterId) return 0;
     const raw = safeStorage.getItem(STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
     const map = parseNumberMap(raw, {}, STORAGE_KEYS.STORY_PARAGRAPH_PROGRESS);
-    const val = map[`${entryId}:${chapterId}`];
+    const canonicalEntry = resolveCanonicalId(entryId);
+    const val = map[`${canonicalEntry}:${chapterId}`] ?? map[`${entryId}:${chapterId}`];
     return typeof val === 'number' && Number.isFinite(val) && val >= 0 ? Math.round(val) : 0;
   },
 
@@ -740,10 +876,12 @@ export const storage = {
     chapterIndex: number,
     chapterTitle: string,
     progressPercent: number,
-    paragraphIndex?: number
+    paragraphIndex?: number,
+    partId?: StoredStoryPartId
   ): void => {
     if (!entryId || !chapterId) return;
     try {
+      const canonicalEntry = resolveCanonicalId(entryId) || entryId;
       const safePercent = Number.isFinite(progressPercent) ? progressPercent : 0;
       const safeIndex = Number.isFinite(chapterIndex) && chapterIndex >= 0 ? Math.round(chapterIndex) : 0;
       const safeParagraph =
@@ -752,7 +890,7 @@ export const storage = {
           : undefined;
       const clamped = Math.min(100, Math.max(0, Math.round(safePercent)));
       const map = storage.getLongFormChapterProgressMap();
-      const key = `${entryId}:${chapterId}`;
+      const key = `${canonicalEntry}:${chapterId}`;
       map[key] = Math.max(map[key] || 0, clamped);
       safeStorage.setItem('mustakshif_long_form_chapter_progress_v1', JSON.stringify(map));
 
@@ -769,13 +907,14 @@ export const storage = {
         {},
         'mustakshif_long_form_resume_v1'
       );
-      resumeMap[entryId] = {
-        entryId,
+      resumeMap[canonicalEntry] = {
+        entryId: canonicalEntry,
         lastChapterIndex: safeIndex,
         lastChapterId: chapterId,
         lastChapterTitle: chapterTitle || '',
         chapterProgressPercent: clamped,
         lastParagraphIndex: safeParagraph ?? 0,
+        lastPartId: partId,
         updatedAt: Date.now(),
       };
       safeStorage.setItem('mustakshif_long_form_resume_v1', JSON.stringify(resumeMap));
@@ -789,7 +928,8 @@ export const storage = {
     const raw = safeStorage.getItem('mustakshif_long_form_resume_v1');
     if (!raw) return null;
     const map = parsePlainObject<Record<string, unknown>>(raw, {}, 'mustakshif_long_form_resume_v1');
-    const candidate = map[entryId];
+    const canonicalEntry = resolveCanonicalId(entryId);
+    const candidate = map[canonicalEntry] ?? map[entryId];
     if (
       isPlainObject(candidate) &&
       typeof candidate.lastChapterIndex === 'number' &&
@@ -797,7 +937,7 @@ export const storage = {
       typeof candidate.lastChapterId === 'string'
     ) {
       return {
-        entryId: typeof candidate.entryId === 'string' ? candidate.entryId : entryId,
+        entryId: typeof candidate.entryId === 'string' ? resolveCanonicalId(candidate.entryId) || candidate.entryId : canonicalEntry,
         lastChapterIndex: candidate.lastChapterIndex,
         lastChapterId: candidate.lastChapterId,
         lastChapterTitle: typeof candidate.lastChapterTitle === 'string' ? candidate.lastChapterTitle : '',
@@ -809,6 +949,10 @@ export const storage = {
           typeof candidate.lastParagraphIndex === 'number' && Number.isFinite(candidate.lastParagraphIndex)
             ? Math.max(0, Math.round(candidate.lastParagraphIndex))
             : 0,
+        lastPartId:
+          candidate.lastPartId === 'emotional' || candidate.lastPartId === 'sira'
+            ? candidate.lastPartId
+            : undefined,
         updatedAt:
           typeof candidate.updatedAt === 'number' && Number.isFinite(candidate.updatedAt)
             ? candidate.updatedAt
@@ -816,5 +960,108 @@ export const storage = {
       };
     }
     return null;
+  },
+
+  getStoryActivePart: (storyId: string): StoredStoryPartId | null => {
+    if (!storyId) return null;
+    try {
+      const raw = safeStorage.getItem(STORAGE_KEYS.STORY_ACTIVE_PART);
+      const map = parsePlainObject<Record<string, unknown>>(raw, {}, STORAGE_KEYS.STORY_ACTIVE_PART);
+      const canonical = resolveCanonicalId(storyId) || storyId;
+      const val = map[canonical] ?? map[storyId];
+      return val === 'emotional' || val === 'sira' ? val : null;
+    } catch (err) {
+      warnStorage('getStoryActivePart failed', err);
+      return null;
+    }
+  },
+
+  setStoryActivePart: (storyId: string, partId: StoredStoryPartId): void => {
+    if (!storyId) return;
+    try {
+      const raw = safeStorage.getItem(STORAGE_KEYS.STORY_ACTIVE_PART);
+      const map = parsePlainObject<Record<string, unknown>>(raw, {}, STORAGE_KEYS.STORY_ACTIVE_PART);
+      const canonical = resolveCanonicalId(storyId) || storyId;
+      map[canonical] = partId;
+      safeStorage.setItem(STORAGE_KEYS.STORY_ACTIVE_PART, JSON.stringify(map));
+    } catch (err) {
+      warnStorage('setStoryActivePart failed', err);
+    }
+  },
+
+  getReaderSettings: (): ReaderSettings => {
+    try {
+      const globalIsDark = storage.getThemeMode() === 'dark';
+      const rawTheme = safeStorage.getItem(STORAGE_KEYS.READER_THEME);
+      const rawLineHeight = safeStorage.getItem(STORAGE_KEYS.READER_LINE_HEIGHT);
+      const rawArFont = safeStorage.getItem(STORAGE_KEYS.READER_ARABIC_FONT);
+      const rawKeepOn = safeStorage.getItem(STORAGE_KEYS.READER_KEEP_SCREEN_ON);
+      const rawDisclaimer = safeStorage.getItem(STORAGE_KEYS.READER_DISCLAIMER_COLLAPSED);
+      const rawReadNotesTts = safeStorage.getItem(STORAGE_KEYS.READER_READ_NOTES_IN_TTS);
+
+      return {
+        fontSize: storage.getFontSize(),
+        lineHeight: normalizeReaderLineHeight(rawLineHeight),
+        arabicFont: normalizeReaderArabicFont(rawArFont),
+        theme: normalizeReaderTheme(rawTheme, globalIsDark),
+        keepScreenOn: rawKeepOn === 'true',
+        disclaimerCollapsed: rawDisclaimer === 'true',
+        readNotesInTts: rawReadNotesTts === 'true',
+      };
+    } catch (err) {
+      warnStorage('getReaderSettings failed', err);
+      return { ...DEFAULT_READER_SETTINGS };
+    }
+  },
+
+  setReaderSettings: (partial: Partial<ReaderSettings>): ReaderSettings => {
+    const current = storage.getReaderSettings();
+    const next: ReaderSettings = {
+      fontSize: partial.fontSize !== undefined ? normalizeFontSize(partial.fontSize) : current.fontSize,
+      lineHeight:
+        partial.lineHeight !== undefined
+          ? normalizeReaderLineHeight(partial.lineHeight)
+          : current.lineHeight,
+      arabicFont:
+        partial.arabicFont !== undefined
+          ? normalizeReaderArabicFont(partial.arabicFont)
+          : current.arabicFont,
+      theme: partial.theme !== undefined ? normalizeReaderTheme(partial.theme) : current.theme,
+      keepScreenOn:
+        typeof partial.keepScreenOn === 'boolean' ? partial.keepScreenOn : current.keepScreenOn,
+      disclaimerCollapsed:
+        typeof partial.disclaimerCollapsed === 'boolean'
+          ? partial.disclaimerCollapsed
+          : current.disclaimerCollapsed,
+      readNotesInTts:
+        typeof partial.readNotesInTts === 'boolean'
+          ? partial.readNotesInTts
+          : current.readNotesInTts,
+    };
+
+    try {
+      if (partial.fontSize !== undefined) {
+        storage.setFontSize(next.fontSize);
+      }
+      safeStorage.setItem(STORAGE_KEYS.READER_THEME, next.theme);
+      safeStorage.setItem(STORAGE_KEYS.READER_LINE_HEIGHT, next.lineHeight);
+      safeStorage.setItem(STORAGE_KEYS.READER_ARABIC_FONT, next.arabicFont);
+      safeStorage.setItem(STORAGE_KEYS.READER_KEEP_SCREEN_ON, next.keepScreenOn ? 'true' : 'false');
+      safeStorage.setItem(
+        STORAGE_KEYS.READER_DISCLAIMER_COLLAPSED,
+        next.disclaimerCollapsed ? 'true' : 'false'
+      );
+      safeStorage.setItem(
+        STORAGE_KEYS.READER_READ_NOTES_IN_TTS,
+        next.readNotesInTts ? 'true' : 'false'
+      );
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(READER_SETTINGS_EVENT, { detail: next }));
+      }
+    } catch (err) {
+      warnStorage('setReaderSettings failed', err);
+    }
+
+    return next;
   },
 };

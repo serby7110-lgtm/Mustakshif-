@@ -2,7 +2,7 @@
   "id": "antarah",
   "category": "أبطال و ملحم ",
   "type": "story",
-  "culture": "Arabic / Sirat Antarah",
+  "culture": "arabian",
   "cultureKey": "arabian",
   "origin": {
     "name": "ديار بني عبس",
@@ -17,7 +17,7 @@
     "ar": "عنترة بن شدّاد",
     "en": "Antarah ibn Shaddad",
     "id": "Antarah bin Syaddad",
-    "th": "อันทาราห์ อิบน์ ชัดดาด"
+    "th": "อันตะเราะฮ์ อิบน์ ชัดดาด"
   },
   "isPremium": true,
   "isHistorical": true,

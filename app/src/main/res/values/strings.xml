@@ -51,4 +51,14 @@
     <string name="subscription_manage_cta">إدارة الاشتراك / الإلغاء</string>
     <string name="subscription_activated_toast">تم تفعيل Premium</string>
     <string name="subscription_unavailable">خدمة الاشتراك غير متاحة على هذا الجهاز</string>
+
+    <!-- Copy-to-Clipboard Arabic UI Strings -->
+    <string name="copy_full_story">نسخ القصة كاملة</string>
+    <string name="copy_chapter">نسخ الفصل</string>
+    <string name="copy_entry">نسخ المدخل</string>
+    <string name="copy_quote">نسخ</string>
+    <string name="copied_story_toast">تم نسخ القصة ✓</string>
+    <string name="copied_chapter_toast">تم نسخ الفصل ✓</string>
+    <string name="copied_entry_toast">تم نسخ المدخل ✓</string>
+    <string name="copy_error_toast">تعذّر النسخ</string>
 </resources>

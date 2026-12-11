@@ -35,7 +35,9 @@ import {
 } from '../utils/azama';
 import { storage, FontSize } from '../data/storage';
 import { FONT_SETTINGS_EVENT, getBodyTextSizeClass } from '../utils/typography';
-import { copyTextSafely } from '../utils/clipboard';
+import { copyTextSafely, copyFormattedTextAsync } from '../utils/clipboard';
+import { formatAzamaEntryCopyText } from '../utils/copyTemplates';
+import { logAnalyticsEvent } from '../lib/firebase';
 import { useTheme } from '../theme/ThemeContext';
 import { useI18n } from '../i18n/i18n';
 
@@ -53,8 +55,11 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
   const { t, dir } = useI18n();
   const { tokens, isDark } = useTheme();
   const [copiedQuote, setCopiedQuote] = useState(false);
+  const [copiedEntry, setCopiedEntry] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const copyTimerRef = useRef<number | null>(null);
+  const entryCopyTimerRef = useRef<number | null>(null);
   const [fontSize, setFontSize] = useState<FontSize>(() => storage.getFontSize());
 
   useEffect(() => {
@@ -64,9 +69,18 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
   }, []);
 
   useEffect(() => {
+    if (!toastMessage) return;
+    const timer = window.setTimeout(() => setToastMessage(null), 2500);
+    return () => window.clearTimeout(timer);
+  }, [toastMessage]);
+
+  useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) {
         clearTimeout(copyTimerRef.current);
+      }
+      if (entryCopyTimerRef.current !== null) {
+        clearTimeout(entryCopyTimerRef.current);
       }
     };
   }, []);
@@ -129,6 +143,33 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
         setCopiedQuote(false);
         copyTimerRef.current = null;
       }, 2000);
+    } else {
+      setToastMessage(t('azama.copyErrorToast'));
+    }
+  };
+
+  const handleCopyEntry = async () => {
+    const ok = await copyFormattedTextAsync(() =>
+      formatAzamaEntryCopyText({
+        title: safeTitle,
+        quote: safeQuote,
+        note: entry.note ?? '',
+        page: safePage,
+      })
+    );
+    if (ok) {
+      if (entryCopyTimerRef.current !== null) {
+        clearTimeout(entryCopyTimerRef.current);
+      }
+      setCopiedEntry(true);
+      entryCopyTimerRef.current = window.setTimeout(() => {
+        setCopiedEntry(false);
+        entryCopyTimerRef.current = null;
+      }, 2000);
+      setToastMessage(t('azama.copiedEntryToast'));
+      logAnalyticsEvent('copy_entry', { entry_id: entryId });
+    } else {
+      setToastMessage(t('azama.copyErrorToast'));
     }
   };
 
@@ -138,6 +179,28 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
       className="space-y-4 pb-10 animate-in fade-in duration-200"
       dir={dir}
     >
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="azama-copy-toast"
+          style={{
+            backgroundColor: tokens.card,
+            borderColor: tokens.border,
+            color: tokens.textPrimary,
+          }}
+          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl border shadow-xl flex items-center gap-2.5 backdrop-blur-md"
+        >
+          <div
+            style={{ backgroundColor: isDark ? 'rgba(127, 209, 174, 0.2)' : 'rgba(127, 209, 174, 0.3)' }}
+            className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+          >
+            <Check size={14} style={{ color: tokens.deepAccent }} />
+          </div>
+          <span className="text-xs font-bold">{toastMessage}</span>
+        </div>
+      )}
+
       {/* Top Bar */}
       <nav aria-label={safeTitle} className="flex items-center justify-between gap-2 pt-1">
         <button
@@ -159,11 +222,18 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
 
         {isRevealed && (
           <IconButton
-            icon={copiedQuote ? <Check size={18} style={{ color: tokens.deepAccent }} /> : <Copy size={18} />}
-            label={copiedQuote ? t('common.copied') : t('azama.copyQuote')}
+            data-testid="azama-copy-entry-btn"
+            icon={
+              copiedEntry ? (
+                <Check size={18} strokeWidth={1.9} style={{ color: tokens.deepAccent }} />
+              ) : (
+                <Copy size={18} strokeWidth={1.9} />
+              )
+            }
+            label={t('azama.copyEntry')}
             variant="surface"
             size="md"
-            onClick={handleCopyQuote}
+            onClick={handleCopyEntry}
           />
         )}
       </nav>
@@ -340,6 +410,27 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
               </span>
 
               <div className="flex items-center gap-1.5 flex-wrap">
+                <button
+                  type="button"
+                  data-testid="azama-copy-quote-btn"
+                  onClick={handleCopyQuote}
+                  aria-label={t('azama.copyQuoteShort')}
+                  title={t('azama.copyQuote')}
+                  style={{
+                    backgroundColor: tokens.surface,
+                    color: tokens.deepAccent,
+                    borderColor: tokens.border,
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold hover:opacity-85 active:scale-95 transition-all cursor-pointer"
+                >
+                  {copiedQuote ? (
+                    <Check size={12} strokeWidth={1.9} />
+                  ) : (
+                    <Copy size={12} strokeWidth={1.9} />
+                  )}
+                  <span>{copiedQuote ? t('common.copied') : t('azama.copyQuoteShort')}</span>
+                </button>
+
                 <span
                   data-testid="azama-detail-world-pill"
                   style={{

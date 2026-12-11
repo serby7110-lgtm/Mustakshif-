@@ -1,10 +1,29 @@
+import fs from 'fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+function readPackageVersion(): string {
+  try {
+    const pkgPath = path.resolve(import.meta.dirname ?? '.', 'package.json');
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
+    return pkg.version || '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+}
+
+const APP_VERSION = readPackageVersion();
+const BUILD_STAMP = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
+const APP_BUILD_ID = process.env.VITE_APP_BUILD_ID || `${APP_VERSION}+${BUILD_STAMP}`;
+
 export default defineConfig(() => {
   return {
+    define: {
+      __APP_VERSION__: JSON.stringify(APP_VERSION),
+      __APP_BUILD_ID__: JSON.stringify(APP_BUILD_ID),
+    },
     plugins: [react({ include: /\.(jsx|js|tsx|ts)$/ }), tailwindcss()],
     resolve: {
       dedupe: [
@@ -32,15 +51,16 @@ export default defineConfig(() => {
         'i18next-browser-languagedetector',
         'lucide-react',
         'leaflet',
-        'firebase/app',
-        'firebase/analytics',
-        'motion',
+        '@firebase/app',
+        '@firebase/analytics',
+        '@firebase/auth',
       ],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
+      ws: process.env.DISABLE_HMR === 'true' ? (false as const) : undefined,
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
@@ -59,7 +79,11 @@ export default defineConfig(() => {
               if (id.includes('i18next')) {
                 return 'vendor-i18n';
               }
-              if (id.includes('react') || id.includes('react-dom')) {
+              if (
+                id.includes('/node_modules/react/') ||
+                id.includes('/node_modules/react-dom/') ||
+                id.includes('/node_modules/scheduler/')
+              ) {
                 return 'vendor-react';
               }
             }

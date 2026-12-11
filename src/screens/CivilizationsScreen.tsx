@@ -28,12 +28,13 @@ import { Civilization, getAllCivilizations } from '../data/civTypes';
 import { getEntryById, getAllEntries } from '../data/seed';
 import { CivilizationPage } from './CivilizationPage';
 import { AzamaScreen } from './AzamaScreen';
-import { AzamaEntry } from '../data/azamaTypes';
+import { AzamaEntry, AzamaCategory } from '../data/azamaTypes';
 import { Card } from '../components/primitives/Card';
 import { useTheme } from '../theme/ThemeContext';
 import { normalizeArabic } from '../utils/arabicSearch';
 import { getCivImageUrl } from '../utils/assets';
 import { EntityMedia } from '../components/primitives/EntityMedia';
+import { dedupeGalleryItems, type ImageViewerItem } from '../utils/imageViewerUtils';
 import { storage } from '../data/storage';
 
 import { useI18n } from '../i18n/i18n';
@@ -44,6 +45,7 @@ export interface CivilizationsScreenProps {
   onClearSelectedCiv?: () => void;
   onOpenMethodology?: () => void;
   initialSegment?: 'list' | 'timeline' | 'azama';
+  initialAzamaCategory?: AzamaCategory | 'all';
   segmentTriggerNonce?: number;
   onSelectAzamaEntry?: (entry: AzamaEntry) => void;
 }
@@ -54,6 +56,7 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
   onClearSelectedCiv,
   onOpenMethodology,
   initialSegment,
+  initialAzamaCategory,
   segmentTriggerNonce,
   onSelectAzamaEntry,
 }) => {
@@ -399,6 +402,23 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
     return list;
   }, [allCivilizations, selectedEra, searchQuery]);
 
+  const civGalleryItems = useMemo<ImageViewerItem[]>(
+    () =>
+      dedupeGalleryItems(
+        filteredCivilizations.map((civ) => {
+          const civImg = getCivImageUrl(civ.id);
+          return civImg
+            ? {
+                id: civ.id,
+                src: civImg,
+                caption: civ.name ?? '',
+              }
+            : null;
+        })
+      ),
+    [filteredCivilizations]
+  );
+
   // If viewing a single civilization detail
   if (activeCiv) {
     return (
@@ -510,6 +530,8 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
       {viewMode === 'azama' ? (
         <AzamaScreen
           showSectionHeading={false}
+          initialCategory={initialAzamaCategory}
+          categoryTriggerNonce={segmentTriggerNonce}
           onSelectEntry={(entry) => onSelectAzamaEntry?.(entry)}
         />
       ) : viewMode === 'timeline' ? (
@@ -1084,13 +1106,15 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
                       <EntityMedia
                         src={civImg}
                         alt={civ.name}
+                        entityId={civ.id}
+                        galleryItems={civGalleryItems}
                         entityType="place"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none" />
 
-                      <div className="absolute top-2.5 start-2.5 flex items-center gap-1.5 flex-wrap">
+                      <div className="absolute top-2.5 start-2.5 flex items-center gap-1.5 flex-wrap pointer-events-none">
                         <span
                           style={{
                             backgroundColor: isDark ? 'rgba(74, 144, 217, 0.4)' : 'rgba(232, 241, 251, 0.95)',
@@ -1118,7 +1142,7 @@ export const CivilizationsScreen: React.FC<CivilizationsScreenProps> = ({
                         )}
                       </div>
 
-                      <div className="absolute bottom-2.5 right-3 left-3 flex items-end justify-between text-white">
+                      <div className="absolute bottom-2.5 right-3 left-3 flex items-end justify-between text-white pointer-events-none">
                         <div>
                           <h3 className="font-['Aref_Ruqaa',serif] text-2xl font-bold text-white drop-shadow-md">
                             {civ.name ?? ''}

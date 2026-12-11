@@ -1,0 +1,36 @@
+{
+  "id": "sinbad",
+  "language": "id",
+  "chapters": {
+    "prologue": {
+      "title": "Kisah Bingkai: Sinbad si Kuli dan Sinbad si Saudagar",
+      "content": [
+        {
+          "type": "p",
+          "text": "Di Baghdad pada masa Harun al-Rasyid, seorang kuli miskin bernama Sinbad memikul beban berat dari fajar hingga malam demi sekadar makan harian. Saat beristirahat di depan rumah megah beraroma wangi dan air sejuk, ia mengeluh kepada Tuhan mengapa nasibnya begitu jauh dari pemilik rumah itu."
+        },
+        {
+          "type": "p",
+          "text": "Tuan rumah—yang juga bernama Sinbad, seorang pedagang yang telah mengarungi tujuh lautan—mendengar keluhannya, mengundangnya makan bersama, dan bercerita bahwa kekayaannya diraih lewat tujuh pelayaran penuh marabahaya. Ia mengajak kuli itu hadir setiap hari mendengarkan satu kisah perjalanan dengan imbalan seratus dinar emas setiap hari."
+        },
+        {
+          "type": "p",
+          "text": "Di sini kisah menjadi mata uang: pengalaman yang dibayar kesabaran mendengar."
+        }
+      ]
+    },
+    "voyage-1": {
+      "title": "Pelayaran Pertama: Pulau Paus, Raja, dan Lautan",
+      "content": [
+        {
+          "type": "p",
+          "text": "Sinbad berkisah: Setelah menghabiskan warisan ayahku dengan foya-foya, aku menjual sisa harta, membeli dagangan, lalu berlayar dari Basrah. Kami berlabuh di sebuah pulau hijau bak taman. Saat penumpang menyalakan api untuk memasak, pulau itu mendadak bergetar dan menyelam! Ternyata itu seekor ikan paus raksasa yang telah ditumbuhi pasir dan pepohonan selama bertahun-tahun tidur di permukaan laut."
+        },
+        {
+          "type": "p",
+          "text": "Terlempar ke ombak, aku berpegangan pada sebuah bak kayu besar milik kapal hingga terdampar di sebuah pulau tinggi. Di sana aku membantu penjaga kuda sang raja menghalau kuda laut buas dari pantai, sehingga sang raja mengangkatku menjadi pengawas pelabuhan. Suatu hari kapalku yang hilang berlabuh; setelah membuktikan tanda barang daganganku, aku kembali ke Baghdad jauh lebih kaya sambil mengingat dua pelajaran abadi: jangan percaya tanah yang tidak kaukenal asalnya, dan berpeganglah pada alat penyelamat paling sederhana saat kapal besar tenggelam."
+        }
+      ]
+    }
+  }
+}

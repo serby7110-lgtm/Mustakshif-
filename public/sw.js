@@ -6,8 +6,10 @@ try {
   // Continue with native Cache API offline strategy when Workbox CDN is unavailable
 }
 
-const CACHE = "pwabuilder-page";
-const RUNTIME_CACHE = "mustakshif-runtime-v1";
+const SW_CACHE_VERSION = "v2";
+const CACHE = "pwabuilder-page-" + SW_CACHE_VERSION;
+const RUNTIME_CACHE = "mustakshif-runtime-" + SW_CACHE_VERSION;
+const OFFLINE_AUDIO_CACHE = "mustakshif-offline-audio-v1";
 const offlineFallbackPage = "/offline.html";
 
 const PRECACHE_URLS = [
@@ -20,6 +22,32 @@ const PRECACHE_URLS = [
   "/icons/icon-maskable-512.png",
   "/apple-touch-icon.png",
 ];
+
+function isDevOrUncacheableUrl(urlString) {
+  try {
+    const reqUrl = new URL(urlString, self.location.origin);
+    if (reqUrl.origin !== self.location.origin) {
+      return false;
+    }
+    return (
+      reqUrl.pathname.startsWith("/@vite") ||
+      reqUrl.pathname.startsWith("/@react-refresh") ||
+      reqUrl.pathname.startsWith("/@fs/") ||
+      reqUrl.pathname.startsWith("/@id/") ||
+      reqUrl.pathname.startsWith("/src/") ||
+      reqUrl.pathname.startsWith("/node_modules/.vite") ||
+      reqUrl.pathname.startsWith("/node_modules/") ||
+      reqUrl.pathname.startsWith("/api/") ||
+      reqUrl.searchParams.has("v") ||
+      reqUrl.searchParams.has("t") ||
+      reqUrl.searchParams.has("import") ||
+      reqUrl.search.includes("?v=") ||
+      reqUrl.search.includes("&v=")
+    );
+  } catch {
+    return false;
+  }
+}
 
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
@@ -37,6 +65,12 @@ self.addEventListener("install", (event) => {
           try {
             const response = await fetch(url, { cache: "no-cache" });
             if (response && response.ok) {
+              if (url === "/") {
+                const htmlText = await response.clone().text().catch(() => "");
+                if (htmlText.includes("/src/main.tsx") || htmlText.includes("/@vite/client")) {
+                  return;
+                }
+              }
               await cache.put(url, response);
             }
           } catch {
@@ -55,25 +89,18 @@ self.addEventListener("activate", (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k !== CACHE && k !== RUNTIME_CACHE)
+          .filter((k) => k !== CACHE && k !== RUNTIME_CACHE && k !== OFFLINE_AUDIO_CACHE)
           .map((k) => caches.delete(k))
       );
       try {
         const runtimeCache = await caches.open(RUNTIME_CACHE);
         const cachedRequests = await runtimeCache.keys();
         for (const req of cachedRequests) {
-          const reqUrl = new URL(req.url);
-          const isDevPath =
-            reqUrl.pathname.startsWith("/@") ||
-            reqUrl.pathname.startsWith("/src/") ||
-            reqUrl.pathname.startsWith("/node_modules/") ||
-            reqUrl.searchParams.has("v") ||
-            reqUrl.searchParams.has("t") ||
-            reqUrl.searchParams.has("import");
-          if (isDevPath) {
+          if (isDevOrUncacheableUrl(req.url)) {
             await runtimeCache.delete(req);
             continue;
           }
+          const reqUrl = new URL(req.url);
           if (reqUrl.pathname === "/") {
             const matched = await runtimeCache.match(req);
             if (matched) {
@@ -87,9 +114,9 @@ self.addEventListener("activate", (event) => {
       } catch {
         // Ignore runtime cache cleanup failure
       }
+      await self.clients.claim();
     })()
   );
-  self.clients.claim();
 });
 
 if (typeof workbox !== "undefined" && workbox.navigationPreload && workbox.navigationPreload.isSupported()) {
@@ -149,10 +176,14 @@ async function handleNavigationRequest(event) {
 }
 
 async function handleStaticAssetRequest(request) {
+  if (isDevOrUncacheableUrl(request.url)) {
+    return fetch(request);
+  }
+
   const cached = await caches.match(request);
   const fetchPromise = fetch(request)
     .then(async (networkResp) => {
-      if (networkResp && (networkResp.ok || networkResp.type === "opaque")) {
+      if (networkResp && (networkResp.ok || networkResp.type === "opaque") && !isDevOrUncacheableUrl(request.url)) {
         const runtimeCache = await caches.open(RUNTIME_CACHE);
         runtimeCache.put(request, networkResp.clone()).catch(() => {});
       }
@@ -173,27 +204,31 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
 
-  const url = new URL(request.url);
-  const isSameOrigin = url.origin === self.location.origin;
-
-  // Never intercept Vite dev server source modules, pre-bundled deps, or HMR endpoints
-  if (
-    isSameOrigin &&
-    (url.pathname.startsWith("/@vite/") ||
-      url.pathname.startsWith("/@react-refresh") ||
-      url.pathname.startsWith("/@fs/") ||
-      url.pathname.startsWith("/@id/") ||
-      url.pathname.startsWith("/src/") ||
-      url.pathname.startsWith("/node_modules/") ||
-      url.searchParams.has("v") ||
-      url.searchParams.has("t") ||
-      url.searchParams.has("import"))
-  ) {
+  if (isDevOrUncacheableUrl(request.url)) {
     return;
   }
 
+  const url = new URL(request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+
   if (request.mode === "navigate") {
     event.respondWith(handleNavigationRequest(event));
+    return;
+  }
+
+  if (
+    isSameOrigin &&
+    (url.pathname.startsWith("/images/entities/full/") ||
+      url.pathname.startsWith("/images/stories/full/"))
+  ) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).catch(
+          () => new Response("", { status: 503, statusText: "Offline" })
+        );
+      })
+    );
     return;
   }
 
@@ -261,4 +296,3 @@ self.addEventListener("notificationclick", (event) => {
     })()
   );
 });
-

@@ -10,7 +10,7 @@
 import type { AppLang } from '../i18n';
 import type { ContentItem, ContentType, CreatureEntry, CreatureKind } from '../content/catalogTypes';
 import { resolveCanonicalId } from '../data/types';
-import { normalizeArabic } from './arabicSearch';
+import { normalizeArabic, stripDefiniteArticle } from './arabicSearch';
 
 export interface ContentFilterCriteria {
   type?: ContentType | 'all';
@@ -40,6 +40,7 @@ export function filterContentItems(
 
   const trimmedQuery = query.trim();
   const normQ = normalizeArabic(trimmedQuery);
+  const bareQ = stripDefiniteArticle(trimmedQuery);
   const lowerQ = trimmedQuery.toLowerCase();
   const favSet = onlyFavorites
     ? new Set(favoriteIds.flatMap((fid) => [fid, resolveCanonicalId(fid)]))
@@ -53,7 +54,10 @@ export function filterContentItems(
       const normItemCulture = item.culture.toLowerCase();
       const matchesArabicAlias =
         normFilterCulture === 'arabian' && normItemCulture.startsWith('arabic');
-      if (item.culture !== culture && !matchesArabicAlias) return false;
+      const matchesMaghrebiAlias =
+        (normFilterCulture === 'maghrebi' || normFilterCulture === 'maghrebi_arabian') &&
+        normItemCulture.startsWith('maghrebi');
+      if (item.culture !== culture && !matchesArabicAlias && !matchesMaghrebiAlias) return false;
     }
     if (tag !== 'all' && !item.tags.includes(tag)) return false;
     if (favSet && !favSet.has(item.id) && !favSet.has(resolveCanonicalId(item.id))) return false;
@@ -72,7 +76,11 @@ export function filterContentItems(
       const normHaystack = normalizeArabic(haystack);
       const lowerHaystack = haystack.toLowerCase();
 
-      if (!normHaystack.includes(normQ) && !lowerHaystack.includes(lowerQ)) {
+      if (
+        !normHaystack.includes(normQ) &&
+        !(bareQ.length > 1 && normHaystack.includes(bareQ)) &&
+        !lowerHaystack.includes(lowerQ)
+      ) {
         return false;
       }
     }
@@ -225,10 +233,20 @@ export function getStoriesForCreature(
   creature: CreatureEntry,
   items: ContentItem[]
 ): ContentItem[] {
-  const directIds = new Set(creature.storyIds);
-  if (creature.legacyMythId) directIds.add(creature.legacyMythId);
+  const directIds = new Set<string>();
+  for (const sid of creature.storyIds) {
+    directIds.add(sid);
+    directIds.add(resolveCanonicalId(sid));
+  }
+  if (creature.legacyMythId) {
+    directIds.add(creature.legacyMythId);
+    directIds.add(resolveCanonicalId(creature.legacyMythId));
+  }
   return items.filter(
-    (item) => directIds.has(item.id) || Boolean(item.creatureIds?.includes(creature.id))
+    (item) =>
+      directIds.has(item.id) ||
+      directIds.has(resolveCanonicalId(item.id)) ||
+      Boolean(item.creatureIds?.includes(creature.id))
   );
 }
 
@@ -241,10 +259,12 @@ export function getCreaturesForStory(
   explicitCreatureIds?: string[]
 ): CreatureEntry[] {
   const explicitSet = new Set(explicitCreatureIds ?? []);
+  const canonicalStoryId = resolveCanonicalId(storyId);
   return creatures.filter(
     (creature) =>
       explicitSet.has(creature.id) ||
-      creature.storyIds.includes(storyId) ||
-      creature.legacyMythId === storyId
+      creature.storyIds.some((sid) => sid === storyId || resolveCanonicalId(sid) === canonicalStoryId) ||
+      creature.legacyMythId === storyId ||
+      (creature.legacyMythId ? resolveCanonicalId(creature.legacyMythId) === canonicalStoryId : false)
   );
 }
