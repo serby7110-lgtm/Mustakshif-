@@ -11,6 +11,9 @@
  */
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   Search,
   X,
@@ -724,6 +727,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     const outlines = getModularStoryChapterOutlines(entry.id);
                     if (outlines.length === 0) return null;
                     const isOpen = Boolean(expandedOutlineIds[entry.id]);
+                    const hasMultiPart = outlines.some((c) => c.parts.length > 1);
                     return (
                       <div className="mt-2.5 space-y-1.5" onClick={(e) => e.stopPropagation()}>
                         <button
@@ -745,7 +749,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                         >
                           <List size={12} />
                           <span>
-                            {t('story.chapterList')} ({outlines.length}) • {t('story.partsCount')}
+                            {t('story.chapterList')} ({outlines.length}){hasMultiPart ? ` • ${t('story.partsCount')}` : ''}
                           </span>
                         </button>
                         {isOpen && (
@@ -763,36 +767,38 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onSelectEntry(rawEntry, ch.order - 1, 0);
+                                    onSelectEntry(rawEntry, ch.chapterIndex, 0);
                                   }}
                                   style={{ color: tokens.textPrimary }}
                                   className="text-[11px] font-bold hover:underline block text-start cursor-pointer"
                                 >
-                                  {ch.order}. {ch.title}
+                                  {ch.chapterIndex + 1}. {ch.title}
                                 </button>
-                                <div className="flex flex-wrap gap-1">
-                                  {ch.parts.map((part) => (
-                                    <button
-                                      key={`${ch.id}-${part.id}`}
-                                      type="button"
-                                      data-testid={`library-grid-part-${ch.id}-${part.id}`}
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        onSelectEntry(rawEntry, ch.order - 1, 0, part.id);
-                                      }}
-                                      style={{
-                                        backgroundColor: tokens.card,
-                                        borderColor: tokens.border,
-                                        color: tokens.deepAccent,
-                                      }}
-                                      className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
-                                    >
-                                      {part.id === 'emotional'
-                                        ? t('story.partEmotional')
-                                        : t('story.partSira')}
-                                    </button>
-                                  ))}
-                                </div>
+                                {ch.parts.length > 0 && (
+                                  <div className="flex flex-wrap gap-1">
+                                    {ch.parts.map((part) => (
+                                      <button
+                                        key={`${ch.id}-${part.id}`}
+                                        type="button"
+                                        data-testid={`library-grid-part-${ch.id}-${part.id}`}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          onSelectEntry(rawEntry, ch.chapterIndex, 0, part.id);
+                                        }}
+                                        style={{
+                                          backgroundColor: tokens.card,
+                                          borderColor: tokens.border,
+                                          color: tokens.deepAccent,
+                                        }}
+                                        className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                      >
+                                        {part.id === 'emotional'
+                                          ? t('story.partEmotional')
+                                          : t('story.partSira')}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>
@@ -953,6 +959,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                     const outlines = getModularStoryChapterOutlines(entry.id);
                     if (outlines.length === 0) return null;
                     const isOpen = Boolean(expandedOutlineIds[entry.id]);
+                    const hasMultiPart = outlines.some((c) => c.parts.length > 1);
                     return (
                       <div className="pt-1 space-y-1.5" onClick={(e) => e.stopPropagation()}>
                         <button
@@ -974,7 +981,7 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                         >
                           <List size={12} />
                           <span>
-                            {t('story.chapterList')} ({outlines.length}) • {t('story.partsCount')}
+                            {t('story.chapterList')} ({outlines.length}){hasMultiPart ? ` • ${t('story.partsCount')}` : ''}
                           </span>
                         </button>
                         {isOpen && (
@@ -995,36 +1002,38 @@ export const LibraryScreen: React.FC<LibraryScreenProps> = ({
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    onSelectEntry(rawEntry, ch.order - 1, 0);
+                                    onSelectEntry(rawEntry, ch.chapterIndex, 0);
                                   }}
                                   style={{ color: tokens.textPrimary }}
                                   className="font-bold hover:underline text-start cursor-pointer"
                                 >
-                                  {ch.order}. {ch.title}
+                                  {ch.chapterIndex + 1}. {ch.title}
                                 </button>
-                                <div className="flex flex-wrap gap-1">
-                                  {ch.parts.map((part) => (
-                                    <button
-                                      key={`${ch.id}-${part.id}`}
-                                      type="button"
-                                      data-testid={`library-row-part-${ch.id}-${part.id}`}
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        onSelectEntry(rawEntry, ch.order - 1, 0, part.id);
-                                      }}
-                                      style={{
-                                        backgroundColor: tokens.card,
-                                        borderColor: tokens.border,
-                                        color: tokens.deepAccent,
-                                      }}
-                                      className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
-                                    >
-                                      {part.id === 'emotional'
-                                        ? t('story.partEmotional')
-                                        : t('story.partSira')}
-                                    </button>
-                                  ))}
-                                </div>
+                                {ch.parts.length > 0 && (
+                                  <div className="flex flex-wrap gap-1">
+                                    {ch.parts.map((part) => (
+                                      <button
+                                        key={`${ch.id}-${part.id}`}
+                                        type="button"
+                                        data-testid={`library-row-part-${ch.id}-${part.id}`}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          onSelectEntry(rawEntry, ch.chapterIndex, 0, part.id);
+                                        }}
+                                        style={{
+                                          backgroundColor: tokens.card,
+                                          borderColor: tokens.border,
+                                          color: tokens.deepAccent,
+                                        }}
+                                        className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                      >
+                                        {part.id === 'emotional'
+                                          ? t('story.partEmotional')
+                                          : t('story.partSira')}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
                             ))}
                           </div>

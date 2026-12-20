@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import {
   Bell,
   Bookmark,
@@ -34,6 +34,7 @@ import { SplashScreen } from './screens/SplashScreen';
 import { LockedHeroImage, PartialPill, PremiumPill } from './components/primitives/LockedMediaBadges';
 import { ImageViewerProvider } from './components/primitives/ImageViewer';
 import { logAnalyticsEvent } from './lib/firebase';
+import { FirebaseProvider, useFirebase } from './contexts/FirebaseContext';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import {
   dailyMythScheduler,
@@ -43,31 +44,73 @@ import {
   DailyMythNotificationPayload,
 } from './utils/dailyMythScheduler';
 
-const ArticleScreen = lazy(() => import('./screens/ArticleScreen'));
-const AzamaDetailScreen = lazy(() =>
-  import('./screens/AzamaDetailScreen').then((m) => ({ default: m.AzamaDetailScreen }))
+import { lazyWithRetry, registerReactInstance } from './utils/cacheRecovery';
+
+registerReactInstance(React);
+
+const ArticleScreen = lazyWithRetry(() => import('./screens/ArticleScreen'), 'ArticleScreen');
+const AzamaDetailScreen = lazyWithRetry(
+  () => import('./screens/AzamaDetailScreen').then((m) => ({ default: m.AzamaDetailScreen })),
+  'AzamaDetailScreen'
 );
-const CivilizationsScreen = lazy(() =>
-  import('./screens/CivilizationsScreen').then((m) => ({ default: m.CivilizationsScreen }))
+const CivilizationsScreen = lazyWithRetry(
+  () => import('./screens/CivilizationsScreen').then((m) => ({ default: m.CivilizationsScreen })),
+  'CivilizationsScreen'
 );
-const MapScreen = lazy(() => import('./screens/MapScreen'));
-const LibraryScreen = lazy(() => import('./screens/LibraryScreen'));
-const ProfileScreen = lazy(() => import('./screens/ProfileScreen'));
-const MethodologyScreen = lazy(() => import('./screens/MethodologyScreen'));
-const SubscriptionScreen = lazy(() => import('./screens/SubscriptionScreen'));
-const DebugScreen = lazy(() => import('./screens/DebugScreen'));
-const AdminAudioScreen = lazy(() => import('./screens/AdminAudioScreen'));
-const TagScreen = lazy(() =>
-  import('./screens/TagScreen').then((m) => ({ default: m.TagScreen }))
+const MapScreen = lazyWithRetry(() => import('./screens/MapScreen'), 'MapScreen');
+const LibraryScreen = lazyWithRetry(() => import('./screens/LibraryScreen'), 'LibraryScreen');
+const ProfileScreen = lazyWithRetry(() => import('./screens/ProfileScreen'), 'ProfileScreen');
+const MethodologyScreen = lazyWithRetry(() => import('./screens/MethodologyScreen'), 'MethodologyScreen');
+const SubscriptionScreen = lazyWithRetry(() => import('./screens/SubscriptionScreen'), 'SubscriptionScreen');
+const DebugScreen = lazyWithRetry(() => import('./screens/DebugScreen'), 'DebugScreen');
+const AdminAudioScreen = lazyWithRetry(() => import('./screens/AdminAudioScreen'), 'AdminAudioScreen');
+const VerseEditorScreen = lazyWithRetry(() => import('./screens/VerseEditorScreen'), 'VerseEditorScreen');
+const TranslationWorkbenchScreen = lazyWithRetry(
+  () => import('./screens/TranslationWorkbenchScreen'),
+  'TranslationWorkbenchScreen'
 );
-const CreaturesScreen = lazy(() =>
-  import('./screens/CreaturesScreen').then((m) => ({ default: m.CreaturesScreen }))
+const TagScreen = lazyWithRetry(
+  () => import('./screens/TagScreen').then((m) => ({ default: m.TagScreen })),
+  'TagScreen'
 );
+const CreaturesScreen = lazyWithRetry(
+  () => import('./screens/CreaturesScreen').then((m) => ({ default: m.CreaturesScreen })),
+  'CreaturesScreen'
+);
+
+function isDevToolsEnabled(): boolean {
+  if (import.meta.env.DEV) return true;
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem('mustakshif_dev_tools') === '1';
+  } catch {
+    return false;
+  }
+}
 
 function isDebugLocation(): boolean {
   if (typeof window === 'undefined') return false;
   const path = window.location.pathname.replace(/\/+$/, '');
-  return path === '/debug' || window.location.hash === '#/debug';
+  const hash = window.location.hash;
+  return (
+    path === '/debug' ||
+    path === '/debug/images' ||
+    hash === '#/debug' ||
+    hash === '#/debug/images' ||
+    hash.startsWith('#/debug?')
+  );
+}
+
+function isDebugVersesLocation(): boolean {
+  if (!isDevToolsEnabled() || typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/debug/verses' || window.location.hash === '#/debug/verses';
+}
+
+function isDebugTranslateLocation(): boolean {
+  if (!isDevToolsEnabled() || typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/debug/translate' || window.location.hash === '#/debug/translate';
 }
 
 function isAdminAudioLocation(): boolean {
@@ -79,6 +122,7 @@ function isAdminAudioLocation(): boolean {
 function AppContent() {
   const { theme, isDark, toggleTheme, tokens } = useTheme();
   const { t, lang, dir } = useI18n();
+  const { queueFavoriteSync, queueSettingsSync } = useFirebase();
 
   const initialDeepLinkedEntryRef = useRef<MythEntry | null>(null);
   if (initialDeepLinkedEntryRef.current === null && typeof window !== 'undefined') {
@@ -137,6 +181,8 @@ function AppContent() {
   const [showMethodology, setShowMethodology] = useState<boolean>(false);
   const [showSubscription, setShowSubscription] = useState<boolean>(false);
   const [showDebug, setShowDebug] = useState<boolean>(() => isDebugLocation());
+  const [showDebugVerses, setShowDebugVerses] = useState<boolean>(() => isDebugVersesLocation());
+  const [showDebugTranslate, setShowDebugTranslate] = useState<boolean>(() => isDebugTranslateLocation());
   const [showAdminAudio, setShowAdminAudio] = useState<boolean>(() => isAdminAudioLocation());
   const [activeTagKey, setActiveTagKey] = useState<string | null>(null);
   const [showCreatures, setShowCreatures] = useState<boolean>(false);
@@ -158,6 +204,8 @@ function AppContent() {
     };
     const syncDebugRoute = () => {
       setShowDebug(isDebugLocation());
+      setShowDebugVerses(isDebugVersesLocation());
+      setShowDebugTranslate(isDebugTranslateLocation());
       setShowAdminAudio(isAdminAudioLocation());
     };
     const syncFontSettings = () => {
@@ -192,13 +240,16 @@ function AppContent() {
   // Persist font size
   useEffect(() => {
     storage.setFontSize(fontSize);
-  }, [fontSize]);
+    queueSettingsSync({ language: lang, fontSize });
+  }, [fontSize, lang, queueSettingsSync]);
 
   const toggleSave = (id: string, e?: React.MouseEvent) => {
     e?.stopPropagation();
     setSavedIds((prev) => {
       const list = prev ?? [];
-      return list.includes(id) ? list.filter((item) => item !== id) : [id, ...list];
+      const isCurrentlySaved = list.includes(id);
+      queueFavoriteSync(id, !isCurrentlySaved, 'story');
+      return isCurrentlySaved ? list.filter((item) => item !== id) : [id, ...list];
     });
   };
 
@@ -450,6 +501,60 @@ function AppContent() {
             }
           >
             <AdminAudioScreen onBack={handleCloseAdminAudio} />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
+  // Dev-only Verse Editor (/debug/verses)
+  if (showDebugVerses) {
+    return (
+      <div className={isDark ? 'dark dark-teal' : ''}>
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center p-6 text-sm font-bold opacity-75">
+                {t('common.loading')}
+              </div>
+            }
+          >
+            <VerseEditorScreen
+              onBack={() => {
+                setShowDebugVerses(false);
+                if (typeof window !== 'undefined') {
+                  window.history.replaceState(null, '', '/debug');
+                  setShowDebug(true);
+                }
+              }}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+    );
+  }
+
+  // Dev-only Translation Workbench (/debug/translate)
+  if (showDebugTranslate) {
+    return (
+      <div className={isDark ? 'dark dark-teal' : ''}>
+        <ErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="min-h-screen flex items-center justify-center p-6 text-sm font-bold opacity-75">
+                {t('common.loading')}
+              </div>
+            }
+          >
+            <TranslationWorkbenchScreen
+              onBack={() => {
+                setShowDebugTranslate(false);
+                if (typeof window !== 'undefined') {
+                  window.history.replaceState(null, '', '/debug');
+                  setShowDebug(true);
+                }
+              }}
+            />
           </Suspense>
         </ErrorBoundary>
       </div>
@@ -1030,6 +1135,13 @@ function AppContent() {
                   onOpenMethodology={() => setShowMethodology(true)}
                   isPremiumActive={isPremiumActive}
                   onOpenSubscription={() => setShowSubscription(true)}
+                  onOpenDebug={(section) => {
+                    if (typeof window !== 'undefined') {
+                      window.location.hash =
+                        section === 'image-studio' ? '#/debug/images' : '#/debug';
+                    }
+                    setShowDebug(true);
+                  }}
                 />
               </ErrorBoundary>
             )}
@@ -1046,9 +1158,11 @@ export default function App() {
     <ErrorBoundary>
       <ThemeProvider>
         <I18nProvider>
-          <ImageViewerProvider>
-            <AppContent />
-          </ImageViewerProvider>
+          <FirebaseProvider>
+            <ImageViewerProvider>
+              <AppContent />
+            </ImageViewerProvider>
+          </FirebaseProvider>
         </I18nProvider>
       </ThemeProvider>
     </ErrorBoundary>

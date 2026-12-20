@@ -1,0 +1,118 @@
+{
+  "id": "al-lat",
+  "category": "ancients",
+  "type": "story",
+  "culture": "arabian",
+  "cultureKey": "arabian",
+  "region": "Ta'if and the Hijaz",
+  "period": "Pre-Islamic Arabia to 9 AH / 630 CE",
+  "origin": {
+    "name": "الطائف",
+    "lat": 21.2703,
+    "lng": 40.4154
+  },
+  "tags": [
+    "تاريخ",
+    "pre-islamic",
+    "arabian"
+  ],
+  "titles": {
+    "ar": "اللات: الصخرة المربعة والبيت الذي قام عليها",
+    "en": "Al-Lat: The Square Stone and the Sanctuary Built Over It",
+    "id": "Al-Lat: Batu Persegi dan Rumah yang Dibangun di Atasnya",
+    "th": "อัลลาต: ศิลาสี่เหลี่ยมและวิหารที่สร้างครอบไว้"
+  },
+  "isPremium": false,
+  "isHistorical": true,
+  "entryType": "معبود جاهلي",
+  "evidenceLabels": [
+    "نص قرآني",
+    "أخبار الكلبي",
+    "أقوال المفسرين",
+    "شعر منسوب"
+  ],
+  "sources": "القرآن الكريم (سورة النجم: 19–20)، هشام بن محمد الكلبي «كتاب الأصنام»، ابن هشام «السيرة النبوية»، الطبري وتفاسير المفسرين",
+  "notice": {
+    "ar": "اسم اللات ثابت في القرآن. أما تفاصيل أصلها وسدنتها وهدمها فمن أخبار هشام بن الكلبي وابن هشام والمفسرين، وهي ضعيفة الإسناد واسعة الشيوع. تُعرض كذاكرةٍ عربية عن نفسها قبل الإسلام، لا كتقريرٍ تاريخيّ قاطع.",
+    "en": "The name of Al-Lat is attested in the Qur'an. Details regarding its origins, custodians, and demolition come from reports by Hisham ibn al-Kalbi, Ibn Hisham, and classical exegetes—widely circulated but weak in chain of transmission—presented as pre-Islamic Arabian memory rather than conclusive historical record.",
+    "id": "Nama Al-Lat ditetapkan dalam Al-Qur'an. Adapun rincian asal-usul, penjaga, dan penghancurannya bersumber dari riwayat Hisyam bin al-Kalbi, Ibnu Hisyam, dan para mufasir yang tersebar luas namun lemah sanadnya; disajikan sebagai memori Arab pra-Islam, bukan laporan sejarah yang pasti.",
+    "th": "ชื่อของอัลลาตปรากฏยืนยันในอัลกุรอาน ส่วนรายละเอียดเกี่ยวกับที่มา ผู้ดูแล และการทำลาย มาจากรายงานของฮิชาม อิบนุอัลกัลบี อิบนุฮิชาม และนักอรรถาธิบายซึ่งแพร่หลายมากแต่มีสายรายงานอ่อน จึงนำเสนอในฐานะความทรงจำของชาวอาหรับยุคก่อนอิสลาม มิใช่บันทึกประวัติศาสตร์ที่ชี้ขาด"
+  },
+  "noticePersistent": true,
+  "chapters": [
+    {
+      "id": "the-stone",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "allat",
+        "taif",
+        "thaqif"
+      ]
+    },
+    {
+      "id": "the-name",
+      "order": 2,
+      "free": true,
+      "entityIds": [
+        "allat"
+      ]
+    },
+    {
+      "id": "the-keepers",
+      "order": 3,
+      "free": true,
+      "entityIds": [
+        "banu-mutattib",
+        "allat"
+      ]
+    },
+    {
+      "id": "the-quran",
+      "order": 4,
+      "free": true,
+      "entityIds": [
+        "allat",
+        "aluzza",
+        "manat"
+      ]
+    },
+    {
+      "id": "the-oaths",
+      "order": 5,
+      "free": true,
+      "entityIds": [
+        "allat",
+        "thaqif"
+      ]
+    },
+    {
+      "id": "the-delegation",
+      "order": 6,
+      "free": true,
+      "entityIds": [
+        "thaqif",
+        "allat"
+      ]
+    },
+    {
+      "id": "the-demolition",
+      "order": 7,
+      "free": true,
+      "entityIds": [
+        "al-mughira-ibn-shuba",
+        "abu-sufyan-ibn-harb",
+        "allat"
+      ]
+    },
+    {
+      "id": "after-and-method",
+      "order": 8,
+      "free": true,
+      "entityIds": [
+        "allat",
+        "taif"
+      ]
+    }
+  ]
+}

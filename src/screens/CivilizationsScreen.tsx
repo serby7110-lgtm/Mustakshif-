@@ -7,6 +7,9 @@
  */
 
 import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   Landmark,
   Search,

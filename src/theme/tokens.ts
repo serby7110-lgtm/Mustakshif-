@@ -149,8 +149,8 @@ export const colors = {
 // Typography font stacks
 export const fonts = {
   body: "'Cairo', 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-  display: "'Aref Ruqaa', 'Amiri', serif",
-  serif: "'Amiri', serif",
+  display: "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif",
+  serif: "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif",
 } as const;
 
 // Generous rounded corners (16-20px for cards)

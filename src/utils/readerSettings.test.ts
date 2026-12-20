@@ -11,13 +11,16 @@ import {
 } from './readerSettings';
 
 test('Story reader defaults per language match exact px and line-height specs', () => {
-  const ar = getStoryReaderTypography('ar', 'md', 'relaxed', 'naskh');
-  assert.equal(ar.fontSizePx, 20);
-  assert.equal(ar.lineHeight, 2.0);
-  assert.equal(ar.textAlign, 'start');
-  assert.equal(ar.hyphens, 'none');
-  assert.equal(ar.openingStyle, 'first-line');
-  assert.ok(ar.fontFamily.includes('Noto Naskh Arabic'));
+  const arDefault = getStoryReaderTypography('ar', 'md', 'relaxed');
+  assert.equal(arDefault.fontSizePx, 18);
+  assert.equal(arDefault.lineHeight, 1.95);
+  assert.equal(arDefault.textAlign, 'start');
+  assert.equal(arDefault.hyphens, 'none');
+  assert.equal(arDefault.openingStyle, 'none');
+  assert.ok(arDefault.fontFamily.includes('Cairo'));
+
+  const arNaskh = getStoryReaderTypography('ar', 'md', 'relaxed', 'naskh');
+  assert.ok(arNaskh.fontFamily.includes('Noto Naskh Arabic'));
 
   const arSans = getStoryReaderTypography('ar', 'md', 'comfortable', 'sans');
   assert.equal(arSans.lineHeight, 1.75);
@@ -25,20 +28,27 @@ test('Story reader defaults per language match exact px and line-height specs', 
 
   const en = getStoryReaderTypography('en', 'md', 'relaxed', 'naskh');
   assert.equal(en.fontSizePx, 18);
-  assert.equal(en.lineHeight, 1.7);
+  assert.equal(en.lineHeight, 1.9);
   assert.equal(en.hyphens, 'auto');
-  assert.equal(en.openingStyle, 'drop-cap');
+  assert.equal(en.openingStyle, 'none');
+  assert.ok(en.fontFamily.includes('Plus Jakarta Sans'));
+  assert.ok(en.fontFamily.includes('Cairo'));
+  assert.ok(en.headingFontFamily.includes('Plus Jakarta Sans'));
+  assert.ok(en.verseFontFamily.includes('Plus Jakarta Sans'));
 
   const id = getStoryReaderTypography('id', 'md', 'relaxed', 'naskh');
   assert.equal(id.fontSizePx, 18);
-  assert.equal(id.lineHeight, 1.7);
+  assert.equal(id.lineHeight, 1.9);
   assert.equal(id.hyphens, 'auto');
-  assert.equal(id.openingStyle, 'drop-cap');
+  assert.equal(id.openingStyle, 'none');
+  assert.ok(id.fontFamily.includes('Plus Jakarta Sans'));
+  assert.ok(id.fontFamily.includes('Cairo'));
 
   const th = getStoryReaderTypography('th', 'md', 'relaxed', 'naskh');
   assert.equal(th.fontSizePx, 19);
   assert.equal(th.lineHeight, 1.9);
   assert.ok(th.fontFamily.includes('Noto Sans Thai'));
+  assert.ok(th.fontFamily.includes('Cairo'));
   assert.equal(th.wordBreak, 'normal');
   assert.equal(th.lineBreak, 'auto');
   assert.equal(th.openingStyle, 'none');

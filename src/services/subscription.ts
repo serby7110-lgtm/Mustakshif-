@@ -24,6 +24,53 @@ export interface BillingActionResult {
   messageKey: string;
 }
 
+export interface PurchaseVerificationResult {
+  verified: boolean;
+  source: 'play' | 'manual' | 'stub';
+  active: boolean;
+  plan: string;
+  expiresAt: string | null;
+  note: string;
+}
+
+/**
+ * TODO (Server-Side Play Billing Verification):
+ * Google Play Billing is the source of truth for paid subscriptions.
+ * Real purchase verification MUST run on a trusted server (Firebase Cloud Functions
+ * with the Google Play Developer API, which requires the Blaze plan) and write
+ * the result to `users/{uid}/entitlement/current` using the Admin SDK.
+ *
+ * Until that backend endpoint is deployed, `entitlement` is only a local cache
+ * (and can be set manually by an admin). Do NOT treat this stub as secure.
+ */
+export async function verifyPurchase(
+  purchaseToken: string,
+  productId = 'premium_monthly'
+): Promise<PurchaseVerificationResult> {
+  const details = storage.getSubscriptionDetails();
+  if (!purchaseToken || purchaseToken.trim().length === 0) {
+    return {
+      verified: false,
+      source: 'stub',
+      active: false,
+      plan: productId,
+      expiresAt: null,
+      note: 'Missing Google Play purchaseToken.',
+    };
+  }
+
+  // TODO: POST { purchaseToken, productId } with Firebase ID token to Cloud Function
+  // `verifyPlaySubscription` and let the server write `users/{uid}/entitlement/current`.
+  return {
+    verified: false,
+    source: 'stub',
+    active: details.active,
+    plan: productId,
+    expiresAt: details.renewalDate ?? null,
+    note: 'Client-side stub only — real verification requires Cloud Functions (Blaze plan) + Play Developer API.',
+  };
+}
+
 export function startPremiumSubscriptionPurchase(targetEntryId?: string): BillingActionResult {
   if (!canPurchasePremium(targetEntryId)) {
     return {

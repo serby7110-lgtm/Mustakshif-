@@ -45,7 +45,7 @@ describe('Entity Catalog, Deduplication, WebP Assets & Validation', () => {
   it('1. Live validateEntitiesAndContent() passes with 0 blocking errors and reports exact imageless entities', () => {
     const report = validateEntitiesAndContent();
     assert.equal(report.hasErrors, false, `Unexpected validation errors: ${JSON.stringify(report)}`);
-    assert.equal(report.summary.totalEntities, 169);
+    assert.equal(report.summary.totalEntities, 174);
     assert.equal(report.summary.duplicateEntityIdsCount, 0);
     assert.equal(report.summary.redirectCollisionsCount, 0);
     assert.equal(report.summary.duplicateNameAliasesCount, 0);
@@ -76,26 +76,19 @@ describe('Entity Catalog, Deduplication, WebP Assets & Validation', () => {
     assert.deepEqual(
       report.entitiesWithoutImage.map((e) => e.id).sort(),
       [
-        'al-basus-bint-munqidh',
-        'al-harith-ibn-abbad',
+        'abu-sufyan-ibn-harb',
+        'al-mughira-ibn-shuba',
         'ali-ibn-abi-talib',
         'amr-ibn-abd-wudd',
-        'bakr-shayban',
+        'banu-mutattib',
         'bennu',
-        'bujayr-ibn-al-harith',
-        'hajras-ibn-kulayb',
-        'hammam-ibn-murra',
         'hind-bint-athatha',
-        'island-of-the-hairy-ones',
-        'jalila-bint-murra',
-        'jassas-ibn-murra',
         'musa-ibn-nusayr',
         'salman-al-farisi',
         'sheikh-abd-al-samad',
         'simurgh',
-        'taghlib',
-        'tayma',
-        'yamama-bint-kulayb',
+        'taif',
+        'thaqif',
       ]
     );
   });

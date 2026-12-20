@@ -16,23 +16,50 @@ import {
 
 export type StoryBlock =
   | { type: 'p'; text: string }
-  | { type: 'note'; text: string }
-  | { type: 'verse'; lines: string[]; originalLines?: string[] }
-  | { type: 'quran'; lines: string[]; source?: string; translation?: string }
-  | { type: 'break' };
+  | { type: 'note'; text: string; persistent?: boolean }
+  | {
+      type: 'verse';
+      id?: string;
+      lines: string[];
+      originalLines?: string[];
+      attribution?: { ar: string; en?: string; id?: string; th?: string };
+      sourceHint?: { ar: string; en?: string; id?: string; th?: string };
+      summary?: { ar: string; en?: string; id?: string; th?: string };
+      source?: string;
+      verified?: boolean;
+      textFromSource?: boolean;
+    }
+  | {
+      type: 'quran';
+      lines: string[];
+      source?: string;
+      translation?: string;
+      ref?: string;
+      textFromSource?: boolean;
+    }
+  | { type: 'break' }
+  | { type: 'wisdom'; text: string; label?: string };
 
-export type StoryPartId = 'emotional' | 'sira';
-export type StoryPartType = 'literary' | 'reports';
+export type StoryPartId = string;
+export type StoryPartType = 'literary' | 'reports' | 'context';
 
 export interface StoryChapterPartDescriptor {
   id: StoryPartId;
   type: StoryPartType;
+  disclaimerAuto?: boolean;
   title: Record<'ar' | 'en' | 'id' | 'th', string>;
 }
 
 export interface StoryChapterPartContent {
   title: string;
   content: StoryBlock[];
+}
+
+export interface StoryChapterMapPoint {
+  name: { ar: string; en?: string; id?: string; th?: string };
+  lat: number;
+  lng: number;
+  approximate?: boolean;
 }
 
 export interface StoryChapterContent {
@@ -45,19 +72,39 @@ export interface StoryChapterDescriptor {
   id: string;
   order: number;
   free: boolean;
+  status?: 'written' | 'pending';
+  book?: number;
+  bookTitle?: { ar: string; en?: string; id?: string; th?: string };
+  words?: number;
+  placeImageIds?: string[];
   entityIds: string[];
   parts?: StoryChapterPartDescriptor[];
+  mapPoints?: StoryChapterMapPoint[];
 }
 
 export interface StoryChapterIllustration {
   src: string;
   aspect?: '16:9' | '3:4';
   afterBlock?: number;
+  partId?: StoryPartId;
   caption?: Partial<Record<'ar' | 'en' | 'id' | 'th', string>>;
+}
+
+export interface StoryDisplayConfig {
+  mode?: 'flow' | 'standard';
+  partRibbons?: boolean;
+  pinnedEntity?: string;
+  heroPortrait?: string;
+  showHeroInLibrary?: boolean;
+  showHeroInReader?: boolean;
 }
 
 export interface StoryMeta {
   id: string;
+  packId?: string;
+  format?: string;
+  display?: StoryDisplayConfig;
+  books?: Array<{ n: number; title: { ar: string; en?: string; id?: string; th?: string }; file: string }>;
   category?: string;
   type: 'story' | 'myth' | 'cosmology' | 'folklore';
   culture: string;
@@ -79,6 +126,7 @@ export interface StoryMeta {
   evidenceLabels?: string[];
   sources?: string;
   notice?: Partial<Record<'ar' | 'en' | 'id' | 'th', string>>;
+  noticePersistent?: boolean;
   chapterImages?: Record<string, string>;
   chapterIllustrations?: Record<string, StoryChapterIllustration[]>;
   chapters: StoryChapterDescriptor[];
@@ -182,12 +230,25 @@ export interface StorySpeechQueue {
  * - Emits verse lines slowly line-by-line with short pauses
  * - Splits paragraphs into sentence-aligned chunks <= 200 chars sharing `blockIndex`
  */
+/** Returns true when a verse block has non-empty lines and is verified (or is a legacy inline verse without slot metadata). */
+export function isRenderableVerseBlock(block: Extract<StoryBlock, { type: 'verse' }>): boolean {
+  const cleanLines = Array.isArray(block.lines)
+    ? block.lines.filter((l) => typeof l === 'string' && l.trim().length > 0)
+    : [];
+  if (cleanLines.length === 0) return false;
+  if (block.id !== undefined || block.verified === false) {
+    return block.verified === true;
+  }
+  return true;
+}
+
 export function buildStorySpeechQueue(
   blocks: StoryBlock[],
   chapterTitle?: string,
-  options?: { includeNotes?: boolean }
+  options?: { includeNotes?: boolean; includeVerses?: boolean }
 ): StorySpeechQueue {
   const includeNotes = Boolean(options?.includeNotes);
+  const includeVerses = options?.includeVerses !== false;
   const queue: string[] = [];
   const items: StorySpeechQueueItem[] = [];
   const queueToBlockIndex: number[] = [];
@@ -241,6 +302,7 @@ export function buildStorySpeechQueue(
     }
 
     if (block.type === 'verse') {
+      if (!includeVerses || !isRenderableVerseBlock(block)) return;
       const cleanLines = block.lines.map((l) => l.trim()).filter(Boolean);
       cleanLines.forEach((line, lIdx) => {
         const lineChunks = splitTextIntoSentenceChunks(line);
@@ -260,30 +322,36 @@ export function buildStorySpeechQueue(
       return;
     }
 
-    const cleanParagraph = block.text.trim();
-    if (!cleanParagraph) return;
+    const rawText = block.text ?? '';
+    const cleanedForSpeech = rawText
+      .replace(/\[QURAN[^\]]*\]/gi, ' ')
+      .replace(/\[NOTE\]/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!cleanedForSpeech) return;
 
     const isNoteBlock = block.type === 'note';
-    if (isNoteBlock && items.length > 0 && !items[items.length - 1]?.isSilentPause) {
+    const isWisdomBlock = block.type === 'wisdom';
+    if ((isNoteBlock || isWisdomBlock) && items.length > 0 && !items[items.length - 1]?.isSilentPause) {
       pushItem({
         text: '',
         blockIndex: -1,
         kind: 'break',
         rateMultiplier: 1,
-        pauseAfterMs: 450,
+        pauseAfterMs: isWisdomBlock ? 380 : 450,
         isSilentPause: true,
       });
     }
 
-    const chunks = splitTextIntoSentenceChunks(cleanParagraph);
+    const chunks = splitTextIntoSentenceChunks(cleanedForSpeech);
     chunks.forEach((chunk, cIdx) => {
       const isLastChunk = cIdx === chunks.length - 1;
       pushItem({
         text: chunk,
         blockIndex,
         kind: isNoteBlock ? 'note' : 'p',
-        rateMultiplier: 1,
-        pauseAfterMs: isLastChunk ? (isNoteBlock ? 260 : 220) : 0,
+        rateMultiplier: isWisdomBlock ? 0.94 : 1,
+        pauseAfterMs: isLastChunk ? (isWisdomBlock ? 380 : isNoteBlock ? 260 : 220) : 0,
         isSilentPause: false,
       });
     });
@@ -301,7 +369,8 @@ export interface ResolvedChapterIllustrations {
 export function resolveChapterIllustrations(
   meta: Pick<StoryMeta, 'chapterImages' | 'chapterIllustrations'> | null | undefined,
   chapterId?: string | null,
-  fallbackCaption?: string
+  fallbackCaption?: string,
+  partId?: StoryPartId | null
 ): ResolvedChapterIllustrations {
   const top: StoryChapterIllustration[] = [];
   const byAfterBlock = new Map<number, StoryChapterIllustration[]>();
@@ -315,10 +384,12 @@ export function resolveChapterIllustrations(
   if (Array.isArray(richList) && richList.length > 0) {
     for (const item of richList) {
       if (!item || typeof item.src !== 'string' || !item.src.trim()) continue;
+      if (item.partId && partId && item.partId !== partId) continue;
       const normalized: StoryChapterIllustration = {
         src: item.src.trim(),
         aspect: item.aspect === '16:9' ? '16:9' : '3:4',
         afterBlock: typeof item.afterBlock === 'number' ? item.afterBlock : -1,
+        partId: item.partId,
         caption: item.caption,
       };
       all.push(normalized);

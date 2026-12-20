@@ -1,0 +1,4184 @@
+{
+ "format": "muk-pack-v2",
+ "id": "yarub-ibn-qahtan",
+ "type": "story",
+ "culture": "arab",
+ "region": "جنوب الجزيرة العربية",
+ "period": "الزمن الأول (قبل التاريخ المدوَّن)",
+ "title": {
+  "ar": "يعرب بن قحطان: أبو العرب",
+  "en": "Ya'rub ibn Qahtan: Father of the Arabs",
+  "id": "Ya'rub bin Qahtan: Bapak Bangsa Arab",
+  "th": "ยะอ์รุบ บิน เกาะห์ฏอน: บิดาแห่งชาวอาหรับ"
+ },
+ "banner": {
+  "ar": "تنبيه: الأخبار الكلاسيكية عن يعرب قليلة جداً. القصة مقسَّمة إلى ثلاثة أنواع واضحة: «السيرة والأخبار» (ما تنقله كتب الأنساب مع الخلاف فيه)، و«خلفية تاريخية» (سياق حقيقي للمكان والزمان)، و«الجانب الوجداني (تخيّل أدبي)» (مشاهد وحوارات وشخصيات متخيَّلة). لا يصحّ عن يعرب حديث نبوي ولا إسناد، وما يُنسب إليه من حِكَم هنا متخيَّل ومُعلَّم بذلك."
+ },
+ "tags": {
+  "ar": [
+   "يعرب",
+   "قحطان",
+   "العرب العاربة",
+   "اليمن",
+   "الحكمة",
+   "أنساب"
+  ]
+ },
+ "display": {
+  "mode": "flow",
+  "partRibbons": true,
+  "pinnedEntity": "yarub",
+  "heroPortrait": "yarub-hero",
+  "showHeroInLibrary": true,
+  "showHeroInReader": true
+ },
+ "sources": "كتب الأنساب والتاريخ العربية (مثل ابن هشام، الطبري، الهمداني الإكليل، ابن خلدون)، وسفر التكوين 10، وأبحاث النقوش الجنوبية — أسماء عامة للتحقق، انظر VERIFY-yarub-ibn-qahtan.md",
+ "artStyleLine": "Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo.",
+ "yarubAnchor": "a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp",
+ "books": [
+  {
+   "n": 1,
+   "title": {
+    "ar": "قبل الاسم"
+   },
+   "file": "yarub-content-book1.json"
+  },
+  {
+   "n": 2,
+   "title": {
+    "ar": "اللسان والقلب"
+   },
+   "file": "yarub-content-book2.json"
+  },
+  {
+   "n": 3,
+   "title": {
+    "ar": "الملك الأول"
+   },
+   "file": "yarub-content-book3.json"
+  },
+  {
+   "n": 4,
+   "title": {
+    "ar": "الحكيم"
+   },
+   "file": "yarub-content-book4.json"
+  },
+  {
+   "n": 5,
+   "title": {
+    "ar": "الدروب"
+   },
+   "file": "yarub-content-book5.json"
+  },
+  {
+   "n": 6,
+   "title": {
+    "ar": "الإرث"
+   },
+   "file": "yarub-content-book6.json"
+  }
+ ],
+ "chapters": [
+  {
+   "id": "yarub-01",
+   "order": 1,
+   "book": 1,
+   "status": "written",
+   "free": true,
+   "title": {
+    "ar": "نسبٌ يصعد إلى نوح"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2268,
+   "partWords": {
+    "reports": 453,
+    "context": 406,
+    "literary": 1409
+   },
+   "entityIds": [
+    "e-qahtan"
+   ],
+   "placeImageIds": [
+    "y01-euphrates"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "سهل الفرات",
+      "en": "Euphrates plain"
+     },
+     "lat": 32.0,
+     "lng": 44.5,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "بابل",
+      "en": "Babylon"
+     },
+     "lat": 32.5364,
+     "lng": 44.4208,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-02",
+   "order": 2,
+   "book": 1,
+   "status": "written",
+   "free": true,
+   "title": {
+    "ar": "أرض بلا أسماء"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2303,
+   "partWords": {
+    "reports": 0,
+    "context": 836,
+    "literary": 1467
+   },
+   "entityIds": [
+    "e-qutay",
+    "yarub"
+   ],
+   "placeImageIds": [
+    "y02-najd"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "هضبة نجد",
+      "en": "Najd plateau"
+     },
+     "lat": 25.0,
+     "lng": 45.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-03",
+   "order": 3,
+   "book": 1,
+   "status": "written",
+   "free": true,
+   "title": {
+    "ar": "ديار عاد والأحقاف"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2336,
+   "partWords": {
+    "reports": 294,
+    "context": 515,
+    "literary": 1527
+   },
+   "entityIds": [
+    "e-elder-knots"
+   ],
+   "placeImageIds": [
+    "y03-ahqaf",
+    "y03-oasis-salt"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "الأحقاف",
+      "en": "Al-Ahqaf"
+     },
+     "lat": 18.0,
+     "lng": 50.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-04",
+   "order": 4,
+   "book": 1,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "بابل واختلاط الألسن"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2307,
+   "partWords": {
+    "reports": 317,
+    "context": 516,
+    "literary": 1474
+   },
+   "entityIds": [
+    "e-interpreter",
+    "yarub"
+   ],
+   "placeImageIds": [
+    "y04-babylon",
+    "y04-khan"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "بابل",
+      "en": "Babylon"
+     },
+     "lat": 32.5364,
+     "lng": 44.4208,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-05",
+   "order": 5,
+   "book": 1,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "قحطان الأب والرحيل"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2305,
+   "partWords": {
+    "reports": 444,
+    "context": 290,
+    "literary": 1571
+   },
+   "entityIds": [
+    "e-jarham",
+    "e-qahtan",
+    "yarub"
+   ],
+   "placeImageIds": [
+    "y05-council",
+    "y05-camels-dawn",
+    "y05-departure"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "سهل الفرات",
+      "en": "Euphrates plain"
+     },
+     "lat": 32.0,
+     "lng": 44.5,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "هضبة نجد",
+      "en": "Najd plateau"
+     },
+     "lat": 25.0,
+     "lng": 45.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-06",
+   "order": 6,
+   "book": 1,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "القوم الذين ساروا معه"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2293,
+   "partWords": {
+    "reports": 156,
+    "context": 236,
+    "literary": 1901
+   },
+   "entityIds": [
+    "e-adwan",
+    "e-amir",
+    "e-nawwar",
+    "e-rawwad",
+    "e-sabiq",
+    "e-waddah"
+   ],
+   "placeImageIds": [
+    "y06-campfire"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "هضبة نجد",
+      "en": "Najd plateau"
+     },
+     "lat": 25.0,
+     "lng": 45.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-07",
+   "order": 7,
+   "book": 1,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "عبور الرمال"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2291,
+   "partWords": {
+    "reports": 187,
+    "context": 274,
+    "literary": 1830
+   },
+   "entityIds": [],
+   "placeImageIds": [
+    "y07-dunes",
+    "y07-mirage",
+    "y07-sandstorm",
+    "y07-stars",
+    "y07-well",
+    "y07-cairn"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "الربع الخالي (رمال السبعتين)",
+      "en": "Sab'atayn sands"
+     },
+     "lat": 16.0,
+     "lng": 47.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-08",
+   "order": 8,
+   "book": 1,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "أول نظرة إلى اليمن"
+   },
+   "contentFile": "yarub-content-book1.json",
+   "words": 2295,
+   "partWords": {
+    "reports": 324,
+    "context": 420,
+    "literary": 1551
+   },
+   "entityIds": [
+    "e-elder"
+   ],
+   "placeImageIds": [
+    "y08-sunrise",
+    "y08-stream",
+    "y08-village",
+    "y08-mist-valley"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-09",
+   "order": 9,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "أول كلمة"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2290,
+   "partWords": {
+    "reports": 304,
+    "context": 460,
+    "literary": 1526
+   },
+   "entityIds": [
+    "e-char-salma"
+   ],
+   "placeImageIds": [
+    "y09-place-square"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-10",
+   "order": 10,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "معلّمو الأرض"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2305,
+   "partWords": {
+    "reports": 0,
+    "context": 428,
+    "literary": 1877
+   },
+   "entityIds": [
+    "e-char-atiyya",
+    "e-char-zaydan"
+   ],
+   "placeImageIds": [
+    "y10-place-terraces"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-11",
+   "order": 11,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الرياح والمواسم"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2240,
+   "partWords": {
+    "reports": 0,
+    "context": 521,
+    "literary": 1719
+   },
+   "entityIds": [],
+   "placeImageIds": [
+    "y11-place-highlands",
+    "y11-place-ridge-stone"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-12",
+   "order": 12,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "عين الماء الأولى"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2263,
+   "partWords": {
+    "reports": 0,
+    "context": 377,
+    "literary": 1886
+   },
+   "entityIds": [
+    "e-char-shepherd"
+   ],
+   "placeImageIds": [
+    "y12-place-spring",
+    "y12-place-settlement"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-13",
+   "order": 13,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "رَيّا"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2429,
+   "partWords": {
+    "reports": 0,
+    "context": 566,
+    "literary": 1863
+   },
+   "entityIds": [
+    "e-raya"
+   ],
+   "placeImageIds": [
+    "y13-spring-bank",
+    "y13-dhari-house"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-14",
+   "order": 14,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "العرس تحت النجوم"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2284,
+   "partWords": {
+    "reports": 164,
+    "context": 480,
+    "literary": 1640
+   },
+   "entityIds": [
+    "e-jarham",
+    "e-qahtan",
+    "e-raya"
+   ],
+   "placeImageIds": [
+    "y14-wedding-oasis"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-15",
+   "order": 15,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "العاصفة بين البيتين"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2282,
+   "partWords": {
+    "reports": 0,
+    "context": 417,
+    "literary": 1865
+   },
+   "entityIds": [
+    "e-habis"
+   ],
+   "placeImageIds": [
+    "y15-flash-flood-wadi",
+    "y15-wadi-after-storm",
+    "y15-hakim-council-tree"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-16",
+   "order": 16,
+   "book": 2,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "يَشْجُب"
+   },
+   "contentFile": "yarub-content-book2.json",
+   "words": 2263,
+   "partWords": {
+    "reports": 271,
+    "context": 420,
+    "literary": 1572
+   },
+   "entityIds": [
+    "e-nawwar",
+    "e-yashjub-baby"
+   ],
+   "placeImageIds": [
+    "y16-yarub-house-garden",
+    "y16-rawwad-knot-tent"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-17",
+   "order": 17,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "سيّدٌ على قوم"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2135,
+   "partWords": {
+    "reports": 240,
+    "context": 268,
+    "literary": 1627
+   },
+   "entityIds": [
+    "e-qahtan",
+    "yarub"
+   ],
+   "placeImageIds": [
+    "y17-yarub-council-rock"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-18",
+   "order": 18,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "مجلس الرأي"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2208,
+   "partWords": {
+    "reports": 0,
+    "context": 376,
+    "literary": 1832
+   },
+   "entityIds": [
+    "e-mid-laj",
+    "e-sabiq"
+   ],
+   "placeImageIds": [
+    "y18-yarub-grain-hall"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-19",
+   "order": 19,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "أَزَال"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2145,
+   "partWords": {
+    "reports": 207,
+    "context": 364,
+    "literary": 1574
+   },
+   "entityIds": [
+    "e-waddah"
+   ],
+   "placeImageIds": [
+    "y19-yarub-azal-plain",
+    "y19-yarub-azal-first-houses"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "أزال (صنعاء)",
+      "en": "Azal (Sana'a)"
+     },
+     "lat": 15.3694,
+     "lng": 44.191,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-20",
+   "order": 20,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "حضرموت وأخوها"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2133,
+   "partWords": {
+    "reports": 226,
+    "context": 332,
+    "literary": 1575
+   },
+   "entityIds": [
+    "e-hadramawt-brother"
+   ],
+   "placeImageIds": [
+    "y20-yarub-wadi-hadramawt",
+    "y20-yarub-hadramawt-house",
+    "y20-yarub-flood-sayl"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "وادي حضرموت (سيئون/شبام)",
+      "en": "Wadi Hadramawt"
+     },
+     "lat": 15.9267,
+     "lng": 48.6266,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-21",
+   "order": 21,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "جُرْهم يسير شمالاً"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2183,
+   "partWords": {
+    "reports": 294,
+    "context": 283,
+    "literary": 1606
+   },
+   "entityIds": [
+    "e-jarham"
+   ],
+   "placeImageIds": [
+    "y21-crossroads-black-rock"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "ملتقى الدروب",
+      "en": "Crossroads"
+     },
+     "lat": 19.0,
+     "lng": 43.5,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-22",
+   "order": 22,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "دروب البخور"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2142,
+   "partWords": {
+    "reports": 0,
+    "context": 617,
+    "literary": 1525
+   },
+   "entityIds": [
+    "e-adwan"
+   ],
+   "placeImageIds": [
+    "y22-incense-road",
+    "y22-incense-resin",
+    "y22-narrow-pass"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "الجوف",
+      "en": "Al-Jawf"
+     },
+     "lat": 16.1667,
+     "lng": 44.7833,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "شبوة",
+      "en": "Shabwa"
+     },
+     "lat": 15.28,
+     "lng": 47.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-23",
+   "order": 23,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "جَلمَد"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2169,
+   "partWords": {
+    "reports": 0,
+    "context": 272,
+    "literary": 1897
+   },
+   "entityIds": [
+    "e-jalmad"
+   ],
+   "placeImageIds": [
+    "y23-jalmad-fortress",
+    "y23-blocked-wadi"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "جبال السراة (تعز)",
+      "en": "Sarawat"
+     },
+     "lat": 13.5795,
+     "lng": 44.0209,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-24",
+   "order": 24,
+   "book": 3,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الصلح"
+   },
+   "contentFile": "yarub-content-book3.json",
+   "words": 2189,
+   "partWords": {
+    "reports": 0,
+    "context": 260,
+    "literary": 1929
+   },
+   "entityIds": [
+    "e-jalmad-granddaughter"
+   ],
+   "placeImageIds": [
+    "y24-shared-fort"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "جبال السراة (تعز)",
+      "en": "Sarawat"
+     },
+     "lat": 13.5795,
+     "lng": 44.0209,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-25",
+   "order": 25,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "قانون الماء"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2677,
+   "partWords": {
+    "reports": 0,
+    "context": 406,
+    "literary": 2271
+   },
+   "entityIds": [
+    "e-hazam-lubayd"
+   ],
+   "placeImageIds": [
+    "y25-justice-square"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-26",
+   "order": 26,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "حافظ الأنساب"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2254,
+   "partWords": {
+    "reports": 0,
+    "context": 392,
+    "literary": 1862
+   },
+   "entityIds": [
+    "e-duha-apprentice",
+    "e-nahshal"
+   ],
+   "placeImageIds": [
+    "y26-knots-house"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-27",
+   "order": 27,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "أمثال المجلس"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2173,
+   "partWords": {
+    "reports": 0,
+    "context": 347,
+    "literary": 1826
+   },
+   "entityIds": [
+    "e-salama-youth"
+   ],
+   "placeImageIds": [
+    "y27-council-hall"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-28",
+   "order": 28,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "نوار والأعشاب"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2231,
+   "partWords": {
+    "reports": 0,
+    "context": 365,
+    "literary": 1866
+   },
+   "entityIds": [
+    "e-umm-jabal"
+   ],
+   "placeImageIds": [
+    "y28-herb-field"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-29",
+   "order": 29,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "سماءٌ للقراءة"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2142,
+   "partWords": {
+    "reports": 0,
+    "context": 509,
+    "literary": 1633
+   },
+   "entityIds": [
+    "e-hind-girl",
+    "e-salama-youth"
+   ],
+   "placeImageIds": [
+    "y29-fort-rooftop"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-30",
+   "order": 30,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الجفاف الكبير"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2147,
+   "partWords": {
+    "reports": 0,
+    "context": 346,
+    "literary": 1801
+   },
+   "entityIds": [
+    "e-thabit"
+   ],
+   "placeImageIds": [
+    "y30-dry-land",
+    "y30-hidden-spring",
+    "y30-rock-cistern"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-31",
+   "order": 31,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "السيل الأول"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2177,
+   "partWords": {
+    "reports": 0,
+    "context": 352,
+    "literary": 1825
+   },
+   "entityIds": [
+    "e-hazm"
+   ],
+   "placeImageIds": [
+    "y31-first-dam",
+    "y31-flash-flood"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مأرب",
+      "en": "Marib"
+     },
+     "lat": 15.4543,
+     "lng": 45.3265,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-32",
+   "order": 32,
+   "book": 4,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الخيانة الصغيرة"
+   },
+   "contentFile": "yarub-content-book4.json",
+   "words": 2160,
+   "partWords": {
+    "reports": 0,
+    "context": 0,
+    "literary": 2160
+   },
+   "entityIds": [
+    "e-hazam-lubayd",
+    "e-karib"
+   ],
+   "placeImageIds": [
+    "y32-court-house"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-33",
+   "order": 33,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "نجران"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2194,
+   "partWords": {
+    "reports": 0,
+    "context": 405,
+    "literary": 1789
+   },
+   "entityIds": [
+    "e-damra-sunayd",
+    "e-hayyan"
+   ],
+   "placeImageIds": [
+    "y33-najran-oasis"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "نجران",
+      "en": "Najran"
+     },
+     "lat": 17.49,
+     "lng": 44.13,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-34",
+   "order": 34,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الجَوف: مدن اللبان"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2142,
+   "partWords": {
+    "reports": 0,
+    "context": 419,
+    "literary": 1723
+   },
+   "entityIds": [
+    "e-ammar",
+    "e-shamar"
+   ],
+   "placeImageIds": [
+    "y34-jawf-plain",
+    "y34-jawf-market"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "الجوف",
+      "en": "Al-Jawf"
+     },
+     "lat": 16.1667,
+     "lng": 44.7833,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-35",
+   "order": 35,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "شَبوة"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2176,
+   "partWords": {
+    "reports": 0,
+    "context": 393,
+    "literary": 1783
+   },
+   "entityIds": [
+    "e-milhan",
+    "e-wathab"
+   ],
+   "placeImageIds": [
+    "y35-shabwa-gate",
+    "y35-salt-works"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "شبوة",
+      "en": "Shabwa"
+     },
+     "lat": 15.28,
+     "lng": 47.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-36",
+   "order": 36,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "عَدَن وباب المندب"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2139,
+   "partWords": {
+    "reports": 0,
+    "context": 386,
+    "literary": 1753
+   },
+   "entityIds": [
+    "e-sallam"
+   ],
+   "placeImageIds": [
+    "y36-aden-bay",
+    "y36-bab-almandab"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "عدن",
+      "en": "Aden"
+     },
+     "lat": 12.7855,
+     "lng": 45.0187,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "باب المندب",
+      "en": "Bab al-Mandab"
+     },
+     "lat": 12.6667,
+     "lng": 43.3333,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-37",
+   "order": 37,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "تهامة والبحر"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2161,
+   "partWords": {
+    "reports": 107,
+    "context": 303,
+    "literary": 1751
+   },
+   "entityIds": [
+    "e-murra",
+    "e-nasr"
+   ],
+   "placeImageIds": [
+    "y37-tihama-coast",
+    "y37-salt-pans"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "تهامة (الحديدة)",
+      "en": "Tihama"
+     },
+     "lat": 14.7979,
+     "lng": 42.954,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-38",
+   "order": 38,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "جبال السَّراة"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2142,
+   "partWords": {
+    "reports": 104,
+    "context": 268,
+    "literary": 1770
+   },
+   "entityIds": [
+    "e-dhu-al",
+    "e-dhu-al-mother"
+   ],
+   "placeImageIds": [
+    "y38-sarat-terraces",
+    "y38-highland-cistern",
+    "y38-sarat-summit-view"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "جبال السراة (تعز)",
+      "en": "Sarawat"
+     },
+     "lat": 13.5795,
+     "lng": 44.0209,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-39",
+   "order": 39,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "ظَفار وساحل البخور"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2138,
+   "partWords": {
+    "reports": 95,
+    "context": 367,
+    "literary": 1676
+   },
+   "entityIds": [
+    "e-hubaysh",
+    "e-sumayya"
+   ],
+   "placeImageIds": [
+    "y39-dhofar-frankincense-hills",
+    "y39-frankincense-tree",
+    "y39-frankincense-village"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "ظفار",
+      "en": "Dhofar"
+     },
+     "lat": 17.0151,
+     "lng": 54.0924,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-40",
+   "order": 40,
+   "book": 5,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "عند قبر هود"
+   },
+   "contentFile": "yarub-content-book5.json",
+   "words": 2131,
+   "partWords": {
+    "reports": 232,
+    "context": 225,
+    "literary": 1674
+   },
+   "entityIds": [
+    "e-ghannam"
+   ],
+   "placeImageIds": [
+    "y40-hud-valley-grave",
+    "y40-hadramawt-wadi",
+    "y40-shepherds-cave"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "موضع قبر هود (تقليد)",
+      "en": "Traditional site of Hud's tomb"
+     },
+     "lat": 15.8,
+     "lng": 49.5,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-41",
+   "order": 41,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "يشجب والملك"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2162,
+   "partWords": {
+    "reports": 196,
+    "context": 269,
+    "literary": 1697
+   },
+   "entityIds": [
+    "e-hind-girl",
+    "e-yashjub-baby"
+   ],
+   "placeImageIds": [
+    "y41-king-hall"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "أزال (صنعاء)",
+      "en": "Azal (Sana'a)"
+     },
+     "lat": 15.3694,
+     "lng": 44.191,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-42",
+   "order": 42,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "سبأ ومأرب"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2177,
+   "partWords": {
+    "reports": 191,
+    "context": 381,
+    "literary": 1605
+   },
+   "entityIds": [
+    "e-saba"
+   ],
+   "placeImageIds": [
+    "y42-marib-dam",
+    "y42-marib-plain"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مأرب",
+      "en": "Marib"
+     },
+     "lat": 15.4543,
+     "lng": 45.3265,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-43",
+   "order": 43,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "وصية الشيخ"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2124,
+   "partWords": {
+    "reports": 106,
+    "context": 239,
+    "literary": 1779
+   },
+   "entityIds": [],
+   "placeImageIds": [
+    "y43-farewell-courtyard"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-44",
+   "order": 44,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "شيخوخة ورَيّا"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2172,
+   "partWords": {
+    "reports": 107,
+    "context": 164,
+    "literary": 1901
+   },
+   "entityIds": [
+    "e-raya"
+   ],
+   "placeImageIds": [
+    "y44-garden"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-45",
+   "order": 45,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "الرحيل"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2147,
+   "partWords": {
+    "reports": 188,
+    "context": 235,
+    "literary": 1724
+   },
+   "entityIds": [
+    "yarub"
+   ],
+   "placeImageIds": [
+    "y45-ras-al-rih"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "موضع قبر هود (تقليد)",
+      "en": "Traditional site of Hud's tomb"
+     },
+     "lat": 15.8,
+     "lng": 49.5,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-46",
+   "order": 46,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "ذاكرة الأجيال"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2143,
+   "partWords": {
+    "reports": 233,
+    "context": 437,
+    "literary": 1473
+   },
+   "entityIds": [
+    "e-khayra",
+    "e-malik"
+   ],
+   "placeImageIds": [
+    "y46-narrators-hall"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مرتفعات اليمن",
+      "en": "Yemeni highlands"
+     },
+     "lat": 14.5,
+     "lng": 44.0,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-47",
+   "order": 47,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "من مأرب إلى مكة"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2158,
+   "partWords": {
+    "reports": 268,
+    "context": 404,
+    "literary": 1486
+   },
+   "entityIds": [
+    "e-hurayim",
+    "e-malik"
+   ],
+   "placeImageIds": [
+    "y47-hijaz-road",
+    "y47-jurhum-well",
+    "y47-hijaz-market"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "طريق الحجاز",
+      "en": "Hijaz road"
+     },
+     "lat": 20.0,
+     "lng": 41.0,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "مكة",
+      "en": "Mecca"
+     },
+     "lat": 21.3891,
+     "lng": 39.8579,
+     "approximate": true
+    }
+   ]
+  },
+  {
+   "id": "yarub-48",
+   "order": 48,
+   "book": 6,
+   "status": "written",
+   "free": false,
+   "title": {
+    "ar": "أبو العرب؟"
+   },
+   "contentFile": "yarub-content-book6.json",
+   "words": 2142,
+   "partWords": {
+    "reports": 323,
+    "context": 576,
+    "literary": 1243
+   },
+   "entityIds": [
+    "e-ammar-b",
+    "e-suhayl-elder"
+   ],
+   "placeImageIds": [
+    "y48-marib-dam-ruins",
+    "y48-mecca-valley"
+   ],
+   "mapPoints": [
+    {
+     "name": {
+      "ar": "مأرب",
+      "en": "Marib"
+     },
+     "lat": 15.4543,
+     "lng": 45.3265,
+     "approximate": true
+    },
+    {
+     "name": {
+      "ar": "مكة",
+      "en": "Mecca"
+     },
+     "lat": 21.3891,
+     "lng": 39.8579,
+     "approximate": true
+    }
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "yarub",
+   "name": {
+    "ar": "يعرب بن قحطان",
+    "en": "Ya'rub ibn Qahtan"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "yarub-hero",
+    "y02-yarub-child",
+    "y04-yarub-youth",
+    "y05-yarub-early",
+    "y17-yarub-gold-circlet",
+    "y45-yarub-elder",
+    "yarub-throne",
+    "yarub-sage",
+    "yarub-desert",
+    "yarub-raya"
+   ],
+   "heroPortrait": "yarub-hero",
+   "alwaysShow": true
+  },
+  {
+   "id": "e-qahtan",
+   "name": {
+    "ar": "قحطان"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y01-qahtan",
+    "y05-qahtan-elder",
+    "y14-qahtan",
+    "y17-qahtan-elder"
+   ]
+  },
+  {
+   "id": "e-qutay",
+   "name": {
+    "ar": "قُطيّ الراعي"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y02-qutay"
+   ]
+  },
+  {
+   "id": "e-elder-knots",
+   "name": {
+    "ar": "شيخ العُقد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y03-elder-knots"
+   ]
+  },
+  {
+   "id": "e-interpreter",
+   "name": {
+    "ar": "الترجمان العجوز"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y04-interpreter"
+   ]
+  },
+  {
+   "id": "e-jarham",
+   "name": {
+    "ar": "جُرهم"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y05-jarham",
+    "y14-jurhum",
+    "y21-jurhum"
+   ]
+  },
+  {
+   "id": "e-sabiq",
+   "name": {
+    "ar": "سابق بن ناجية"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-sabiq",
+    "y18-sabiq"
+   ]
+  },
+  {
+   "id": "e-adwan",
+   "name": {
+    "ar": "عدوان بن مُهنّد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-adwan",
+    "y22-adwan"
+   ]
+  },
+  {
+   "id": "e-rawwad",
+   "name": {
+    "ar": "رَوّاد بن فارع"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-rawwad"
+   ]
+  },
+  {
+   "id": "e-waddah",
+   "name": {
+    "ar": "وَدّاع بن قطن"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-waddah",
+    "y19-waddaa"
+   ]
+  },
+  {
+   "id": "e-amir",
+   "name": {
+    "ar": "عامر بن حَجَر"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-amir"
+   ]
+  },
+  {
+   "id": "e-nawwar",
+   "name": {
+    "ar": "نوار بنت سالم"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y06-nawwar",
+    "y16-nawar"
+   ]
+  },
+  {
+   "id": "e-elder",
+   "name": {
+    "ar": "شيخ أهل المرتفعات"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y08-elder"
+   ]
+  },
+  {
+   "id": "e-char-salma",
+   "name": {
+    "ar": "سلمى"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y09-char-salma"
+   ]
+  },
+  {
+   "id": "e-char-atiyya",
+   "name": {
+    "ar": "الجدّة عَطِيّة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y10-char-atiyya"
+   ]
+  },
+  {
+   "id": "e-char-zaydan",
+   "name": {
+    "ar": "زيدان المترجم"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y10-char-zaydan"
+   ]
+  },
+  {
+   "id": "e-char-shepherd",
+   "name": {
+    "ar": "شيخ الرعاة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y12-char-shepherd"
+   ]
+  },
+  {
+   "id": "e-raya",
+   "name": {
+    "ar": "رَيّا بنت ذريح"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y13-raya",
+    "y14-raya-bride",
+    "y44-raya-old"
+   ]
+  },
+  {
+   "id": "e-habis",
+   "name": {
+    "ar": "حابس"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y15-habis"
+   ]
+  },
+  {
+   "id": "e-yashjub-baby",
+   "name": {
+    "ar": "يشجب"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y16-yashjub-baby",
+    "y41-yashjub"
+   ]
+  },
+  {
+   "id": "e-mid-laj",
+   "name": {
+    "ar": "مِدلاج"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y18-mid-laj"
+   ]
+  },
+  {
+   "id": "e-hadramawt-brother",
+   "name": {
+    "ar": "حضرموت بن قحطان"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y20-hadramawt-brother"
+   ]
+  },
+  {
+   "id": "e-jalmad",
+   "name": {
+    "ar": "جَلمَد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y23-jalmad"
+   ]
+  },
+  {
+   "id": "e-jalmad-granddaughter",
+   "name": {
+    "ar": "حفيدة جلمد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y24-jalmad-granddaughter"
+   ]
+  },
+  {
+   "id": "e-hazam-lubayd",
+   "name": {
+    "ar": "حزام بن لبيد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y25-hazam-lubayd",
+    "y32-hazam-bee"
+   ]
+  },
+  {
+   "id": "e-duha-apprentice",
+   "name": {
+    "ar": "ضحى بنت مرة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y26-duha-apprentice"
+   ]
+  },
+  {
+   "id": "e-nahshal",
+   "name": {
+    "ar": "نهشل بن زهير"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y26-nahshal"
+   ]
+  },
+  {
+   "id": "e-salama-youth",
+   "name": {
+    "ar": "سلمة بن عتبة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y27-salama-youth",
+    "y29-salama"
+   ]
+  },
+  {
+   "id": "e-umm-jabal",
+   "name": {
+    "ar": "أم الجبل"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y28-umm-jabal"
+   ]
+  },
+  {
+   "id": "e-hind-girl",
+   "name": {
+    "ar": "هِند"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y29-hind-girl",
+    "y41-hind"
+   ]
+  },
+  {
+   "id": "e-thabit",
+   "name": {
+    "ar": "ثابت بن دُهمان"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y30-thabit"
+   ]
+  },
+  {
+   "id": "e-hazm",
+   "name": {
+    "ar": "حَزم بن مالك"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y31-hazm"
+   ]
+  },
+  {
+   "id": "e-karib",
+   "name": {
+    "ar": "كَرِب بن وهب"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y32-karib"
+   ]
+  },
+  {
+   "id": "e-hayyan",
+   "name": {
+    "ar": "حَيّان بن مَرثد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y33-hayyan"
+   ]
+  },
+  {
+   "id": "e-damra-sunayd",
+   "name": {
+    "ar": "ضَمرة وسُنَيد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y33-damra-sunayd"
+   ]
+  },
+  {
+   "id": "e-shamar",
+   "name": {
+    "ar": "شَمَر بن يَدَع"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y34-shamar"
+   ]
+  },
+  {
+   "id": "e-ammar",
+   "name": {
+    "ar": "عَمّار بن ذَخيرة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y34-ammar"
+   ]
+  },
+  {
+   "id": "e-milhan",
+   "name": {
+    "ar": "مِلحان بن شُرَيح"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y35-milhan"
+   ]
+  },
+  {
+   "id": "e-wathab",
+   "name": {
+    "ar": "وَثّاب بن رَيّان"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y35-wathab"
+   ]
+  },
+  {
+   "id": "e-sallam",
+   "name": {
+    "ar": "سَلّام الصيّاد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y36-sallam"
+   ]
+  },
+  {
+   "id": "e-murra",
+   "name": {
+    "ar": "مُرّة بن سُحيم"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y37-murra"
+   ]
+  },
+  {
+   "id": "e-nasr",
+   "name": {
+    "ar": "نَصْر"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y37-nasr"
+   ]
+  },
+  {
+   "id": "e-dhu-al",
+   "name": {
+    "ar": "ذُؤال بن سَبَعة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y38-dhu-al"
+   ]
+  },
+  {
+   "id": "e-dhu-al-mother",
+   "name": {
+    "ar": "أم ذؤال"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y38-dhu-al-mother"
+   ]
+  },
+  {
+   "id": "e-hubaysh",
+   "name": {
+    "ar": "حُبَيش بن عَتِيك"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y39-hubaysh"
+   ]
+  },
+  {
+   "id": "e-sumayya",
+   "name": {
+    "ar": "سُمَيّة"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y39-sumayya"
+   ]
+  },
+  {
+   "id": "e-ghannam",
+   "name": {
+    "ar": "غَنّام بن سالم"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y40-ghannam"
+   ]
+  },
+  {
+   "id": "e-saba",
+   "name": {
+    "ar": "سبأ"
+   },
+   "type": "person",
+   "fictional": false,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y42-saba"
+   ]
+  },
+  {
+   "id": "e-khayra",
+   "name": {
+    "ar": "خَيْرة بنت رَوّاد"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y46-khayra"
+   ]
+  },
+  {
+   "id": "e-malik",
+   "name": {
+    "ar": "مالك بن نافع"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y46-malik",
+    "y47-malik-mature"
+   ]
+  },
+  {
+   "id": "e-hurayim",
+   "name": {
+    "ar": "حَريم بن سُلَيط"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y47-hurayim"
+   ]
+  },
+  {
+   "id": "e-suhayl-elder",
+   "name": {
+    "ar": "سُهَيل الشيخ"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y48-suhayl-elder"
+   ]
+  },
+  {
+   "id": "e-ammar-b",
+   "name": {
+    "ar": "عَمّار بن ناصح"
+   },
+   "type": "person",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "y48-ammar"
+   ]
+  },
+  {
+   "id": "e-yarub-people",
+   "name": {
+    "ar": "قوم يعرب"
+   },
+   "type": "group",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "group-yarub-people"
+   ]
+  },
+  {
+   "id": "e-council",
+   "name": {
+    "ar": "مجلس الرأي"
+   },
+   "type": "group",
+   "fictional": true,
+   "faceAllowed": true,
+   "prophet": false,
+   "images": [
+    "group-council"
+   ]
+  }
+ ],
+ "imagePrompts": [
+  {
+   "id": "yarub-hero",
+   "chapter": 0,
+   "name": {
+    "ar": "يعرب بن قحطان — الصورة المهيبة (الواجهة)"
+   },
+   "kind": "person",
+   "prompt": "Majestic front-facing half-length portrait of Ya'rub, a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp; mid-forties to fifty, regal calm expression, face clearly visible and well lit by warm golden light, standing before a dusk sky over South Arabian mountains, dignified and captivating presence, centered composition, vertical 4:5. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y01-euphrates",
+   "chapter": 1,
+   "name": {
+    "ar": "سهل الفرات ومضارب قحطان"
+   },
+   "kind": "place",
+   "prompt": "Wide dawn landscape of the Euphrates river plain at the edge of the steppe: a silver-bronze ribbon of river behind rows of date palms, in the foreground a scattered camp of low black goat-hair tents with thin tamarisk smoke rising, kneeling camels resting, soft golden light, reeds and pale clay banks, no people, painterly historical illustration, ancient Near East, no horses, no metal tools. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y01-qahtan",
+   "chapter": 1,
+   "name": {
+    "ar": "قحطان"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Qahtan, an ancient Arabian tribal patriarch in his fifties, dignified and weathered, broad forehead, strong nose, thoughtful dark eyes, grey-streaked black beard, simple wool headcloth bound with a cord, undyed layered wool robe with a single bone clasp, standing at night before a goat-hair tent lit by firelight, clear face, painterly historical illustration, bronze-age Arabia. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y02-najd",
+   "chapter": 2,
+   "name": {
+    "ar": "هضبة نجد في الربيع"
+   },
+   "kind": "place",
+   "prompt": "Wide spring landscape of the Najd plateau in ancient Arabia: a broad shallow basin carpeted with fresh green grass and small white, yellow and violet wildflowers, rounded smooth stone hills like sleeping animals on the horizon, a flat-topped distant hill with a split flank, golden afternoon light, drifting clouds, a small pool of rainwater, no people, no animals except a few distant white sheep specks, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y02-yarub-child",
+   "chapter": 2,
+   "name": {
+    "ar": "يعرب طفلاً"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Yarub as a serious six-year-old boy, the childhood of a future majestic ancient South Arabian king-sage: deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick dark wavy hair, simple undyed wool tunic with a thin indigo cord at the waist, holding a small black stone with white veins in his palm, standing on a rock above a green basin, warm light, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y02-qutay",
+   "chapter": 2,
+   "name": {
+    "ar": "قُطيّ الراعي"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Qutay, a lean sun-browned shepherd boy of fourteen in ancient Arabia, friendly sharp eyes, short dark curly hair, simple coarse wool tunic, leaning on a curved tamarisk-wood staff, a few sheep behind him on a green plateau, clear face, painterly historical illustration, no horses, no iron. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y03-ahqaf",
+   "chapter": 3,
+   "name": {
+    "ar": "الأحقاف وأطلال عاد"
+   },
+   "kind": "place",
+   "prompt": "Dusk landscape in the Ahqaf sands of southern Arabia: huge curved grey-gold dunes under a pale rising moon, a half-buried wall of massive carefully cut stones with a broken tower top, a row of short standing stone pillars and round sand-filled well pits, fine wind-blown dust on the horizon, ghostly quiet atmosphere, no people, no animals, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y03-oasis-salt",
+   "chapter": 3,
+   "name": {
+    "ar": "واحة الملح وبئرها"
+   },
+   "kind": "place",
+   "prompt": "Small desert oasis with a deep stone-lined well, a leather bucket on a long rope, a few date palms, white salt flats glinting in the distance, low mud-brick huts, late golden light, no people, painterly historical illustration, bronze-age Arabia. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y03-elder-knots",
+   "chapter": 3,
+   "name": {
+    "ar": "شيخ العُقد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of the elderly knot-keeper of an ancient Arabian tribe, over seventy, thin and slightly stooped, deeply lined wise face, white beard, clouded but attentive eyes, wrapped in a long multicolored wool rope tied with many knots over one shoulder, leaning on a staff, desert twilight behind him, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y04-babylon",
+   "chapter": 4,
+   "name": {
+    "ar": "مدينة بابل"
+   },
+   "kind": "place",
+   "prompt": "Panoramic dusk view of ancient Babylon on the Euphrates: massive baked-brick city walls and a tall gateway decorated with colorful glazed animal figures, a vast stepped ziggurat tower rising like a man-made mountain with a small shrine on top, irrigation canals shining like silver arteries through green wheat fields and palm groves, warm rose-orange sky, no people, painterly historical illustration, no horses, no iron. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y04-khan",
+   "chapter": 4,
+   "name": {
+    "ar": "خان السوق في بابل"
+   },
+   "kind": "place",
+   "prompt": "Courtyard of an ancient Mesopotamian caravanserai at night: mud-brick rooms around an open court with a stone-rimmed well and short date palms, a single sesame-oil lamp glowing, folded camel saddles and sacks, reed-mat shade, warm lamplight on pale clay, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y04-yarub-youth",
+   "chapter": 4,
+   "name": {
+    "ar": "يعرب شاباً"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Yarub at eighteen, a majestic ancient South Arabian king-sage in youth: tall broad-shouldered young man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, short well-kept black beard with no silver, long dark wavy hair held by a plain cord, simple layered indigo wool cloak with ochre trim, standing on a rooftop at sunset gazing at a distant ziggurat, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y04-interpreter",
+   "chapter": 4,
+   "name": {
+    "ar": "الترجمان العجوز"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly Mesopotamian interpreter, thin with small bright intelligent eyes, short white beard, linen robe, carrying a clay jar on his shoulder, at a lamp-lit courtyard well, kindly knowing smile, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-council",
+   "chapter": 5,
+   "name": {
+    "ar": "مجلس قحطان ليلاً"
+   },
+   "kind": "place",
+   "prompt": "Night scene of a large black goat-hair tent opening onto a circle of sheepskin rugs around a dying fire with glowing red embers, reed beds and a faint river glinting in the dark behind, rope knots hanging from a tent pole, stars above, warm firelight on woven fabric, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-camels-dawn",
+   "chapter": 5,
+   "name": {
+    "ar": "الجمال عند الفجر"
+   },
+   "kind": "place",
+   "prompt": "Dawn at the edge of an ancient nomad camp: kneeling camels resting in pale blue light, a stone to sit on, folded saddle blankets, the last stars fading in the east over reeds, cool mist, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-departure",
+   "chapter": 5,
+   "name": {
+    "ar": "قافلة الرحيل"
+   },
+   "kind": "place",
+   "prompt": "Wide view from a low hill of a long caravan of loaded camels, donkeys and sheep leaving a river plain at spring dawn, dust rising in golden light, thin river line shining far behind and open dry steppe ahead, no human faces visible, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-jarham",
+   "chapter": 5,
+   "name": {
+    "ar": "جرهم شاباً"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Jarham, a lively young ancient Arabian man in his twenties, shorter and lighter than his brother, quick bright smile, short curly dark beard, warm brown eyes full of humor, tanned skin, simple ochre linen tunic with a woven rope belt, a small camel calf beside him, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-qahtan-elder",
+   "chapter": 5,
+   "name": {
+    "ar": "قحطان شيخاً"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Qahtan, an elderly ancient Arabian patriarch, tall frame with slightly stooped shoulders, white beard with a few dark strands, deep-set wise tired eyes, weathered olive skin, brown wool cloak with a faded indigo band, holding a bundle of colored knotted cords, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y05-yarub-early",
+   "chapter": 5,
+   "name": {
+    "ar": "يعرب عند الرحيل"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Yarub in his early twenties, a majestic ancient South Arabian king-sage in youth: tall broad-shouldered young man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, short well-kept black beard with no silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, holding a knotted cord, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-sabiq",
+   "chapter": 6,
+   "name": {
+    "ar": "سابق بن ناجية"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Sabiq, an ancient Arabian counselor in his fifties, short stocky build with broad shoulders, narrow squinting eyes, deep chiseled lines across his forehead, short grey-streaked beard, weathered brown skin, plain brown wool cloak with a knotted cord belt, shrewd calm expression, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-adwan",
+   "chapter": 6,
+   "name": {
+    "ar": "عدوان بن مُهنّد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Adwan, an ancient Arabian caravan guard captain around thirty, broad chest, very dark tanned skin, short trimmed black beard, a pale old scar over his right eye, alert watchful dark eyes, leather chest strap, bronze-tipped spear over his shoulder, camel in the background, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-rawwad",
+   "chapter": 6,
+   "name": {
+    "ar": "رَوّاد بن فارع"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Rawwad, a thin ancient Arabian keeper of genealogies in his late forties, long neck, prominent cheekbones, wide pale grey faraway eyes, sparse thin beard, simple undyed linen robe, holding strands of colored knotted cords in both hands, small grey donkey with leather sacks beside him, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-waddah",
+   "chapter": 6,
+   "name": {
+    "ar": "وَدّاع بن قطن"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Waddah, a slim young ancient Arabian scout of twenty-eight, round cheerful face, quick bright black eyes like a bird, thick curly hair covering his ears, light travel tunic, small water skin and a bag of dates at his hip, mid-laugh, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-amir",
+   "chapter": 6,
+   "name": {
+    "ar": "عامر بن حَجَر"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Amir, an ancient Arabian stone mason and well-digger around forty, huge cracked hands, small deep-set serious eyes, tightly closed mouth, rough dusty tunic, a thick coiled measuring rope across one shoulder, a small stone held in one hand, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-nawwar",
+   "chapter": 6,
+   "name": {
+    "ar": "نوار بنت سالم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of Nawwar, an ancient Arabian woman healer in her mid-thirties, medium height, round calm face, rare green-hazel eyes, wheat-colored skin, black braid under a white wool head covering, warm gentle expression, dried herb bundles and small goatskin flasks around her, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y06-campfire",
+   "chapter": 6,
+   "name": {
+    "ar": "سهرة النار في الطريق"
+   },
+   "kind": "place",
+   "prompt": "Night gathering place of a desert caravan: a big campfire in the middle of a ring of rugs and sheepskins, baskets of flat bread and dates, loaded camels resting in shadow at the edge of the light, starry sky, sandy gravel plain, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-dunes",
+   "chapter": 7,
+   "name": {
+    "ar": "كثبان الرمال الكبرى"
+   },
+   "kind": "place",
+   "prompt": "Vast sea of red-gold sand dunes under a pale white-hot sky, crescent-shaped and star-shaped dunes with sharp wind-carved crests, heat shimmer on the horizon, no vegetation, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-mirage",
+   "chapter": 7,
+   "name": {
+    "ar": "السراب"
+   },
+   "kind": "place",
+   "prompt": "Desert mirage at midday: a shimmering silver lake with floating green palm trees on the horizon of a flat gravel and sand plain, distorted by rising heat waves, a single line of camel footprints in the foreground, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-sandstorm",
+   "chapter": 7,
+   "name": {
+    "ar": "العاصفة الرملية"
+   },
+   "kind": "place",
+   "prompt": "A towering wall of red-brown sandstorm advancing across an open dune plain at late afternoon, kneeling camels in a row facing the wind with wool-wrapped heads and a few cloth shelters pegged with stones, ominous copper light, no human faces visible, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-stars",
+   "chapter": 7,
+   "name": {
+    "ar": "سماء الرمال ليلاً"
+   },
+   "kind": "place",
+   "prompt": "Night sky above desert dunes with an immense dense Milky Way, one bright star low on the southern horizon over a dune crest, faint camp fire glow far below among resting camels, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-well",
+   "chapter": 7,
+   "name": {
+    "ar": "البئر في الرمال"
+   },
+   "kind": "place",
+   "prompt": "A deep hand-dug desert well ringed with stacked flat stones, a leather bucket on a thick rope over a wooden crossbar, cracked pale earth around it, a few dry thorn bushes, late afternoon golden light, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y07-cairn",
+   "chapter": 7,
+   "name": {
+    "ar": "قبر من حجارة"
+   },
+   "kind": "place",
+   "prompt": "A small stone cairn grave on a bare gravel and sand ridge, flat stones piled into a low mound with one upright stone at the head, wind-ripples in the sand around, evening light, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-sunrise",
+   "chapter": 8,
+   "name": {
+    "ar": "شروق على جبال اليمن"
+   },
+   "kind": "place",
+   "prompt": "Dawn over green terraced mountain ranges of southern Arabia: layered ridges covered in dark green, stepped stone-walled terraces climbing the slopes, ribbons of white mist rising from the valleys glowing gold as the sun clears the farthest peak, small flowering trees in the foreground, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-stream",
+   "chapter": 8,
+   "name": {
+    "ar": "الجدول الأول"
+   },
+   "kind": "place",
+   "prompt": "A narrow clear mountain stream between two large reddish boulders, running over smooth pebbles through fresh green grass, spray catching sunlight, a steep rocky pass behind, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-village",
+   "chapter": 8,
+   "name": {
+    "ar": "قرية المدرّجات"
+   },
+   "kind": "place",
+   "prompt": "An ancient highland village of small stone and mud houses clinging to a steep terraced hillside, narrow stacked fields of sorghum and barley on stone terraces, a goat path, morning smoke from a single hearth, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-elder",
+   "chapter": 8,
+   "name": {
+    "ar": "شيخ أهل المرتفعات"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a very old highland farmer elder, short thin frame, face deeply burnt by the sun, short white beard, bright watchful dark eyes, simple undyed wool wrap with a woven sash, holding a wooden staff, standing on a stone terrace, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-mist-valley",
+   "chapter": 8,
+   "name": {
+    "ar": "وادي الضباب"
+   },
+   "kind": "place",
+   "prompt": "A green wadi valley at first light filled with drifting white mist, broad-leaved trees with small white flowers lining a path that descends in switchbacks, distant mountain walls in soft blue, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y08-yarub-watch",
+   "chapter": 8,
+   "name": {
+    "ar": "يعرب يشاهد الشروق"
+   },
+   "kind": "scene",
+   "prompt": "Yarub seen from behind-three-quarter on a high rock at dawn, a majestic ancient South Arabian king-sage in youth: tall broad-shouldered young man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, short well-kept black beard with no silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, gazing at golden misty green mountains, clear face visible in profile, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y09-place-square",
+   "chapter": 9,
+   "name": {
+    "ar": "ساحة الحي تحت شجرة السدر"
+   },
+   "kind": "place",
+   "prompt": "Wide landscape view of a small village square in ancient South Arabia, floor of smooth pale pebbles, an enormous old jujube (sidr) tree casting a broad shadow at its centre, low rough-stone houses with flat roofs around it, thin smoke rising from hearths, green terraced mountain slopes in the soft haze behind, early morning golden light, no people, no animals, no modern objects, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y09-scene-children",
+   "chapter": 9,
+   "name": {
+    "ar": "يعرب يُصغي إلى الأطفال"
+   },
+   "kind": "scene",
+   "prompt": "a majestic ancient South Arabian king-sage in his early thirties: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard without any silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, sitting cross-legged on pale pebbles under a large sidr tree, smiling faintly while a ring of barefoot village children sits around him listening, one small girl holding a little clay jug, warm morning light, ancient stone houses behind, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y09-char-salma",
+   "chapter": 9,
+   "name": {
+    "ar": "سلمى (متخيَّلة)"
+   },
+   "kind": "person",
+   "prompt": "Close portrait of a six-year-old ancient South Arabian girl, large attentive dark eyes, a slightly mischievous half-smile, olive skin, dark hair in two short braids tied with undyed wool cord, simple ochre cotton tunic, holding a small clay jug against her chest, soft morning light, blurred stone wall behind, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y10-place-terraces",
+   "chapter": 10,
+   "name": {
+    "ar": "قرى الجبل والمدرّجات"
+   },
+   "kind": "place",
+   "prompt": "Sweeping landscape of ancient South Arabian highland terraces, tier upon tier of dry-stone retaining walls climbing a steep mountain slope, narrow strips of dark soil with young green sorghum and golden barley, thin stone water channels running between tiers, a cluster of tall rough-stone houses at the top, drifting white mist in the valley, soft morning light, no people, no animals, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y10-scene-stone",
+   "chapter": 10,
+   "name": {
+    "ar": "يعرب يبني الجدار مع الفلاح"
+   },
+   "kind": "scene",
+   "prompt": "a majestic ancient South Arabian king-sage in his early thirties: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard without any silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, sleeves rolled and dusty, kneeling in a half-collapsed terrace wall lifting a heavy grey stone beside a hunched elderly highland farmer who is guiding the stone's placement, misty terraced mountain behind, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y10-char-atiyya",
+   "chapter": 10,
+   "name": {
+    "ar": "الجدّة عَطِيّة (متخيَّلة)"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a tiny elderly ancient South Arabian highland woman, face lined like a dried fig, sharp bright black eyes, weathered olive-brown skin, grey hair covered by a dark woven headcloth, simple dark wool dress, leaning on a gnarled wooden staff, dignified and watchful, clear face, stone terrace blurred behind, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y10-char-zaydan",
+   "chapter": 10,
+   "name": {
+    "ar": "زيدان المترجم (متخيَّل)"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean fifteen-year-old ancient South Arabian highland boy, dark skin, large thoughtful dark eyes, short curly hair, thin hopeful expression, simple undyed wool tunic, a leather cord around his neck, clear face, soft evening firelight, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y11-place-highlands",
+   "chapter": 11,
+   "name": {
+    "ar": "المرتفعات قبل المطر"
+   },
+   "kind": "place",
+   "prompt": "Panoramic view of ancient South Arabian highland plateau at the moment before the monsoon rain, towering dark grey-white clouds gathering over western green mountains, golden light breaking beneath them, a lone standing stone pillar and a distant white stone on a ridge catching the light, dry terraced slopes with young green shoots, a wadi cutting through the valley, no people, no animals, dramatic painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y11-place-ridge-stone",
+   "chapter": 11,
+   "name": {
+    "ar": "تلّة العمود الحجري والحجر الأبيض"
+   },
+   "kind": "place",
+   "prompt": "A bare rocky hilltop at dawn in ancient South Arabia, a short standing stone pillar in the foreground aligned with a pale white boulder on a far peak, the sun just rising behind the far peak, long shadows, soft mist in the valley below, no people, no animals, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y11-scene-rain",
+   "chapter": 11,
+   "name": {
+    "ar": "يعرب والمطر الأول"
+   },
+   "kind": "scene",
+   "prompt": "a majestic ancient South Arabian king-sage in his early thirties: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard without any silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, standing in a village square in the first heavy monsoon rain, face lifted to the sky, soaked robe, barefoot children dancing around him in the red rain-puddles, stone houses blurred behind, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y12-place-spring",
+   "chapter": 12,
+   "name": {
+    "ar": "العين الأولى"
+   },
+   "kind": "place",
+   "prompt": "A hidden narrow valley in ancient South Arabia, a small clear spring seeping from a dark mossy rock under an old wild fig tree, a stone-lined pool spilling into a thin stream through tamarisk and reeds, two stepped basins below, a flat carved stone with three wavy lines above a circle beside the pool, cool green shade against dry brown cliffs, soft dawn light, no people, no animals, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y12-place-settlement",
+   "chapter": 12,
+   "name": {
+    "ar": "المستقر عند العين"
+   },
+   "kind": "place",
+   "prompt": "Wide view of an early ancient South Arabian settlement beginning to rise in a narrow valley beside a spring, small rough-stone houses marked out with white pebble lines, a ring of large stones around the spring, wooden frames and hides stacked, smoke from a few hearths, dry cliffs behind and a thread of green along the stream, golden late-afternoon light, no people, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y12-scene-slogan",
+   "chapter": 12,
+   "name": {
+    "ar": "يعرب يعلن: الماء للجميع"
+   },
+   "kind": "scene",
+   "prompt": "a majestic ancient South Arabian king-sage in his early thirties: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard without any silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, standing beside a rock spring with one hand raised toward the water, a crowd of villagers gathered on the rocks around him in a narrow valley, calm and solemn expression, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y12-char-shepherd",
+   "chapter": 12,
+   "name": {
+    "ar": "شيخ الرعاة (متخيَّل)"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly ancient South Arabian shepherd chief, long white beard, weathered brown face with deep cracks, wary but dignified dark eyes, a patched wool cloak and a simple cord headband, holding a rough wooden staff, dry hills behind, clear face, painterly historical illustration. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y13-spring-bank",
+   "chapter": 13,
+   "name": {
+    "ar": "ضفة العين"
+   },
+   "kind": "place",
+   "prompt": "Wide cinematic landscape of an ancient South Arabian mountain spring at dawn: a clear green-blue pool in a rock basin, a flat stone on the bank shaded by a wild fig tree, mint growing at the edge, terraced green hills and pale mist behind, soft golden-gray first light, no people, no animals, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y13-raya",
+   "chapter": 13,
+   "name": {
+    "ar": "رَيّا بنت ذريح"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a young ancient South Arabian shepherdess, about eighteen, modest and dignified, wide dark eyes, straight eyebrows, high forehead, olive skin, a coarse linen veil covering lower face and hair partly, woven wool dress in ochre and brown, red wool thread around her wrist, holding a leather water bucket at a spring at dawn, clear friendly face, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y13-dhari-house",
+   "chapter": 13,
+   "name": {
+    "ar": "بيت ذريح"
+   },
+   "kind": "place",
+   "prompt": "Exterior of a small ancient highland South Arabian stone house of dry-stacked stone with a roof of acacia logs covered with clay and straw, a woven palm-leaf shaded trellis in the courtyard, a mat on the ground, yellow wildflowers between rocks, warm afternoon light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y14-wedding-oasis",
+   "chapter": 14,
+   "name": {
+    "ar": "واحة العرس"
+   },
+   "kind": "place",
+   "prompt": "Wide cinematic night landscape of a small ancient South Arabian oasis with dense date palms, fig and sidr trees, three large glowing campfires, woven mats and wool tents at the edges, a vast star-filled sky with the Milky Way and a thin crescent moon, warm firelight on palm trunks, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y14-qahtan",
+   "chapter": 14,
+   "name": {
+    "ar": "قحطان"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly ancient South Arabian patriarch, long white beard, calm wise deep-set eyes, weathered olive skin, plain dark wool cloak and simple head cloth, sitting under a date palm at dawn, dignified gentle expression, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y14-jurhum",
+   "chapter": 14,
+   "name": {
+    "ar": "جُرهم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a strong young ancient Arabian man in his late twenties, short dark beard, warm laughing eyes, olive skin, rough wool cloak, holding a polished wooden staff, friendly open face, resembling a younger brother of a king-sage, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y14-raya-bride",
+   "chapter": 14,
+   "name": {
+    "ar": "رَيّا العروس"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a young ancient South Arabian bride, white wool dress embroidered with red and black thread at the hems, a band with small carnelian beads on her forehead, bronze bracelets, calm luminous dark eyes, olive skin, standing before palm trees at dusk with firelight, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y15-flash-flood-wadi",
+   "chapter": 15,
+   "name": {
+    "ar": "الوادي (السيل)"
+   },
+   "kind": "place",
+   "prompt": "Dramatic wide landscape of a dry rocky wadi in the highlands of ancient South Arabia at night, a surging wall of muddy water carrying branches and boulders around a bend, silent lightning illuminating copper-colored storm clouds over a western mountain, rock terraces on the slopes, no people, no animals, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y15-wadi-after-storm",
+   "chapter": 15,
+   "name": {
+    "ar": "الوادي بعد السيل"
+   },
+   "kind": "place",
+   "prompt": "Wide landscape at sunrise of a highland wadi washed clean after a flood, glossy wet mud, sidr trees dripping on the banks, scattered clouds with golden light on rocks and terraces, no people, no animals, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y15-hakim-council-tree",
+   "chapter": 15,
+   "name": {
+    "ar": "شجرة المجلس عند العين"
+   },
+   "kind": "place",
+   "prompt": "Large ancient sidr tree beside a spring pool in a South Arabian highland valley at dusk, flat stones arranged in a loose circle under the branches, warm lamp glow, terraced hills behind, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y15-habis",
+   "chapter": 15,
+   "name": {
+    "ar": "حابس"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a middle-aged ancient South Arabian newcomer herder, curly gray-streaked beard, loud proud face with furrowed brow, weathered olive skin, coarse wool cloak and head cloth, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y16-yarub-house-garden",
+   "chapter": 16,
+   "name": {
+    "ar": "الدار"
+   },
+   "kind": "place",
+   "prompt": "Exterior of a modest ancient South Arabian stone-and-clay house beside a spring pool at dawn, a small green wheat field with first golden ears, date palms and sidr trees nearby, warm morning light, terraced hills in the background, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y16-rawwad-knot-tent",
+   "chapter": 16,
+   "name": {
+    "ar": "خيمة العُقد"
+   },
+   "kind": "place",
+   "prompt": "Interior of a small ancient wool tent hung with dozens of colored knotted wool cords of red, black, white and green, soft smoky light, a clay lamp, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y16-yashjub-baby",
+   "chapter": 16,
+   "name": {
+    "ar": "يشجب الطفل"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a one-year-old ancient South Arabian baby boy with bright dark amber eyes, olive skin, wisps of dark hair, laughing and reaching a small hand toward sunlit water, wrapped in a white wool blanket, painterly realistic warm style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y16-nawar",
+   "chapter": 16,
+   "name": {
+    "ar": "نوار بنت سالم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a middle-aged ancient South Arabian woman healer, kind tired wise eyes, olive skin, linen head cover, wool dress, holding a small bundle of dried herbs, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y17-yarub-council-rock",
+   "chapter": 17,
+   "name": {
+    "ar": "العين الكبرى ومجلس الإجماع"
+   },
+   "kind": "place",
+   "prompt": "Wide view of a flat stone terrace above a large ancient spring pool in southern Arabia at dawn, cushions of red wool laid on the rock, an open gathering ground of packed earth, date palms and sidr trees turning yellow, mud-brick houses on a low hill, cool autumn light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y17-qahtan-elder",
+   "chapter": 17,
+   "name": {
+    "ar": "قحطان الشيخ"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a very old ancient South Arabian patriarch, gaunt, deep wrinkles, long white beard, piercing sharp dark eyes, wool cloak, leaning on a carved wooden staff, dignified and weary, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y17-yarub-gold-circlet",
+   "chapter": 17,
+   "name": {
+    "ar": "يعرب والعصابة الذهبية"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a majestic ancient South Arabian king-sage: tall broad-shouldered man in his early thirties, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard without silver, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, sunset light on the circlet, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y18-yarub-grain-hall",
+   "chapter": 18,
+   "name": {
+    "ar": "قاعة المجلس (مخزن الحبوب)"
+   },
+   "kind": "place",
+   "prompt": "Interior of an ancient South Arabian stone and mud-brick grain storehouse converted into a gathering hall, low roof with hanging cobwebs, leather sacks and clay jars along the walls, woven wool mats arranged in a circle, one clay water jar in the center, a small clay oil lamp, soft golden light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y18-sabiq",
+   "chapter": 18,
+   "name": {
+    "ar": "سابق بن ناجية"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean ancient South Arabian counselor in his fifties, quiet observant grey-brown eyes, short grey-streaked beard, weathered olive skin, plain wool cloak, a short knotted cord in his hand, calm and truthful expression, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y18-mid-laj",
+   "chapter": 18,
+   "name": {
+    "ar": "مِدلاج"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a broad-shouldered ancient South Arabian clan elder, deeply lined stern face, thick grey eyebrows, short white beard, heavy wool cloak, a guarded sorrow in his eyes, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y19-yarub-azal-plain",
+   "chapter": 19,
+   "name": {
+    "ar": "سهل أزال"
+   },
+   "kind": "place",
+   "prompt": "Panoramic view of a high mountain basin in ancient Yemen at golden hour, a wide green plain of wild barley with a thin winding stream, a low round hill in the middle, rugged basalt mountains on east and west sides, scattered acacia trees, thin cool air and long shadows, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y19-yarub-azal-first-houses",
+   "chapter": 19,
+   "name": {
+    "ar": "أول بيوت أزال"
+   },
+   "kind": "place",
+   "prompt": "Early spring dawn at the foot of a low hill in a highland basin, first dry-stone and mud-brick house walls rising beside a few wool tents, stacked stones and a rope-and-wood sledge, a freshly dug well, mist on the plain, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y19-waddaa",
+   "chapter": 19,
+   "name": {
+    "ar": "وَدّاع بن قطن"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean ancient South Arabian mountain scout in his thirties, sun-dark skin, wind-chapped lips, sharp alert dark eyes, short beard, wrapped head cloth and leather bag strap, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y20-yarub-wadi-hadramawt",
+   "chapter": 20,
+   "name": {
+    "ar": "وادي حضرموت"
+   },
+   "kind": "place",
+   "prompt": "Aerial-style panorama of a deep ancient wadi in southeast Arabia, steep golden-ochre cliffs on both sides, a narrow green ribbon of date palms and small fields along the valley floor, mud-brick farm houses and walled earth embankments, hazy warm light, vast arid plateau above, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y20-yarub-hadramawt-house",
+   "chapter": 20,
+   "name": {
+    "ar": "دار حضرموت"
+   },
+   "kind": "place",
+   "prompt": "Exterior of a tall three-story ancient South Arabian mud-brick house with thick walls and palm-trunk beams, shaded courtyard, date palms behind, dusty warm afternoon light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y20-hadramawt-brother",
+   "chapter": 20,
+   "name": {
+    "ar": "حضرموت بن قحطان"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a short broad-chested ancient South Arabian chieftain in his late thirties, round-cut coal-black beard, small sharp eyes, sun-burned face, a booming confident laugh, woven red wool cloak with a palm-fiber belt, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y20-yarub-flood-sayl",
+   "chapter": 20,
+   "name": {
+    "ar": "السيل في الوادي"
+   },
+   "kind": "place",
+   "prompt": "A sudden muddy flash flood roaring down a dry wadi under a clear blue sky, carrying logs and stones, earthen embankments and palm trees at the edges, dramatic brown water, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y21-jurhum",
+   "chapter": 21,
+   "name": {
+    "ar": "جُرهم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an ancient South Arabian tribal leader in his forties, broad-shouldered, rugged weathered face, short dark beard, restless warm brown eyes with a half smile, olive-tan skin, simple ochre wool cloak and dusty head cloth, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y21-crossroads-black-rock",
+   "chapter": 21,
+   "name": {
+    "ar": "ملتقى الدروب"
+   },
+   "kind": "place",
+   "prompt": "Wide desert plain with a huge solitary black boulder at the center, three faint caravan tracks diverging like fingers toward west, east and north, gravel ground with small thorny shrubs, hazy late-morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y22-adwan",
+   "chapter": 22,
+   "name": {
+    "ar": "عدوان بن مُهنّد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an ancient South Arabian caravan guard captain in his thirties, lean muscular, sharp watchful dark eyes, short beard, weathered olive skin, plain tan wool tunic and head cloth, calm stern expression, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y22-incense-road",
+   "chapter": 22,
+   "name": {
+    "ar": "طريق اللبان"
+   },
+   "kind": "place",
+   "prompt": "Long caravan track winding through a rust-red rocky desert valley with sparse acacia trees and distant dark mountains, golden afternoon light, tracks of camels in the dust, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y22-incense-resin",
+   "chapter": 22,
+   "name": {
+    "ar": "راتنج اللبان"
+   },
+   "kind": "place",
+   "prompt": "Close view of pale yellow-white frankincense resin tears on a scored tree bark of a gnarled Boswellia tree, soft sunlight, shallow depth of field, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y22-narrow-pass",
+   "chapter": 22,
+   "name": {
+    "ar": "الممر الضيق"
+   },
+   "kind": "place",
+   "prompt": "A narrow mountain pass between two dark steep cliffs, tall cairns of stacked stones marked with red clay signs on both sides, dusk light, drifting smoke far behind, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y23-jalmad",
+   "chapter": 23,
+   "name": {
+    "ar": "جَلمَد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an ancient South Arabian mountain chieftain in his fifties, huge broad build, bald head with a gray tuft at the nape, short beard braided with red threads, deep weathered furrowed face, small narrow hard eyes, necklace of animal teeth, green-tarnished copper bracelets, leopard-skin cloak, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y23-jalmad-fortress",
+   "chapter": 23,
+   "name": {
+    "ar": "حصن جلمد"
+   },
+   "kind": "place",
+   "prompt": "Round rocky plateau fortress of ancient South Arabia, dry-stone wall ringing the rim, low stone houses with smoke rising, a single old acacia in the central open yard, a narrow rock-cut stair climbing the cliff, dusk light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y23-blocked-wadi",
+   "chapter": 23,
+   "name": {
+    "ar": "الوادي المسدود"
+   },
+   "kind": "place",
+   "prompt": "A narrow dark-rock wadi at sunset with a freshly stacked pile of large stones blocking a dry stream channel, scattered round pebbles, thin smoke lines rising from the peak above, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y24-shared-fort",
+   "chapter": 24,
+   "name": {
+    "ar": "الحصن المشترك"
+   },
+   "kind": "place",
+   "prompt": "A dry-stone fortified gatehouse built in a narrow mountain pass of ancient South Arabia, a low tower on the rock above, a carved small black stone over the gate with a water-drop symbol and mountain symbol, new pale stones, golden evening light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y24-jalmad-granddaughter",
+   "chapter": 24,
+   "name": {
+    "ar": "حفيدة جلمد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a four-year-old ancient South Arabian girl, slightly pale but rosy cheeks, large dark eyes, dark braided hair, wool dress, shy smile, painterly realistic warm style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y25-justice-square",
+   "chapter": 25,
+   "name": {
+    "ar": "ساحة القضاء"
+   },
+   "kind": "place",
+   "prompt": "An open flat stone-paved square in an ancient South Arabian settlement shaded by an old sidr tree, a round stone basin full of clear water at its center, a semicircle of flat sitting stones, a stone irrigation channel running beside it with small stone sluice gates, green barley fields and date palms beyond, soft morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y25-hazam-lubayd",
+   "chapter": 25,
+   "name": {
+    "ar": "حزام بن لبيد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a broad-shouldered ancient South Arabian farmer in his forties, weathered olive skin, short dark beard, proud stern eyes softening, undyed wool tunic, dust on his shoulders, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y26-knots-house",
+   "chapter": 26,
+   "name": {
+    "ar": "بيت العُقد"
+   },
+   "kind": "place",
+   "prompt": "Interior of a long ancient South Arabian stone room with two high small windows letting in shafts of light, hundreds of colored knotted wool cords in red, white, black, green and yellow hanging in orderly rows from wooden pegs on the walls, a low wool cushion on the floor, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y26-duha-apprentice",
+   "chapter": 26,
+   "name": {
+    "ar": "ضحى بنت مرة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a ten-year-old ancient South Arabian girl with quick bright dark eyes, braided dark hair, olive skin, simple wool dress, holding a short knotted cord between thumb and finger with eyes half closed in concentration, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y26-nahshal",
+   "chapter": 26,
+   "name": {
+    "ar": "نهشل بن زهير"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a proud ancient South Arabian mountain man in his fifties, lined face, graying short beard, defiant dark eyes, coarse wool cloak with a leather strap, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y27-council-hall",
+   "chapter": 27,
+   "name": {
+    "ar": "قاعة المجلس"
+   },
+   "kind": "place",
+   "prompt": "Exterior and interior view of a circular white-stone council hall on a low hill in ancient South Arabia, flat roof of acacia beams covered with clay and reeds, a round central hearth, twelve sitting stones in a ring each marked with a small carved symbol, open doorway looking over green terraced fields and a distant stone fort, warm late-afternoon light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y27-salama-youth",
+   "chapter": 27,
+   "name": {
+    "ar": "سلمة بن عتبة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an eighteen-year-old ancient South Arabian youth, slim and tall, earnest dark eyes with a restless fire, olive skin, short dark hair, plain wool tunic, standing among date palms at dusk, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y28-herb-field",
+   "chapter": 28,
+   "name": {
+    "ar": "حقل الأعشاب"
+   },
+   "kind": "place",
+   "prompt": "A small sheltered herb garden behind an ancient South Arabian stone fort, rows of thick-leaved aloe, grey-green wormwood, yellow-flowered senna and low myrrh shrubs, flat stone slabs for drying herbs under a light reed shade, clay sealed jars, a beehive log at the edge, late afternoon golden light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y28-umm-jabal",
+   "chapter": 28,
+   "name": {
+    "ar": "أم الجبل"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly ancient South Arabian mountain herbalist woman, deeply lined face, sharp kind dark eyes, white hair under a coarse wool head cloth, holding a small cloth bag of dried herbs, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y29-fort-rooftop",
+   "chapter": 29,
+   "name": {
+    "ar": "سطح الحصن"
+   },
+   "kind": "place",
+   "prompt": "Wide flat stone rooftop of an ancient South Arabian fort at night, low mud-brick parapet, a tall standing stone in the eastern corner, a vast clear sky full of stars with the Pleiades cluster and the Milky Way, a faint warm lamp glow from a stair opening, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y29-hind-girl",
+   "chapter": 29,
+   "name": {
+    "ar": "هِند"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a serious ten-year-old ancient South Arabian girl with two dark braids, bright curious dark eyes, olive skin, wool cloak, painterly realistic warm style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y29-salama",
+   "chapter": 29,
+   "name": {
+    "ar": "سلمة بن عُتبة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a calm young ancient South Arabian man in his twenties, olive skin, short dark beard, thoughtful eyes, plain wool tunic and a water skin strap on shoulder, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y30-dry-land",
+   "chapter": 30,
+   "name": {
+    "ar": "الأرض اليابسة"
+   },
+   "kind": "place",
+   "prompt": "Parched ancient South Arabian valley during a great drought, cracked pale earth, dry stone irrigation basins, a nearly empty spring pool with white salt rim, thorny acacia, hazy yellow dust sky, distant dry terraced hills, harsh midday light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y30-hidden-spring",
+   "chapter": 30,
+   "name": {
+    "ar": "النبع بين الجبلين"
+   },
+   "kind": "place",
+   "prompt": "A thin spring trickling into a small stone basin between two rocky mountains, patches of green grass, black goat-hair tents far in the distance, golden afternoon light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y30-rock-cistern",
+   "chapter": 30,
+   "name": {
+    "ar": "الخزان الصخري"
+   },
+   "kind": "place",
+   "prompt": "A large cistern being carved into a rock wall beside an ancient spring, rough chisel marks, clay-lined walls, stone tools and baskets nearby, early morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y30-thabit",
+   "chapter": 30,
+   "name": {
+    "ar": "ثابت بن دُهمان"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean elderly ancient South Arabian nomad sheikh with white moustache, weathered face, guarded watchful eyes, goat-hair cloak and cord headband, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y31-first-dam",
+   "chapter": 31,
+   "name": {
+    "ar": "وادي السد الأول"
+   },
+   "kind": "place",
+   "prompt": "A small ancient dam of large white and grey fitted stones with clay mortar built across a narrow gorge between two rocky mountains, a stone-cut side spillway channel, a calm reddish pool behind the wall, a few wooden sluice stones tied with ropes, morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y31-flash-flood",
+   "chapter": 31,
+   "name": {
+    "ar": "السيل"
+   },
+   "kind": "place",
+   "prompt": "A brown flash flood surging down a narrow dry riverbed in South Arabia carrying boulders and tree trunks, dark storm clouds over high mountains, a mud-brick house collapsing at the edge, dramatic light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y31-hazm",
+   "chapter": 31,
+   "name": {
+    "ar": "حَزم بن مالك"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a short stocky elderly ancient South Arabian elder with a grey beard, skeptical bright eyes, wool cloak and cord headband, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y32-court-house",
+   "chapter": 32,
+   "name": {
+    "ar": "دار القضاء"
+   },
+   "kind": "place",
+   "prompt": "Interior of a small ancient South Arabian courthouse of stone with narrow windows, a broad stone bench on a low platform at the back, woven reed mats on the floor, small wall niches holding knotted cords, shafts of dusty light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y32-karib",
+   "chapter": 32,
+   "name": {
+    "ar": "كَرِب بن وهب"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a thin tired ancient South Arabian farmer around forty with sunken red-rimmed eyes, a worn wool tunic, hollow cheeks and a dignified sorrowful gaze, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y32-hazam-bee",
+   "chapter": 32,
+   "name": {
+    "ar": "حزام بن لبيد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a broad-shouldered ancient South Arabian beekeeper with a thick short beard, kind weathered face, wool tunic with a cloth bag at his belt, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y33-najran-oasis",
+   "chapter": 33,
+   "name": {
+    "ar": "واحة نجران"
+   },
+   "kind": "place",
+   "prompt": "A broad green oasis valley of ancient Najran seen at golden hour, long rows of date palms heavy with fruit, stone-walled fields, small clear irrigation channels, mud-brick houses, rocky mountains behind and red sand desert at the edge, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y33-hayyan",
+   "chapter": 33,
+   "name": {
+    "ar": "حَيّان بن مَرثد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean sun-weathered ancient South Arabian palm-grower around fifty with a dusty grey-streaked beard, warm friendly eyes, a wool head-cloth and simple tunic, clear face, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y33-damra-sunayd",
+   "chapter": 33,
+   "name": {
+    "ar": "ضَمرة وسُنَيد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of two ancient South Arabian tribal elders standing apart, one broad and heavy-voiced with a thick black beard and stern brow, the other thin and silent with a narrow grey beard, both in wool cloaks, clear faces, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y33-yarub-najran",
+   "chapter": 33,
+   "name": {
+    "ar": "يعرب في نجران"
+   },
+   "kind": "scene",
+   "prompt": "A majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, sitting on a flat stone under a huge old date palm between two quarrelling elders, calm and attentive, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y34-jawf-plain",
+   "chapter": 34,
+   "name": {
+    "ar": "سهل الجوف"
+   },
+   "kind": "place",
+   "prompt": "A wide ancient South Arabian plain at sunrise, geometric irrigated green fields along a broad wadi, small stone watchtowers and low walls, a honey-colored walled city with square towers in the middle distance, pale grey hills behind, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y34-jawf-market",
+   "chapter": 34,
+   "name": {
+    "ar": "سوق الجوف"
+   },
+   "kind": "place",
+   "prompt": "The crowded central square of an ancient South Arabian trading city, stone-paved lanes, multi-storey stone houses with small high windows, awnings and stalls, sacks of frankincense and salt, camels resting at the edge, drifting incense smoke, empty of visible faces, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y34-shamar",
+   "chapter": 34,
+   "name": {
+    "ar": "شَمَر بن يَدَع"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a stocky cheerful ancient South Arabian caravan trader in his forties with bright bird-like eyes, a trimmed dark beard, a wool head-cloth and travel cloak, quick friendly smile, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y34-ammar",
+   "chapter": 34,
+   "name": {
+    "ar": "عَمّار بن ذَخيرة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a tall dignified elderly ancient South Arabian city elder around seventy with a long white beard, calm observant eyes, a layered ochre wool robe, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y35-shabwa-gate",
+   "chapter": 35,
+   "name": {
+    "ar": "باب شبوة"
+   },
+   "kind": "place",
+   "prompt": "The great stone gateway of an ancient South Arabian desert city at midday, long walls of dressed stone, loaded camel caravans queued in two lines before the gate, carved symbols on the wall, harsh sunlight and dust, no visible faces, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y35-salt-works",
+   "chapter": 35,
+   "name": {
+    "ar": "مناجم الملح"
+   },
+   "kind": "place",
+   "prompt": "Vast white salt flats and rectangular cut pits near an ancient South Arabian city, blocks of salt stacked at the edges, thin smoke, dazzling reflected light, distant dunes, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y35-milhan",
+   "chapter": 35,
+   "name": {
+    "ar": "مِلحان بن شُرَيح"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a tall thin elderly ancient South Arabian former salt-cutter with thick white eyebrows, penetrating grey eyes, deep sun-lines, a twisted mountain-wood staff, simple wool robe, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y35-wathab",
+   "chapter": 35,
+   "name": {
+    "ar": "وَثّاب بن رَيّان"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a heavy-set ancient South Arabian gatekeeper official in his fifties with narrowed suspicious eyes, a close black beard, an embroidered wool robe and a bronze belt clasp, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y36-aden-bay",
+   "chapter": 36,
+   "name": {
+    "ar": "خليج عدن"
+   },
+   "kind": "place",
+   "prompt": "A calm natural harbor inside an ancient extinct volcanic crater in South Arabia, black rugged volcanic mountains ringing a bay, a small fishing village of dark stone houses with fish drying on rooftops, sewn-plank wooden boats drawn up on grey sand, golden morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y36-bab-almandab",
+   "chapter": 36,
+   "name": {
+    "ar": "باب المندب"
+   },
+   "kind": "place",
+   "prompt": "The narrow Bab al-Mandab strait seen from a high rocky headland, deep blue water between two coastlines, a small dark island in the channel, distant hazy African shore, strong currents visible as streaks on the surface, no ships, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y36-sallam",
+   "chapter": 36,
+   "name": {
+    "ar": "سَلّام الصيّاد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a short wiry elderly ancient South Arabian fisherman with sun-leathered skin, a shell ring in his ear, white stubble beard, bright amused eyes, a simple cloth wrap, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y36-yarub-sea",
+   "chapter": 36,
+   "name": {
+    "ar": "يعرب أمام البحر"
+   },
+   "kind": "scene",
+   "prompt": "A majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, standing barefoot at the edge of the sea at dusk with waves around his ankles, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y37-tihama-coast",
+   "chapter": 37,
+   "name": {
+    "ar": "تهامة والساحل"
+   },
+   "kind": "place",
+   "prompt": "Wide view of the ancient Tihama Red Sea coast at dawn, round reed-and-palm-frond huts on pale sand, fish drying on ropes, dugout canoes pulled onto the beach, hazy silver sea, distant green mountains, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y37-murra",
+   "chapter": 37,
+   "name": {
+    "ar": "مُرّة بن سُحيم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a short sturdy ancient Tihama fisherman elder, sun-darkened leathery skin, rope-hardened hands, small blue tattoo lines on his forearms, white-streaked short beard, kind squinting eyes, simple palm-fiber wrap, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y37-nasr",
+   "chapter": 37,
+   "name": {
+    "ar": "نَصْر"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lively twelve-year-old Tihama fisher boy with bright dark eyes, bare face without tattoos, wet curly hair, holding a small rolled net, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y37-salt-pans",
+   "chapter": 37,
+   "name": {
+    "ar": "الملاحات"
+   },
+   "kind": "place",
+   "prompt": "Shallow ancient salt pans behind sand dunes on the Red Sea coast, white salt crust glittering, conical heaps of salt, wooden scrapers, bright sun, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y38-sarat-terraces",
+   "chapter": 38,
+   "name": {
+    "ar": "مدرجات السَّراة"
+   },
+   "kind": "place",
+   "prompt": "Vast ancient stone-walled agricultural terraces climbing a green mountainside in southwest Arabia, dry-stone walls, strips of ripening barley, juniper trees, mist drifting over the summit, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y38-dhu-al",
+   "chapter": 38,
+   "name": {
+    "ar": "ذُؤال بن سَبَعة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a fifty-year-old ancient South Arabian highland farmer, broad face, thick moustache, small shrewd twinkling eyes, sun-creased skin, rough wool cloak, carrying a stone on his shoulder, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y38-dhu-al-mother",
+   "chapter": 38,
+   "name": {
+    "ar": "أم ذؤال"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a very old highland woman in layered wool shawls, deeply lined face, toothless knowing smile, sharp bright eyes, firelit interior, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y38-highland-cistern",
+   "chapter": 38,
+   "name": {
+    "ar": "الصهريج الجبلي"
+   },
+   "kind": "place",
+   "prompt": "Stone-lined ancient rainwater cistern with green still water high on a terraced mountain slope, juniper trees, low clouds, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y38-sarat-summit-view",
+   "chapter": 38,
+   "name": {
+    "ar": "قمة السراة"
+   },
+   "kind": "place",
+   "prompt": "Panoramic view from a rocky summit over layered blue mountain ridges toward a golden hazy coastal plain and distant gray sea, morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y39-dhofar-frankincense-hills",
+   "chapter": 39,
+   "name": {
+    "ar": "تلال اللبان في ظفار"
+   },
+   "kind": "place",
+   "prompt": "Rugged golden-gray limestone hills of ancient Dhofar dotted with short gnarled frankincense trees with peeling bark, light monsoon mist, stone markers piled at tree bases, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y39-frankincense-tree",
+   "chapter": 39,
+   "name": {
+    "ar": "شجرة اللبان"
+   },
+   "kind": "place",
+   "prompt": "Close view of an ancient frankincense tree growing from bare rock, papery peeling bark, a fresh incision with a milky white resin tear forming, soft morning mist, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y39-hubaysh",
+   "chapter": 39,
+   "name": {
+    "ar": "حُبَيش بن عَتِيك"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean tall sixty-year-old ancient South Arabian frankincense keeper, white hair, sun-spotted skin, calm unblinking appraising eyes, holding a sharp stone harvesting tool with a short wooden handle, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y39-sumayya",
+   "chapter": 39,
+   "name": {
+    "ar": "سُمَيّة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a slender fifteen-year-old frankincense harvester girl with wide watchful dark eyes, thin face, simple wool dress, resin-sticky fingers holding a pale amber tear of frankincense, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y39-frankincense-village",
+   "chapter": 39,
+   "name": {
+    "ar": "قرية الحصاد"
+   },
+   "kind": "place",
+   "prompt": "Small stone village in a narrow dhofar valley at dusk with mats of sorted frankincense resin in white, yellow and green piles, a large fire sending white fragrant smoke into copper light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y40-hud-valley-grave",
+   "chapter": 40,
+   "name": {
+    "ar": "الموضع التقليدي لقبر هود"
+   },
+   "kind": "place",
+   "prompt": "Narrow ancient Hadramawt side valley at dusk between towering yellow limestone cliffs, a long cairn of stacked stones in two parallel rows with a short upright stone pillar under an overhanging rock, swept ground, faint ash and frankincense traces, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y40-hadramawt-wadi",
+   "chapter": 40,
+   "name": {
+    "ar": "وادي حضرموت"
+   },
+   "kind": "place",
+   "prompt": "Wide ancient Wadi Hadramawt between two parallel golden limestone walls, palm groves and fields on the valley floor, pebbled flood bed, late light, no people and no modern buildings, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y40-ghannam",
+   "chapter": 40,
+   "name": {
+    "ar": "غَنّام بن سالم"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a small frail elderly ancient South Arabian grave keeper in a gray wool cloak, seated on a stone, drawing lines in the dust with a staff, weathered kind face with sharp patient eyes, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y40-shepherds-cave",
+   "chapter": 40,
+   "name": {
+    "ar": "مغارة الرعاة"
+   },
+   "kind": "place",
+   "prompt": "Small warm cave mouth in a valley cliff at night with a tiny campfire glow and a thin strip of star-filled sky above, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y41-king-hall",
+   "chapter": 41,
+   "name": {
+    "ar": "دار الملك"
+   },
+   "kind": "place",
+   "prompt": "Interior of a spacious ancient South Arabian council hall of polished white stone with wooden Tala-acacia pillars, a broad bare stone dais with no throne, wall niches holding knotted cords, a shaft of red sunset light across the white wall, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y41-yashjub",
+   "chapter": 41,
+   "name": {
+    "ar": "يشجب"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a broad-shouldered ancient South Arabian man of about forty-five with a calm silent mouth, wide forehead, attentive dark eyes, short black beard, deep-indigo robe with ochre trim and a slim gold circlet set with one small red stone, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y41-hind",
+   "chapter": 41,
+   "name": {
+    "ar": "هند"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a dignified ancient South Arabian woman of about forty with warm olive skin, kind watchful eyes, a dark wool veil with ochre border and simple bronze earrings, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y42-marib-dam",
+   "chapter": 42,
+   "name": {
+    "ar": "سد مأرب"
+   },
+   "kind": "place",
+   "prompt": "Grand ancient South Arabian earthen and stone dam between two rocky mountains in a desert-edge valley, great fitted white-grey stone sluice towers and wide spillway channels, green fields beginning on both sides, warm morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y42-marib-plain",
+   "chapter": 42,
+   "name": {
+    "ar": "سهل مأرب"
+   },
+   "kind": "place",
+   "prompt": "Wide irrigated oasis plain at the edge of a sandy desert in ancient South Arabia, young date palms in straight rows along water channels, mud-brick and stone houses, two mountains in the distance, golden dusk, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y42-saba",
+   "chapter": 42,
+   "name": {
+    "ar": "سبأ"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a lean tall ancient South Arabian young man of about twenty-five, tanned face, attentive clear eyes, dust-covered wool tunic, a coil of rope over the shoulder, builder's calloused hands, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y43-farewell-courtyard",
+   "chapter": 43,
+   "name": {
+    "ar": "صحن الوصية"
+   },
+   "kind": "place",
+   "prompt": "Open stone courtyard in front of an ancient South Arabian house at winter noon, woven mats in a circle around a small fire, two young date palms, low sun casting long shadows, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y44-garden",
+   "chapter": 44,
+   "name": {
+    "ar": "الحديقة"
+   },
+   "kind": "place",
+   "prompt": "Quiet walled garden behind an ancient South Arabian stone house at dusk, two tall date palms, a grape trellis, two pomegranate trees, an old dense fig tree with a stone bench at its trunk, herb beds, soft copper light and light mist rising from watered earth, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y44-raya-old",
+   "chapter": 44,
+   "name": {
+    "ar": "رَيّا في الشيخوخة"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly ancient South Arabian woman in her seventies with fully white braided hair, fine lines around warm dark eyes, serene gentle smile, dark wool veil with ochre border, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y44-yarub-elder",
+   "chapter": 44,
+   "name": {
+    "ar": "يعرب في الشيخوخة"
+   },
+   "kind": "scene",
+   "prompt": "A majestic ancient South Arabian king-sage in extreme old age sitting on a stone bench under a fig tree: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept beard now mostly silver, long wavy hair mostly silver held by a slim gold circlet set with one small red stone worn simply, layered deep-indigo robe with ochre trim and a gold shoulder clasp, a staff beside him, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y45-ras-al-rih",
+   "chapter": 45,
+   "name": {
+    "ar": "رأس الريح (قمة التل)"
+   },
+   "kind": "place",
+   "prompt": "Wide landscape of a bare rounded hilltop in ancient South Arabia at sunrise, smooth dark wind-polished boulders, one large flat boulder like a natural seat in the middle, a narrow old footpath winding up through acacia and thorn shrubs, terraced green valley and a distant dark dam below in soft mist, no people, warm pink and gold light, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y45-yarub-elder",
+   "chapter": 45,
+   "name": {
+    "ar": "يعرب الشيخ"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a majestic ancient South Arabian king-sage in old age: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept beard now mostly silver, thinning long wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, leaning on an olive-wood staff, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y46-narrators-hall",
+   "chapter": 46,
+   "name": {
+    "ar": "قاعة مجلس الرواة"
+   },
+   "kind": "place",
+   "prompt": "Interior of a large ancient South Arabian stone hall in Marib with thick walls, high ceiling of palm trunks, a long stone platform at the back with many knotted red, green, white and blue cords hanging above it, wool mats in a wide circle around a stone incense burner with rising smoke, warm lamp light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y46-khayra",
+   "chapter": 46,
+   "name": {
+    "ar": "خَيْرة بنت رَوّاد"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a small elderly ancient South Arabian woman keeper of genealogies, sharp bright eyes, deeply lined olive face, white hair under a plain indigo headcloth, simple wool robe, her fingers resting on a knotted cord, calm authoritative expression, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y46-malik",
+   "chapter": 46,
+   "name": {
+    "ar": "مالك بن نافع"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a slim eager ancient South Arabian youth of about sixteen from the Jawf, dark curly hair, thin face, earnest brown eyes, plain undyed wool tunic, holding a short knotted cord, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y47-hijaz-road",
+   "chapter": 47,
+   "name": {
+    "ar": "طريق الحجاز (دروب البخور)"
+   },
+   "kind": "place",
+   "prompt": "Wide desert landscape of an ancient incense trade route in western Arabia at dusk, a faint camel track winding between black basalt hills and red sand, a lone acacia, distant dry mountains, a few small stars appearing, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y47-jurhum-well",
+   "chapter": 47,
+   "name": {
+    "ar": "بئر الوادي عند ديار جرهم"
+   },
+   "kind": "place",
+   "prompt": "A small ancient well ringed by a low dry-stone wall in a narrow desert valley between two dark mountains, a few date palms, black goat-hair tents scattered in the background, soft golden evening light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y47-hijaz-market",
+   "chapter": 47,
+   "name": {
+    "ar": "سوق الوادي الموسمي"
+   },
+   "kind": "place",
+   "prompt": "Bustling-looking but empty-of-people seasonal market ground in a wide valley floor in ancient Arabia, laid-out wool mats with sacks of frankincense, hanging tanned hides, camel saddles stacked, smoke from small fires, early morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y47-malik-mature",
+   "chapter": 47,
+   "name": {
+    "ar": "مالك بن نافع (دليل القافلة)"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a weathered ancient South Arabian caravan guide in mid-life, hard lean face, short dark beard, squinting kind eyes, headcloth and sun-faded wool cloak, a long knotted cord at his belt, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y47-hurayim",
+   "chapter": 47,
+   "name": {
+    "ar": "حَريم بن سُلَيط"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a very old ancient Arabian desert elder, deeply lined face, white beard, cloudy but warm eyes, patched brown cloak, hand resting on a stone well wall, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y48-marib-dam-ruins",
+   "chapter": 48,
+   "name": {
+    "ar": "سدّ مأرب والوادي"
+   },
+   "kind": "place",
+   "prompt": "Panoramic view of the great ancient Marib dam in South Arabia, a massive curved wall of dressed stone with sluice gates and thin streams of water flowing through them, terraced golden and green fields and palm groves spreading across the valley below, soft winter morning light, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y48-mecca-valley",
+   "chapter": 48,
+   "name": {
+    "ar": "الوادي ذو البئر (مكة قديماً)"
+   },
+   "kind": "place",
+   "prompt": "Ancient narrow desert valley between two dark rocky mountains at dusk, an old stone-ringed well at the center, simple stone and goat-hair dwellings scattered around, camel caravan fires glowing, no people, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y48-suhayl-elder",
+   "chapter": 48,
+   "name": {
+    "ar": "سُهَيل الشيخ"
+   },
+   "kind": "person",
+   "prompt": "Portrait of an elderly ancient South Arabian keeper of cords, white hair, stooped but dignified, kind tired eyes, lined olive face, indigo wool cloak, holding a large multicolored knotted cord, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "y48-ammar",
+   "chapter": 48,
+   "name": {
+    "ar": "عَمّار بن ناصح"
+   },
+   "kind": "person",
+   "prompt": "Portrait of a tall ancient northern Arabian traveler with a lean face, trimmed dark beard, black headcloth, alert amused eyes, camel-hair cloak, holding a small knotted cord, painterly realistic style. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "yarub-throne",
+   "chapter": 0,
+   "name": {
+    "ar": "يعرب على مجلس الملك"
+   },
+   "kind": "person",
+   "prompt": "Ya'rub seated on a plain carved stone seat draped with indigo wool at the head of a council of elders, a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp; solemn authority, face clearly visible, torchlight, ancient South Arabian hall of stone and mudbrick. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "yarub-sage",
+   "chapter": 0,
+   "name": {
+    "ar": "يعرب الحكيم (الشيخوخة)"
+   },
+   "kind": "person",
+   "prompt": "Elder Ya'rub, same man in his seventies: a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp, but beard mostly silver, deeper lines of wisdom, still straight-backed and commanding, gentle piercing amber eyes, sitting at the spring at sunset, face clearly visible. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "yarub-desert",
+   "chapter": 0,
+   "name": {
+    "ar": "يعرب يقود القافلة في الرمال"
+   },
+   "kind": "person",
+   "prompt": "Young Ya'rub in his twenties leading a camel caravan across red dunes, a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp (beard shorter and fully black, travel cloak), looking back toward the people, face clearly visible, golden hour. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "yarub-raya",
+   "chapter": 0,
+   "name": {
+    "ar": "يعرب ورَيّا"
+   },
+   "kind": "person",
+   "prompt": "Ya'rub and his wife Raya standing side by side at a spring at dusk, shown with dignity and restraint, he as a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp; she a graceful ancient South Arabian woman with dark eyes, long braided hair, indigo veil with gold fringe, silver anklet-less modest dress; both faces clearly visible, calm affection in their gaze, no embrace. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "group-yarub-people",
+   "chapter": 0,
+   "name": {
+    "ar": "قوم يعرب (مجموعة)"
+   },
+   "kind": "group",
+   "prompt": "Group portrait of Ya'rub's people gathered around him by the spring: at center Ya'rub (a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp); around him a seer-counselor, a sturdy guard-warrior, an elder with knotted cords, a lean scout, a mason with stone tools, a woman healer with herbs, women and children; all faces clearly visible, ancient South Arabian clothing, wool and leather, no horses. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  },
+  {
+   "id": "group-council",
+   "chapter": 0,
+   "name": {
+    "ar": "مجلس الرأي"
+   },
+   "kind": "group",
+   "prompt": "The council of counsel in session: Ya'rub (a majestic ancient South Arabian king-sage: tall broad-shouldered man, strong straight nose, high forehead, deep-set dark amber eyes with a calm penetrating gaze, warm olive-bronze skin, thick well-kept black beard with a few silver strands, long dark wavy hair held by a slim gold circlet set with one small red stone, layered deep-indigo robe with ochre trim and a gold shoulder clasp) seated slightly higher in the center, about ten elders and advisers in a half-circle around a low stone table, lamps and knotted cords on the table, faces clearly visible, dignified discussion. Hand-painted ink and watercolor illustration, old storybook manuscript feel, deep indigo and near-black background, warm gold and amber accents, soft paper grain, visible brush strokes, rich but uncluttered detail, no text, no letters, no watermark, no logo."
+  }
+ ],
+ "stats": {
+  "chaptersWritten": 48,
+  "chaptersPending": [],
+  "words": 106467,
+  "wordsByType": {
+   "reports": 6031,
+   "context": 18122,
+   "literary": 82314
+  },
+  "imagePrompts": 177
+ }
+}

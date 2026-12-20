@@ -33,11 +33,11 @@ describe('Mustakshif Long-Form & Single Source of Truth', () => {
     assert.equal(ALL_LONG_FORM_ENTRIES.length, 3);
     assert.deepEqual(
       LONG_FORM_ENTRIES.map((e) => e.id).sort(),
-      ['lf-dhul-qarnayn', 'lf-sinbad']
+      ['lf-dhul-qarnayn', 'lf-ibn-battuta']
     );
     assert.deepEqual(
       getHiddenLongFormEntries().map((e) => e.id).sort(),
-      ['lf-ibn-battuta']
+      ['lf-sinbad']
     );
   });
 
@@ -91,22 +91,24 @@ describe('Mustakshif Long-Form & Single Source of Truth', () => {
     assert.equal(canPurchasePremium('dhul-qarnayn'), true);
   });
 
-  it('hides STRUCTURE entries (lf-ibn-battuta) everywhere while keeping PARTIAL (lf-sinbad) visible in catalog and unpurchasable', () => {
-    assert.equal(getLongFormEntryById('lf-ibn-battuta'), undefined);
-    assert.equal(getEntryById('lf-ibn-battuta'), undefined);
-    assert.equal(isLongFormEntry('lf-ibn-battuta'), false);
-    assert.equal(canPurchasePremium('lf-ibn-battuta'), false);
+  it('exposes COMPLETE entries (lf-ibn-battuta) everywhere while hiding retired STRUCTURE entry (lf-sinbad)', () => {
+    const battuta = getLongFormEntryById('lf-ibn-battuta');
+    assert.ok(battuta, 'COMPLETE entry lf-ibn-battuta must be visible');
+    assert.equal(battuta.status, 'COMPLETE');
+    assert.equal(battuta.chapters.length, 14);
+    assert.equal(battuta.chapters.every((ch) => !ch.contentPending && ch.paragraphs.length > 0), true);
+    assert.ok(getEntryById('lf-ibn-battuta'));
+    assert.equal(isLongFormEntry('lf-ibn-battuta'), true);
+    assert.equal(canPurchasePremium('lf-ibn-battuta'), true);
 
-    const sinbad = getLongFormEntryById('lf-sinbad');
-    assert.ok(sinbad, 'PARTIAL entry lf-sinbad must remain visible');
-    assert.equal(sinbad.status, 'PARTIAL');
-    assert.ok(getEntryById('lf-sinbad'), 'lf-sinbad resolves via getEntryById');
-    assert.equal(isLongFormEntry('lf-sinbad'), true);
-    assert.equal(canPurchasePremium('lf-sinbad'), false, 'lf-sinbad must remain unpurchasable until complete');
+    assert.equal(getLongFormEntryById('lf-sinbad'), undefined);
+    assert.equal(getEntryById('lf-sinbad')?.id, 'sinbad');
+    assert.equal(isLongFormEntry('lf-sinbad'), false);
+    assert.equal(canPurchasePremium('lf-sinbad'), false);
 
     const all = getAllEntries();
-    assert.equal(all.some((m) => m.id === 'lf-sinbad'), true);
-    assert.equal(all.some((m) => m.id === 'lf-ibn-battuta'), false);
+    assert.equal(all.some((m) => m.id === 'lf-ibn-battuta'), true);
+    assert.equal(all.some((m) => m.id === 'lf-sinbad'), false);
   });
 
   it('bundles hero images locally for both Android assets and Web public/images', () => {
@@ -120,14 +122,15 @@ describe('Mustakshif Long-Form & Single Source of Truth', () => {
     }
   });
 
-  it('keeps الشخصيات live count at 7 (5 original with myth-juha deep story + lf-dhul-qarnayn + lf-sinbad PARTIAL) with documented counts', () => {
+  it('keeps الشخصيات live count consistent with completed long-form and kulayb-wail entries', () => {
     const personalities = getEntriesByCategory('personalities');
-    assert.equal(personalities.length, 7);
+    assert.equal(personalities.length, 8);
     assert.equal(CATEGORY_META.personalities.countLabel, '7 شخصيات');
     assert.ok(personalities.some((m) => m.id === 'lf-dhul-qarnayn' && m.isPremium));
+    assert.ok(personalities.some((m) => m.id === 'lf-ibn-battuta' && m.isPremium && m.status === 'COMPLETE'));
     assert.ok(personalities.some((m) => m.id === 'myth-juha' && m.hasDeepStory));
     assert.equal(personalities.some((m) => m.id === 'myth-pd-juha-moon-well'), false);
-    assert.ok(personalities.some((m) => m.id === 'lf-sinbad' && m.status === 'PARTIAL'));
+    assert.equal(personalities.some((m) => m.id === 'lf-sinbad'), false);
 
     const homeTsx = fs.readFileSync(path.join(ROOT, 'src/screens/HomeScreen.tsx'), 'utf-8');
     assert.match(homeTsx, /getEntriesByCategory\(cat\.key\)\.length/);

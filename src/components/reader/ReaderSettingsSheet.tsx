@@ -414,6 +414,63 @@ export const ReaderSettingsSheet: React.FC<ReaderSettingsSheetProps> = ({
             </span>
           </button>
         </div>
+
+        {/* Read verses in TTS (default on) */}
+        <div
+          style={{
+            backgroundColor: activeTheme.surface,
+            borderColor: activeTheme.borderSubtle,
+          }}
+          className="rounded-2xl border p-3.5 flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <FileText size={18} style={{ color: activeTheme.accent }} className="shrink-0" />
+            <div className="min-w-0">
+              <div className="text-xs font-bold">
+                {dir === 'rtl' ? 'قراءة الأبيات الشعرية' : 'Read verses'}
+              </div>
+              <div style={{ color: activeTheme.textSecondary }} className="text-[11px] leading-snug">
+                {dir === 'rtl'
+                  ? 'قراءة الأبيات الموثّقة بوتيرة هادئة أثناء السرد الصوتي'
+                  : 'Narrate verified poetry verses at a slightly slower pace'}
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={settings.readVersesInTts !== false}
+            aria-label={dir === 'rtl' ? 'قراءة الأبيات الشعرية' : 'Read verses'}
+            data-testid="reader-read-verses-tts-toggle"
+            onClick={() => onUpdateSettings({ readVersesInTts: settings.readVersesInTts === false })}
+            className="min-h-[44px] min-w-[48px] flex items-center justify-center cursor-pointer shrink-0 bg-transparent"
+          >
+            <span
+              style={{
+                backgroundColor: settings.readVersesInTts !== false ? activeTheme.accent : activeTheme.card,
+                borderColor: settings.readVersesInTts !== false ? activeTheme.accent : activeTheme.textSecondary,
+              }}
+              className="w-11 h-6 rounded-full border flex items-center px-0.5 transition-colors"
+            >
+              <span
+                style={{
+                  backgroundColor:
+                    settings.readVersesInTts !== false
+                      ? activeTheme.accentTextOnFill
+                      : activeTheme.textSecondary,
+                }}
+                className={`w-4.5 h-4.5 rounded-full shadow-xs transition-transform ${
+                  settings.readVersesInTts !== false
+                    ? dir === 'rtl'
+                      ? '-translate-x-5'
+                      : 'translate-x-5'
+                    : 'translate-x-0'
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   );

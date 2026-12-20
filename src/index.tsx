@@ -32,7 +32,12 @@ export function registerServiceWorker(): void {
     return;
   }
 
-  // Development: never register SW; unregister any existing service workers and clear all caches
+  // Development: never register SW; unregister any existing service workers and clear all caches once at startup
+  const win = window as unknown as { __mustakshifDevSwCleaned?: boolean };
+  if (win.__mustakshifDevSwCleaned) {
+    return;
+  }
+  win.__mustakshifDevSwCleaned = true;
   void unregisterServiceWorkersAndClearCaches();
 }
 

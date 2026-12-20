@@ -16,6 +16,9 @@
  */
 
 import React, { useState, useMemo, useEffect } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   Moon,
   Sun,
@@ -70,6 +73,7 @@ import {
   dailyMythScheduler,
 } from '../utils/dailyMythScheduler';
 import { NarrationSettingsCard } from '../components/settings/NarrationSettingsCard';
+import { AccountSyncCard } from '../components/settings/AccountSyncCard';
 
 export interface ProfileScreenProps {
   themeMode?: ThemeMode;
@@ -83,6 +87,7 @@ export interface ProfileScreenProps {
   onOpenMethodology?: () => void;
   isPremiumActive?: boolean;
   onOpenSubscription?: () => void;
+  onOpenDebug?: (section?: 'image-studio') => void;
 }
 
 export const ProfileScreen: React.FC<ProfileScreenProps> = ({
@@ -96,6 +101,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onOpenMethodology,
   isPremiumActive,
   onOpenSubscription,
+  onOpenDebug,
 }) => {
   const effectivePremium = isPremiumActive ?? storage.hasPremiumMonthly();
   const { tokens, isDark, toggleTheme, isAutoDark, toggleAutoDark, autoDarkDescription } = useTheme();
@@ -461,6 +467,13 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
         </div>
       </Card>
+
+      {/* Optional Account & Cloud Sync (Google sign-in + guest mode) */}
+      <AccountSyncCard
+        onNotice={setToastMessage}
+        onOpenImageStudio={onOpenDebug ? () => onOpenDebug('image-studio') : undefined}
+        onOpenDebug={onOpenDebug ? () => onOpenDebug() : undefined}
+      />
 
       {/* 2. Stats Card: أساطير منتهية، فصول مقروءة، محفوظات، دقائق القراءة التقديرية */}
       <div

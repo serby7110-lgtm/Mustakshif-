@@ -9,9 +9,11 @@
  */
 
 import React, { useState } from 'react';
-import { Bookmark, ChevronDown, Info, VolumeX } from 'lucide-react';
-import type { StoryBlock } from '../../content/storyParser';
+import { ChevronDown, VolumeX } from 'lucide-react';
+import { isRenderableVerseBlock, type StoryBlock } from '../../content/storyParser';
 import {
+  READER_FONT_PX_BY_LANG,
+  READER_LINE_HEIGHT_BY_LANG,
   type ReaderThemeTokens,
   type ResolvedStoryReaderTypography,
   segmentThaiText,
@@ -27,6 +29,7 @@ export interface StoryBlockRendererProps {
   themeTokens: ReaderThemeTokens;
   isActiveTts?: boolean;
   isSavedSpot?: boolean;
+  inline?: boolean;
   defaultNoteExpanded?: boolean;
   blockRef?: (el: HTMLElement | null) => void;
   longPressHandlers?: Record<string, unknown>;
@@ -52,53 +55,47 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
   themeTokens,
   isActiveTts = false,
   isSavedSpot = false,
+  inline = false,
   defaultNoteExpanded = false,
   blockRef,
   longPressHandlers = {},
   onQuickSaveSpot,
   labels,
 }) => {
-  const [noteExpanded, setNoteExpanded] = useState<boolean>(defaultNoteExpanded);
   const [showOriginalVerse, setShowOriginalVerse] = useState<boolean>(false);
 
   if (block.type === 'break') {
     return (
       <div
         data-testid={`story-break-${blockIndex}`}
-        className="flex items-center justify-center my-6 gap-3 py-1 select-none"
+        className="flex items-center justify-center my-7 select-none"
         aria-hidden="true"
       >
-        <div
-          style={{
-            background: `linear-gradient(to left, transparent, ${themeTokens.verseOrnament}, transparent)`,
-          }}
-          className="h-px flex-1 max-w-[84px]"
-        />
         <span
           style={{ color: themeTokens.accent }}
-          className="text-xs tracking-[0.35em] opacity-80 leading-none"
+          className="text-sm opacity-75 leading-none"
         >
-          ✦ ❖ ✦
+          ✦
         </span>
-        <div
-          style={{
-            background: `linear-gradient(to right, transparent, ${themeTokens.verseOrnament}, transparent)`,
-          }}
-          className="h-px flex-1 max-w-[84px]"
-        />
       </div>
     );
   }
 
   if (block.type === 'quran') {
     const translationText = typeof block.translation === 'string' ? block.translation.trim() : '';
-    const lines = Array.isArray(block.lines) ? block.lines : [];
+    const lines = Array.isArray(block.lines)
+      ? block.lines.filter((l) => typeof l === 'string' && l.trim().length > 0)
+      : [];
+    const hasText = lines.length > 0;
+    const refLabel = block.ref?.trim() || '';
 
     return (
       <blockquote
         ref={(el) => blockRef?.(el)}
         data-block-index={blockIndex}
         data-testid={`story-quran-block-${blockIndex}`}
+        data-quran-ref={refLabel || undefined}
+        data-quran-has-text={hasText ? 'true' : 'false'}
         dir="rtl"
         lang="ar"
         style={{
@@ -127,54 +124,86 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
           </span>
         </div>
 
-        {/* Quranic Verse in Amiri Quran / Noto Naskh Arabic */}
-        <div
-          dir="rtl"
-          lang="ar"
-          style={{
-            fontFamily: typography.quranFontFamily,
-            fontSize: `${Math.round(typography.fontSizePx * 1.05)}px`,
-            lineHeight: 2.1,
-            color: themeTokens.textPrimary,
-          }}
-          className="text-center space-y-2 py-1 select-text"
-        >
-          {lines.map((line, lIdx) => (
-            <p key={lIdx} className="m-0">
-              ﴿ {line} ﴾
+        {/* Quranic Verse in Amiri Quran / Noto Naskh Arabic, or reference-only card when text is not bundled */}
+        {hasText ? (
+          <div
+            dir="rtl"
+            lang="ar"
+            data-quran-verse="true"
+            style={{
+              fontFamily: typography.quranFontFamily,
+              fontSize: `${Math.round(typography.fontSizePx * 1.05)}px`,
+              lineHeight: 2.1,
+              color: themeTokens.textPrimary,
+            }}
+            className="text-center space-y-2 py-1 select-text"
+          >
+            {lines.map((line, lIdx) => (
+              <p key={lIdx} className="m-0">
+                ﴿ {line} ﴾
+              </p>
+            ))}
+          </div>
+        ) : (
+          <div
+            dir="rtl"
+            lang="ar"
+            data-testid={`story-quran-placeholder-${blockIndex}`}
+            className="text-center space-y-2 py-1.5"
+          >
+            {refLabel && (
+              <p
+                style={{
+                  color: themeTokens.accent,
+                  fontFamily: typography.quranFontFamily,
+                }}
+                className="m-0 text-base font-bold tracking-wide"
+              >
+                ﴿ {refLabel} ﴾
+              </p>
+            )}
+            <p
+              style={{
+                color: themeTokens.textSecondary,
+                fontFamily: typography.fontFamily,
+              }}
+              className="m-0 text-xs font-medium"
+            >
+              يُضاف نص الآية من مصحف موثوق
             </p>
-          ))}
-        </div>
+          </div>
+        )}
 
         {/* Optional verified translation ONLY if already present in project JSON; otherwise neutral notice for non-Arabic */}
-        {translationText.length > 0 ? (
-          <p
-            dir={textDir}
-            lang={typography.contentLang}
-            style={{
-              color: themeTokens.textSecondary,
-              borderColor: themeTokens.borderSubtle,
-            }}
-            className="pt-2.5 border-t text-sm leading-relaxed text-start"
-          >
-            {translationText}
-          </p>
-        ) : (
-          typography.contentLang !== 'ar' && (
+        {hasText &&
+          (translationText.length > 0 ? (
             <p
               dir={textDir}
               lang={typography.contentLang}
-              data-testid={`story-quran-no-translation-${blockIndex}`}
               style={{
                 color: themeTokens.textSecondary,
                 borderColor: themeTokens.borderSubtle,
               }}
-              className="pt-2.5 border-t text-xs text-center m-0"
+              className="pt-2.5 border-t text-sm leading-relaxed text-start"
             >
-              {labels.quranTranslationNotIncluded || 'Translation not included'}
+              {translationText}
             </p>
-          )
-        )}
+          ) : (
+            typography.contentLang !== 'ar' && (
+              <p
+                dir={textDir}
+                lang={typography.contentLang}
+                data-testid={`story-quran-no-translation-${blockIndex}`}
+                style={{
+                  color: themeTokens.textSecondary,
+                  borderColor: themeTokens.borderSubtle,
+                }}
+                className="pt-2.5 border-t text-xs text-center m-0"
+              >
+                {labels.quranTranslationNotIncluded || 'Translation not included'}
+              </p>
+            )
+          ))}
 
         {/* Source attribution (surah:ayah) below */}
         {block.source && (
@@ -192,8 +221,12 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
   }
 
   if (block.type === 'verse') {
+    if (!isRenderableVerseBlock(block)) {
+      return null;
+    }
     const baits = splitVerseHemistichs(block.lines || []);
     const versePx = Math.max(14, Math.round(typography.fontSizePx * 0.92));
+    const attributionText = block.attribution?.ar?.trim() || '';
 
     return (
       <blockquote
@@ -209,7 +242,7 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
           color: themeTokens.textPrimary,
           fontFamily: typography.verseFontFamily,
           fontSize: `${versePx}px`,
-          lineHeight: typography.contentLang === 'ar' ? 1.95 : 1.7,
+          lineHeight: typography.contentLang === 'ar' ? 1.95 : 1.85,
         }}
         className="relative my-5 rounded-2xl border px-6 py-4 transition-colors select-text"
       >
@@ -250,6 +283,19 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
           })}
         </div>
 
+        {attributionText && (
+          <footer
+            dir="rtl"
+            lang="ar"
+            data-testid={`story-verse-attribution-${blockIndex}`}
+            style={{ color: themeTokens.textSecondary }}
+            className="mt-3 text-center text-[11px] font-medium"
+          >
+            ينسب إلى: {attributionText}
+            {block.source ? ` — ${block.source}` : ''}
+          </footer>
+        )}
+
         {Array.isArray(block.originalLines) &&
           block.originalLines.length > 0 &&
           typography.contentLang !== 'ar' && (
@@ -286,7 +332,7 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
                   data-testid={`story-verse-original-lines-${blockIndex}`}
                   style={{
                     color: themeTokens.textSecondary,
-                    fontFamily: "'Noto Naskh Arabic', 'Amiri', serif",
+                    fontFamily: typography.fontFamily,
                   }}
                   className="space-y-1.5 pt-1 text-base leading-relaxed"
                 >
@@ -300,24 +346,47 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
             </div>
           )}
 
-        {isSavedSpot && (
-          <div className="pt-2 flex justify-end">
-            <button
-              type="button"
-              data-testid={`story-bookmark-block-${blockIndex}`}
-              onClick={(e) => {
-                e.stopPropagation();
-                onQuickSaveSpot?.(blockIndex);
-              }}
-              style={{ color: themeTokens.accent }}
-              className="inline-flex items-center gap-1 text-[11px] font-medium cursor-pointer"
-              aria-label={labels.savedSpot}
-            >
-              <Bookmark size={12} className="fill-current" />
-              <span>#{blockIndex + 1}</span>
-            </button>
-          </div>
-        )}
+      </blockquote>
+    );
+  }
+
+  if (block.type === 'wisdom') {
+    const rawWisdom = (block.text ?? '').trim();
+    const displayWisdom =
+      typography.contentLang === 'th' ? segmentThaiText(rawWisdom) : rawWisdom;
+    const labelText = block.label?.trim() || 'حكمة متخيَّلة';
+    return (
+      <blockquote
+        ref={(el) => blockRef?.(el)}
+        data-block-index={blockIndex}
+        data-block-type="wisdom"
+        data-testid={`story-wisdom-block-${blockIndex}`}
+        data-active-tts={isActiveTts ? 'true' : 'false'}
+        dir={textDir}
+        lang={typography.contentLang}
+        {...longPressHandlers}
+        style={{
+          backgroundColor: isActiveTts ? themeTokens.ttsActiveBg : 'transparent',
+          color: themeTokens.textPrimary,
+          fontFamily: typography.verseFontFamily,
+        }}
+        className="flow-wisdom-quote select-text rounded-sm transition-colors"
+      >
+        <span
+          style={{ color: '#9f7222' }}
+          className="block text-[11px] font-bold mb-1 tracking-wide opacity-90"
+        >
+          {labelText}
+        </span>
+        <p
+          style={{
+            fontSize: `${Math.max(15, Math.round(typography.fontSizePx * 0.98))}px`,
+            lineHeight: 1.95,
+          }}
+          className="m-0 whitespace-pre-line"
+        >
+          «{displayWisdom}»
+        </p>
       </blockquote>
     );
   }
@@ -333,134 +402,137 @@ export const StoryBlockRenderer: React.FC<StoryBlockRendererProps> = ({
         data-block-index={blockIndex}
         data-testid={`story-note-block-${blockIndex}`}
         data-active-tts={isActiveTts ? 'true' : 'false'}
-        aria-label={labels.noteToggle}
+        role="note"
+        dir={textDir}
+        lang={typography.contentLang}
         {...longPressHandlers}
         style={{
-          backgroundColor: isActiveTts ? themeTokens.ttsActiveBg : themeTokens.noteBg,
-          borderColor: isActiveTts ? themeTokens.ttsActiveBorder : themeTokens.noteBorder,
-          color: themeTokens.textPrimary,
+          backgroundColor: isActiveTts ? themeTokens.ttsActiveBg : 'transparent',
+          color: themeTokens.textSecondary,
+          fontFamily: typography.fontFamily,
         }}
-        className="my-4 rounded-2xl border overflow-hidden transition-colors"
+        className="flow-footnote select-text transition-colors text-start"
       >
-        <button
-          type="button"
-          data-testid={`story-note-toggle-${blockIndex}`}
-          aria-expanded={noteExpanded}
-          onClick={(e) => {
-            e.stopPropagation();
-            setNoteExpanded((prev) => !prev);
-          }}
-          style={{ color: themeTokens.accent }}
-          className="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between gap-2 text-start cursor-pointer hover:opacity-90"
-        >
-          <span className="inline-flex items-center gap-2 text-[13px] font-semibold">
-            <Info size={16} className="shrink-0" />
-            <span>{labels.noteToggle}</span>
-          </span>
-          <ChevronDown
-            size={16}
-            className={`shrink-0 transition-transform duration-150 ${noteExpanded ? 'rotate-180' : ''}`}
-          />
-        </button>
-
-        {noteExpanded && (
-          <div
-            role="region"
-            style={{
-              borderColor: themeTokens.borderSubtle,
-              color: themeTokens.textPrimary,
-            }}
-            className="px-4 pb-3.5 pt-2.5 border-t text-start select-text"
-          >
-            <p
-              dir={textDir}
-              lang={typography.contentLang}
-              style={{
-                fontFamily: typography.fontFamily,
-                fontSize: `${Math.max(14, Math.round(typography.fontSizePx * 0.9))}px`,
-                lineHeight: typography.lineHeight,
-              }}
-              className="m-0 whitespace-pre-line"
-            >
-              {displayNote}
-            </p>
-          </div>
-        )}
+        <p className="m-0 whitespace-pre-line">
+          {displayNote}
+        </p>
       </aside>
     );
   }
 
-  // Paragraph { type: 'p' }
+  // Paragraph { type: 'p' } — preserve inline [QURAN ...] as a quiet marker chip without fabricating verse text
   const rawParagraph = block.text ?? '';
   const displayParagraph =
     typography.contentLang === 'th' ? segmentThaiText(rawParagraph) : rawParagraph;
-  const openingAttr = isFirstParagraph ? typography.openingStyle : undefined;
 
-  return (
-    <div
-      ref={(el) => blockRef?.(el)}
-      data-block-index={blockIndex}
-      data-testid={`story-paragraph-${blockIndex}`}
-      data-active-tts={isActiveTts ? 'true' : 'false'}
-      data-story-opening={openingAttr}
-      {...longPressHandlers}
-      style={
-        {
-          backgroundColor: isActiveTts
-            ? themeTokens.ttsActiveBg
-            : isSavedSpot
-            ? themeTokens.savedSpotBg
-            : 'transparent',
-          borderColor: isActiveTts
-            ? themeTokens.ttsActiveBorder
-            : isSavedSpot
-            ? themeTokens.border
-            : 'transparent',
-          color: themeTokens.textPrimary,
-          '--story-accent': themeTokens.accent,
-        } as React.CSSProperties
+  const renderParagraphNodes = (text: string): React.ReactNode => {
+    if (!text.includes('[QURAN') && !text.includes('[NOTE]')) {
+      return text;
+    }
+    const parts = text.split(/(\[QURAN[^\]]*\]|\[NOTE\])/gi);
+    return parts.map((segment, idx) => {
+      if (/^\[QURAN\s+([^\]]+)\]$/i.test(segment)) {
+        const refMatch = segment.replace(/^\[QURAN\s+|\]$/gi, '').trim();
+        return (
+          <span
+            key={idx}
+            data-quran-inline-ref={refMatch}
+            title="يُضاف نص الآية من مصحف موثوق"
+            style={{
+              color: themeTokens.accent,
+              backgroundColor: themeTokens.noteBg,
+              borderColor: themeTokens.noteBorder,
+            }}
+            className="inline-flex items-center px-1.5 py-0.5 mx-1 rounded border text-[0.78em] font-semibold align-baseline"
+          >
+            ﴿ {refMatch} ﴾
+          </span>
+        );
       }
-      className={`story-reader-paragraph rounded-xl px-2 py-1.5 border transition-colors select-text ${
-        isActiveTts ? 'shadow-2xs' : ''
-      }`}
-    >
-      <p
+      if (/^\[NOTE\]$/i.test(segment)) {
+        return (
+          <span
+            key={idx}
+            style={{ color: themeTokens.textSecondary }}
+            className="inline-block text-[0.78em] font-bold mx-1 opacity-80"
+          >
+            ملاحظة:
+          </span>
+        );
+      }
+      return segment;
+    });
+  };
+
+  const openingAttr = isFirstParagraph ? typography.openingStyle : undefined;
+  const proseClass = isFirstParagraph ? 'prose-p prose-p-first' : 'prose-p';
+  const defaultFontPx = READER_FONT_PX_BY_LANG[typography.contentLang].md;
+  const defaultLineHeight = READER_LINE_HEIGHT_BY_LANG[typography.contentLang].relaxed;
+  const customFontSize =
+    typography.fontSizePx !== defaultFontPx ? `${typography.fontSizePx}px` : undefined;
+  const customLineHeight =
+    typography.lineHeight !== defaultLineHeight ? typography.lineHeight : undefined;
+
+  if (inline) {
+    const inlineClass = isActiveTts
+      ? 'prose-inline-segment prose-inline-tts-active select-text'
+      : 'prose-inline-segment select-text';
+
+    return (
+      <span
+        ref={(el) => blockRef?.(el)}
+        data-block-index={blockIndex}
+        data-block-type="p"
+        data-testid={`story-paragraph-${blockIndex}`}
+        data-active-tts={isActiveTts ? 'true' : 'false'}
+        data-story-opening={openingAttr}
         dir={textDir}
         lang={typography.contentLang}
+        {...longPressHandlers}
         style={{
+          color: themeTokens.textPrimary,
           fontFamily: typography.fontFamily,
-          fontSize: `${typography.fontSizePx}px`,
-          lineHeight: typography.lineHeight,
-          textAlign: typography.textAlign,
+          ...(customFontSize ? { fontSize: customFontSize } : {}),
+          ...(customLineHeight ? { lineHeight: customLineHeight } : {}),
           hyphens: typography.hyphens,
           WebkitHyphens: typography.hyphens,
           wordBreak: typography.wordBreak,
           lineBreak: typography.lineBreak,
         }}
-        className="story-reader-p-text m-0 whitespace-pre-line"
+        className={inlineClass}
       >
-        {displayParagraph}
-      </p>
+        {renderParagraphNodes(displayParagraph)}
+      </span>
+    );
+  }
 
-      {isSavedSpot && (
-        <div className="mt-1 flex justify-end">
-          <button
-            type="button"
-            data-testid={`story-bookmark-block-${blockIndex}`}
-            onClick={(e) => {
-              e.stopPropagation();
-              onQuickSaveSpot?.(blockIndex);
-            }}
-            style={{ color: themeTokens.accent }}
-            className="inline-flex items-center gap-1 text-[11px] font-medium cursor-pointer"
-            aria-label={labels.savedSpot}
-          >
-            <Bookmark size={12} className="fill-current" />
-            <span>{labels.savedSpot}</span>
-          </button>
-        </div>
-      )}
-    </div>
+  return (
+    <p
+      ref={(el) => blockRef?.(el)}
+      data-block-index={blockIndex}
+      data-block-type="p"
+      data-testid={`story-paragraph-${blockIndex}`}
+      data-active-tts={isActiveTts ? 'true' : 'false'}
+      data-story-opening={openingAttr}
+      dir={textDir}
+      lang={typography.contentLang}
+      {...longPressHandlers}
+      style={{
+        backgroundColor: isActiveTts ? themeTokens.ttsActiveBg : 'transparent',
+        borderRadius: isActiveTts ? '4px' : undefined,
+        color: themeTokens.textPrimary,
+        fontFamily: typography.fontFamily,
+        ...(customFontSize ? { fontSize: customFontSize } : {}),
+        ...(customLineHeight ? { lineHeight: customLineHeight } : {}),
+        hyphens: typography.hyphens,
+        WebkitHyphens: typography.hyphens,
+        wordBreak: typography.wordBreak,
+        lineBreak: typography.lineBreak,
+      }}
+      className={`${proseClass} select-text transition-colors`}
+    >
+      {renderParagraphNodes(displayParagraph)}
+    </p>
   );
 };
 

@@ -8,6 +8,9 @@
  */
 
 import React, { useMemo } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import { ChevronRight, ChevronLeft, Globe2, Tag as TagIcon, BookOpen } from 'lucide-react';
 import { Card } from '../components/primitives/Card';
 import { LockedHeroImage, PremiumPill } from '../components/primitives/LockedMediaBadges';

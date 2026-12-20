@@ -1,5 +1,7 @@
 # Mustakshif Content & Entity Governance Rules
 
+> **SAFETY RULE:** Never delete, move or overwrite any directory or any file under `app/`, `public/content/` or `src/` unless the user names that exact path in their message. When cleaning a temporary file you created, delete only that single file by its exact path. Before any deletion, list the paths and wait for user confirmation. Never run recursive deletes (`rm -rf`, `rmdir`, `rimraf`) on a folder.
+
 These rules keep the encyclopedia database, illustrations, translations, and deep links consistent and duplicate-free.
 
 ## 1. One Entity = One Record

@@ -468,7 +468,7 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
                 ) : null}
                 <h4
                   style={{ color: tokens.deepAccent }}
-                  className="font-['Aref_Ruqaa',serif] text-lg font-bold leading-snug"
+                  className="font-['Cairo',sans-serif] text-lg font-bold leading-snug"
                 >
                   {chapter?.title ?? ''}
                 </h4>
@@ -517,13 +517,18 @@ export const LongFormReaderSection: React.FC<LongFormReaderSectionProps> = ({
               ) : unlocked ? (
                 <div className="space-y-3">
                   {paragraphs.length > 0 ? (
-                    <div
-                      style={{ color: tokens.textPrimary }}
-                      className={`space-y-3 reader-body-text font-['Cairo',sans-serif] text-start ${bodyTextSizeClass}`}
-                    >
-                      {paragraphs.map((p, pIdx) => (
-                        <p key={pIdx}>{p ?? ''}</p>
-                      ))}
+                    <div className="prose-chapter-body">
+                      <p
+                        style={{ color: tokens.textPrimary }}
+                        className="prose-flow prose-flow-first reader-body-text font-['Cairo',sans-serif]"
+                      >
+                        {paragraphs.map((p, pIdx) => (
+                          <React.Fragment key={pIdx}>
+                            {pIdx > 0 && ' '}
+                            <span className="prose-inline-segment">{p ?? ''}</span>
+                          </React.Fragment>
+                        ))}
+                      </p>
                     </div>
                   ) : (
                     <div

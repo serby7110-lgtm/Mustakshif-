@@ -35,9 +35,32 @@ export default defineConfig(() => {
         'i18next',
         'lucide-react',
       ],
-      alias: {
-        '@': path.resolve(import.meta.dirname ?? '.', '.'),
-      },
+      alias: [
+        {
+          find: '@',
+          replacement: path.resolve(import.meta.dirname ?? '.', '.'),
+        },
+        {
+          find: /^react$/,
+          replacement: path.resolve(import.meta.dirname ?? '.', 'node_modules/react'),
+        },
+        {
+          find: /^react\/jsx-runtime$/,
+          replacement: path.resolve(import.meta.dirname ?? '.', 'node_modules/react/jsx-runtime.js'),
+        },
+        {
+          find: /^react\/jsx-dev-runtime$/,
+          replacement: path.resolve(import.meta.dirname ?? '.', 'node_modules/react/jsx-dev-runtime.js'),
+        },
+        {
+          find: /^react-dom\/client$/,
+          replacement: path.resolve(import.meta.dirname ?? '.', 'node_modules/react-dom/client.js'),
+        },
+        {
+          find: /^react-dom$/,
+          replacement: path.resolve(import.meta.dirname ?? '.', 'node_modules/react-dom'),
+        },
+      ],
     },
     optimizeDeps: {
       include: [
@@ -51,9 +74,15 @@ export default defineConfig(() => {
         'i18next-browser-languagedetector',
         'lucide-react',
         'leaflet',
+        'd3-geo',
+        'd3-delaunay',
+        'topojson-client',
+        'jszip',
         '@firebase/app',
         '@firebase/analytics',
         '@firebase/auth',
+        '@firebase/firestore',
+        '@firebase/storage',
       ],
     },
     server: {

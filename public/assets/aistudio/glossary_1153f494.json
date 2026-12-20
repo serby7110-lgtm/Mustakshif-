@@ -1,0 +1,718 @@
+{
+ "version": 1,
+ "note": "th values are best-effort and need native review; empty th = pick ONE spelling at first use and record it here",
+ "terms": [
+  {
+   "ar": "طنجة",
+   "en": "Tangier",
+   "id": "Tangier",
+   "th": "แทนเจียร์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "تونس",
+   "en": "Tunis",
+   "id": "Tunis",
+   "th": "ตูนิส",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "صفاقس",
+   "en": "Sfax",
+   "id": "Sfax",
+   "th": "สแฟกซ์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الإسكندرية",
+   "en": "Alexandria",
+   "id": "Aleksandria",
+   "th": "อเล็กซานเดรีย",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "القاهرة",
+   "en": "Cairo",
+   "id": "Kairo",
+   "th": "ไคโร",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "دمشق",
+   "en": "Damascus",
+   "id": "Damaskus",
+   "th": "ดามัสกัส",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "القدس",
+   "en": "Jerusalem",
+   "id": "Yerusalem",
+   "th": "เยรูซาเลม",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "مكة المكرمة",
+   "en": "Mecca",
+   "id": "Mekah",
+   "th": "มักกะฮ์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "المدينة المنورة",
+   "en": "Medina",
+   "id": "Madinah",
+   "th": "มะดีนะฮ์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بغداد",
+   "en": "Baghdad",
+   "id": "Baghdad",
+   "th": "แบกแดด",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "أصفهان",
+   "en": "Isfahan",
+   "id": "Isfahan",
+   "th": "อิสฟาฮาน",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "شيراز",
+   "en": "Shiraz",
+   "id": "Syiraz",
+   "th": "ชีราซ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "تبريز",
+   "en": "Tabriz",
+   "id": "Tabriz",
+   "th": "ทาบริซ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "عدن",
+   "en": "Aden",
+   "id": "Aden",
+   "th": "เอเดน",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "مقديشو",
+   "en": "Mogadishu",
+   "id": "Mogadishu",
+   "th": "โมกาดิชู",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "كِلوة",
+   "en": "Kilwa",
+   "id": "Kilwa",
+   "th": "คิลวา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "هرمز",
+   "en": "Hormuz",
+   "id": "Hormuz",
+   "th": "ฮอร์มุซ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "القسطنطينية",
+   "en": "Constantinople",
+   "id": "Konstantinopel",
+   "th": "คอนสแตนติโนเปิล",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "قونية",
+   "en": "Konya",
+   "id": "Konya",
+   "th": "คอนยา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بخارى",
+   "en": "Bukhara",
+   "id": "Bukhara",
+   "th": "บูคารา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "سمرقند",
+   "en": "Samarkand",
+   "id": "Samarkand",
+   "th": "ซามาร์คันด์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بلخ",
+   "en": "Balkh",
+   "id": "Balkh",
+   "th": "บัลค์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "هراة",
+   "en": "Herat",
+   "id": "Herat",
+   "th": "เฮรัต",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "كابل",
+   "en": "Kabul",
+   "id": "Kabul",
+   "th": "กาบูล",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الملتان",
+   "en": "Multan",
+   "id": "Multan",
+   "th": "มุลตาน",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "دلهي",
+   "en": "Delhi",
+   "id": "Delhi",
+   "th": "เดลี",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "قاليقوط",
+   "en": "Calicut",
+   "id": "Kalikut",
+   "th": "กาลิกัต",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "جزر المالديف",
+   "en": "Maldives",
+   "id": "Maladewa",
+   "th": "มัลดีฟส์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "سرنديب",
+   "en": "Ceylon (Sri Lanka)",
+   "id": "Sri Lanka (Ceylon)",
+   "th": "ศรีลังกา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "البنغال",
+   "en": "Bengal",
+   "id": "Benggala",
+   "th": "เบงกอล",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "سلهت",
+   "en": "Sylhet",
+   "id": "Sylhet",
+   "th": "ซิลเฮต",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "سومطرة",
+   "en": "Sumatra",
+   "id": "Sumatra",
+   "th": "สุมาตรา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "زايتون (تشوانتشو)",
+   "en": "Zaytun (Quanzhou)",
+   "id": "Zaytun (Quanzhou)",
+   "th": "เฉวียนโจว",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "قوانغتشو",
+   "en": "Guangzhou",
+   "id": "Guangzhou",
+   "th": "กว่างโจว",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "هانغتشو (خنسا)",
+   "en": "Hangzhou (Khansa)",
+   "id": "Hangzhou (Khansa)",
+   "th": "หางโจว",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بكين",
+   "en": "Beijing",
+   "id": "Beijing",
+   "th": "ปักกิ่ง",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "غرناطة",
+   "en": "Granada",
+   "id": "Granada",
+   "th": "กรานาดา",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "تمبكتو",
+   "en": "Timbuktu",
+   "id": "Timbuktu",
+   "th": "ทิมบักตู",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "مالي",
+   "en": "Mali",
+   "id": "Mali",
+   "th": "มาลี",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "فاس",
+   "en": "Fez",
+   "id": "Fez",
+   "th": "เฟซ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "جبل طارق",
+   "en": "Gibraltar",
+   "id": "Gibraltar",
+   "th": "ยิบรอลตาร์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "اليمن",
+   "en": "Yemen",
+   "id": "Yaman",
+   "th": "เยเมน",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "نجد",
+   "en": "Najd",
+   "id": "Najd",
+   "th": "นัจด์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "ظفار (عاصمة حمير)",
+   "en": "Zafar",
+   "id": "Zafar",
+   "th": "ซาฟาร์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "مأرب",
+   "en": "Marib",
+   "id": "Marib",
+   "th": "มะริบ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "نجران",
+   "en": "Najran",
+   "id": "Najran",
+   "th": "นัจญ์ราน",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "يثرب",
+   "en": "Yathrib",
+   "id": "Yatsrib",
+   "th": "ยัษริบ",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "اليمامة",
+   "en": "al-Yamama",
+   "id": "Al-Yamamah",
+   "th": "อัลยะมามะฮ์",
+   "type": "place",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "ابن بطوطة",
+   "en": "Ibn Battuta",
+   "id": "Ibnu Battutah",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "ابن جزي",
+   "en": "Ibn Juzayy",
+   "id": "Ibnu Juzay",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "محمد بن تغلق",
+   "en": "Muhammad ibn Tughluq",
+   "id": "Muhammad bin Tughluq",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "منسا سليمان",
+   "en": "Mansa Sulayman",
+   "id": "Mansa Sulayman",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "أبو عنان المريني",
+   "en": "Abu Inan al-Marini",
+   "id": "Abu Inan al-Marini",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بيلون خاتون",
+   "en": "Bayalun Khatun",
+   "id": "Bayalun Khatun",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "برهان الدين الأعرج",
+   "en": "Burhan al-Din al-A'raj",
+   "id": "Burhanuddin al-A'raj",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الأخية",
+   "en": "the Akhi brotherhoods",
+   "id": "persaudaraan Akhi",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "كليب بن ربيعة (كليب وائل)",
+   "en": "Kulayb ibn Rabi'a (Kulayb Wa'il)",
+   "id": "Kulaib bin Rabiah (Kulaib Wail)",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "جساس بن مرة",
+   "en": "Jassas ibn Murra",
+   "id": "Jassas bin Murrah",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "البسوس بنت منقذ",
+   "en": "al-Basus bint Munqidh",
+   "id": "Al-Basus binti Munqidz",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "جليلة بنت مرة",
+   "en": "Jalila bint Murra",
+   "id": "Jalilah binti Murrah",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "مهلهل (الزير سالم)",
+   "en": "Muhalhil (al-Zir Salim)",
+   "id": "Muhalhil (Az-Zir Salim)",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "همام بن مرة",
+   "en": "Hammam ibn Murra",
+   "id": "Hammam bin Murrah",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الحارث بن عباد",
+   "en": "al-Harith ibn Ubad",
+   "id": "Al-Harits bin Ubad",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بجير",
+   "en": "Bujayr",
+   "id": "Bujair",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "اليمامة بنت كليب",
+   "en": "Yamama bint Kulayb",
+   "id": "Yamamah binti Kulaib",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "هجرس",
+   "en": "Hajras",
+   "id": "Hajras",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "تغلب",
+   "en": "Taghlib",
+   "id": "Taghlib",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "بكر",
+   "en": "Bakr",
+   "id": "Bakr",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "شيبان",
+   "en": "Shayban",
+   "id": "Syaiban",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "سراب (الناقة)",
+   "en": "Sarab (the camel)",
+   "id": "Sarab (si unta)",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "حمير",
+   "en": "Himyar",
+   "id": "Himyar",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "التبّع",
+   "en": "Tubba'",
+   "id": "Tubba'",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "أسعد أبو كرب",
+   "en": "As'ad Abu Karib",
+   "id": "As'ad Abu Karib",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "حسّان بن تبّع",
+   "en": "Hassan ibn Tubba'",
+   "id": "Hassan bin Tubba'",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "شمّر يرعش",
+   "en": "Shammar Yuhar'ish",
+   "id": "Syammar Yuhar'isy",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "ذو نواس",
+   "en": "Dhu Nuwas",
+   "id": "Dzu Nuwas",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الأوس والخزرج",
+   "en": "Aws and Khazraj",
+   "id": "Aus dan Khazraj",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "زرقاء اليمامة",
+   "en": "Zarqa' al-Yamama",
+   "id": "Zarqa Al-Yamamah",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "طسم وجديس",
+   "en": "Tasm and Jadis",
+   "id": "Tasm dan Jadis",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "امرؤ القيس",
+   "en": "Imru' al-Qays",
+   "id": "Imru' al-Qais",
+   "th": "",
+   "type": "person_or_people",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الحمى",
+   "en": "the protected pasture (hima)",
+   "id": "hima (padang yang dilindungi)",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الجوار",
+   "en": "the protection of a guest (jiwar)",
+   "id": "jiwar (perlindungan tamu)",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "حرب البسوس",
+   "en": "the War of al-Basus",
+   "id": "Perang Al-Basus",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الرحلة",
+   "en": "the Rihla",
+   "id": "Ar-Rihlah",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "القاضي",
+   "en": "judge (qadi)",
+   "id": "kadi (hakim)",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الجُنك",
+   "en": "junk (ship)",
+   "id": "jung (kapal)",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الأحبار",
+   "en": "rabbis",
+   "id": "rabi",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "الكسوة",
+   "en": "the cloth covering of the Kaaba",
+   "id": "kiswah (kain penutup Kaabah)",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  },
+  {
+   "ar": "النقوش المسندية",
+   "en": "Musnad inscriptions",
+   "id": "prasasti Musnad",
+   "th": "",
+   "type": "term",
+   "thNeedsReview": true
+  }
+ ]
+}

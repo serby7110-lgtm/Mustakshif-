@@ -9,6 +9,9 @@
  */
 
 import React, { useState, useEffect, useRef } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   ChevronRight,
   ChevronLeft,
@@ -465,10 +468,10 @@ export const AzamaDetailScreen: React.FC<AzamaDetailScreenProps> = ({
               dir="rtl"
               style={{
                 color: tokens.textPrimary,
-                fontFamily: "'Amiri', serif",
+                fontFamily: "var(--font-reader-ar, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif)",
                 borderColor: tokens.borderSubtle,
               }}
-              className="font-['Amiri',serif] text-lg sm:text-xl leading-[2.05] text-start pt-2 border-t"
+              className="font-['Cairo',sans-serif] text-[17px] sm:text-[18px] leading-[1.95] text-start pt-2 border-t"
             >
               «{entry.quote}»
             </blockquote>

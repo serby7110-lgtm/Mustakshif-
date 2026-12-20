@@ -14,7 +14,10 @@ import { RotateCcw, RefreshCw, AlertTriangle } from 'lucide-react';
 import i18n from '../../i18n';
 import { recordError } from '../../logger';
 import {
+  hasAttemptedHookErrorReload,
   isHookOrDispatcherError,
+  markErrorBoundaryTriggered,
+  markHookErrorReloadAttempted,
   unregisterServiceWorkersAndClearCaches,
 } from '../../utils/cacheRecovery';
 
@@ -57,6 +60,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo): void {
+    markErrorBoundaryTriggered();
     console.error('[ErrorBoundary] Caught error:', error, errorInfo);
     const msg = error?.message || String(error || 'React rendering error');
     const combinedStack = [error?.stack, errorInfo?.componentStack].filter(Boolean).join('\n');
@@ -65,6 +69,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       stack: combinedStack || undefined,
       source: 'errorBoundary',
     });
+    if (
+      typeof window !== 'undefined' &&
+      isHookOrDispatcherError(msg) &&
+      !hasAttemptedHookErrorReload()
+    ) {
+      void this.handleReload(msg);
+    }
   }
 
   handleReset = (): void => {
@@ -72,9 +83,17 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     this.props.onReset?.();
   };
 
-  handleReload = async (): Promise<void> => {
+  handleReload = async (overrideMessage?: string): Promise<void> => {
     if (this.state.isReloading) return;
+    const errorMessage = overrideMessage ?? this.state.error?.message ?? '';
+    const isHookMismatch = isHookOrDispatcherError(errorMessage);
+    if (isHookMismatch && hasAttemptedHookErrorReload()) {
+      return;
+    }
     this.setState({ isReloading: true });
+    if (isHookMismatch) {
+      markHookErrorReloadAttempted();
+    }
     try {
       await unregisterServiceWorkersAndClearCaches();
     } catch {
@@ -95,15 +114,23 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       const errorMessage = this.state.error?.message || '';
       const isHookMismatch = isHookOrDispatcherError(errorMessage);
       const isDuplicateReactMsg = errorMessage.includes("reading 'useState'");
+      const reloadAlreadyAttempted = isHookMismatch && hasAttemptedHookErrorReload();
 
-      const titleText = safeT('common.errorBoundaryTitle', 'حدث خطأ — أعد التحميل');
+      const titleText = isHookMismatch
+        ? safeT('common.hookErrorTitle', 'تحديث التطبيق')
+        : safeT('common.errorBoundaryTitle', 'حدث خطأ — أعد التحميل');
       const descText =
         this.props.fallbackMessage ||
         (isHookMismatch
-          ? safeT(
-              'common.hookErrorDesc',
-              'يبدو أن ملفات التطبيق المخزنة مؤقتاً بحاجة إلى تحديث. اضغط على «إعادة التحميل» لمسح الذاكرة المؤقتة وفتح النسخة الأحدث.'
-            )
+          ? reloadAlreadyAttempted
+            ? safeT(
+                'common.hookErrorAlreadyReloaded',
+                'تم مسح الذاكرة المؤقتة وإعادة التحميل مرة واحدة بالفعل. أغلق التبويب وافتح التطبيق من جديد لتفادي حلقة إعادة التحميل.'
+              )
+            : safeT(
+                'common.hookErrorDesc',
+                'يبدو أن ملفات التطبيق المخزنة مؤقتاً بحاجة إلى تحديث. اضغط على «إعادة التحميل» لمسح الذاكرة المؤقتة وفتح النسخة الأحدث.'
+              )
           : safeT(
               'debug.friendlyDesc',
               'نعتذر عن هذا الخلل غير المتوقع. تم تسجيل تفاصيل الخطأ محلياً ويمكنك إعادة المحاولة أو تحديث التطبيق.'
@@ -122,6 +149,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           aria-live="assertive"
           data-testid="error-boundary-fallback"
           data-hook-error={isHookMismatch ? 'true' : 'false'}
+          data-reload-guarded={reloadAlreadyAttempted ? 'true' : 'false'}
           className="min-h-[300px] w-full flex flex-col items-center justify-center p-6 text-center select-none"
         >
           <div className="max-w-md w-full bg-white dark:bg-[#12332D] border border-red-200 dark:border-red-900/50 rounded-3xl p-6 shadow-md space-y-4">
@@ -151,16 +179,28 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               {isHookMismatch ? (
-                <button
-                  type="button"
-                  onClick={() => void this.handleReload()}
-                  disabled={this.state.isReloading}
-                  data-testid="error-boundary-reload-btn"
-                  className="px-6 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-2 shadow-sm hover:opacity-90 disabled:opacity-60 cursor-pointer min-h-[44px] min-w-[44px]"
-                >
-                  <RefreshCw size={15} className={this.state.isReloading ? 'animate-spin' : ''} />
-                  <span>{reloadText}</span>
-                </button>
+                reloadAlreadyAttempted ? (
+                  <button
+                    type="button"
+                    onClick={this.handleReset}
+                    data-testid="error-boundary-retry-btn"
+                    className="px-5 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-90 cursor-pointer min-h-[44px] min-w-[44px]"
+                  >
+                    <RotateCcw size={14} />
+                    <span>{retryText}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => void this.handleReload()}
+                    disabled={this.state.isReloading}
+                    data-testid="error-boundary-reload-btn"
+                    className="px-6 py-2.5 rounded-xl bg-[#7FD1AE] text-[#0E5C4D] font-bold text-xs flex items-center gap-2 shadow-sm hover:opacity-90 disabled:opacity-60 cursor-pointer min-h-[44px] min-w-[44px]"
+                  >
+                    <RefreshCw size={15} className={this.state.isReloading ? 'animate-spin' : ''} />
+                    <span>{reloadText}</span>
+                  </button>
+                )
               ) : (
                 <>
                   <button

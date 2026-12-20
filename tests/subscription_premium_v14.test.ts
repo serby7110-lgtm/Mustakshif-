@@ -21,7 +21,7 @@ function read(relPath: string): string {
 describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
   it('1. Category lists, Library, and Search return AVAILABLE COMPLETE/PARTIAL entries while hiding STRUCTURE entries', () => {
     const personalities = getEntriesByCategory('personalities');
-    assert.equal(personalities.length, 7);
+    assert.equal(personalities.length, 8);
 
     const dqFound = personalities.find((e) => e.id === 'lf-dhul-qarnayn');
     assert.ok(dqFound, 'lf-dhul-qarnayn must be returned by getEntriesByCategory(\'personalities\')');
@@ -33,15 +33,15 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
     assert.equal(juhaFound.hasDeepStory, true);
 
     assert.equal(personalities.some((e) => e.id === 'myth-pd-juha-moon-well'), false);
-    assert.equal(personalities.some((e) => e.id === 'lf-sinbad' && e.status === 'PARTIAL'), true);
-    assert.equal(personalities.some((e) => e.id === 'lf-ibn-battuta'), false);
+    assert.equal(personalities.some((e) => e.id === 'lf-sinbad'), false);
+    assert.equal(personalities.some((e) => e.id === 'lf-ibn-battuta' && e.status === 'COMPLETE'), true);
 
     const allEntries = getAllEntries();
     assert.ok(allEntries.some((e) => e.id === 'lf-dhul-qarnayn' && e.isPremium));
     assert.ok(allEntries.some((e) => e.id === 'myth-juha' && e.hasDeepStory));
     assert.equal(allEntries.some((e) => e.id === 'myth-pd-juha-moon-well'), false);
-    assert.equal(allEntries.some((e) => e.id === 'lf-sinbad'), true);
-    assert.equal(allEntries.some((e) => e.id === 'lf-ibn-battuta'), false);
+    assert.equal(allEntries.some((e) => e.id === 'lf-sinbad'), false);
+    assert.equal(allEntries.some((e) => e.id === 'lf-ibn-battuta'), true);
 
     // Search returns available entries and excludes STRUCTURE entries
     const dqSearch = searchEntries(allEntries, 'القرنين');
@@ -49,8 +49,8 @@ describe('Mustakshif v1.4.0 Premium, Subscription & Ads Specification', () => {
       dqSearch.some((r) => r.entry.id === 'lf-dhul-qarnayn' && r.entry.isPremium),
       'Search must return available premium entries with isPremium=true'
     );
-    const hiddenSearch = searchEntries(allEntries, 'بطوطة');
-    assert.equal(hiddenSearch.some((r) => r.entry.id === 'lf-ibn-battuta'), false);
+    const battutaSearch = searchEntries(allEntries, 'بطوطة');
+    assert.equal(battutaSearch.some((r) => r.entry.id === 'lf-ibn-battuta'), true);
   });
 
   it('2. Complete premium characters include summary, sources[], tags[], and full chapters/body', () => {

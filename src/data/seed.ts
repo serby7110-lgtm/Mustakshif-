@@ -266,6 +266,114 @@ const MODULAR_STORY_OVERRIDES: Record<
   },
 };
 
+const HUBAL_MERGED_OVERRIDE = {
+  sources: [
+    {
+      title: 'كتاب الأصنام',
+      author: 'هشام بن محمد الكلبي',
+      year: 'ت 204 هـ',
+    },
+    {
+      title: 'السيرة النبوية',
+      author: 'ابن هشام',
+      year: 'ت 218 هـ',
+    },
+    {
+      title: 'تاريخ الرسل والملوك',
+      author: 'أبو جعفر الطبري',
+      year: 'ت 310 هـ',
+    },
+    {
+      title: 'صحيح البخاري',
+      author: 'محمد بن إسماعيل البخاري',
+      year: 'ت 256 هـ',
+    },
+  ],
+  timeline: [
+    {
+      era: 'الجاهلية',
+      note: 'رواية إدخال هُبل إلى جوف الكعبة في مكة، ونصب قداح الاستقسام السبعة عنده، وخبر نذر عبد المطلب وفداء عبد الله بالإبل.',
+    },
+    {
+      era: 'صدر الإسلام (3 هـ – 8 هـ)',
+      note: 'ورود ذكره في خبر يوم أُحد سنة 3 هـ، ثم إزالته وتحطيمه يوم فتح مكة سنة 8 هـ / 630 م.',
+    },
+  ],
+  related: ['myth-allat', 'myth-aluzza', 'myth-wadd', 'myth-manat'],
+};
+
+const AL_LAT_MERGED_OVERRIDE = {
+  sources: [
+    {
+      title: 'القرآن الكريم — سورة النجم (19–20)',
+      author: 'نص قرآني',
+      year: '',
+    },
+    {
+      title: 'كتاب الأصنام',
+      author: 'هشام بن محمد الكلبي',
+      year: 'ت 204 هـ',
+    },
+    {
+      title: 'السيرة النبوية',
+      author: 'ابن هشام',
+      year: 'ت 218 هـ',
+    },
+    {
+      title: 'جامع البيان في تأويل القرآن',
+      author: 'أبو جعفر الطبري',
+      year: 'ت 310 هـ',
+    },
+  ],
+  timeline: [
+    {
+      era: 'الجاهلية',
+      note: 'ذكر اللات لثقيف في الطائف، وأخبار الصخرة البيضاء المربّعة والبيت والسدنة والوادي المحرّم، وحضورها في الأسماء والأيمان.',
+    },
+    {
+      era: 'صدر الإسلام (9 هـ / 630 م)',
+      note: 'وفد ثقيف والشرط الذي تفاوضوا عليه بألا يهدموا اللات بأيديهم، وإرسال المغيرة بن شعبة وأبي سفيان لهدمها وبناء مسجد الطائف في موضعها.',
+    },
+  ],
+  related: ['myth-aluzza', 'myth-manat', 'myth-hubal'],
+};
+
+function enrichMergedMythEntry(entry: MythEntry): MythEntry {
+  if (entry.id === 'myth-hubal') {
+    return {
+      ...entry,
+      sources: HUBAL_MERGED_OVERRIDE.sources,
+      timeline: HUBAL_MERGED_OVERRIDE.timeline,
+      related: HUBAL_MERGED_OVERRIDE.related,
+      heroImage: '/images/entities/hubal.webp',
+      isLongForm: true,
+      isModularStory: true,
+      isHistorical: true,
+      isPremium: false,
+      entryType: 'تاريخ وأخبار العرب',
+      typeLabel: 'تاريخ وأخبار العرب',
+      evidenceLabels: ['كتب الأصنام', 'سيرة نبوية', 'كتب الأخبار'],
+    };
+  }
+  if (entry.id === 'myth-allat') {
+    return {
+      ...entry,
+      sources: AL_LAT_MERGED_OVERRIDE.sources,
+      timeline: AL_LAT_MERGED_OVERRIDE.timeline,
+      related: AL_LAT_MERGED_OVERRIDE.related,
+      heroImage: '/images/entities/allat.webp',
+      isLongForm: true,
+      isModularStory: true,
+      isHistorical: true,
+      isPremium: false,
+      entryType: 'معبود جاهلي',
+      typeLabel: 'معبود جاهلي',
+      evidenceLabels: ['نص قرآني', 'أخبار الكلبي', 'أقوال المفسرين', 'شعر منسوب'],
+    };
+  }
+  return entry;
+}
+
 const MODULAR_STORY_MYTHS: MythEntry[] = MODULAR_STORY_SUMMARIES
   .filter((item) => item.isAvailable !== false)
   .map((item) => {
@@ -274,6 +382,7 @@ const MODULAR_STORY_MYTHS: MythEntry[] = MODULAR_STORY_SUMMARIES
     const isAntarah = item.id === 'antarah';
     const isAmr = item.id === 'amr';
     const isKulaybWail = item.id === 'kulayb-wail';
+    const isYarub = item.id === 'yarub-ibn-qahtan';
     return {
       ...base,
       ...(override
@@ -285,13 +394,15 @@ const MODULAR_STORY_MYTHS: MythEntry[] = MODULAR_STORY_SUMMARIES
         : {}),
       isLongForm: true,
       isModularStory: true,
-      isHistorical: isAntarah || isAmr || isKulaybWail,
+      isHistorical: isAntarah || isAmr || isKulaybWail || isYarub,
       entryType: isAntarah
         ? 'سيرة بطولية'
         : isAmr
         ? 'فارس تاريخي'
         : isKulaybWail
         ? 'تاريخ وأخبار العرب'
+        : isYarub
+        ? 'ملحمة تاريخية'
         : undefined,
       typeLabel: isAntarah
         ? 'سيرة بطولية'
@@ -299,14 +410,18 @@ const MODULAR_STORY_MYTHS: MythEntry[] = MODULAR_STORY_SUMMARIES
         ? 'فارس تاريخي'
         : isKulaybWail
         ? 'تاريخ وأخبار العرب'
+        : isYarub
+        ? 'ملحمة تاريخية'
         : base.typeLabel,
-      targetWords: isAntarah ? 15000 : isAmr ? 2400 : isKulaybWail ? 2600 : undefined,
+      targetWords: isAntarah ? 15000 : isAmr ? 2400 : isKulaybWail ? 2600 : isYarub ? 106467 : undefined,
       evidenceLabels: isAntarah
         ? ['شعر موثّق', 'سيرة شعبية', 'إعادة تخيل أدبي']
         : isAmr
         ? ['سيرة نبوية', 'أثر تاريخي']
         : isKulaybWail
         ? ['كتب الأخبار', 'أيام العرب', 'صياغة أدبية']
+        : isYarub
+        ? ['الأخبار والأنساب', 'خلفية تاريخية', 'تخيّل أدبي']
         : undefined,
       entityId: undefined,
     };
@@ -338,13 +453,14 @@ export const getEntryById = (id: string): MythEntry | undefined => {
     return isEntryAvailable(converted) ? converted : undefined;
   }
 
-  return ContentRepo.getMythById(canonical);
+  const found = ContentRepo.getMythById(canonical);
+  return found ? enrichMergedMythEntry(found) : undefined;
 };
 
 export const getEntriesByCategory = (category: string): MythEntry[] => {
   const map = new Map<string, MythEntry>();
   for (const entry of ContentRepo.getMythsByCategory(category)) {
-    map.set(entry.id, entry);
+    map.set(entry.id, enrichMergedMythEntry(entry));
   }
   const normalizedCategory =
     category === 'الشخصيات' || category === 'شخصيات' ? 'personalities' : category;
@@ -368,7 +484,7 @@ export const getEntriesByCategory = (category: string): MythEntry[] => {
 export const getAllEntries = (): MythEntry[] => {
   const map = new Map<string, MythEntry>();
   for (const entry of ContentRepo.getMyths()) {
-    map.set(entry.id, entry);
+    map.set(entry.id, enrichMergedMythEntry(entry));
   }
   for (const entry of MODULAR_STORY_MYTHS) {
     if (!map.has(entry.id)) {

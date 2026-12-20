@@ -54,11 +54,11 @@ import amrEnJson from './stories/amr/en.json';
 import amrIdJson from './stories/amr/id.json';
 import amrThJson from './stories/amr/th.json';
 
-import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
-import kulaybWailArJson from './stories/kulayb-wail/ar.json';
-import kulaybWailEnJson from './stories/kulayb-wail/en.json';
-import kulaybWailIdJson from './stories/kulayb-wail/id.json';
-import kulaybWailThJson from './stories/kulayb-wail/th.json';
+import hubalStoryMetaJson from './stories/hubal-story/meta.json';
+import hubalStoryArJson from './stories/hubal-story/ar.json';
+import hubalStoryEnJson from './stories/hubal-story/en.json';
+import hubalStoryIdJson from './stories/hubal-story/id.json';
+import hubalStoryThJson from './stories/hubal-story/th.json';
 
 export type TranslationTargetLang = 'en' | 'id' | 'th';
 export type ChapterTranslationState = 'missing' | 'done' | 'needs-review';
@@ -221,11 +221,11 @@ const DEFAULT_STORY_BUNDLES: ModularStoryBundleSet[] = [
     th: antarahThJson as StoryLanguageFile,
   },
   {
-    meta: kulaybWailMetaJson as StoryMeta,
-    ar: kulaybWailArJson as StoryLanguageFile,
-    en: kulaybWailEnJson as StoryLanguageFile,
-    id: kulaybWailIdJson as StoryLanguageFile,
-    th: kulaybWailThJson as StoryLanguageFile,
+    meta: hubalStoryMetaJson as StoryMeta,
+    ar: hubalStoryArJson as StoryLanguageFile,
+    en: hubalStoryEnJson as StoryLanguageFile,
+    id: hubalStoryIdJson as StoryLanguageFile,
+    th: hubalStoryThJson as StoryLanguageFile,
   },
 ];
 

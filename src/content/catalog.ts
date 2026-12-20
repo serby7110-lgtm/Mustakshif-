@@ -15,9 +15,24 @@ import { PUBLIC_DOMAIN_STORIES } from './publicDomainStories';
 import { CREATURES_CATALOG } from './creaturesCatalog';
 import { getLocalizedEntry } from './index';
 import { resolveStoryCoverImage } from './storyCovers';
+import sinbadMetaJson from './stories/sinbad/meta.json';
+import sinbadArJson from './stories/sinbad/ar.json';
+import antarahMetaJson from './stories/antarah/meta.json';
+import antarahArJson from './stories/antarah/ar.json';
+import cityOfBrassMetaJson from './stories/city-of-brass/meta.json';
+import cityOfBrassArJson from './stories/city-of-brass/ar.json';
+import zohraMetaJson from './stories/zohra-and-the-ghoula/meta.json';
+import zohraArJson from './stories/zohra-and-the-ghoula/ar.json';
+import sabaMaribMetaJson from './stories/saba-marib/meta.json';
+import sabaMaribArJson from './stories/saba-marib/ar.json';
+import samawalMetaJson from './stories/samawal/meta.json';
+import samawalArJson from './stories/samawal/ar.json';
+import amrMetaJson from './stories/amr/meta.json';
 import amrArJson from './stories/amr/ar.json';
-import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
-import kulaybWailArJson from './stories/kulayb-wail/ar.json';
+import hubalStoryMetaJson from './stories/hubal-story/meta.json';
+import hubalStoryArJson from './stories/hubal-story/ar.json';
+import alLatMetaJson from './stories/al-lat/meta.json';
+import alLatArJson from './stories/al-lat/ar.json';
 
 type RawStoryBlock = { type?: string; text?: string; lines?: string[] };
 type RawStoryChapter = {
@@ -56,8 +71,15 @@ function extractModularStorySearchTexts(storyJson: {
   return out;
 }
 
+const SINBAD_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(sinbadArJson as { chapters?: Record<string, RawStoryChapter> });
+const ANTARAH_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(antarahArJson as { chapters?: Record<string, RawStoryChapter> });
+const CITY_OF_BRASS_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(cityOfBrassArJson as { chapters?: Record<string, RawStoryChapter> });
+const ZOHRA_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(zohraArJson as { chapters?: Record<string, RawStoryChapter> });
+const SABA_MARIB_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(sabaMaribArJson as { chapters?: Record<string, RawStoryChapter> });
+const SAMAWAL_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(samawalArJson as { chapters?: Record<string, RawStoryChapter> });
 const AMR_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(amrArJson as { chapters?: Record<string, RawStoryChapter> });
-const KULAYB_WAIL_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(kulaybWailArJson as { chapters?: Record<string, RawStoryChapter> });
+const HUBAL_STORY_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(hubalStoryArJson as { chapters?: Record<string, RawStoryChapter> });
+const AL_LAT_SEARCH_PARAGRAPHS = extractModularStorySearchTexts(alLatArJson as { chapters?: Record<string, RawStoryChapter> });
 
 export interface StoryChapterOutlinePart {
   id: 'emotional' | 'sira';
@@ -69,42 +91,69 @@ export interface StoryChapterOutlinePart {
 export interface StoryChapterOutline {
   id: string;
   order: number;
+  chapterIndex: number;
   free: boolean;
   title: string;
   parts: StoryChapterOutlinePart[];
 }
 
-const KULAYB_WAIL_CHAPTER_OUTLINES: StoryChapterOutline[] = [...(kulaybWailMetaJson.chapters ?? [])]
-  .sort((a, b) => a.order - b.order)
-  .map((desc) => {
-    const arCh = (kulaybWailArJson.chapters as Record<string, RawStoryChapter> | undefined)?.[desc.id];
-    const parts: StoryChapterOutlinePart[] = (desc.parts ?? []).map((p) => {
-      const partId = p.id as 'emotional' | 'sira';
-      const partTexts: string[] = [];
-      const partData = arCh?.parts?.[partId];
-      if (partData?.title) partTexts.push(partData.title);
-      collectBlockTexts(partData?.content, partTexts);
+type RawMetaDescriptor = {
+  id: string;
+  order: number;
+  free?: boolean;
+  parts?: Array<{
+    id: string;
+    type: string;
+    title: Record<string, string>;
+  }>;
+};
+
+function buildModularChapterOutlines(
+  metaJson: { chapters?: RawMetaDescriptor[] },
+  arJson: { chapters?: Record<string, RawStoryChapter> }
+): StoryChapterOutline[] {
+  return [...(metaJson.chapters ?? [])]
+    .sort((a, b) => a.order - b.order)
+    .map((desc, chapterIndex) => {
+      const arCh = arJson.chapters?.[desc.id];
+      const parts: StoryChapterOutlinePart[] = (desc.parts ?? []).map((p) => {
+        const partId = p.id as 'emotional' | 'sira';
+        const partTexts: string[] = [];
+        const partData = arCh?.parts?.[partId];
+        if (partData?.title) partTexts.push(partData.title);
+        collectBlockTexts(partData?.content, partTexts);
+        return {
+          id: partId,
+          type: p.type as 'literary' | 'reports',
+          title: p.title as Record<AppLang, string>,
+          searchTexts: partTexts,
+        };
+      });
       return {
-        id: partId,
-        type: p.type as 'literary' | 'reports',
-        title: p.title as Record<AppLang, string>,
-        searchTexts: partTexts,
+        id: desc.id,
+        order: desc.order,
+        chapterIndex,
+        free: Boolean(desc.free),
+        title: arCh?.title || desc.id,
+        parts,
       };
     });
-    return {
-      id: desc.id,
-      order: desc.order,
-      free: Boolean(desc.free),
-      title: arCh?.title || desc.id,
-      parts,
-    };
-  });
+}
+
+const MODULAR_STORY_OUTLINES: Record<string, StoryChapterOutline[]> = {
+  sinbad: buildModularChapterOutlines(sinbadMetaJson as { chapters?: RawMetaDescriptor[] }, sinbadArJson as { chapters?: Record<string, RawStoryChapter> }),
+  antarah: buildModularChapterOutlines(antarahMetaJson as { chapters?: RawMetaDescriptor[] }, antarahArJson as { chapters?: Record<string, RawStoryChapter> }),
+  'city-of-brass': buildModularChapterOutlines(cityOfBrassMetaJson as { chapters?: RawMetaDescriptor[] }, cityOfBrassArJson as { chapters?: Record<string, RawStoryChapter> }),
+  'zohra-and-the-ghoula': buildModularChapterOutlines(zohraMetaJson as { chapters?: RawMetaDescriptor[] }, zohraArJson as { chapters?: Record<string, RawStoryChapter> }),
+  'saba-marib': buildModularChapterOutlines(sabaMaribMetaJson as { chapters?: RawMetaDescriptor[] }, sabaMaribArJson as { chapters?: Record<string, RawStoryChapter> }),
+  samawal: buildModularChapterOutlines(samawalMetaJson as { chapters?: RawMetaDescriptor[] }, samawalArJson as { chapters?: Record<string, RawStoryChapter> }),
+  amr: buildModularChapterOutlines(amrMetaJson as { chapters?: RawMetaDescriptor[] }, amrArJson as { chapters?: Record<string, RawStoryChapter> }),
+  'myth-hubal': buildModularChapterOutlines(hubalStoryMetaJson as { chapters?: RawMetaDescriptor[] }, hubalStoryArJson as { chapters?: Record<string, RawStoryChapter> }),
+  'myth-allat': buildModularChapterOutlines(alLatMetaJson as { chapters?: RawMetaDescriptor[] }, alLatArJson as { chapters?: Record<string, RawStoryChapter> }),
+};
 
 export function getModularStoryChapterOutlines(storyId: string): StoryChapterOutline[] {
-  if (storyId === 'kulayb-wail') {
-    return KULAYB_WAIL_CHAPTER_OUTLINES;
-  }
-  return [];
+  return MODULAR_STORY_OUTLINES[storyId] ?? MODULAR_STORY_OUTLINES[resolveCanonicalId(storyId)] ?? [];
 }
 
 export const CONTENT_TYPE_META: Record<ContentType, { label: LocalizedText; accent: string; tint: string }> = {
@@ -252,6 +301,36 @@ export const CULTURE_META: Record<string, LocalizedText> = {
     en: 'Arabic (Pre-Islamic Arabia, Tayma)',
     id: 'Arab (Pra-Islam, Tayma)',
     th: 'อาหรับ (ยุคก่อนอิสลาม, ไตมา)',
+  },
+  mongol_turkic: {
+    ar: 'التراث المغولي والتركي',
+    en: 'Mongol & Turkic Heritage',
+    id: 'Warisan Mongol & Turki',
+    th: 'มรดกมองโกลและเติร์ก',
+  },
+  west_african: {
+    ar: 'غرب إفريقيا',
+    en: 'West African',
+    id: 'Afrika Barat',
+    th: 'แอฟริกาตะวันตก',
+  },
+  east_african: {
+    ar: 'شرق إفريقيا',
+    en: 'East African',
+    id: 'Afrika Timur',
+    th: 'แอฟริกาตะวันออก',
+  },
+  south_asian: {
+    ar: 'جنوب آسيا',
+    en: 'South Asian',
+    id: 'Asia Selatan',
+    th: 'เอเชียใต้',
+  },
+  chinese: {
+    ar: 'التراث الصيني',
+    en: 'Chinese Heritage',
+    id: 'Warisan Tiongkok',
+    th: 'มรดกจีน',
   },
 };
 
@@ -683,7 +762,7 @@ const LEGACY_LAT_LNG: Record<string, { lat: number; lng: number }> = {
   'myth-ghul': { lat: 24.71, lng: 46.67 },
   'myth-anqa': { lat: 29.5, lng: 51.0 },
   'myth-irm': { lat: 18.25, lng: 53.65 },
-  'myth-allat': { lat: 21.27, lng: 40.42 },
+  'myth-allat': { lat: 21.2703, lng: 40.4154 },
   'myth-jinn': { lat: 26.15, lng: 43.95 },
   'myth-aluzza': { lat: 21.62, lng: 40.15 },
   'myth-manat': { lat: 22.38, lng: 39.15 },
@@ -895,7 +974,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'ซินแบดคนหาบของพบซินแบดนักเดินเรือในแบกแดด เปิดฉากการเดินทางแรกจากบัสราสู่เกาะปลาวาฬและอาณาจักรมิหราจัน',
     },
     text: {
-      ar: [],
+      ar: SINBAD_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -961,7 +1040,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'มหากาพย์วีรบุรุษแห่งอันตะเราะฮ์ อิบน์ ชัดดาด: จากทาสผู้เลี้ยงอูฐสู่เสรีภาพ เกียรติยศ และความรักต่ออับลา',
     },
     text: {
-      ar: [],
+      ar: ANTARAH_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -1029,7 +1108,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'การเดินทางของมูซา อิบน์ นุศ็อยร์ และชัยค์ อับดุลซอมาดจากกอยร็อวานข้ามทะเลทราย—ผ่านอัศวินหินและญินในเสาดำสู่กำแพงทองเหลืองอันเงียบงันและแผ่นจารึกของราชินีทัดมูร์',
     },
     text: {
-      ar: [],
+      ar: CITY_OF_BRASS_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -1090,7 +1169,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'ในหมู่บ้านริมชายฝั่งอุมมุซซัยตูนยามแห้งแล้ง ซอห์ราไต่ลงสู่บ่อเก็บน้ำโบราณเพื่อทวงคืนชื่อของน้องชายจากกูลาห์ด้วยปริศนาสามข้อและความเห็นใจ',
     },
     text: {
-      ar: [],
+      ar: ZOHRA_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -1144,7 +1223,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'เรื่องเล่าแห่งอาณาจักรสะบะอ์และสวนสองฝั่งที่มาริบ คำทำนายของตะรีฟะฮ์ อัมร์ บิน อามิรกับหนูแห่งเขื่อน อุทกภัยอัลอะริม และการกระจัดกระจายของชนเผ่า',
     },
     text: {
-      ar: [],
+      ar: SABA_MARIB_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -1209,7 +1288,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'เรื่องราวของสะมะวัล อิบน์ อะดียา ณ ป้อมอัลอับลักในไตมา ผู้รักษาเกราะที่อิมรุอุลก็อยส์ฝากไว้จนเป็นตำนานแห่งความซื่อสัตย์ (หมายเหตุ: ไตมาเป็นสถานที่จริง แต่ตำแหน่งแน่ชัดของป้อมอัลอับลักยังไม่เป็นที่ยืนยัน)',
     },
     text: {
-      ar: [],
+      ar: SAMAWAL_SEARCH_PARAGRAPHS,
       en: [],
       id: [],
       th: [],
@@ -1332,7 +1411,7 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
       th: 'เรื่องราวของคุลัยบ์ อิบน์ เราะบีอะฮ์ ทุ่งหญ้าหวงห้าม อูฐซะรอบ และหอกของญัสซาส อิบน์ มุรเราะฮ์ ที่จุดชนวนสงครามอัลบะซูสระหว่างเผ่าตะฆลิบและบักร์',
     },
     text: {
-      ar: KULAYB_WAIL_SEARCH_PARAGRAPHS,
+      ar: [],
       en: [],
       id: [],
       th: [],
@@ -1374,6 +1453,117 @@ const RAW_MODULAR_STORY_SUMMARIES: ContentItem[] = [
     requiredSubscription: 'premium_monthly',
     isAvailable: true,
   },
+  {
+    id: 'tubba-al-yamani',
+    type: 'story',
+    culture: 'Arabic (South Arabia)',
+    region: {
+      lat: 14.2,
+      lng: 44.4,
+      label: {
+        ar: 'اليمن وشبه الجزيرة العربية (تقريبي)',
+        en: 'Yemen and the Arabian Peninsula (approximate)',
+        id: 'Yaman dan Jazirah Arab (perkiraan)',
+        th: 'เยเมนและคาบสมุทรอาหรับ (โดยประมาณ)',
+      },
+    },
+    tags: ['تاريخ', 'حمير', 'اليمن', 'التبابعة', 'يثرب', 'الكعبة'],
+    title: {
+      ar: 'التبّع اليماني',
+      en: "Tubba' al-Yamani, the Himyarite King",
+      id: "Tubba' dari Yaman",
+      th: 'ตุบบะอ์แห่งเยเมน',
+    },
+    summary: {
+      ar: 'ملفٌّ سرديّ وتاريخيّ حول التبّع اليماني وملوك حمير في الذاكرة العربية والإسلامية، يُحمَّل عند الطلب من حزمة القصة الخارجية.',
+      en: "A narrative and historical dossier on Tubba' al-Yamani and the Himyarite kings in Arabian memory, lazy-loaded from its story pack.",
+      id: "Kisah dan catatan sejarah tentang Tubba' al-Yamani dan para raja Himyar dalam tradisi Arab, dimuat dari paket cerita.",
+      th: 'เรื่องราวและบันทึกทางประวัติศาสตร์เกี่ยวกับตุบบะอ์แห่งเยเมนและกษัตริย์ฮิมยัร โหลดแบบไดนามิกจากแพ็กเนื้อเรื่อง',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'حزمة قصة التبّع اليماني (تُحمَّل عند الطلب)',
+        en: "Tubba' al-Yamani Story Pack (lazy-loaded)",
+        id: "Paket Cerita Tubba' al-Yamani (dimuat saat dibuka)",
+        th: 'แพ็กเนื้อเรื่องตุบบะอ์แห่งเยเมน (โหลดเมื่อเปิดอ่าน)',
+      },
+      author: {
+        ar: 'المصادر الكلاسيكية والنقوش الحميرية',
+        en: 'Classical Chronicles & Himyarite Inscriptions',
+        id: 'Kronik Klasik & Prasasti Himyar',
+        th: 'บันทึกคลาสสิกและจารึกฮิมยัร',
+      },
+      year: '3rd–6th centuries CE (approximate)',
+    },
+    image: '',
+    entityIds: ['zarqa-al-yamama', 'civ-tasm-jadis'],
+    legacyCategory: 'kings',
+    isPublicDomain: true,
+    isPremium: false,
+    isAvailable: true,
+  },
+  {
+    id: 'yarub-ibn-qahtan',
+    type: 'story',
+    culture: 'arabian',
+    region: {
+      lat: 15.3694,
+      lng: 44.191,
+      label: {
+        ar: 'اليمن والحجاز والشام والعراق (تقريبي)',
+        en: 'Yemen, Hijaz, Levant & Mesopotamia (approximate)',
+        id: 'Yaman, Hijaz, Syam & Mesopotamia (perkiraan)',
+        th: 'เยเมน ฮิญาซ เลแวนต์ และเมโสโปเตเมีย (โดยประมาณ)',
+      },
+    },
+    tags: ['يعرب', 'قحطان', 'اليمن', 'العرب_العاربة', 'اللسان_العربي'],
+    title: {
+      ar: 'يعرب بن قحطان',
+      en: "Ya'rub ibn Qahtan",
+      id: "Ya'rub bin Qahthan",
+      th: 'ยะอ์รุบ อิบน์ กอห์ฏอน',
+    },
+    summary: {
+      ar: 'ملحمة سردية وتاريخية من ستة أسفار وثمانية وأربعين فصلاً تتتبّع سيرة يعرب بن قحطان بين أخبار النسابين والخلفية التاريخية والتخيّل الأدبي.',
+      en: "A six-book, 48-chapter narrative and historical epic following Ya'rub ibn Qahtan across classical genealogical reports, historical context, and literary imagination.",
+      id: "Epik enam buku dan 48 bab yang mengikuti kisah Ya'rub bin Qahthan dalam riwayat nasab klasik, latar sejarah, dan imajinasi sastra.",
+      th: 'มหากาพย์ 6 เล่ม 48 บทที่ถ่ายทอดเรื่องราวของยะอ์รุบ อิบน์ กอห์ฏอน ผ่านบันทึกพงศาวดาร บริบทประวัติศาสตร์ และจินตนาการเชิงวรรณศิลป์',
+    },
+    text: {
+      ar: [],
+      en: [],
+      id: [],
+      th: [],
+    },
+    source: {
+      title: {
+        ar: 'حزمة قصة يعرب بن قحطان (6 أسفار — تُحمَّل عند الطلب)',
+        en: "Ya'rub ibn Qahtan Story Pack v2 (6 books — lazy-loaded)",
+        id: "Paket Cerita Ya'rub bin Qahthan v2 (6 buku — dimuat saat dibuka)",
+        th: 'แพ็กเนื้อเรื่องยะอ์รุบ อิบน์ กอห์ฏอน v2 (6 เล่ม — โหลดเมื่อเปิดอ่าน)',
+      },
+      author: {
+        ar: 'كتب الأنساب والأخبار والتراث اليمني والعربي',
+        en: 'Classical Arab Genealogists & South Arabian Heritage',
+        id: 'Ahli Nasab & Tradisi Arab Selatan Klasik',
+        th: 'บันทึกพงศาวดารและมรดกอาหรับใต้คลาสสิก',
+      },
+      year: 'Ancient tradition (approximate)',
+    },
+    image: '',
+    entityIds: ['yarub'],
+    legacyCategory: 'kings',
+    isPublicDomain: true,
+    isPremium: true,
+    requiredSubscription: 'premium_monthly',
+    isAvailable: true,
+  },
 ];
 
 export const MODULAR_STORY_SUMMARIES: ContentItem[] = RAW_MODULAR_STORY_SUMMARIES.map((story) => ({
@@ -1391,7 +1581,47 @@ export const CONTENT_CATALOG: ContentItem[] = [
   ...PUBLIC_DOMAIN_STORIES.filter((s) => s.isAvailable !== false),
   ...legacyMyths
     .filter((m) => m && isEntryAvailable(m) && !publicIds.has(m.id))
-    .map(buildLocalizedLegacyItem),
+    .map((m) => {
+      const item = buildLocalizedLegacyItem(m);
+      if (item.id === 'myth-hubal') {
+        return {
+          ...item,
+          text: {
+            ...item.text,
+            ar: [...(item.text.ar ?? []), ...HUBAL_STORY_SEARCH_PARAGRAPHS],
+          },
+          entityIds: Array.from(new Set([...(item.entityIds ?? []), 'hubal', 'civ-mecca', 'allat', 'aluzza', 'manat', 'wadd', 'kahana'])),
+        };
+      }
+      if (item.id === 'myth-allat') {
+        return {
+          ...item,
+          region: {
+            ...item.region,
+            lat: 21.2703,
+            lng: 40.4154,
+          },
+          text: {
+            ...item.text,
+            ar: [...(item.text.ar ?? []), ...AL_LAT_SEARCH_PARAGRAPHS],
+          },
+          entityIds: Array.from(
+            new Set([
+              ...(item.entityIds ?? []),
+              'allat',
+              'aluzza',
+              'manat',
+              'taif',
+              'thaqif',
+              'banu-mutattib',
+              'al-mughira-ibn-shuba',
+              'abu-sufyan-ibn-harb',
+            ])
+          ),
+        };
+      }
+      return item;
+    }),
 ];
 
 const catalogByIdMap = new Map<string, ContentItem>(CONTENT_CATALOG.map((item) => [item.id, item]));

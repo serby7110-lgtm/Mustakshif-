@@ -6,6 +6,7 @@ import {
   ALL_LONG_FORM_ENTRIES,
   LONG_FORM_ENTRIES,
   getHiddenLongFormEntries,
+  getLongFormEntryById,
   canPurchasePremium,
 } from '../src/data/longForm';
 import { getAllEntries, getEntriesByCategory, getEntryById } from '../src/data/seed';
@@ -41,20 +42,20 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
     assert.equal(LONG_FORM_ENTRIES.length, 2);
     assert.deepEqual(
       LONG_FORM_ENTRIES.map((e) => e.id).sort(),
-      ['lf-dhul-qarnayn', 'lf-sinbad']
+      ['lf-dhul-qarnayn', 'lf-ibn-battuta']
     );
   });
 
-  it('2. Hides STRUCTURE entries (lf-ibn-battuta) everywhere, keeps PARTIAL (lf-sinbad) visible with Ch 1, and blocks purchasing PARTIAL/STRUCTURE entries', () => {
+  it('2. Hides retired STRUCTURE entries (lf-sinbad) everywhere and exposes COMPLETE entries (lf-ibn-battuta) for reading, search, and purchase', () => {
     const hidden = getHiddenLongFormEntries().map((e) => e.id).sort();
-    assert.deepEqual(hidden, ['lf-ibn-battuta']);
+    assert.deepEqual(hidden, ['lf-sinbad']);
 
     for (const id of hidden) {
-      assert.equal(getEntryById(id), undefined, `${id} must not resolve from getEntryById`);
+      assert.equal(getLongFormEntryById(id), undefined, `${id} must not resolve from getLongFormEntryById`);
       assert.equal(
         getAllEntries().some((e) => e.id === id),
         false,
-        `${id} must not appear in getAllEntries`
+        `${id} must not appear as its own entry in getAllEntries`
       );
       assert.equal(
         CONTENT_CATALOG.some((e) => e.id === id),
@@ -69,15 +70,14 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
       assert.equal(storage.hasPremiumMonthly(), false);
     }
 
-    // PARTIAL entry (lf-sinbad) stays visible in Library/Search/Catalog, but cannot be purchased until complete
-    const sinbad = getEntryById('lf-sinbad');
-    assert.ok(sinbad, 'PARTIAL entry lf-sinbad must remain visible');
-    assert.equal(sinbad.status, 'PARTIAL');
-    assert.equal(canPurchasePremium('lf-sinbad'), false, 'PARTIAL entry lf-sinbad must not be purchasable');
-    storage.setPremiumMonthly(false);
-    assert.equal(startPremiumSubscriptionPurchase('lf-sinbad').success, false);
-    assert.equal(searchEntries(getAllEntries(), 'السندباد').some((r) => r.entry.id === 'lf-sinbad'), true);
-    assert.equal(searchEntries(getAllEntries(), 'بطوطة').some((r) => r.entry.id === 'lf-ibn-battuta'), false);
+    assert.equal(getEntryById('lf-sinbad')?.id, 'sinbad', 'lf-sinbad alias resolves to modular sinbad story');
+
+    const battuta = getEntryById('lf-ibn-battuta');
+    assert.ok(battuta, 'COMPLETE entry lf-ibn-battuta must be visible');
+    assert.equal(battuta.status, 'COMPLETE');
+    assert.equal(canPurchasePremium('lf-ibn-battuta'), true, 'COMPLETE entry lf-ibn-battuta must be purchasable');
+    assert.equal(searchEntries(getAllEntries(), 'بطوطة').some((r) => r.entry.id === 'lf-ibn-battuta'), true);
+    assert.equal(searchEntries(getAllEntries(), 'السندباد').some((r) => r.entry.id === 'sinbad'), true);
   });
 
   it('3. Verifies Juha moon-well story moved into stories.json["myth-juha"] with hasDeepStory=true and Ch 1 free + Ch 2+ gated behind premium_monthly', () => {
@@ -120,7 +120,7 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
     assert.equal(androidJuha.hasDeepStory, true);
 
     const personalities = getEntriesByCategory('personalities');
-    assert.equal(personalities.length, 7);
+    assert.equal(personalities.length, 8);
     assert.equal(CATEGORY_META.personalities.countLabel, '7 شخصيات');
   });
 
@@ -242,9 +242,9 @@ describe('Mustakshif Post-Audit Verification Suite', () => {
       { type: 'Teaser', freeChapters: 1, caution: undefined }
     );
 
-    // Search hides STRUCTURE items and strips snippets on sensitive/caution Azama items
+    // Search includes completed lf-ibn-battuta and strips snippets on sensitive/caution Azama items
     const searchBattuta = ContentRepo.search('بطوطة');
-    assert.equal(searchBattuta.some((r) => r.id === 'lf-ibn-battuta'), false);
+    assert.equal(searchBattuta.some((r) => r.id === 'lf-ibn-battuta'), true);
     const searchRestricted = ContentRepo.search('الحوت');
     const hutHit = searchRestricted.find((r) => r.id === 'az-w25');
     if (hutHit && (hutHit.sensitive || hutHit.caution)) {

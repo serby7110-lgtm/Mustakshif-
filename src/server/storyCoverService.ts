@@ -31,6 +31,7 @@ export const STORY_COVER_ALLOWED_IDS = [
   'samawal',
   'amr',
   'kulayb-wail',
+  'hubal-story',
   'pd-cedar-forest',
   'pd-celestial-spheres',
   'pd-dewi-sri',

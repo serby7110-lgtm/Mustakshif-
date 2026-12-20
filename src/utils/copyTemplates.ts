@@ -85,6 +85,11 @@ export function formatStoryBlocksPlainText(blocks: StoryBlock[]): string {
         const noteText = (block.text ?? '').trim();
         return noteText ? `اختلاف الروايات:\n${noteText}` : '';
       }
+      if (block.type === 'wisdom') {
+        const wText = (block.text ?? '').trim();
+        const label = block.label?.trim() || 'حكمة متخيَّلة';
+        return wText ? `«${wText}» — ${label}` : '';
+      }
       return block.text ?? '';
     })
     .filter((segment) => segment.length > 0)

@@ -1,17 +1,35 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    // Deny all direct unauthenticated access by default so paid chapters (free: false)
-    // cannot bypass server-side subscription checks via raw Storage URLs.
-    match /{allPaths=**} {
-      allow read, write: if false;
+    function isSignedIn() {
+      return request.auth != null;
     }
 
-    // Admin audio studio direct management restricted strictly to serby7110@gmail.com
+    // Admin allowlist: strictly governed by manually-created admins/{uid} docs in Firestore.
+    function isAdmin() {
+      return isSignedIn()
+        && firestore.exists(/databases/ai-studio-mustakshif-90a2dbac-fdc5-476a-b2b4-a1eaae4990ff/documents/admins/$(request.auth.uid));
+    }
+
+    // Story & entity images: public read, admin write only (compressed JPEG/WebP/PNG <= 5MB)
+    match /images/{imageFile} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && imageFile.matches('^[a-z0-9-]+\\.(jpg|jpeg|webp|png)$')
+        && request.resource.size > 0
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|webp|png)');
+      allow delete: if isAdmin();
+    }
+
+    // Admin audio studio direct management restricted strictly to admin
     match /audio/{allAudio=**} {
-      allow read, write: if request.auth != null
-        && request.auth.token.email == 'serby7110@gmail.com'
-        && request.auth.token.email_verified == true;
+      allow read, write: if isAdmin();
+    }
+
+    // Default deny everything else (last rule)
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }

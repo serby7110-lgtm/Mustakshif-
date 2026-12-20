@@ -237,6 +237,12 @@ test('validateAllModularStoryTranslations aggregates counts and status mismatche
   );
 
   const avail = getStoryChapterLanguageAvailability('antarah', 'abla');
-  assert.equal(avail.ar, 'missing');
-  assert.equal(avail.en, 'missing');
+  assert.equal(avail.ar, 'translated');
+  assert.equal(avail.en, 'translated');
+  assert.equal(avail.id, 'translated');
+  assert.equal(avail.th, 'translated');
+
+  const liveReport = validateAllModularStoryTranslations();
+  assert.equal(liveReport.isValid, true);
+  assert.equal(liveReport.issues.filter((i) => i.storyId === 'antarah').length, 0);
 });

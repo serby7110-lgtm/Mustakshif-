@@ -1,0 +1,100 @@
+{
+  "id": "hubal-story",
+  "category": "gods",
+  "type": "story",
+  "culture": "arabian",
+  "cultureKey": "arabian",
+  "region": "Makkah and the Hijaz",
+  "period": "Pre-Islamic Arabia to 8 AH / 630 CE",
+  "origin": {
+    "name": "مكة المكرمة / الكعبة",
+    "lat": 21.42,
+    "lng": 39.83
+  },
+  "tags": [
+    "تاريخ",
+    "pre-islamic",
+    "desert"
+  ],
+  "titles": {
+    "ar": "هُبل: أخبار الصنم الأعظم في الكعبة",
+    "en": "Hubal: Reports of the Chief Idol of the Kaaba",
+    "id": "Hubal: Riwayat Berhala Utama di Ka'bah",
+    "th": "ฮุบัล: บันทึกเรื่องราวเทวรูปสำคัญแห่งกะอ์บะฮ์"
+  },
+  "isPremium": false,
+  "isHistorical": true,
+  "entryType": "تاريخ وأخبار العرب",
+  "evidenceLabels": [
+    "كتب الأصنام",
+    "كتب السيرة والأخبار"
+  ],
+  "sources": "هشام بن محمد الكلبي «كتاب الأصنام»، ابن هشام «السيرة النبوية»، الطبري «تاريخ الرسل والملوك»، البخاري «صحيح البخاري»",
+  "notice": {
+    "ar": "تقتصر هذه المادة على السرد التاريخي والأخبار المدوَّنة في كتب الأصنام والسيرة والمغازي، دون أي إعادة تخيّل أدبي أو حوارات متخيَّلة. وتُنقل مواضع اختلاف الرواة في ملاحظات منفصلة.",
+    "en": "This entry presents documented historical reports from classical Arabic books on idols and biography (Sirah), with no literary re-imagining or fictional dialogue. Differences across sources are noted separately.",
+    "id": "Entri ini hanya menyajikan riwayat sejarah yang tercatat dalam kitab klasik berhala dan Sirah, tanpa rekaan sastra atau dialog fiktif. Perbedaan antar riwayat dicatat secara terpisah.",
+    "th": "เนื้อหานี้นำเสนอเฉพาะบันทึกทางประวัติศาสตร์จากคัมภีร์คลาสสิกและชีวประวัติ (ซีเราะฮ์) โดยไม่มีการแต่งเติมเชิงวรรณกรรมหรือบทสนทนาสมมติ"
+  },
+  "chapterIllustrations": {
+    "hubal-1": [
+      {
+        "src": "/images/stories/hubal-story.webp",
+        "aspect": "16:9",
+        "afterBlock": 1,
+        "caption": {
+          "ar": "فناء مكة عند الغسق وحامل الأزلام السبعة في ظلال الحرم قبل الإسلام",
+          "en": "Sanctuary courtyard at dusk with oil lamp and divining arrows in pre-Islamic Makkah",
+          "id": "Halaman suci saat senja dengan pelita minyak dan anak panah undian di Makkah pra-Islam",
+          "th": "ลานวิหารยามพลบค่ำกับตะเกียงน้ำมันและลูกธนูเสี่ยงทายในมักกะฮ์ยุคก่อนอิสลาม"
+        }
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "hubal-1",
+      "order": 1,
+      "free": true,
+      "entityIds": [
+        "hubal",
+        "civ-mecca",
+        "allat",
+        "aluzza",
+        "manat",
+        "wadd"
+      ]
+    },
+    {
+      "id": "hubal-2",
+      "order": 2,
+      "free": true,
+      "entityIds": [
+        "hubal",
+        "kahana",
+        "civ-mecca"
+      ]
+    },
+    {
+      "id": "hubal-3",
+      "order": 3,
+      "free": true,
+      "entityIds": [
+        "hubal",
+        "civ-mecca"
+      ]
+    },
+    {
+      "id": "hubal-4",
+      "order": 4,
+      "free": true,
+      "entityIds": [
+        "hubal",
+        "allat",
+        "aluzza",
+        "manat",
+        "wadd"
+      ]
+    }
+  ]
+}

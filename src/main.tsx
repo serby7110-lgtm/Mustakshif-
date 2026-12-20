@@ -9,7 +9,14 @@ import { getAllEntries } from './data/seed';
 import { getAllCivilizations } from './data/civTypes';
 import { DEEP_STORIES } from './data/storyTypes';
 import { validateEntitiesAndContent } from './content/entityValidation';
+import {
+  clearHookErrorReloadAttempt,
+  clearLazyReloadGuard,
+  hasErrorBoundaryTriggeredInSession,
+  registerReactInstance,
+} from './utils/cacheRecovery';
 
+registerReactInstance(React);
 console.log('[Mustakshif] React.version:', React.version);
 initErrorLogger();
 
@@ -49,4 +56,12 @@ if (import.meta.env?.DEV) {
 const rootEl = document.getElementById('root');
 if (rootEl) {
   createRoot(rootEl).render(<App />);
+  if (typeof window !== 'undefined') {
+    window.setTimeout(() => {
+      if (!hasErrorBoundaryTriggeredInSession()) {
+        clearHookErrorReloadAttempt();
+        clearLazyReloadGuard();
+      }
+    }, 5000);
+  }
 }

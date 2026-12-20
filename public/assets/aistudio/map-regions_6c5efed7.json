@@ -1,0 +1,387 @@
+{
+ "version": 2,
+ "note": "كل منطقة = صفحة ميني ماب مستقلة بحدودها. الإحداثيات تقريبية. لا خريطة عالم. نقاط القصص تُقرأ من mapPoints في الحزم وتُوزَّع على الصفحة التي تقع داخل bounds.",
+ "pagesOrder": [
+  "hijaz",
+  "sham",
+  "yemen",
+  "najd-iraq"
+ ],
+ "regions": [
+  {
+   "id": "hijaz",
+   "name": {
+    "ar": "الحجاز وشمال الجزيرة",
+    "en": "Hijaz & North Arabia"
+   },
+   "bounds": {
+    "south": 17.0,
+    "west": 34.0,
+    "north": 30.5,
+    "east": 44.0
+   },
+   "places": [
+    {
+     "id": "mecca",
+     "name": {
+      "ar": "مكة",
+      "en": "Mecca"
+     },
+     "lat": 21.3891,
+     "lng": 39.8579
+    },
+    {
+     "id": "medina",
+     "name": {
+      "ar": "المدينة (يثرب)",
+      "en": "Medina (Yathrib)"
+     },
+     "lat": 24.4672,
+     "lng": 39.6111
+    },
+    {
+     "id": "taif",
+     "name": {
+      "ar": "الطائف",
+      "en": "Ta'if"
+     },
+     "lat": 21.2703,
+     "lng": 40.4158
+    },
+    {
+     "id": "tayma",
+     "name": {
+      "ar": "تيماء",
+      "en": "Tayma"
+     },
+     "lat": 27.63,
+     "lng": 38.55
+    },
+    {
+     "id": "dumat",
+     "name": {
+      "ar": "دومة الجندل",
+      "en": "Dumat al-Jandal"
+     },
+     "lat": 29.81,
+     "lng": 39.87
+    },
+    {
+     "id": "khaybar",
+     "name": {
+      "ar": "خيبر",
+      "en": "Khaybar"
+     },
+     "lat": 25.6944,
+     "lng": 39.2918
+    },
+    {
+     "id": "hijaz-road",
+     "name": {
+      "ar": "طريق الحجاز (دروب البخور)",
+      "en": "Hijaz incense road"
+     },
+     "lat": 20.0,
+     "lng": 41.0
+    },
+    {
+     "id": "najran-n",
+     "name": {
+      "ar": "نجران",
+      "en": "Najran"
+     },
+     "lat": 17.49,
+     "lng": 44.13
+    }
+   ]
+  },
+  {
+   "id": "sham",
+   "name": {
+    "ar": "الشام",
+    "en": "The Levant"
+   },
+   "bounds": {
+    "south": 29.0,
+    "west": 34.0,
+    "north": 37.5,
+    "east": 42.5
+   },
+   "places": [
+    {
+     "id": "damascus",
+     "name": {
+      "ar": "دمشق",
+      "en": "Damascus"
+     },
+     "lat": 33.5138,
+     "lng": 36.2765
+    },
+    {
+     "id": "jerusalem",
+     "name": {
+      "ar": "القدس",
+      "en": "Jerusalem"
+     },
+     "lat": 31.7683,
+     "lng": 35.2137
+    },
+    {
+     "id": "aleppo",
+     "name": {
+      "ar": "حلب",
+      "en": "Aleppo"
+     },
+     "lat": 36.2021,
+     "lng": 37.1343
+    },
+    {
+     "id": "homs",
+     "name": {
+      "ar": "حمص",
+      "en": "Homs"
+     },
+     "lat": 34.7324,
+     "lng": 36.7137
+    },
+    {
+     "id": "amman",
+     "name": {
+      "ar": "عمّان (البلقاء)",
+      "en": "Amman"
+     },
+     "lat": 31.9454,
+     "lng": 35.9284
+    },
+    {
+     "id": "palmyra",
+     "name": {
+      "ar": "تدمر",
+      "en": "Palmyra"
+     },
+     "lat": 34.55,
+     "lng": 38.27
+    },
+    {
+     "id": "bosra",
+     "name": {
+      "ar": "بصرى",
+      "en": "Bosra"
+     },
+     "lat": 32.5183,
+     "lng": 36.4817
+    },
+    {
+     "id": "ghassan",
+     "name": {
+      "ar": "الجابية (الغساسنة)",
+      "en": "Jabiya (Ghassanids)"
+     },
+     "lat": 32.9,
+     "lng": 36.0
+    }
+   ]
+  },
+  {
+   "id": "yemen",
+   "name": {
+    "ar": "اليمن والجنوب",
+    "en": "Yemen & the South"
+   },
+   "bounds": {
+    "south": 11.0,
+    "west": 41.5,
+    "north": 19.0,
+    "east": 56.0
+   },
+   "places": [
+    {
+     "id": "azal",
+     "name": {
+      "ar": "أزال (صنعاء)",
+      "en": "Azal (Sana'a)"
+     },
+     "lat": 15.3694,
+     "lng": 44.191
+    },
+    {
+     "id": "marib",
+     "name": {
+      "ar": "مأرب",
+      "en": "Marib"
+     },
+     "lat": 15.4543,
+     "lng": 45.3265
+    },
+    {
+     "id": "jawf",
+     "name": {
+      "ar": "الجوف",
+      "en": "Al-Jawf"
+     },
+     "lat": 16.1667,
+     "lng": 44.7833
+    },
+    {
+     "id": "shabwa",
+     "name": {
+      "ar": "شبوة",
+      "en": "Shabwa"
+     },
+     "lat": 15.28,
+     "lng": 47.0
+    },
+    {
+     "id": "hadramawt",
+     "name": {
+      "ar": "حضرموت (شبام)",
+      "en": "Hadramawt"
+     },
+     "lat": 15.9267,
+     "lng": 48.6266
+    },
+    {
+     "id": "hud",
+     "name": {
+      "ar": "موضع قبر هود (تقليد)",
+      "en": "Traditional site of Hud's tomb"
+     },
+     "lat": 15.8,
+     "lng": 49.5
+    },
+    {
+     "id": "aden",
+     "name": {
+      "ar": "عدن",
+      "en": "Aden"
+     },
+     "lat": 12.7855,
+     "lng": 45.0187
+    },
+    {
+     "id": "mandab",
+     "name": {
+      "ar": "باب المندب",
+      "en": "Bab al-Mandab"
+     },
+     "lat": 12.6667,
+     "lng": 43.3333
+    },
+    {
+     "id": "tihama",
+     "name": {
+      "ar": "تهامة (الحديدة)",
+      "en": "Tihama"
+     },
+     "lat": 14.7979,
+     "lng": 42.954
+    },
+    {
+     "id": "taiz",
+     "name": {
+      "ar": "السراة (تعز)",
+      "en": "Sarawat (Taiz)"
+     },
+     "lat": 13.5795,
+     "lng": 44.0209
+    },
+    {
+     "id": "ahqaf",
+     "name": {
+      "ar": "الأحقاف",
+      "en": "Al-Ahqaf"
+     },
+     "lat": 18.0,
+     "lng": 50.0
+    },
+    {
+     "id": "dhofar",
+     "name": {
+      "ar": "ظفار",
+      "en": "Dhofar"
+     },
+     "lat": 17.0151,
+     "lng": 54.0924
+    },
+    {
+     "id": "najran-y",
+     "name": {
+      "ar": "نجران",
+      "en": "Najran"
+     },
+     "lat": 17.49,
+     "lng": 44.13
+    }
+   ]
+  },
+  {
+   "id": "najd-iraq",
+   "name": {
+    "ar": "نجد والعراق",
+    "en": "Najd & Mesopotamia"
+   },
+   "bounds": {
+    "south": 22.0,
+    "west": 41.0,
+    "north": 34.5,
+    "east": 52.0
+   },
+   "places": [
+    {
+     "id": "babylon",
+     "name": {
+      "ar": "بابل",
+      "en": "Babylon"
+     },
+     "lat": 32.5364,
+     "lng": 44.4208
+    },
+    {
+     "id": "hira",
+     "name": {
+      "ar": "الحيرة",
+      "en": "Al-Hira"
+     },
+     "lat": 31.95,
+     "lng": 44.4
+    },
+    {
+     "id": "najd",
+     "name": {
+      "ar": "نجد",
+      "en": "Najd"
+     },
+     "lat": 25.0,
+     "lng": 45.0
+    },
+    {
+     "id": "yamama",
+     "name": {
+      "ar": "اليمامة",
+      "en": "Al-Yamama"
+     },
+     "lat": 24.15,
+     "lng": 47.3
+    },
+    {
+     "id": "euphrates",
+     "name": {
+      "ar": "سهل الفرات",
+      "en": "Euphrates plain"
+     },
+     "lat": 32.0,
+     "lng": 44.5
+    },
+    {
+     "id": "hajar",
+     "name": {
+      "ar": "هَجَر والبحرين",
+      "en": "Hajar & Bahrain"
+     },
+     "lat": 25.38,
+     "lng": 49.59
+    }
+   ]
+  }
+ ]
+}

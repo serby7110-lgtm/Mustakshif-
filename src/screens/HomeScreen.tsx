@@ -37,6 +37,7 @@ import { Tag, TagVariant } from '../components/primitives/Tag';
 import { SectionTitle } from '../components/primitives/SectionTitle';
 import { Logo } from '../components/primitives/Logo';
 import { LockedHeroImage, PartialPill, PremiumPill } from '../components/primitives/LockedMediaBadges';
+import { HeroPortraitBadge } from '../components/reader/HeroPortraitBadge';
 import { MythEntry, MythCategory } from '../data/types';
 import { MYTH_ENTRIES, getAllEntries, getEntriesByCategory, getEntryById } from '../data/seed';
 import { ContentRepo } from '../data/contentRepo';
@@ -909,37 +910,39 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setSearchQuery('');
-                                  onSelectEntry(entry, ch.order - 1, 0);
+                                  onSelectEntry(entry, ch.chapterIndex, 0);
                                 }}
                                 style={{ color: tokens.textPrimary }}
                                 className="font-bold hover:underline text-start cursor-pointer"
                               >
-                                {ch.order}. {ch.title}
+                                {ch.chapterIndex + 1}. {ch.title}
                               </button>
-                              <div className="flex items-center gap-1 flex-wrap">
-                                {ch.parts.map((part) => (
-                                  <button
-                                    key={`${ch.id}-${part.id}`}
-                                    type="button"
-                                    data-testid={`home-search-part-${ch.id}-${part.id}`}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      setSearchQuery('');
-                                      onSelectEntry(entry, ch.order - 1, 0, part.id);
-                                    }}
-                                    style={{
-                                      backgroundColor: tokens.surface,
-                                      borderColor: tokens.border,
-                                      color: tokens.deepAccent,
-                                    }}
-                                    className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
-                                  >
-                                    {part.id === 'emotional'
-                                      ? t('story.partEmotional')
-                                      : t('story.partSira')}
-                                  </button>
-                                ))}
-                              </div>
+                              {ch.parts.length > 0 && (
+                                <div className="flex items-center gap-1 flex-wrap">
+                                  {ch.parts.map((part) => (
+                                    <button
+                                      key={`${ch.id}-${part.id}`}
+                                      type="button"
+                                      data-testid={`home-search-part-${ch.id}-${part.id}`}
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        setSearchQuery('');
+                                        onSelectEntry(entry, ch.chapterIndex, 0, part.id);
+                                      }}
+                                      style={{
+                                        backgroundColor: tokens.surface,
+                                        borderColor: tokens.border,
+                                        color: tokens.deepAccent,
+                                      }}
+                                      className="px-2 py-0.5 rounded-lg border text-[10px] font-semibold hover:opacity-85 cursor-pointer"
+                                    >
+                                      {part.id === 'emotional'
+                                        ? t('story.partEmotional')
+                                        : t('story.partSira')}
+                                    </button>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
@@ -1427,15 +1430,25 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
                   style={{ borderColor: tokens.borderSubtle, backgroundColor: tokens.surface }}
                   className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border"
                 >
-                  <LockedHeroImage
-                    src={item.image}
-                    alt={item.title[lang] || item.title.ar}
-                    entityId={item.id}
-                    galleryItems={explorerGalleryItems}
-                    entityType={item.type === 'story' ? 'hero' : item.type === 'cosmology' ? 'concept' : 'creature'}
-                    isLocked={isLocked}
-                    compact
-                  />
+                  {item.id === 'yarub-ibn-qahtan' && !item.image ? (
+                    <HeroPortraitBadge
+                      variant="cover"
+                      heroPortraitId="yarub-hero"
+                      label={item.title[lang] || item.title.ar}
+                      placeholderText="قريباً"
+                      className="w-full h-full"
+                    />
+                  ) : (
+                    <LockedHeroImage
+                      src={item.image}
+                      alt={item.title[lang] || item.title.ar}
+                      entityId={item.id}
+                      galleryItems={explorerGalleryItems}
+                      entityType={item.type === 'story' ? 'hero' : item.type === 'cosmology' ? 'concept' : 'creature'}
+                      isLocked={isLocked}
+                      compact
+                    />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0 space-y-1">
                   <div className="flex items-center gap-1.5 flex-wrap">

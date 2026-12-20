@@ -604,8 +604,10 @@ export function buildChapterTtsPlan(params: {
   chapterTitle?: string;
   chunkChars?: number;
   includeNotes?: boolean;
+  includeVerses?: boolean;
 }): ChapterTtsPlan {
   const includeNotes = Boolean(params.includeNotes);
+  const includeVerses = params.includeVerses !== false;
   const candidates: CandidateParagraph[] = [];
   let skippedQuranCount = 0;
 
@@ -640,10 +642,20 @@ export function buildChapterTtsPlan(params: {
       return;
     }
 
+    if (block.type === 'verse') {
+      const hasLines = Array.isArray(block.lines) && block.lines.some((l) => typeof l === 'string' && l.trim().length > 0);
+      const isAllowedSlot = block.id !== undefined || block.verified === false ? block.verified === true : true;
+      if (!includeVerses || !hasLines || !isAllowedSlot) {
+        return;
+      }
+    }
+
     const raw =
       block.type === 'verse'
         ? block.lines.map((l) => l.trim()).filter(Boolean).join('\n')
-        : block.text;
+        : block.text
+            .replace(/\[QURAN[^\]]*\]/gi, ' ')
+            .replace(/\[NOTE\]/gi, ' ');
     const cleaned = sanitizeTtsText(raw);
     if (!cleaned) return;
 
@@ -912,7 +924,10 @@ export function buildGeminiStoryQueue(
     const rawText = sanitizeTtsText(
       block.type === 'verse'
         ? block.lines.map((l) => l.trim()).filter(Boolean).join('\n')
-        : block.text.trim()
+        : block.text
+            .replace(/\[QURAN[^\]]*\]/gi, ' ')
+            .replace(/\[NOTE\]/gi, ' ')
+            .trim()
     );
     if (!rawText) return;
 

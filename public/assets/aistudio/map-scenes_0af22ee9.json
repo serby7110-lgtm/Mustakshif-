@@ -1,0 +1,925 @@
+{
+ "version": 1,
+ "note": "Province borders are STYLIZED (Voronoi cells around the capitals, clipped to land), not historical borders. All coordinates are approximate.",
+ "palette": [
+  "#c9a66b",
+  "#8fa98a",
+  "#b98a7a",
+  "#7f9bb3",
+  "#c7b56a",
+  "#a58fb5",
+  "#d1946a",
+  "#7fae9e",
+  "#b7a07d",
+  "#9aa7c7",
+  "#c58f9a",
+  "#a8b56e"
+ ],
+ "scenes": [
+  {
+   "id": "arabia-pre-islam",
+   "name": {
+    "ar": "جزيرة العرب قبل الإسلام",
+    "en": "Arabia before Islam"
+   },
+   "defaultView": {
+    "lat": 23.5,
+    "lng": 45.0,
+    "zoom": 4.2
+   },
+   "provinces": [
+    {
+     "id": "himyar",
+     "name": {
+      "ar": "حِمْيَر",
+      "en": "Himyar"
+     },
+     "capital": {
+      "name": {
+       "ar": "ظفار",
+       "en": "Zafar"
+      },
+      "lat": 14.2,
+      "lng": 44.4
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "saba",
+     "name": {
+      "ar": "سبأ (مأرب)",
+      "en": "Saba (Marib)"
+     },
+     "capital": {
+      "name": {
+       "ar": "مأرب",
+       "en": "Marib"
+      },
+      "lat": 15.4543,
+      "lng": 45.3265
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "hadramawt",
+     "name": {
+      "ar": "حضرموت",
+      "en": "Hadramawt"
+     },
+     "capital": {
+      "name": {
+       "ar": "شبام",
+       "en": "Shibam"
+      },
+      "lat": 15.9267,
+      "lng": 48.6266
+     },
+     "approximate": true
+    },
+    {
+     "id": "najran",
+     "name": {
+      "ar": "نجران",
+      "en": "Najran"
+     },
+     "capital": {
+      "name": {
+       "ar": "نجران",
+       "en": "Najran"
+      },
+      "lat": 17.49,
+      "lng": 44.13
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "hijaz",
+     "name": {
+      "ar": "الحجاز (مكة)",
+      "en": "Hijaz (Mecca)"
+     },
+     "capital": {
+      "name": {
+       "ar": "مكة",
+       "en": "Mecca"
+      },
+      "lat": 21.3891,
+      "lng": 39.8579
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "yathrib",
+     "name": {
+      "ar": "يثرب",
+      "en": "Yathrib"
+     },
+     "capital": {
+      "name": {
+       "ar": "يثرب",
+       "en": "Yathrib"
+      },
+      "lat": 24.4672,
+      "lng": 39.6111
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "najd",
+     "name": {
+      "ar": "نجد",
+      "en": "Najd"
+     },
+     "capital": {
+      "name": {
+       "ar": "نجد (تقريبي)",
+       "en": "Najd (approx.)"
+      },
+      "lat": 25.0,
+      "lng": 45.0
+     },
+     "approximate": true,
+     "storyIds": [
+      "kulayb-wail"
+     ]
+    },
+    {
+     "id": "yamama",
+     "name": {
+      "ar": "اليمامة",
+      "en": "al-Yamama"
+     },
+     "capital": {
+      "name": {
+       "ar": "جوّ اليمامة",
+       "en": "Jaw al-Yamama"
+      },
+      "lat": 24.15,
+      "lng": 47.3
+     },
+     "approximate": true,
+     "storyIds": [
+      "tubba-al-yamani"
+     ]
+    },
+    {
+     "id": "hajar",
+     "name": {
+      "ar": "هَجَر والبحرين",
+      "en": "Hajar and Bahrain"
+     },
+     "capital": {
+      "name": {
+       "ar": "الأحساء",
+       "en": "al-Ahsa"
+      },
+      "lat": 25.38,
+      "lng": 49.59
+     },
+     "approximate": true
+    },
+    {
+     "id": "oman",
+     "name": {
+      "ar": "عُمان (مَزون)",
+      "en": "Oman (Mazun)"
+     },
+     "capital": {
+      "name": {
+       "ar": "صحار",
+       "en": "Sohar"
+      },
+      "lat": 24.35,
+      "lng": 56.71
+     },
+     "approximate": true
+    },
+    {
+     "id": "tayma",
+     "name": {
+      "ar": "تيماء",
+      "en": "Tayma"
+     },
+     "capital": {
+      "name": {
+       "ar": "تيماء",
+       "en": "Tayma"
+      },
+      "lat": 27.63,
+      "lng": 38.55
+     },
+     "approximate": true
+    },
+    {
+     "id": "dumat",
+     "name": {
+      "ar": "دومة الجندل",
+      "en": "Dumat al-Jandal"
+     },
+     "capital": {
+      "name": {
+       "ar": "دومة الجندل",
+       "en": "Dumat al-Jandal"
+      },
+      "lat": 29.81,
+      "lng": 39.87
+     },
+     "approximate": true
+    },
+    {
+     "id": "hira",
+     "name": {
+      "ar": "الحيرة (اللخميون)",
+      "en": "al-Hira (Lakhmids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "الحيرة",
+       "en": "al-Hira"
+      },
+      "lat": 31.95,
+      "lng": 44.4
+     },
+     "approximate": true
+    },
+    {
+     "id": "ghassan",
+     "name": {
+      "ar": "الشام (الغساسنة)",
+      "en": "Syria (Ghassanids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "بصرى",
+       "en": "Bosra"
+      },
+      "lat": 32.52,
+      "lng": 36.48
+     },
+     "approximate": true
+    },
+    {
+     "id": "sasanian",
+     "name": {
+      "ar": "فارس الساسانية",
+      "en": "Sasanian Persia"
+     },
+     "capital": {
+      "name": {
+       "ar": "طيسفون",
+       "en": "Ctesiphon"
+      },
+      "lat": 33.09,
+      "lng": 44.58
+     },
+     "approximate": true
+    },
+    {
+     "id": "byz-egypt",
+     "name": {
+      "ar": "مصر البيزنطية",
+      "en": "Byzantine Egypt"
+     },
+     "capital": {
+      "name": {
+       "ar": "الإسكندرية",
+       "en": "Alexandria"
+      },
+      "lat": 31.2001,
+      "lng": 29.9187
+     },
+     "approximate": true
+    },
+    {
+     "id": "aksum",
+     "name": {
+      "ar": "أكسوم (الحبشة)",
+      "en": "Aksum"
+     },
+     "capital": {
+      "name": {
+       "ar": "أكسوم",
+       "en": "Aksum"
+      },
+      "lat": 14.12,
+      "lng": 38.72
+     },
+     "approximate": true
+    }
+   ],
+   "routes": []
+  },
+  {
+   "id": "ibn-battuta-world",
+   "name": {
+    "ar": "عالم ابن بطوطة (القرن 14م)",
+    "en": "Ibn Battuta's World (14th c.)"
+   },
+   "defaultView": {
+    "lat": 28.0,
+    "lng": 45.0,
+    "zoom": 2.3
+   },
+   "provinces": [
+    {
+     "id": "marinid",
+     "name": {
+      "ar": "المغرب (المرينيون)",
+      "en": "Morocco (Marinids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "فاس",
+       "en": "Fez"
+      },
+      "lat": 34.0181,
+      "lng": -5.0078
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-1",
+      "ibnb-11",
+      "ibnb-13"
+     ]
+    },
+    {
+     "id": "zayyanid",
+     "name": {
+      "ar": "المغرب الأوسط (الزيانيون)",
+      "en": "Central Maghrib (Zayyanids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "تلمسان",
+       "en": "Tlemcen"
+      },
+      "lat": 34.878,
+      "lng": -1.315
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-2"
+     ]
+    },
+    {
+     "id": "hafsid",
+     "name": {
+      "ar": "إفريقية (الحفصيون)",
+      "en": "Ifriqiya (Hafsids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "تونس",
+       "en": "Tunis"
+      },
+      "lat": 36.8065,
+      "lng": 10.1815
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-2"
+     ]
+    },
+    {
+     "id": "mamluk-egypt",
+     "name": {
+      "ar": "مصر (المماليك)",
+      "en": "Egypt (Mamluks)"
+     },
+     "capital": {
+      "name": {
+       "ar": "القاهرة",
+       "en": "Cairo"
+      },
+      "lat": 30.0444,
+      "lng": 31.2357
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-3"
+     ]
+    },
+    {
+     "id": "mamluk-sham",
+     "name": {
+      "ar": "الشام (المماليك)",
+      "en": "Syria (Mamluks)"
+     },
+     "capital": {
+      "name": {
+       "ar": "دمشق",
+       "en": "Damascus"
+      },
+      "lat": 33.5138,
+      "lng": 36.2765
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-3",
+      "ibnb-11"
+     ]
+    },
+    {
+     "id": "hijaz14",
+     "name": {
+      "ar": "الحجاز",
+      "en": "Hijaz"
+     },
+     "capital": {
+      "name": {
+       "ar": "مكة",
+       "en": "Mecca"
+      },
+      "lat": 21.3891,
+      "lng": 39.8579
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-4"
+     ]
+    },
+    {
+     "id": "iraq",
+     "name": {
+      "ar": "العراق (الإيلخانيون)",
+      "en": "Iraq (Ilkhanate)"
+     },
+     "capital": {
+      "name": {
+       "ar": "بغداد",
+       "en": "Baghdad"
+      },
+      "lat": 33.3152,
+      "lng": 44.3661
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-4"
+     ]
+    },
+    {
+     "id": "persia",
+     "name": {
+      "ar": "فارس",
+      "en": "Persia"
+     },
+     "capital": {
+      "name": {
+       "ar": "شيراز",
+       "en": "Shiraz"
+      },
+      "lat": 29.5918,
+      "lng": 52.5837
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-4"
+     ]
+    },
+    {
+     "id": "yemen",
+     "name": {
+      "ar": "اليمن (الرسوليون)",
+      "en": "Yemen (Rasulids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "زبيد",
+       "en": "Zabid"
+      },
+      "lat": 14.1953,
+      "lng": 43.315
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-5"
+     ]
+    },
+    {
+     "id": "somali",
+     "name": {
+      "ar": "ساحل الصومال",
+      "en": "Somali coast"
+     },
+     "capital": {
+      "name": {
+       "ar": "مقديشو",
+       "en": "Mogadishu"
+      },
+      "lat": 2.0469,
+      "lng": 45.3182
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-5"
+     ]
+    },
+    {
+     "id": "swahili",
+     "name": {
+      "ar": "ساحل السواحل",
+      "en": "Swahili coast"
+     },
+     "capital": {
+      "name": {
+       "ar": "كِلوة",
+       "en": "Kilwa"
+      },
+      "lat": -8.9585,
+      "lng": 39.5183
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-5"
+     ]
+    },
+    {
+     "id": "hormuz",
+     "name": {
+      "ar": "هرمز وعُمان",
+      "en": "Hormuz and Oman"
+     },
+     "capital": {
+      "name": {
+       "ar": "هرمز",
+       "en": "Hormuz"
+      },
+      "lat": 27.06,
+      "lng": 56.46
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-5",
+      "ibnb-11"
+     ]
+    },
+    {
+     "id": "anatolia",
+     "name": {
+      "ar": "الأناضول",
+      "en": "Anatolia"
+     },
+     "capital": {
+      "name": {
+       "ar": "قونية",
+       "en": "Konya"
+      },
+      "lat": 37.8715,
+      "lng": 32.4846
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-6"
+     ]
+    },
+    {
+     "id": "horde",
+     "name": {
+      "ar": "القبيلة الذهبية",
+      "en": "Golden Horde"
+     },
+     "capital": {
+      "name": {
+       "ar": "سراي",
+       "en": "Sarai"
+      },
+      "lat": 48.56,
+      "lng": 46.18
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-6"
+     ]
+    },
+    {
+     "id": "byzantium",
+     "name": {
+      "ar": "بيزنطة",
+      "en": "Byzantium"
+     },
+     "capital": {
+      "name": {
+       "ar": "القسطنطينية",
+       "en": "Constantinople"
+      },
+      "lat": 41.0082,
+      "lng": 28.9784
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-6"
+     ]
+    },
+    {
+     "id": "khwarazm",
+     "name": {
+      "ar": "خوارزم",
+      "en": "Khwarazm"
+     },
+     "capital": {
+      "name": {
+       "ar": "أورغنج",
+       "en": "Urgench"
+      },
+      "lat": 42.3167,
+      "lng": 59.15
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-7"
+     ]
+    },
+    {
+     "id": "transoxiana",
+     "name": {
+      "ar": "ما وراء النهر",
+      "en": "Transoxiana"
+     },
+     "capital": {
+      "name": {
+       "ar": "بخارى",
+       "en": "Bukhara"
+      },
+      "lat": 39.7747,
+      "lng": 64.4286
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-7"
+     ]
+    },
+    {
+     "id": "khorasan",
+     "name": {
+      "ar": "خراسان وأفغانستان",
+      "en": "Khorasan and Afghanistan"
+     },
+     "capital": {
+      "name": {
+       "ar": "هراة",
+       "en": "Herat"
+      },
+      "lat": 34.3529,
+      "lng": 62.204
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-7"
+     ]
+    },
+    {
+     "id": "delhi",
+     "name": {
+      "ar": "سلطنة دلهي",
+      "en": "Delhi Sultanate"
+     },
+     "capital": {
+      "name": {
+       "ar": "دلهي",
+       "en": "Delhi"
+      },
+      "lat": 28.6139,
+      "lng": 77.209
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-8"
+     ]
+    },
+    {
+     "id": "deccan",
+     "name": {
+      "ar": "الدكن",
+      "en": "Deccan"
+     },
+     "capital": {
+      "name": {
+       "ar": "دولت آباد",
+       "en": "Daulatabad"
+      },
+      "lat": 19.9429,
+      "lng": 75.2131
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-8"
+     ]
+    },
+    {
+     "id": "malabar",
+     "name": {
+      "ar": "ملبار",
+      "en": "Malabar"
+     },
+     "capital": {
+      "name": {
+       "ar": "قاليقوط",
+       "en": "Calicut"
+      },
+      "lat": 11.2588,
+      "lng": 75.7804
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-9"
+     ]
+    },
+    {
+     "id": "maldives",
+     "name": {
+      "ar": "المالديف",
+      "en": "Maldives"
+     },
+     "capital": {
+      "name": {
+       "ar": "ماليه",
+       "en": "Malé"
+      },
+      "lat": 4.1755,
+      "lng": 73.5093
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-9"
+     ]
+    },
+    {
+     "id": "bengal",
+     "name": {
+      "ar": "البنغال",
+      "en": "Bengal"
+     },
+     "capital": {
+      "name": {
+       "ar": "سلهت",
+       "en": "Sylhet"
+      },
+      "lat": 24.8949,
+      "lng": 91.8687
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-9"
+     ]
+    },
+    {
+     "id": "sumatra",
+     "name": {
+      "ar": "سومطرة",
+      "en": "Sumatra"
+     },
+     "capital": {
+      "name": {
+       "ar": "سمودرا باساي",
+       "en": "Samudra Pasai"
+      },
+      "lat": 5.1833,
+      "lng": 97.15
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-9"
+     ]
+    },
+    {
+     "id": "china-south",
+     "name": {
+      "ar": "الصين الجنوبية (اليوان)",
+      "en": "Southern China (Yuan)"
+     },
+     "capital": {
+      "name": {
+       "ar": "زايتون",
+       "en": "Quanzhou"
+      },
+      "lat": 24.8741,
+      "lng": 118.6759
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-10"
+     ]
+    },
+    {
+     "id": "china-north",
+     "name": {
+      "ar": "الصين الشمالية (اليوان)",
+      "en": "Northern China (Yuan)"
+     },
+     "capital": {
+      "name": {
+       "ar": "خان بالق",
+       "en": "Khanbaliq"
+      },
+      "lat": 39.9042,
+      "lng": 116.4074
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-10"
+     ]
+    },
+    {
+     "id": "nasrid",
+     "name": {
+      "ar": "الأندلس (بنو نصر)",
+      "en": "Andalusia (Nasrids)"
+     },
+     "capital": {
+      "name": {
+       "ar": "غرناطة",
+       "en": "Granada"
+      },
+      "lat": 37.1773,
+      "lng": -3.5986
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-12"
+     ]
+    },
+    {
+     "id": "sijilmasa",
+     "name": {
+      "ar": "سجلماسة والصحراء",
+      "en": "Sijilmasa and the Sahara"
+     },
+     "capital": {
+      "name": {
+       "ar": "سجلماسة",
+       "en": "Sijilmasa"
+      },
+      "lat": 31.28,
+      "lng": -4.28
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-12"
+     ]
+    },
+    {
+     "id": "mali",
+     "name": {
+      "ar": "مالي",
+      "en": "Mali"
+     },
+     "capital": {
+      "name": {
+       "ar": "ولاتة",
+       "en": "Walata"
+      },
+      "lat": 17.3,
+      "lng": -7.02
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-12"
+     ]
+    },
+    {
+     "id": "songhai",
+     "name": {
+      "ar": "تمبكتو وغاو",
+      "en": "Timbuktu and Gao"
+     },
+     "capital": {
+      "name": {
+       "ar": "تمبكتو",
+       "en": "Timbuktu"
+      },
+      "lat": 16.7666,
+      "lng": -3.0026
+     },
+     "approximate": true,
+     "chapterIds": [
+      "ibnb-12"
+     ]
+    }
+   ],
+   "routes": [
+    {
+     "id": "ibn-battuta-route",
+     "storyId": "ibn-battuta-rihla",
+     "source": "pack.mapPoints",
+     "orderBy": "chapter.order",
+     "style": "dashed-gold"
+    }
+   ]
+  }
+ ]
+}

@@ -993,6 +993,98 @@ export function getLocalizedEntry(entry: MythEntry, lang: AppLang): LocalizedMyt
     };
   }
 
+  if (entry.id === 'hubal-story') {
+    const titles: Record<AppLang, string> = {
+      ar: 'هُبل: أخبار الصنم الأعظم في الكعبة',
+      en: 'Hubal: Reports of the Chief Idol of the Kaaba',
+      id: "Hubal: Riwayat Berhala Utama di Ka'bah",
+      th: 'ฮุบัล: บันทึกเรื่องราวเทวรูปสำคัญแห่งกะอ์บะฮ์',
+    };
+    const regions: Record<AppLang, string> = {
+      ar: 'مكة المكرمة وشبه الجزيرة العربية',
+      en: 'Makkah and the Arabian Peninsula',
+      id: 'Makkah dan Jazirah Arab',
+      th: 'มักกะฮ์และคาบสมุทรอาหรับ',
+    };
+    const summaries: Record<AppLang, string> = {
+      ar: 'أخبار هُبل كما وردت في كتب الأصنام والسيرة والتاريخ، من رواية مجيئه إلى الكعبة وقداح الاستقسام ونذر عبد المطلب إلى يوم أُحد ويوم فتح مكة، دون تخيّل أدبي.',
+      en: 'Classical reports of Hubal as recorded in Kitab al-Asnam, the Sirah, and early histories: its placement in the Kaaba, divining arrows, Abd al-Muttalib’s vow, Uhud, and the Conquest of Makkah.',
+      id: "Riwayat klasik tentang Hubal dalam Kitab al-Asnam, Sirah, dan tarikh: penempatannya di Ka'bah, anak panah undian, nazar Abdul Muthalib, Perang Uhud, hingga Penaklukan Makkah.",
+      th: 'บันทึกคลาสสิกเกี่ยวกับฮุบัลในกิตาบ อัลอัศนาม ซีเราะฮ์ และประวัติศาสตร์ยุคต้น ตั้งแต่เรื่องเล่าการตั้งไว้ในกะอ์บะฮ์ ลูกธนูเสี่ยงทาย คำบนบานของอับดุลมุฏเฏาะลิบ ศึกอุฮุด จนถึงวันพิชิตมักกะฮ์',
+    };
+    const typeLabels: Record<AppLang, string> = {
+      ar: 'تاريخ وأخبار العرب',
+      en: 'Arab History & Akhbar',
+      id: 'Sejarah & Akhbar Arab',
+      th: 'ประวัติศาสตร์และบันทึกอัคบารอาหรับ',
+    };
+    const localizedSourcesByLang: Record<AppLang, MythSource[]> = {
+      ar: entry.sources,
+      en: [
+        { title: 'Kitab al-Asnam (Book of Idols)', author: 'Hisham ibn al-Kalbi', year: 'd. 204 AH' },
+        { title: 'Al-Sirah al-Nabawiyyah', author: 'Ibn Hisham', year: 'd. 218 AH' },
+        { title: 'Tarikh al-Rusul wa al-Muluk', author: 'Abu Ja‘far al-Tabari', year: 'd. 310 AH' },
+        { title: 'Sahih al-Bukhari', author: 'Muhammad ibn Isma‘il al-Bukhari', year: 'd. 256 AH' },
+      ],
+      id: [
+        { title: 'Kitab al-Asnam', author: 'Hisyam bin al-Kalbi', year: 'w. 204 H' },
+        { title: 'Al-Sirah al-Nabawiyyah', author: 'Ibnu Hisyam', year: 'w. 218 H' },
+        { title: 'Tarikh al-Rusul wa al-Muluk', author: 'Abu Ja‘far al-Tabari', year: 'w. 310 H' },
+        { title: 'Shahih al-Bukhari', author: 'Muhammad bin Isma‘il al-Bukhari', year: 'w. 256 H' },
+      ],
+      th: [
+        { title: 'กิตาบ อัลอัศนาม', author: 'ฮิชาม อิบน์ อัลกัลบี', year: 'ฮ.ศ. 204' },
+        { title: 'อัสซีเราะฮ์ อันนะบะวียะฮ์', author: 'อิบน์ ฮิชาม', year: 'ฮ.ศ. 218' },
+        { title: 'ตารีค อัรเราะซูล วัลมุลูค', author: 'อัฏเฏาะบะรี', year: 'ฮ.ศ. 310' },
+        { title: 'เศาะฮีฮ์ อัลบุคอรี', author: 'อัลบุคอรี', year: 'ฮ.ศ. 256' },
+      ],
+    };
+    const localizedTimelineByLang: Record<AppLang, MythTimelinePoint[]> = {
+      ar: entry.timeline,
+      en: [
+        {
+          era: 'جاهلية',
+          note: 'Reports of Hubal being placed inside the Kaaba in Makkah, the seven divining arrows (azlam), and Abd al-Muttalib’s vow concerning Abdullah.',
+        },
+        {
+          era: 'صدر الإسلام (3 هـ – 8 هـ)',
+          note: 'Mentioned in accounts of the Battle of Uhud (3 AH) and removed during the Conquest of Makkah (8 AH / 630 CE).',
+        },
+      ],
+      id: [
+        {
+          era: 'جاهلية',
+          note: "Riwayat penempatan Hubal di dalam Ka'bah di Makkah, tujuh anak panah undian (azlam), dan nazar Abdul Muthalib tentang Abdullah.",
+        },
+        {
+          era: 'صدر الإسلام (3 هـ – 8 هـ)',
+          note: 'Disebut dalam riwayat Perang Uhud (3 H) dan dihancurkan pada Penaklukan Makkah (8 H / 630 M).',
+        },
+      ],
+      th: [
+        {
+          era: 'جاهلية',
+          note: 'รายงานการตั้งฮุบัลไว้ในกะอ์บะฮ์ ลูกธนูเสี่ยงทายทั้งเจ็ด (อัซลาม) และคำบนบานของอับดุลมุฏเฏาะลิบเกี่ยวกับอับดุลลอฮ์',
+        },
+        {
+          era: 'صدر الإسلام (3 هـ – 8 هـ)',
+          note: 'ปรากฏชื่อในรายงานศึกอุฮุด (ฮ.ศ. 3) และถูกทำลายในวันพิชิตมักกะฮ์ (ฮ.ศ. 8 / ค.ศ. 630)',
+        },
+      ],
+    };
+    return {
+      ...entry,
+      name: titles[lang] || entry.name,
+      typeLabel: typeLabels[lang] || entry.typeLabel,
+      entryType: typeLabels[lang] || entry.entryType,
+      region: regions[lang] || entry.region,
+      summary: summaries[lang] || entry.summary,
+      timeline: localizedTimelineByLang[lang] || entry.timeline,
+      sources: localizedSourcesByLang[lang] || entry.sources,
+      hasMissingTranslation: false,
+    };
+  }
+
   if (lang === 'ar') return entry;
 
   const canonicalId = resolveCanonicalId(entry.id);

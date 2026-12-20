@@ -59,11 +59,16 @@ import amrArJson from './stories/amr/ar.json';
 import amrEnJson from './stories/amr/en.json';
 import amrIdJson from './stories/amr/id.json';
 import amrThJson from './stories/amr/th.json';
-import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
-import kulaybWailArJson from './stories/kulayb-wail/ar.json';
-import kulaybWailEnJson from './stories/kulayb-wail/en.json';
-import kulaybWailIdJson from './stories/kulayb-wail/id.json';
-import kulaybWailThJson from './stories/kulayb-wail/th.json';
+import hubalStoryMetaJson from './stories/hubal-story/meta.json';
+import hubalStoryArJson from './stories/hubal-story/ar.json';
+import hubalStoryEnJson from './stories/hubal-story/en.json';
+import hubalStoryIdJson from './stories/hubal-story/id.json';
+import hubalStoryThJson from './stories/hubal-story/th.json';
+import alLatMetaJson from './stories/al-lat/meta.json';
+import alLatArJson from './stories/al-lat/ar.json';
+import alLatEnJson from './stories/al-lat/en.json';
+import alLatIdJson from './stories/al-lat/id.json';
+import alLatThJson from './stories/al-lat/th.json';
 import { PUBLIC_DOMAIN_STORIES } from './publicDomainStories';
 import { CREATURES_CATALOG } from './creaturesCatalog';
 import {
@@ -567,15 +572,27 @@ export function validateEntitiesAndContent(overrides?: Partial<ValidationInput>)
         },
       },
       {
-        id: 'kulayb-wail',
-        image: resolveStoryCoverImage('kulayb-wail', '/images/stories/kulayb-wail.webp', imageHashes),
-        titles: (kulaybWailMetaJson as { titles?: Partial<Record<AppLang, string>> }).titles,
-        chapters: (kulaybWailMetaJson as { chapters?: Array<{ id: string; entityIds?: string[] }> }).chapters,
+        id: 'hubal-story',
+        image: resolveStoryCoverImage('hubal-story', '/images/stories/hubal-story.webp', imageHashes),
+        titles: (hubalStoryMetaJson as { titles?: Partial<Record<AppLang, string>> }).titles,
+        chapters: (hubalStoryMetaJson as { chapters?: Array<{ id: string; entityIds?: string[] }> }).chapters,
         bundles: {
-          ar: kulaybWailArJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
-          en: kulaybWailEnJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
-          id: kulaybWailIdJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
-          th: kulaybWailThJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          ar: hubalStoryArJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          en: hubalStoryEnJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          id: hubalStoryIdJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          th: hubalStoryThJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+        },
+      },
+      {
+        id: 'al-lat',
+        image: '',
+        titles: (alLatMetaJson as { titles?: Partial<Record<AppLang, string>> }).titles,
+        chapters: (alLatMetaJson as { chapters?: Array<{ id: string; entityIds?: string[] }> }).chapters,
+        bundles: {
+          ar: alLatArJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          en: alLatEnJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          id: alLatIdJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
+          th: alLatThJson as unknown as { chapters?: Record<string, { title?: string; content?: Array<{ text?: string; lines?: string[] }> }> },
         },
       },
     ];

@@ -115,10 +115,21 @@
       "th": "อัลลาต"
     },
     "aliases": {
-      "ar": [],
-      "en": [],
-      "id": [],
-      "th": []
+      "ar": [
+        "اللات",
+        "ربّة ثقيف"
+      ],
+      "en": [
+        "Allat",
+        "Al-Lat"
+      ],
+      "id": [
+        "Allat",
+        "Al-Lat"
+      ],
+      "th": [
+        "อัลลาต"
+      ]
     },
     "cultures": [
       "arabian"
@@ -2865,7 +2876,7 @@
     "cultures": [
       "indian_ocean"
     ],
-    "image": "",
+    "image": "/images/entities/island-of-the-hairy-ones.webp",
     "related": [
       "hairy-dwarfs",
       "island-ogre",
@@ -4180,7 +4191,7 @@
       "arabian",
       "Arabic (Pre-Islamic Arabia, Tayma)"
     ],
-    "image": "",
+    "image": "/images/entities/tayma.webp",
     "related": [
       "al-ablaq-fortress",
       "al-samawal",
@@ -5467,7 +5478,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/jassas-ibn-murra.webp",
     "related": [
       "kulayb",
       "al-basus-bint-munqidh",
@@ -5510,7 +5521,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/al-basus-bint-munqidh.webp",
     "related": [
       "jassas-ibn-murra",
       "kulayb",
@@ -5550,7 +5561,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/jalila-bint-murra.webp",
     "related": [
       "kulayb",
       "jassas-ibn-murra",
@@ -5592,7 +5603,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/hammam-ibn-murra.webp",
     "related": [
       "jassas-ibn-murra",
       "jalila-bint-murra",
@@ -5634,7 +5645,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/al-harith-ibn-abbad.webp",
     "related": [
       "bujayr-ibn-al-harith",
       "zir-salem",
@@ -5675,7 +5686,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/bujayr-ibn-al-harith.webp",
     "related": [
       "al-harith-ibn-abbad",
       "zir-salem",
@@ -5718,7 +5729,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/taghlib.webp",
     "related": [
       "kulayb",
       "zir-salem",
@@ -5765,7 +5776,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/bakr-shayban.webp",
     "related": [
       "jassas-ibn-murra",
       "jalila-bint-murra",
@@ -5810,7 +5821,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/yamama-bint-kulayb.webp",
     "reliability": "reported-in-sources",
     "sources": {
       "ar": "ترد في كتب الأخبار وأيام العرب (مثل «الأغاني» و«مجمع الأمثال» و«العقد الفريد») بصفتها ابنة كليب بن ربيعة دون تفصيلٍ واسع لسيرتها.",
@@ -5861,7 +5872,7 @@
     "cultures": [
       "arabian"
     ],
-    "image": "",
+    "image": "/images/entities/hajras-ibn-kulayb.webp",
     "reliability": "popular-epic",
     "sources": {
       "ar": "تُنسَب شخصية «هجرس» إلى السيرة الشعبية المتأخرة (سيرة الزير سالم) ولا ترد بهذا التفصيل في كتب الأخبار القديمة؛ ومعنى «الهِجْرس» في المعاجم العربية: ولد الثعلب.",
@@ -5882,5 +5893,138 @@
       "id": "Putra Kulaib dan Jalilah menurut epik populer Sirat az-Zir Salim; namanya berarti anak rubah dalam bahasa Arab klasik.",
       "th": "บุตรชายของคุลัยบ์และญะลีละฮ์ในมหากาพย์พื้นบ้านซียัตอัซซีรซาลิม ชื่อหมายถึงลูกสุนัขจิ้งจอกในภาษาอาหรับคลาสสิก"
     }
+  },
+  {
+    "id": "thaqif",
+    "type": "tribe",
+    "name": {
+      "ar": "ثقيف",
+      "en": "Thaqif",
+      "id": "Tsaqif",
+      "th": "ษะกีฟ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "allat",
+      "taif",
+      "banu-mutattib",
+      "al-mughira-ibn-shuba"
+    ]
+  },
+  {
+    "id": "banu-mutattib",
+    "type": "tribe",
+    "name": {
+      "ar": "بنو معتب",
+      "en": "Banu Mu'attib",
+      "id": "Bani Mu'attib",
+      "th": "บนูมุอัตติบ"
+    },
+    "aliases": {
+      "ar": [
+        "سدنة اللات"
+      ],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "allat",
+      "thaqif",
+      "taif"
+    ]
+  },
+  {
+    "id": "taif",
+    "type": "place",
+    "name": {
+      "ar": "الطائف",
+      "en": "Ta'if",
+      "id": "Ta'if",
+      "th": "ฏออิฟ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [
+        "Taif"
+      ],
+      "id": [
+        "Thaif"
+      ],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "allat",
+      "thaqif",
+      "banu-mutattib"
+    ]
+  },
+  {
+    "id": "al-mughira-ibn-shuba",
+    "type": "character",
+    "name": {
+      "ar": "المغيرة بن شعبة",
+      "en": "Al-Mughira ibn Shu'ba",
+      "id": "Al-Mughirah bin Syu'bah",
+      "th": "อัลมุฆีเราะห์ อิบนุชุอ์บะห์"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "allat",
+      "thaqif",
+      "taif",
+      "abu-sufyan-ibn-harb"
+    ]
+  },
+  {
+    "id": "abu-sufyan-ibn-harb",
+    "type": "character",
+    "name": {
+      "ar": "أبو سفيان بن حرب",
+      "en": "Abu Sufyan ibn Harb",
+      "id": "Abu Sufyan bin Harb",
+      "th": "อบูสุฟยาน อิบนุหัรบ"
+    },
+    "aliases": {
+      "ar": [],
+      "en": [],
+      "id": [],
+      "th": []
+    },
+    "cultures": [
+      "arabian"
+    ],
+    "image": "",
+    "related": [
+      "allat",
+      "al-mughira-ibn-shuba",
+      "taif"
+    ]
   }
 ]

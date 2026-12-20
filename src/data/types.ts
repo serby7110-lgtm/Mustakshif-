@@ -129,6 +129,7 @@ const CANONICAL_ID_ALIASES: Record<string, string> = {
   'al-uzza': 'myth-aluzza',
   manat: 'myth-manat',
   hubal: 'myth-hubal',
+  'hubal-story': 'myth-hubal',
   wadd: 'myth-wadd',
   suwa: 'myth-suwa',
   yaghuth: 'myth-yaghuth',
@@ -203,6 +204,9 @@ export function resolveCanonicalId(id?: string | null): string {
     trimmed === 'samawal' ||
     trimmed === 'amr' ||
     trimmed === 'kulayb-wail' ||
+    trimmed === 'ibn-battuta-rihla' ||
+    trimmed === 'tubba-al-yamani' ||
+    trimmed === 'yarub-ibn-qahtan' ||
     trimmed.startsWith('myth-') ||
     trimmed.startsWith('lf-') ||
     trimmed.startsWith('az-') ||
@@ -233,7 +237,10 @@ export function isEntryAvailable(entry: Partial<MythEntry> | null | undefined): 
     entry.id === 'saba-marib' ||
     entry.id === 'samawal' ||
     entry.id === 'amr' ||
-    entry.id === 'kulayb-wail'
+    entry.id === 'kulayb-wail' ||
+    entry.id === 'ibn-battuta-rihla' ||
+    entry.id === 'tubba-al-yamani' ||
+    entry.id === 'yarub-ibn-qahtan'
   ) {
     return true;
   }

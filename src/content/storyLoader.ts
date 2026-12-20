@@ -17,6 +17,13 @@ import type {
   StoryPartId,
   StoryPartType,
 } from './storyParser';
+import {
+  getPackEntityIdMap,
+  isPackStoryId,
+  loadPackById,
+  mapPackToResolvedStory,
+  mapPackToStoryMeta,
+} from './storyPackLoader';
 
 export const MODULAR_STORY_IDS = [
   'sinbad',
@@ -27,11 +34,28 @@ export const MODULAR_STORY_IDS = [
   'samawal',
   'amr',
   'kulayb-wail',
+  'hubal-story',
+  'al-lat',
+  'ibn-battuta-rihla',
+  'tubba-al-yamani',
+  'yarub-ibn-qahtan',
 ] as const;
+
+const MODULAR_STORY_ENTRY_ALIASES: Record<string, string> = {
+  'myth-hubal': 'hubal-story',
+  'myth-allat': 'al-lat',
+  'lf-ibn-battuta': 'ibn-battuta-rihla',
+};
+
+export function resolveModularStoryKey(id?: string | null): string {
+  if (!id) return '';
+  return MODULAR_STORY_ENTRY_ALIASES[id] ?? id;
+}
 
 export function isModularStoryId(id?: string | null): boolean {
   if (!id) return false;
-  return (MODULAR_STORY_IDS as readonly string[]).includes(id);
+  const resolved = resolveModularStoryKey(id);
+  return (MODULAR_STORY_IDS as readonly string[]).includes(resolved) || isPackStoryId(resolved);
 }
 
 const META_LOADERS: Record<string, () => Promise<{ default: StoryMeta }>> = {
@@ -42,7 +66,8 @@ const META_LOADERS: Record<string, () => Promise<{ default: StoryMeta }>> = {
   'saba-marib': () => import('./stories/saba-marib/meta.json') as Promise<{ default: StoryMeta }>,
   samawal: () => import('./stories/samawal/meta.json') as Promise<{ default: StoryMeta }>,
   amr: () => import('./stories/amr/meta.json') as Promise<{ default: StoryMeta }>,
-  'kulayb-wail': () => import('./stories/kulayb-wail/meta.json') as Promise<{ default: StoryMeta }>,
+  'hubal-story': () => import('./stories/hubal-story/meta.json') as Promise<{ default: StoryMeta }>,
+  'al-lat': () => import('./stories/al-lat/meta.json') as Promise<{ default: StoryMeta }>,
 };
 
 const LANG_LOADERS: Record<string, Record<AppLang, () => Promise<{ default: StoryLanguageFile }>>> = {
@@ -88,11 +113,17 @@ const LANG_LOADERS: Record<string, Record<AppLang, () => Promise<{ default: Stor
     id: () => import('./stories/amr/id.json') as Promise<{ default: StoryLanguageFile }>,
     th: () => import('./stories/amr/th.json') as Promise<{ default: StoryLanguageFile }>,
   },
-  'kulayb-wail': {
-    ar: () => import('./stories/kulayb-wail/ar.json') as Promise<{ default: StoryLanguageFile }>,
-    en: () => import('./stories/kulayb-wail/en.json') as Promise<{ default: StoryLanguageFile }>,
-    id: () => import('./stories/kulayb-wail/id.json') as Promise<{ default: StoryLanguageFile }>,
-    th: () => import('./stories/kulayb-wail/th.json') as Promise<{ default: StoryLanguageFile }>,
+  'hubal-story': {
+    ar: () => import('./stories/hubal-story/ar.json') as Promise<{ default: StoryLanguageFile }>,
+    en: () => import('./stories/hubal-story/en.json') as Promise<{ default: StoryLanguageFile }>,
+    id: () => import('./stories/hubal-story/id.json') as Promise<{ default: StoryLanguageFile }>,
+    th: () => import('./stories/hubal-story/th.json') as Promise<{ default: StoryLanguageFile }>,
+  },
+  'al-lat': {
+    ar: () => import('./stories/al-lat/ar.json') as Promise<{ default: StoryLanguageFile }>,
+    en: () => import('./stories/al-lat/en.json') as Promise<{ default: StoryLanguageFile }>,
+    id: () => import('./stories/al-lat/id.json') as Promise<{ default: StoryLanguageFile }>,
+    th: () => import('./stories/al-lat/th.json') as Promise<{ default: StoryLanguageFile }>,
   },
 };
 
@@ -100,13 +131,22 @@ const metaCache = new Map<string, StoryMeta>();
 const langCache = new Map<string, StoryLanguageFile>();
 
 export async function loadStoryMeta(storyId: string): Promise<StoryMeta | null> {
-  if (!isModularStoryId(storyId)) return null;
-  const cached = metaCache.get(storyId);
+  const key = resolveModularStoryKey(storyId);
+  if (isPackStoryId(key)) {
+    const pack = await loadPackById(key);
+    if (pack) {
+      const meta = mapPackToStoryMeta(pack, getPackEntityIdMap(key));
+      metaCache.set(key, meta);
+      return meta;
+    }
+  }
+  if (!(MODULAR_STORY_IDS as readonly string[]).includes(key)) return null;
+  const cached = metaCache.get(key);
   if (cached) return cached;
-  const loader = META_LOADERS[storyId];
+  const loader = META_LOADERS[key];
   if (!loader) return null;
   const mod = await loader();
-  metaCache.set(storyId, mod.default);
+  metaCache.set(key, mod.default);
   return mod.default;
 }
 
@@ -114,11 +154,12 @@ export async function loadStoryLanguageFile(
   storyId: string,
   lang: AppLang
 ): Promise<StoryLanguageFile | null> {
-  if (!isModularStoryId(storyId)) return null;
-  const cacheKey = `${storyId}:${lang}`;
+  const key = resolveModularStoryKey(storyId);
+  if (!(MODULAR_STORY_IDS as readonly string[]).includes(key)) return null;
+  const cacheKey = `${key}:${lang}`;
   const cached = langCache.get(cacheKey);
   if (cached) return cached;
-  const loader = LANG_LOADERS[storyId]?.[lang];
+  const loader = LANG_LOADERS[key]?.[lang];
   if (!loader) return null;
   const mod = await loader();
   langCache.set(cacheKey, mod.default);
@@ -133,6 +174,7 @@ export interface ResolvedStoryChapterPart {
   textDirection: 'rtl' | 'ltr';
   isArabicFallback: boolean;
   isMissingContent: boolean;
+  disclaimerAuto?: boolean;
 }
 
 export interface ResolvedStoryChapter {
@@ -254,6 +296,14 @@ export async function loadModularStory(
   storyId: string,
   lang: AppLang
 ): Promise<ResolvedModularStory | null> {
+  const key = resolveModularStoryKey(storyId);
+  if (isPackStoryId(key)) {
+    const pack = await loadPackById(key);
+    if (pack) {
+      return mapPackToResolvedStory(pack, lang, getPackEntityIdMap(key));
+    }
+  }
+
   const meta = await loadStoryMeta(storyId);
   if (!meta) return null;
 

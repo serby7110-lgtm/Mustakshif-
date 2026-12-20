@@ -14,7 +14,7 @@
   --color-theme-border-subtle: var(--color-border-subtle);
 
   --font-body: 'Cairo', 'Tajawal', 'Noto Sans Arabic', 'Geeza Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Aref Ruqaa', 'Amiri', 'Traditional Arabic', serif;
+  --font-display: 'Cairo', 'Tajawal', 'Noto Sans Arabic', 'Geeza Pro', system-ui, sans-serif;
   --font-amiri: 'Amiri', 'Traditional Arabic', serif;
 }
 
@@ -51,6 +51,20 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  --dir-multiplier: 1;
+}
+
+[dir="rtl"] {
+  --dir-multiplier: 1;
+}
+
+[dir="ltr"] {
+  --dir-multiplier: -1;
+}
+
+.arrow-prev,
+.arrow-next {
+  transform: scaleX(var(--dir-multiplier));
 }
 
 html, body, main {
@@ -230,29 +244,51 @@ body.dark-teal,
 /* Language-specific & user-selectable reader typography */
 html[lang="ar"] body,
 html[lang="ar"] .font-\[\'Cairo\'\,sans-serif\] {
-  font-family: var(--font-reader-ar, 'Cairo', 'Noto Naskh Arabic', 'Tajawal', system-ui, sans-serif);
+  font-family: var(--font-reader-ar, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif);
 }
 
-html[lang="ar"] .reader-body-text {
-  font-family: var(--font-reader-ar, 'Cairo', 'Noto Naskh Arabic', 'Tajawal', system-ui, sans-serif) !important;
+html[lang="ar"] [class*="font-['Aref_Ruqaa'"]:not([data-quran-verse="true"]),
+html[lang="ar"] [class*="font-['Amiri'"]:not([data-quran-verse="true"]),
+html[lang="ar"] [class*="font-['Noto_Naskh_Arabic'"]:not([data-quran-verse="true"]),
+[lang="ar"][class*="font-['Aref_Ruqaa'"]:not([data-quran-verse="true"]),
+[lang="ar"][class*="font-['Amiri'"]:not([data-quran-verse="true"]),
+[lang="ar"][class*="font-['Noto_Naskh_Arabic'"]:not([data-quran-verse="true"]) {
+  font-family: var(--font-reader-ar, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif) !important;
+}
+
+html[lang="ar"] .reader-body-text,
+[lang="ar"].reader-body-text {
+  font-family: var(--font-reader-ar, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif) !important;
 }
 
 html[lang="th"] body,
-html[lang="th"] [class*="font-['Cairo'"],
-html[lang="th"] [class*="font-['Aref_Ruqaa'"],
-html[lang="th"] [class*="font-['Amiri'"],
-html[lang="th"] [class*="font-['Tajawal'"] {
-  font-family: 'Noto Sans Thai', 'Cairo', system-ui, sans-serif !important;
+html[lang="th"] [class*="font-['Cairo'"]:not([data-quran-verse="true"]),
+html[lang="th"] [class*="font-['Aref_Ruqaa'"]:not([data-quran-verse="true"]),
+html[lang="th"] [class*="font-['Amiri'"]:not([data-quran-verse="true"]),
+html[lang="th"] [class*="font-['Noto_Naskh_Arabic'"]:not([data-quran-verse="true"]),
+html[lang="th"] [class*="font-['Tajawal'"]:not([data-quran-verse="true"]) {
+  font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif !important;
 }
 
 html[lang="en"] body,
-html[lang="en"] .font-\[\'Cairo\'\,sans-serif\]:not([lang="ar"]),
-html[lang="en"] [class*="font-['Aref_Ruqaa'"]:not([lang="ar"]),
-html[lang="en"] [class*="font-['Amiri'"]:not([lang="ar"]),
-html[lang="en"] .reader-body-text:not([lang="ar"]),
-html[lang="id"] [class*="font-['Aref_Ruqaa'"]:not([lang="ar"]),
-html[lang="id"] .reader-body-text:not([lang="ar"]) {
-  font-family: var(--font-reader-en, 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
+html[lang="en"] .font-\[\'Cairo\'\,sans-serif\]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="en"] [class*="font-['Aref_Ruqaa'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="en"] [class*="font-['Amiri'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="en"] [class*="font-['Noto_Naskh_Arabic'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="en"] .reader-body-text:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="id"] body,
+html[lang="id"] .font-\[\'Cairo\'\,sans-serif\]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="id"] [class*="font-['Aref_Ruqaa'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="id"] [class*="font-['Amiri'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="id"] [class*="font-['Noto_Naskh_Arabic'"]:not([lang="ar"]):not([data-quran-verse="true"]),
+html[lang="id"] .reader-body-text:not([lang="ar"]):not([data-quran-verse="true"]) {
+  font-family: var(--font-reader-en, 'Plus Jakarta Sans', 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif) !important;
+}
+
+/* Always preserve Amiri Quran strictly for Quranic verses in every language */
+[data-quran-verse="true"],
+.font-quran {
+  font-family: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif !important;
 }
 
 /* Note: Geographic map canvas is never mirrored in LTR so East/West remain accurate */
@@ -285,28 +321,34 @@ html[lang="id"] .reader-body-text:not([lang="ar"]) {
  * ===================================================================== */
 .story-reader-measure {
   width: 100%;
-  max-width: 38em;
-  margin-inline: auto;
-  padding-inline: 18px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 
 @media (min-width: 640px) {
   .story-reader-measure {
-    padding-inline: 28px;
+    padding-left: 28px;
+    padding-right: 28px;
   }
 }
 
 .story-reader-prose {
-  font-family: var(--story-font-family, 'Noto Naskh Arabic', 'Amiri', serif);
-  font-size: var(--story-font-size, 20px);
-  line-height: var(--story-line-height, 2);
+  font-family: 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif;
+  font-family: var(--story-font-family, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif);
+  font-size: 17px;
+  font-size: var(--story-font-size, 1.0625rem);
+  line-height: 2.05;
+  line-height: var(--story-line-height, 2.05);
   text-align: start;
   word-break: normal;
   line-break: auto;
 }
 
 .story-reader-prose[lang="ar"] {
-  text-align: start;
+  text-align: justify;
   hyphens: none;
   -webkit-hyphens: none;
 }
@@ -324,28 +366,194 @@ html[lang="id"] .reader-body-text:not([lang="ar"]) {
   hyphens: none;
 }
 
+/* Flowing article/chapter prose column — compatible with Android 4.4.2 WebView (Chromium 33) */
+.prose-chapter-body {
+  width: 100%;
+  max-width: 680px;
+  margin-top: 0;
+  margin-right: auto;
+  margin-bottom: 0;
+  margin-left: auto;
+}
+
+.prose-p {
+  margin: 0 0 0.35em 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: 2;
+  font-size: 17px;
+  font-size: 1.0625rem;
+  text-align: justify;
+  text-indent: 1.5em;
+  color: #1f2925;
+  white-space: normal;
+}
+
+.dark .prose-p,
+[data-theme="dark"] .prose-p {
+  color: #edf2f0;
+}
+
+.prose-p-first {
+  margin-top: 0.25em;
+  text-indent: 0;
+}
+
+.prose-flow {
+  max-width: 680px;
+  margin: 0 0 0.35em 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  line-height: 2;
+  font-size: 17px;
+  font-size: 1.0625rem;
+  text-align: justify;
+  text-indent: 1.5em;
+  color: #1f2925;
+  white-space: normal;
+}
+
+.dark .prose-flow,
+[data-theme="dark"] .prose-flow {
+  color: #edf2f0;
+}
+
+.prose-flow-first {
+  margin-top: 0.25em;
+  text-indent: 0;
+}
+
+.prose-flow:last-child {
+  margin-bottom: 0;
+}
+
+.prose-inline-segment {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.prose-inline-tts-active {
+  background-color: #dcf5ea;
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+
+.dark .prose-inline-tts-active,
+[data-theme="dark"] .prose-inline-tts-active {
+  background-color: rgba(127, 209, 174, 0.22);
+}
+
+/* Slim part ribbon headers (not cards): reports=green, context=blue/gray, literary=warm gold */
+.flow-part-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.5rem 0 0.65rem 0;
+  padding: 0.35rem 0.75rem;
+  border-inline-start: 3px solid currentColor;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-radius: 2px;
+}
+
+.flow-part-ribbon-reports {
+  color: #0e5c4d;
+  background: rgba(14, 92, 77, 0.08);
+  border-inline-start-color: #0e5c4d;
+}
+
+.dark .flow-part-ribbon-reports,
+[data-theme="dark"] .flow-part-ribbon-reports {
+  color: #8ee0be;
+  background: rgba(127, 209, 174, 0.12);
+  border-inline-start-color: #7fd1ae;
+}
+
+.flow-part-ribbon-context {
+  color: #365770;
+  background: rgba(74, 118, 152, 0.1);
+  border-inline-start-color: #4a7698;
+}
+
+.dark .flow-part-ribbon-context,
+[data-theme="dark"] .flow-part-ribbon-context {
+  color: #a9c7de;
+  background: rgba(130, 170, 205, 0.14);
+  border-inline-start-color: #7ba8cc;
+}
+
+.flow-part-ribbon-literary {
+  color: #8a5f19;
+  background: rgba(196, 148, 56, 0.12);
+  border-inline-start-color: #b8862d;
+}
+
+.dark .flow-part-ribbon-literary,
+[data-theme="dark"] .flow-part-ribbon-literary {
+  color: #e6c37d;
+  background: rgba(212, 168, 67, 0.14);
+  border-inline-start-color: #d4a843;
+}
+
+.flow-part-disclaimer {
+  margin: -0.35rem 0 0.9rem 0;
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  opacity: 0.78;
+}
+
+.flow-footnote {
+  margin: 0.7rem 0;
+  padding: 0.2rem 0.8rem;
+  border-inline-start: 2px solid rgba(110, 124, 120, 0.45);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  opacity: 0.82;
+}
+
+.flow-wisdom-quote {
+  margin: 1rem 1.25rem;
+  padding: 0.45rem 1rem;
+  border-inline-start: 2.5px solid #b8862d;
+  font-style: normal;
+}
+
+.dark .flow-wisdom-quote,
+[data-theme="dark"] .flow-wisdom-quote {
+  border-inline-start-color: #d4a843;
+}
+
 .story-reader-paragraph {
-  margin-bottom: 0.9em;
+  margin-bottom: 0.35em;
   font-family: inherit;
   font-size: inherit;
   line-height: inherit;
 }
 
-.story-reader-paragraph[data-story-opening="drop-cap"] .story-reader-p-text::first-letter {
-  float: inline-start;
-  font-family: 'EB Garamond', 'Merriweather', Georgia, serif;
-  font-size: 2.8em;
-  line-height: 0.84;
-  font-weight: 700;
-  padding-inline-end: 0.14em;
-  padding-top: 0.06em;
-  color: var(--story-accent, currentColor);
+/* Uniform clean story openings — no decorative serif drop-caps or highlighted first lines */
+
+/* Lightweight dashed route flow animation (replaces heavy SVG SMIL animate) */
+@keyframes mustakshif-route-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
 }
 
-.story-reader-paragraph[data-story-opening="first-line"] .story-reader-p-text::first-line {
-  font-size: 1.1em;
-  font-weight: 600;
-  color: var(--story-accent, currentColor);
+.mustakshif-route-flow {
+  animation: mustakshif-route-dash 2.2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -354,8 +562,10 @@ html[lang="id"] .reader-body-text:not([lang="ar"]) {
   }
   .story-reader-chrome,
   .story-reader-surface,
-  .story-reader-prose * {
+  .story-reader-prose *,
+  .mustakshif-route-flow {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 }

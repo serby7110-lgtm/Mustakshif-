@@ -101,8 +101,8 @@ test('Deep-Link Resolver: resolves query/hash myth IDs & aliases and rejects inv
   assert.equal(resolveDeepLinkedMythId('', '#/myth/irm'), 'myth-irm');
   assert.equal(resolveDeepLinkedMythId('?myth=dhul-qarnayn', ''), 'lf-dhul-qarnayn');
 
-  // STRUCTURE / non-existent entries must not deep-link
-  assert.equal(resolveDeepLinkedMythId('?myth=lf-ibn-battuta', ''), null);
+  // Completed entries resolve and non-existent entries return null
+  assert.equal(resolveDeepLinkedMythId('?myth=lf-ibn-battuta', ''), 'lf-ibn-battuta');
   assert.equal(resolveDeepLinkedMythId('?myth=does-not-exist', ''), null);
   assert.equal(resolveDeepLinkedMythId('', ''), null);
 });

@@ -19,7 +19,6 @@ import zohraMetaJson from './stories/zohra-and-the-ghoula/meta.json';
 import sabaMaribMetaJson from './stories/saba-marib/meta.json';
 import samawalMetaJson from './stories/samawal/meta.json';
 import amrMetaJson from './stories/amr/meta.json';
-import kulaybWailMetaJson from './stories/kulayb-wail/meta.json';
 import { PUBLIC_DOMAIN_STORIES } from './publicDomainStories';
 import {
   getSafeEntities,
@@ -63,7 +62,6 @@ const MODULAR_METAS: RawModularMeta[] = [
   sabaMaribMetaJson as unknown as RawModularMeta,
   samawalMetaJson as unknown as RawModularMeta,
   amrMetaJson as unknown as RawModularMeta,
-  kulaybWailMetaJson as unknown as RawModularMeta,
 ];
 
 const DIRECT_ENTITY_ALIASES: Record<string, string> = {
@@ -165,6 +163,10 @@ export function getEntitiesForStory(
           if (ch.entityIds?.length) ids.push(...ch.entityIds);
         }
       }
+      const packEntityIds = RUNTIME_PACK_STORY_ENTITIES.get(sid);
+      if (packEntityIds?.length) {
+        ids.push(...packEntityIds);
+      }
       const deep = RAW_STORIES[sid];
       if (deep?.entityIds?.length) {
         ids.push(...deep.entityIds);
@@ -243,4 +245,284 @@ export function getNavigationTargetForEntity(entityId: string): EntityNavigation
     return { kind: 'creature', targetId: creatureId };
   }
   return undefined;
+}
+
+const RUNTIME_PACK_STORY_ENTITIES = new Map<string, string[]>();
+
+export function registerPackStoryEntityIds(storyId: string, entityIds: string[]): void {
+  if (!storyId) return;
+  const cleaned = Array.from(new Set(entityIds.map((id) => id.trim()).filter(Boolean)));
+  RUNTIME_PACK_STORY_ENTITIES.set(storyId, cleaned);
+}
+
+export interface StoryPackEntity {
+  id: string;
+  categoryHint?: string;
+  type?: string;
+  names?: { ar: string; en?: string; id?: string; th?: string };
+  name?: { ar: string; en?: string; id?: string; th?: string };
+  aliases?: string[];
+  summary?: { ar?: string; en?: string; id?: string; th?: string };
+  reliability?: string;
+  sources?: string[];
+  imagePrompt?: string;
+  imageFile?: string;
+  images?: string[];
+  existing?: boolean;
+  matchNames?: string[];
+  culture?: string;
+  cultures?: string[];
+  fictional?: boolean;
+  faceAllowed?: boolean;
+  prophet?: boolean;
+  heroPortrait?: string;
+  alwaysShow?: boolean;
+}
+
+export interface PackEntityMergeReport {
+  added: string[];
+  reused: Array<{ packId: string; existingId: string; reason: string }>;
+  duplicateIds: Array<{ id: string; firstName: string; secondName: string }>;
+  idMap: Record<string, string>;
+}
+
+function getPackEntityNames(pe: StoryPackEntity): { ar: string; en?: string; id?: string; th?: string } {
+  return pe.names ?? pe.name ?? { ar: pe.id };
+}
+
+export function normalizeArabicForEntityMatch(input: string): string {
+  return (input || '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+function mapPackCategoryHintToEntityType(hint?: string): EntityType {
+  switch ((hint || '').toLowerCase()) {
+    case 'place':
+    case 'civilization':
+      return 'place';
+    case 'people':
+    case 'group':
+      return 'tribe';
+    case 'deity':
+      return 'deity';
+    case 'creature':
+      return 'creature';
+    case 'object':
+      return 'object';
+    case 'hero':
+      return 'hero';
+    case 'king':
+    case 'person':
+      return 'character';
+    default:
+      return 'character';
+  }
+}
+
+function findMatchingExistingEntity(pe: StoryPackEntity): { entity: EntityRecord; reason: string } | null {
+  const byDirectId = ENTITY_BY_ID.get(pe.id);
+  if (byDirectId) return { entity: byDirectId, reason: 'exact-id' };
+
+  const names = getPackEntityNames(pe);
+  const candidates = Array.from(
+    new Set(
+      [
+        ...(pe.matchNames || []),
+        names.ar || '',
+        names.en || '',
+        names.id || '',
+        names.th || '',
+        ...(pe.aliases || []),
+      ]
+        .map((s) => s.trim())
+        .filter(Boolean)
+    )
+  );
+  const normCandidates = new Set(candidates.map(normalizeArabicForEntityMatch).filter(Boolean));
+
+  for (const existing of ENTITIES) {
+    const existingNames = [
+      existing.name.ar,
+      existing.name.en,
+      existing.name.id,
+      existing.name.th,
+      ...(existing.aliases.ar || []),
+      ...(existing.aliases.en || []),
+      ...(existing.aliases.id || []),
+      ...(existing.aliases.th || []),
+    ].filter(Boolean);
+
+    for (const nm of existingNames) {
+      if (normCandidates.has(normalizeArabicForEntityMatch(nm))) {
+        return {
+          entity: existing,
+          reason: pe.existing ? `existing-match:${nm}` : `duplicate-name:${nm}`,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+/**
+ * Merge story pack entities into the runtime registry safely:
+ * - Supports both v1 (`names`, `categoryHint`) and v2 (`name`, `type`, `fictional`, `faceAllowed`, `prophet`, `alwaysShow`, `heroPortrait`).
+ * - For `existing: true` or normalized name matches, links to existing record without duplicating.
+ * - Flags duplicate IDs within the same pack instead of overwriting silently.
+ * - Missing images keep `image: ""` (never reusing another entity's image or generating prophet faces).
+ */
+export function registerPackEntities(packEntities: StoryPackEntity[]): PackEntityMergeReport {
+  const added: string[] = [];
+  const reused: PackEntityMergeReport['reused'] = [];
+  const duplicateIds: PackEntityMergeReport['duplicateIds'] = [];
+  const idMap: Record<string, string> = {};
+  const seenInPack = new Map<string, string>();
+
+  for (const pe of packEntities) {
+    if (!pe || !pe.id) continue;
+    const names = getPackEntityNames(pe);
+    const labelAr = names.ar || pe.id;
+
+    if (seenInPack.has(pe.id)) {
+      const firstName = seenInPack.get(pe.id) || pe.id;
+      duplicateIds.push({ id: pe.id, firstName, secondName: labelAr });
+      continue;
+    }
+    seenInPack.set(pe.id, labelAr);
+
+    const match = findMatchingExistingEntity(pe);
+
+    if (match) {
+      const target = match.entity;
+      const incomingArAliases = [
+        names.ar,
+        ...(pe.aliases || []),
+        ...(pe.matchNames || []),
+      ]
+        .map((s) => (s || '').trim())
+        .filter(Boolean);
+      for (const alias of incomingArAliases) {
+        const normAlias = normalizeArabicForEntityMatch(alias);
+        const alreadyPresent =
+          normalizeArabicForEntityMatch(target.name.ar) === normAlias ||
+          target.aliases.ar.some((a) => normalizeArabicForEntityMatch(a) === normAlias);
+        if (!alreadyPresent) {
+          target.aliases.ar.push(alias);
+        }
+      }
+      if (names.en) {
+        const normEn = normalizeArabicForEntityMatch(names.en);
+        const hasEn =
+          normalizeArabicForEntityMatch(target.name.en) === normEn ||
+          target.aliases.en.some((a) => normalizeArabicForEntityMatch(a) === normEn);
+        if (!hasEn) {
+          target.aliases.en.push(names.en);
+        }
+      }
+      if (pe.prophet === true) target.prophet = true;
+      if (pe.faceAllowed !== undefined && target.faceAllowed === undefined) {
+        target.faceAllowed = pe.prophet ? false : pe.faceAllowed;
+      }
+      if (pe.fictional !== undefined && target.fictional === undefined) {
+        target.fictional = pe.fictional;
+      }
+      if (pe.alwaysShow === true) target.alwaysShow = true;
+      if (pe.heroPortrait && !target.heroPortrait) target.heroPortrait = pe.heroPortrait;
+      if (Array.isArray(pe.images) && pe.images.length > 0 && !target.images?.length) {
+        target.images = pe.images.slice();
+      }
+      if (pe.sources && pe.sources.length > 0) {
+        const existingAr = (target.sources?.ar || '').trim();
+        const existingParts = existingAr
+          ? existingAr.split(/\s*[،,]\s*/).map((s) => s.trim()).filter(Boolean)
+          : [];
+        const normSet = new Set(existingParts.map((s) => normalizeArabicForEntityMatch(s)));
+        for (const src of pe.sources) {
+          const clean = (src || '').trim();
+          if (!clean) continue;
+          const norm = normalizeArabicForEntityMatch(clean);
+          if (!normSet.has(norm)) {
+            existingParts.push(clean);
+            normSet.add(norm);
+          }
+        }
+        if (existingParts.length > 0) {
+          target.sources = {
+            ...(target.sources || {}),
+            ar: existingParts.join('، '),
+          };
+        }
+      }
+      idMap[pe.id] = target.id;
+      DIRECT_ENTITY_ALIASES[pe.id] = target.id;
+      reused.push({ packId: pe.id, existingId: target.id, reason: match.reason });
+      continue;
+    }
+
+    const hashes = imageHashesJson as Record<string, string>;
+    const candidateImagePath = pe.imageFile
+      ? pe.imageFile.replace(/^\/?public(?=\/)/, '').replace(/^(?!\/)/, '/')
+      : pe.heroPortrait
+      ? `/images/entities/${pe.heroPortrait}.webp`
+      : `/images/entities/${pe.id}.webp`;
+    // Never resolve a portrait image for prophet entities
+    const resolvedImage = pe.prophet ? '' : hashes[candidateImagePath] ? candidateImagePath : '';
+
+    const record: EntityRecord = {
+      id: pe.id,
+      type: mapPackCategoryHintToEntityType(pe.categoryHint ?? pe.type),
+      name: {
+        ar: names.ar,
+        en: names.en || names.ar,
+        id: names.id || names.en || names.ar,
+        th: names.th || names.en || names.ar,
+      },
+      aliases: {
+        ar: Array.from(new Set((pe.aliases || []).filter(Boolean))),
+        en: [],
+        id: [],
+        th: [],
+      },
+      // Leave image empty until verified present in entityImageHashes.json so neutral card renders cleanly.
+      image: resolvedImage,
+      cultures:
+        Array.isArray(pe.cultures) && pe.cultures.length > 0
+          ? pe.cultures
+          : pe.culture
+          ? [pe.culture]
+          : ['arabian'],
+      related: [],
+      note: pe.summary?.ar
+        ? {
+            ar: pe.summary.ar,
+            en: pe.summary.en || pe.summary.ar,
+            id: pe.summary.id || pe.summary.ar,
+            th: pe.summary.th || pe.summary.ar,
+          }
+        : undefined,
+      sources:
+        pe.sources && pe.sources.length > 0
+          ? { ar: pe.sources.join('، ') }
+          : undefined,
+      fictional: pe.fictional,
+      faceAllowed: pe.prophet ? false : pe.faceAllowed,
+      prophet: pe.prophet,
+      heroPortrait: pe.heroPortrait,
+      alwaysShow: pe.alwaysShow,
+      images: Array.isArray(pe.images) ? pe.images.slice() : undefined,
+    };
+
+    ENTITIES.push(record);
+    ENTITY_BY_ID.set(record.id, record);
+    idMap[pe.id] = record.id;
+    added.push(record.id);
+  }
+
+  return { added, reused, duplicateIds, idMap };
 }

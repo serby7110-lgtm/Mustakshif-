@@ -23,16 +23,18 @@ export interface ReaderSettings {
   keepScreenOn: boolean;
   disclaimerCollapsed: boolean;
   readNotesInTts: boolean;
+  readVersesInTts: boolean;
 }
 
 export const DEFAULT_READER_SETTINGS: ReaderSettings = {
   fontSize: 'md',
   lineHeight: 'relaxed',
-  arabicFont: 'naskh',
+  arabicFont: 'sans',
   theme: 'light',
   keepScreenOn: false,
   disclaimerCollapsed: false,
   readNotesInTts: false,
+  readVersesInTts: true,
 };
 
 export interface ReaderThemeTokens {
@@ -80,7 +82,7 @@ export const READER_THEMES: Record<ReaderThemeId, ReaderThemeTokens> = {
     borderSubtle: 'rgba(22, 41, 36, 0.10)',
     ttsActiveBg: '#DCF5EA',
     ttsActiveBorder: '#0E5C4D',
-    savedSpotBg: '#EDF4FC',
+    savedSpotBg: 'transparent',
     chromeBg: 'rgba(252, 251, 247, 0.94)',
   },
   sepia: {
@@ -103,7 +105,7 @@ export const READER_THEMES: Record<ReaderThemeId, ReaderThemeTokens> = {
     borderSubtle: 'rgba(74, 54, 29, 0.13)',
     ttsActiveBg: '#E3D1AD',
     ttsActiveBorder: '#6D491B',
-    savedSpotBg: '#E7D8BA',
+    savedSpotBg: 'transparent',
     chromeBg: 'rgba(245, 237, 217, 0.94)',
   },
   dark: {
@@ -126,22 +128,22 @@ export const READER_THEMES: Record<ReaderThemeId, ReaderThemeTokens> = {
     borderSubtle: 'rgba(162, 198, 185, 0.12)',
     ttsActiveBg: 'rgba(127, 209, 174, 0.20)',
     ttsActiveBorder: '#8AD8B8',
-    savedSpotBg: 'rgba(74, 144, 217, 0.16)',
+    savedSpotBg: 'transparent',
     chromeBg: 'rgba(21, 30, 28, 0.94)',
   },
 };
 
 export const READER_FONT_PX_BY_LANG: Record<AppLang, Record<FontSize, number>> = {
-  ar: { xs: 16, sm: 18, md: 20, lg: 23, xl: 26 },
+  ar: { xs: 14, sm: 16, md: 18, lg: 20, xl: 23 },
   en: { xs: 15, sm: 16, md: 18, lg: 20, xl: 22 },
   id: { xs: 15, sm: 16, md: 18, lg: 20, xl: 22 },
   th: { xs: 16, sm: 17, md: 19, lg: 21, xl: 24 },
 };
 
 export const READER_LINE_HEIGHT_BY_LANG: Record<AppLang, Record<ReaderLineHeightId, number>> = {
-  ar: { comfortable: 1.75, relaxed: 2.0 },
-  en: { comfortable: 1.5, relaxed: 1.7 },
-  id: { comfortable: 1.5, relaxed: 1.7 },
+  ar: { comfortable: 1.75, relaxed: 1.95 },
+  en: { comfortable: 1.7, relaxed: 1.9 },
+  id: { comfortable: 1.7, relaxed: 1.9 },
   th: { comfortable: 1.7, relaxed: 1.9 },
 };
 
@@ -178,14 +180,14 @@ export function normalizeReaderArabicFont(raw: unknown): ReaderArabicFontId {
   if (raw === 'naskh' || raw === 'sans') {
     return raw;
   }
-  return 'naskh';
+  return 'sans';
 }
 
 export function getStoryReaderTypography(
   contentLang: AppLang,
   fontSize: FontSize = 'md',
   lineHeight: ReaderLineHeightId = 'relaxed',
-  arabicFont: ReaderArabicFontId = 'naskh'
+  arabicFont: ReaderArabicFontId = 'sans'
 ): ResolvedStoryReaderTypography {
   const safeSize = normalizeFontSize(fontSize);
   const safeLineHeight = normalizeReaderLineHeight(lineHeight);
@@ -196,27 +198,35 @@ export function getStoryReaderTypography(
   const fontSizePx = READER_FONT_PX_BY_LANG[langKey][safeSize];
   const resolvedLineHeight = READER_LINE_HEIGHT_BY_LANG[langKey][safeLineHeight];
 
+  const arSansStack = "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif";
+  const latinCleanStack = "'Plus Jakarta Sans', 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif";
+  const thaiCleanStack = "'Noto Sans Thai', 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif";
+
   let fontFamily: string;
   if (langKey === 'ar') {
     fontFamily =
       safeArFont === 'sans'
-        ? "'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif"
+        ? arSansStack
         : "'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif";
   } else if (langKey === 'th') {
-    fontFamily = "'Noto Sans Thai', 'Plus Jakarta Sans', system-ui, sans-serif";
+    fontFamily = thaiCleanStack;
   } else {
-    fontFamily = "'Merriweather', 'EB Garamond', Georgia, serif";
+    fontFamily = latinCleanStack;
   }
 
   const headingFontFamily =
     langKey === 'ar'
-      ? "'Aref Ruqaa', 'Amiri', serif"
+      ? arSansStack
       : langKey === 'th'
-      ? "'Noto Sans Thai', system-ui, sans-serif"
-      : "'EB Garamond', 'Merriweather', Georgia, serif";
+      ? thaiCleanStack
+      : latinCleanStack;
 
-  const openingStyle: ResolvedStoryReaderTypography['openingStyle'] =
-    langKey === 'ar' ? 'first-line' : langKey === 'th' ? 'none' : 'drop-cap';
+  const verseFontFamily =
+    langKey === 'ar'
+      ? fontFamily
+      : langKey === 'th'
+      ? thaiCleanStack
+      : latinCleanStack;
 
   return {
     contentLang: langKey,
@@ -224,18 +234,13 @@ export function getStoryReaderTypography(
     lineHeight: resolvedLineHeight,
     fontFamily,
     quranFontFamily: "'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', serif",
-    verseFontFamily:
-      langKey === 'ar'
-        ? "'Amiri', 'Noto Naskh Arabic', serif"
-        : langKey === 'th'
-        ? "'Noto Sans Thai', serif"
-        : "'EB Garamond', 'Merriweather', Georgia, serif",
+    verseFontFamily,
     headingFontFamily,
     textAlign: 'start',
     hyphens: langKey === 'en' || langKey === 'id' ? 'auto' : 'none',
     wordBreak: 'normal',
     lineBreak: 'auto',
-    openingStyle,
+    openingStyle: 'none',
   };
 }
 

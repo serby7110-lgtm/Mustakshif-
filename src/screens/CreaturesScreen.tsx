@@ -9,6 +9,9 @@
  */
 
 import React, { useMemo, useState, useEffect } from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   ChevronRight,
   ChevronLeft,

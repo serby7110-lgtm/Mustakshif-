@@ -2,41 +2,84 @@
   "entities": {
     "userProfile": {
       "title": "UserProfile",
-      "description": "User profile information synchronized upon sign in.",
+      "description": "User profile and reading preferences under users/{uid}. Favorites are stored only in users/{uid}/favorites/{itemId}.",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "maxLength": 128 },
         "displayName": { "type": "string", "maxLength": 100 },
         "email": { "type": "string", "maxLength": 150 },
         "photoURL": { "type": "string", "maxLength": 500 },
+        "isAnonymous": { "type": "boolean" },
+        "settings": { "type": "object" },
         "createdAt": { "type": "string", "maxLength": 64 },
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
-      "required": ["uid", "email", "createdAt"]
-    },
-    "userBookmark": {
-      "title": "UserBookmark",
-      "description": "A saved/bookmarked myth or article by the user.",
-      "type": "object",
-      "properties": {
-        "mythId": { "type": "string", "maxLength": 64 },
-        "savedAt": { "type": "string", "maxLength": 64 },
-        "category": { "type": "string", "maxLength": 32 }
-      },
-      "required": ["mythId", "savedAt"]
+      "required": ["uid", "createdAt", "updatedAt"]
     },
     "userReadingProgress": {
       "title": "UserReadingProgress",
-      "description": "Tracks the user's progress through chapters of a myth or deep story.",
+      "description": "Reading progress per story or chapter (last-write-wins by updatedAt).",
       "type": "object",
       "properties": {
-        "mythId": { "type": "string", "maxLength": 64 },
+        "storyId": { "type": "string", "maxLength": 64 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "scrollPos": { "type": "number" },
         "chapterIndex": { "type": "integer" },
-        "chapterTitle": { "type": "string", "maxLength": 100 },
+        "chapterTitle": { "type": "string", "maxLength": 160 },
         "progressPercent": { "type": "integer" },
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
-      "required": ["mythId", "chapterIndex", "progressPercent", "updatedAt"]
+      "required": ["storyId", "chapterId", "scrollPos", "updatedAt"]
+    },
+    "userBookmark": {
+      "title": "UserBookmark",
+      "description": "Paragraph/block bookmark with optional note.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "storyId": { "type": "string", "maxLength": 64 },
+        "chapterId": { "type": "string", "maxLength": 128 },
+        "blockIndex": { "type": "integer" },
+        "note": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["storyId", "chapterId", "blockIndex", "createdAt"]
+    },
+    "userFavorite": {
+      "title": "UserFavorite",
+      "description": "Saved favorite entity or story id.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "kind": { "type": "string", "enum": ["story", "entity"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "createdAt"]
+    },
+    "userEntitlement": {
+      "title": "UserEntitlement",
+      "description": "READ-ONLY client subscription/entitlement cache written only by admin or server.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "plan": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "source": { "type": "string", "enum": ["play", "manual"] },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["active", "source", "updatedAt"]
+    },
+    "userSyncTest": {
+      "title": "UserSyncTest",
+      "description": "Tiny read/write connectivity probe document used in /debug.",
+      "type": "object",
+      "properties": {
+        "value": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["value", "updatedAt"]
     },
     "userCreativeNote": {
       "title": "UserCreativeNote",
@@ -51,6 +94,71 @@
       },
       "required": ["id", "title", "content", "createdAt"]
     },
+    "adminAllowlist": {
+      "title": "AdminAllowlist",
+      "description": "Manually managed admin allowlist doc at admins/{uid}. Clients cannot write or list.",
+      "type": "object",
+      "properties": {
+        "active": { "type": "boolean" },
+        "note": { "type": "string", "maxLength": 120 }
+      }
+    },
+    "cloudStoryImage": {
+      "title": "CloudStoryImage",
+      "description": "Compressed full-size WebP/PNG story image (max 1200px, < 900KB, <= 950,000 base64 chars, ID ^[a-z0-9-]+$) stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "dataBase64": { "type": "string", "minLength": 16, "maxLength": 950000 },
+        "mime": { "type": "string", "enum": ["image/webp", "image/png"] },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "chapterIds": { "type": "array" },
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "size": { "type": "integer" }
+      },
+      "required": ["dataBase64", "mime", "width", "height", "version", "updatedAt", "size"]
+    },
+    "cloudStoryImageThumb": {
+      "title": "CloudStoryImageThumb",
+      "description": "Compressed 320px WebP/PNG thumbnail (max 320px, < 200KB, <= 273,068 base64 chars, ID ^[a-z0-9-]+$) stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "dataBase64": { "type": "string", "minLength": 16, "maxLength": 273068 },
+        "mime": { "type": "string", "enum": ["image/webp", "image/png"] },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "chapterIds": { "type": "array" },
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "size": { "type": "integer" }
+      },
+      "required": ["dataBase64", "mime", "width", "height", "version", "updatedAt", "size"]
+    },
+    "cloudImageIndex": {
+      "title": "CloudImageIndex",
+      "description": "Compact single-document catalog mapping imageId -> version, size, thumbSize, dimensions.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "maxLength": 64 },
+        "entries": { "type": "object" }
+      },
+      "required": ["version", "updatedAt", "entries"]
+    },
+    "contentIndex": {
+      "title": "ContentIndex",
+      "description": "Optional public pack list and version metadata (never story text).",
+      "type": "object",
+      "properties": {
+        "version": { "type": "string", "maxLength": 64 },
+        "packs": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["version", "packs", "updatedAt"]
+    },
     "audioManifestStory": {
       "title": "AudioManifestStory",
       "description": "Tracks which chapters, languages, and voices have pre-generated neural narration audio.",
@@ -62,7 +170,7 @@
     },
     "subscriptionEntitlement": {
       "title": "SubscriptionEntitlement",
-      "description": "Server-managed subscription token verification record for gated chapter audio streaming.",
+      "description": "Server-only subscription token verification records.",
       "type": "object",
       "properties": {
         "active": { "type": "boolean" },
@@ -74,23 +182,59 @@
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/userProfile" },
-      "description": "Stores private user account information and preferences."
+      "description": "Private user account profile, settings map, and favorites snapshot."
+    },
+    "/users/{userId}/progress/{chapterId}": {
+      "schema": { "$ref": "#/entities/userReadingProgress" },
+      "description": "Per-story/per-chapter reading progress (last-write-wins by updatedAt)."
     },
     "/users/{userId}/bookmarks/{bookmarkId}": {
       "schema": { "$ref": "#/entities/userBookmark" },
-      "description": "Subcollection containing user bookmarked myths and stories."
+      "description": "User block/chapter bookmarks with optional note."
     },
-    "/users/{userId}/progress/{progressId}": {
-      "schema": { "$ref": "#/entities/userReadingProgress" },
-      "description": "Subcollection storing reading progress per myth."
+    "/users/{userId}/favorites/{itemId}": {
+      "schema": { "$ref": "#/entities/userFavorite" },
+      "description": "Saved favorite stories or entities."
+    },
+    "/users/{userId}/subscription/{docId}": {
+      "schema": { "$ref": "#/entities/userEntitlement" },
+      "description": "Owner read-only subscription status; writes restricted to admins/server."
+    },
+    "/users/{userId}/entitlement/{docId}": {
+      "schema": { "$ref": "#/entities/userEntitlement" },
+      "description": "Owner read-only entitlement cache (alias); writes restricted to admins/server."
+    },
+    "/users/{userId}/_syncTest/{testId}": {
+      "schema": { "$ref": "#/entities/userSyncTest" },
+      "description": "Owner read/write test document for /debug Firebase check."
     },
     "/users/{userId}/notes/{noteId}": {
       "schema": { "$ref": "#/entities/userCreativeNote" },
       "description": "Subcollection storing user-created story ideas and notes."
     },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/adminAllowlist" },
+      "description": "Manually managed admin allowlist (self-get only, no list, no client writes)."
+    },
+    "/images/{imageId}": {
+      "schema": { "$ref": "#/entities/cloudStoryImage" },
+      "description": "Public-get WebP/PNG story images (<=1200px, <900KB, ID ^[a-z0-9-]+$); admin list/write only."
+    },
+    "/imageThumbs/{imageId}": {
+      "schema": { "$ref": "#/entities/cloudStoryImageThumb" },
+      "description": "Public-get 320px WebP/PNG thumbnails (<200KB, ID ^[a-z0-9-]+$); admin list/write only."
+    },
+    "/imageIndex/catalog": {
+      "schema": { "$ref": "#/entities/cloudImageIndex" },
+      "description": "Single-read public index mapping imageId -> version & size; owner/admin write only."
+    },
+    "/content/index": {
+      "schema": { "$ref": "#/entities/contentIndex" },
+      "description": "Optional public pack version index (no story prose)."
+    },
     "/audioManifest/{storyId}": {
       "schema": { "$ref": "#/entities/audioManifestStory" },
-      "description": "Public read-only neural audio manifest metadata; writes restricted to admin Cloud Functions / serby7110@gmail.com."
+      "description": "Public read-only neural audio manifest metadata; writes restricted to admins."
     },
     "/subscriptions/{tokenId}": {
       "schema": { "$ref": "#/entities/subscriptionEntitlement" },

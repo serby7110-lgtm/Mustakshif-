@@ -7,6 +7,10 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getReactCopyCount, registerReactInstance } from '../utils/cacheRecovery';
+import { groupProseRuns } from '../utils/proseFlow';
+
+registerReactInstance(React);
 import {
   ArrowRight,
   Bug,
@@ -34,6 +38,8 @@ import {
 } from 'lucide-react';
 import { Card } from '../components/primitives/Card';
 import { EntityMedia } from '../components/primitives/EntityMedia';
+import { YarubImagesPanel } from '../components/debug/YarubImagesPanel';
+import { FirebaseCheckPanel } from '../components/debug/FirebaseCheckPanel';
 import { StoryBlockRenderer } from '../components/reader/StoryBlockRenderer';
 import {
   FONT_SIZE_ORDER,
@@ -68,6 +74,36 @@ import {
   type ServerStoryCoverStatusDto,
   type StoryCoverAuditEntry,
 } from '../content/storyCovers';
+import {
+  getAllLoadedPackValidations,
+  getAllVerseSlots,
+  isPackV2,
+  loadAllPacks,
+  loadPackBookFile,
+  validatePackV2,
+  type PackV2CheckReport,
+  type PackVerseSlotStatus,
+  type StoryPackBookContent,
+  type StoryPackValidationReport,
+} from '../content/storyPackLoader';
+import entityImageHashesJson from '../content/entityImageHashes.json';
+import entitiesRegistryJson from '../content/entities.json';
+import {
+  checkStoryEntityDescriptions,
+  type EntityDescriptionsCheckReport,
+  type PackEntityDescInput,
+  type RegistryEntityDescInput,
+} from '../utils/entityDescriptionsCheck';
+import { feature } from 'topojson-client';
+import type { Topology, GeometryCollection } from 'topojson-specification';
+import type { FeatureCollection, Geometry } from 'geojson';
+import {
+  computeMapRegionsValidationReport,
+  createRegionProjection,
+  getOrderedRegions,
+  type MapRegionsFile,
+  type MapRegionsValidationReport,
+} from '../utils/mapRegions';
 import {
   DEBUG_TEST_NARRATION_SAMPLES,
   GEMINI_TTS_STATS_EVENT,
@@ -145,6 +181,35 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
   >({});
   const [uploadingCoverStoryId, setUploadingCoverStoryId] = useState<string | null>(null);
   const [uploadCoverError, setUploadCoverError] = useState<string | null>(null);
+  const [packReports, setPackReports] = useState<StoryPackValidationReport[]>([]);
+  const [packImages, setPackImages] = useState<
+    Array<{
+      packId: string;
+      target: string;
+      title: string;
+      file: string;
+      status: 'found' | 'missing';
+      prompt: string;
+      artStyleLine: string;
+    }>
+  >([]);
+  const [packLoadError, setPackLoadError] = useState<string | null>(null);
+  const [verseSlots, setVerseSlots] = useState<PackVerseSlotStatus[]>([]);
+  const [packV2Reports, setPackV2Reports] = useState<PackV2CheckReport[]>([]);
+  const [entityDescReport, setEntityDescReport] =
+    useState<EntityDescriptionsCheckReport | null>(null);
+  const [mapCheckReport, setMapCheckReport] = useState<MapRegionsValidationReport | null>(null);
+  const [expandedVerifyPackId, setExpandedVerifyPackId] = useState<string | null>(null);
+  const [packImageFilter, setPackImageFilter] = useState<'all' | 'missing' | 'found'>('all');
+  const devToolsEnabled = useMemo(() => {
+    if (import.meta.env.DEV) return true;
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.localStorage.getItem('mustakshif_dev_tools') === '1';
+    } catch {
+      return false;
+    }
+  }, []);
   const validationReport = useMemo(() => validateEntitiesAndContent(), []);
   const currentBuildId = useMemo(() => getAppBuildId(), []);
   const oldLogsCount = useMemo(
@@ -188,6 +253,31 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
     setTestVoiceGender(loadPreferredNeuralVoice(lang));
   }, [lang]);
 
+  const scrollToImageStudio = useCallback(() => {
+    const el = document.getElementById('image-studio');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const path = window.location.pathname.replace(/\/+$/, '');
+    const hash = window.location.hash;
+    const params = new URLSearchParams(window.location.search);
+    const wantsImages =
+      path === '/debug/images' ||
+      hash === '#/debug/images' ||
+      hash === '#image-studio' ||
+      params.get('section') === 'image-studio';
+    if (!wantsImages) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById('image-studio');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     return () => {
       if (toastTimerRef.current !== null) {
@@ -217,6 +307,95 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
       }
       setServerCoverStatuses(mapped);
     });
+    void loadAllPacks()
+      .then(async (packs) => {
+        if (cancelled) return;
+        setPackReports(getAllLoadedPackValidations(packs));
+        setVerseSlots(getAllVerseSlots(packs));
+
+        // Run Pack v2 deep checks (loads all declared book files on /debug only)
+        const v2Checks: PackV2CheckReport[] = [];
+        for (const pack of packs) {
+          if (!isPackV2(pack)) continue;
+          const loadedBooks: Record<string, StoryPackBookContent | null> = {};
+          for (const book of pack.books || []) {
+            loadedBooks[book.file] = await loadPackBookFile(book.file);
+          }
+          v2Checks.push(
+            validatePackV2(pack, loadedBooks, entityImageHashesJson as Record<string, string>)
+          );
+        }
+        if (!cancelled) setPackV2Reports(v2Checks);
+
+        const yarubPack = packs.find((p) => p.id === 'yarub-ibn-qahtan');
+        if (yarubPack && !cancelled) {
+          setEntityDescReport(
+            checkStoryEntityDescriptions(
+              (yarubPack.entities || []) as unknown as PackEntityDescInput[],
+              entitiesRegistryJson as unknown as RegistryEntityDescInput[]
+            )
+          );
+        }
+
+        // Run Map v2 checks against /content/map-regions.json & world-atlas 50m land
+        try {
+          const [regionsResp, landMod] = await Promise.all([
+            fetch('/content/map-regions.json'),
+            import('world-atlas/land-50m.json'),
+          ]);
+          const regionsFile = regionsResp.ok
+            ? ((await regionsResp.json()) as MapRegionsFile)
+            : null;
+          const topo = (landMod.default || landMod) as unknown as Topology;
+          const landGeo = topo?.objects?.land
+            ? (feature(
+                topo,
+                topo.objects.land as GeometryCollection
+              ) as unknown as FeatureCollection<Geometry>)
+            : null;
+          const renderMsByRegion: Record<string, number> = {};
+          if (regionsFile) {
+            for (const r of getOrderedRegions(regionsFile)) {
+              const t0 = performance.now();
+              createRegionProjection(r.bounds, 560, 520, 28);
+              renderMsByRegion[r.id] = Number((performance.now() - t0).toFixed(2));
+            }
+          }
+          if (!cancelled) {
+            setMapCheckReport(
+              computeMapRegionsValidationReport(regionsFile, packs, landGeo, renderMsByRegion)
+            );
+          }
+        } catch {
+          // Non-fatal if map files are unavailable
+        }
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setPackLoadError(err instanceof Error ? err.message : 'Failed to load story packs.');
+      });
+    void fetch('/api/debug/pack-images')
+      .then(async (resp) => {
+        if (!resp.ok) return;
+        const data = (await resp.json()) as {
+          ok?: boolean;
+          images?: Array<{
+            packId: string;
+            target: string;
+            title: string;
+            file: string;
+            status: 'found' | 'missing';
+            prompt: string;
+            artStyleLine: string;
+          }>;
+        };
+        if (!cancelled && Array.isArray(data.images)) {
+          setPackImages(data.images);
+        }
+      })
+      .catch(() => {
+        // Non-fatal in static builds without server route
+      });
     return () => {
       cancelled = true;
       unsubCovers();
@@ -883,6 +1062,22 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
               {t('debug.subtitle', { max: MAX_ERROR_LOGS }) ||
                 `آخر ${MAX_ERROR_LOGS} خطأ مسجلاً محلياً على هذا الجهاز`}
             </p>
+            {(() => {
+              const reactCopies = getReactCopyCount();
+              const isSingle = reactCopies === 1;
+              return (
+                <p
+                  data-testid="debug-react-copies"
+                  dir="ltr"
+                  style={{
+                    color: isSingle ? (isDark ? '#7CE0C3' : '#0E5C4D') : '#DC2626',
+                  }}
+                  className="text-xs font-mono font-semibold"
+                >
+                  {`React copies: ${reactCopies}`}
+                </p>
+              );
+            })()}
           </div>
 
           {/* Action Buttons */}
@@ -935,6 +1130,24 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
             </button>
           </div>
 
+          <button
+            type="button"
+            onClick={scrollToImageStudio}
+            data-testid="debug-open-image-studio-btn"
+            style={{
+              backgroundColor: tokens.card,
+              borderColor: tokens.deepAccent,
+              color: tokens.deepAccent,
+            }}
+            className="w-full px-4 py-3 rounded-2xl border-2 text-xs font-bold flex items-center justify-between gap-2 shadow-xs hover:opacity-90 cursor-pointer min-h-[44px]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <ImageIcon size={16} />
+              <span>استوديو الصور — Image Studio (البرومبتات، النسخ، والاعتماد)</span>
+            </span>
+            <ChevronLeft size={16} className={dir === 'ltr' ? 'rotate-180' : ''} />
+          </button>
+
           {toast && (
             <div
               role="status"
@@ -950,6 +1163,9 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
               <span>{toast}</span>
             </div>
           )}
+
+          {/* Image Studio: Generation, Approval, Upload, Review & Check Panel */}
+          <YarubImagesPanel onNotice={showNotice} />
 
           {/* Gemini TTS Telemetry & Cache Counters */}
           <Card
@@ -1565,6 +1781,650 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
             </div>
           </Card>
 
+          {/* Story Packs Validation Panel */}
+          <Card
+            variant="white"
+            elevation="card"
+            className="p-4 rounded-2xl border space-y-3"
+            data-testid="debug-packs-panel"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <BookOpen size={17} style={{ color: tokens.deepAccent }} className="shrink-0" />
+                <div className="min-w-0">
+                  <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                    Packs
+                  </h2>
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px] truncate">
+                    Declared vs loaded stats, entity reuse, map points, Quran refs & verify checklists.
+                  </p>
+                </div>
+              </div>
+              <span
+                data-testid="debug-packs-count-badge"
+                style={{
+                  backgroundColor: packReports.some((r) => r.hasMismatch)
+                    ? isDark
+                      ? 'rgba(239, 68, 68, 0.2)'
+                      : '#FEE2E2'
+                    : isDark
+                    ? 'rgba(127, 209, 174, 0.18)'
+                    : '#D6F4E7',
+                  color: packReports.some((r) => r.hasMismatch)
+                    ? isDark
+                      ? '#FCA5A5'
+                      : '#B91C1C'
+                    : isDark
+                    ? '#7FD1AE'
+                    : '#0E5C4D',
+                }}
+                className="px-2.5 py-1 rounded-full text-[11px] font-bold font-mono shrink-0"
+              >
+                {packReports.length} packs
+              </span>
+            </div>
+
+            {packLoadError && (
+              <div className="p-2.5 rounded-xl border border-red-400/50 bg-red-500/10 text-red-600 dark:text-red-300 text-xs">
+                {packLoadError}
+              </div>
+            )}
+
+            <div className="space-y-2.5">
+              {packReports.map((rep) => {
+                const verifyOpen = expandedVerifyPackId === rep.id;
+                const totalVerify = rep.verifyByChapter.reduce(
+                  (acc, g) => acc + g.claims.length,
+                  0
+                );
+                return (
+                  <div
+                    key={rep.id}
+                    data-testid={`debug-pack-row-${rep.id}`}
+                    style={{
+                      borderColor: rep.hasMismatch ? '#EF4444' : tokens.borderSubtle,
+                      backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(14,92,77,0.03)',
+                    }}
+                    className="rounded-xl border p-3 space-y-2 text-[11px]"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <span style={{ color: tokens.deepAccent }} className="font-bold">
+                          {rep.title}
+                        </span>{' '}
+                        <span style={{ color: tokens.textSecondary }} className="font-mono text-[10px]">
+                          ({rep.id})
+                        </span>
+                      </div>
+                      <span
+                        data-testid={`debug-pack-status-${rep.id}`}
+                        style={{
+                          backgroundColor: rep.hasMismatch ? '#FEE2E2' : '#D6F4E7',
+                          color: rep.hasMismatch ? '#B91C1C' : '#0E5C4D',
+                        }}
+                        className="px-2 py-0.5 rounded-full font-bold text-[10px]"
+                      >
+                        {rep.hasMismatch ? 'MISMATCH' : 'OK'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[10px]">
+                      <div>
+                        <span style={{ color: tokens.textSecondary }}>Chapters: </span>
+                        <span className={rep.expected.chapters !== rep.loaded.chapters ? 'text-red-500 font-bold' : ''}>
+                          {rep.loaded.chapters}/{rep.expected.chapters}
+                        </span>
+                      </div>
+                      <div>
+                        <span style={{ color: tokens.textSecondary }}>Words: </span>
+                        <span className={rep.expected.words !== rep.loaded.words ? 'text-red-500 font-bold' : ''}>
+                          {rep.loaded.words}/{rep.expected.words}
+                        </span>
+                      </div>
+                      <div>
+                        <span style={{ color: tokens.textSecondary }}>Blocks: </span>
+                        <span className={rep.expected.blocks !== rep.loaded.blocks ? 'text-red-500 font-bold' : ''}>
+                          {rep.loaded.blocks}/{rep.expected.blocks}
+                        </span>
+                      </div>
+                      <div>
+                        <span style={{ color: tokens.textSecondary }}>Map pts: </span>
+                        <span>{rep.mapPointsCount}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px]">
+                      <span>
+                        <span style={{ color: tokens.textSecondary }}>Entities: </span>
+                        <strong className="font-mono">{rep.entityMerge.added.length}</strong> added,{' '}
+                        <strong className="font-mono">{rep.entityMerge.reused.length}</strong> reused
+                      </span>
+                      {rep.quranBlocks.length > 0 && (
+                        <span>
+                          <span style={{ color: tokens.textSecondary }}>Quran blocks: </span>
+                          {rep.quranBlocks
+                            .map((q) => `${q.ref} (${q.hasText ? 'text' : 'ref-only'})`)
+                            .join(', ')}
+                        </span>
+                      )}
+                    </div>
+
+                    {totalVerify > 0 && (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setExpandedVerifyPackId(verifyOpen ? null : rep.id)}
+                          style={{ color: tokens.deepAccent }}
+                          className="text-[10px] font-bold underline cursor-pointer"
+                        >
+                          {verifyOpen ? 'Hide' : 'Show'} verify checklist ({totalVerify} claims)
+                        </button>
+                        {verifyOpen && (
+                          <div className="mt-2 space-y-2 max-h-56 overflow-y-auto pe-1">
+                            {rep.verifyByChapter.map((group) => (
+                              <div key={`${rep.id}-${group.chapter}`} className="space-y-0.5">
+                                <div style={{ color: tokens.deepAccent }} className="font-mono font-bold text-[10px]">
+                                  {group.chapter}
+                                </div>
+                                <ul className="list-disc ps-4 space-y-0.5" style={{ color: tokens.textSecondary }}>
+                                  {group.claims.map((claim, cIdx) => (
+                                    <li key={cIdx} dir="rtl" className="text-start">
+                                      {claim}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </Card>
+
+          {/* Pack Images Table */}
+          <Card
+            variant="white"
+            elevation="card"
+            className="p-4 rounded-2xl border space-y-3"
+            data-testid="debug-pack-images-panel"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <ImageIcon size={17} style={{ color: tokens.deepAccent }} className="shrink-0" />
+                <div className="min-w-0">
+                  <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                    Pack images
+                  </h2>
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px] truncate">
+                    {packImages.filter((i) => i.status === 'found').length} found •{' '}
+                    {packImages.filter((i) => i.status === 'missing').length} missing •{' '}
+                    {packImages.length} total
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-1">
+                {(['all', 'missing', 'found'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setPackImageFilter(f)}
+                    style={{
+                      backgroundColor: packImageFilter === f ? tokens.deepAccent : 'transparent',
+                      color: packImageFilter === f ? '#FFFFFF' : tokens.textSecondary,
+                      borderColor: tokens.borderSubtle,
+                    }}
+                    className="px-2 py-1 rounded-lg border text-[10px] font-bold cursor-pointer capitalize"
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto max-h-80 overflow-y-auto">
+              <table className="w-full text-[10px] border-collapse">
+                <thead>
+                  <tr style={{ borderColor: tokens.borderSubtle }} className="border-b text-start">
+                    <th className="py-1.5 px-2 text-start">Pack</th>
+                    <th className="py-1.5 px-2 text-start">File</th>
+                    <th className="py-1.5 px-2 text-start">Status</th>
+                    <th className="py-1.5 px-2 text-end">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {packImages
+                    .filter((img) => packImageFilter === 'all' || img.status === packImageFilter)
+                    .map((img, idx) => (
+                      <tr
+                        key={`${img.packId}-${img.file}-${idx}`}
+                        style={{ borderColor: tokens.borderSubtle }}
+                        className="border-b"
+                      >
+                        <td className="py-1.5 px-2 font-mono whitespace-nowrap">{img.packId}</td>
+                        <td className="py-1.5 px-2 font-mono break-all" title={img.title}>
+                          {img.file}
+                        </td>
+                        <td className="py-1.5 px-2 whitespace-nowrap">
+                          <span
+                            style={{
+                              backgroundColor: img.status === 'found' ? '#D6F4E7' : '#FEE2E2',
+                              color: img.status === 'found' ? '#0E5C4D' : '#B91C1C',
+                            }}
+                            className="px-1.5 py-0.5 rounded-full font-bold"
+                          >
+                            {img.status}
+                          </span>
+                        </td>
+                        <td className="py-1.5 px-2 text-end whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              const payload = img.artStyleLine
+                                ? `${img.prompt}\n\n${img.artStyleLine}`
+                                : img.prompt;
+                              const ok = await copyTextSafely(payload);
+                              showNotice(ok ? 'Prompt copied' : 'Failed to copy prompt');
+                            }}
+                            style={{ color: tokens.deepAccent, borderColor: tokens.borderSubtle }}
+                            className="px-2 py-1 rounded-lg border font-bold inline-flex items-center gap-1 cursor-pointer hover:opacity-80"
+                          >
+                            <Copy size={11} />
+                            <span>Copy prompt</span>
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+              {packImages.length === 0 && (
+                <p style={{ color: tokens.textSecondary }} className="text-[11px] py-3 text-center">
+                  No pack image prompts loaded (requires server route /api/debug/pack-images).
+                </p>
+              )}
+            </div>
+          </Card>
+
+          {/* Firebase Connectivity, Auth, Rules & Admin Storage Uploader */}
+          <FirebaseCheckPanel onNotice={showNotice} />
+
+          {/* Verse Slots Panel */}
+          <Card
+            variant="white"
+            elevation="card"
+            className="p-4 rounded-2xl border space-y-3"
+            data-testid="debug-verse-slots-panel"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                  Verse slots
+                </h2>
+                <p style={{ color: tokens.textSecondary }} className="text-[10px]">
+                  {verseSlots.filter((v) => v.status === 'verified').length} verified •{' '}
+                  {verseSlots.filter((v) => v.status === 'filled-unverified').length} unverified •{' '}
+                  {verseSlots.filter((v) => v.status === 'empty').length} empty ({verseSlots.length} total)
+                </p>
+              </div>
+              {devToolsEnabled && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.history.pushState(null, '', '/debug/verses');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }}
+                    style={{ backgroundColor: '#0E5C4D', color: '#FFFFFF' }}
+                    className="px-2.5 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer"
+                  >
+                    Open Verse Editor
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.history.pushState(null, '', '/debug/translate');
+                      window.dispatchEvent(new PopStateEvent('popstate'));
+                    }}
+                    style={{ backgroundColor: tokens.primaryMint, color: '#0E5C4D' }}
+                    className="px-2.5 py-1.5 rounded-xl text-[10px] font-bold cursor-pointer"
+                  >
+                    Translation Workbench
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="overflow-x-auto max-h-60 overflow-y-auto">
+              <table className="w-full text-[10px] border-collapse">
+                <thead>
+                  <tr style={{ borderColor: tokens.borderSubtle }} className="border-b text-start">
+                    <th className="py-1.5 px-2 text-start">ID</th>
+                    <th className="py-1.5 px-2 text-start">Story</th>
+                    <th className="py-1.5 px-2 text-start">Chapter</th>
+                    <th className="py-1.5 px-2 text-end">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {verseSlots.map((slot) => (
+                    <tr key={slot.id} style={{ borderColor: tokens.borderSubtle }} className="border-b">
+                      <td className="py-1.5 px-2 font-mono">{slot.id}</td>
+                      <td className="py-1.5 px-2">{slot.packId}</td>
+                      <td className="py-1.5 px-2 font-mono">{slot.chapterId}</td>
+                      <td className="py-1.5 px-2 text-end">
+                        <span
+                          style={{
+                            backgroundColor:
+                              slot.status === 'verified'
+                                ? '#D6F4E7'
+                                : slot.status === 'filled-unverified'
+                                ? '#FEF3C7'
+                                : '#FEE2E2',
+                            color:
+                              slot.status === 'verified'
+                                ? '#0E5C4D'
+                                : slot.status === 'filled-unverified'
+                                ? '#B45309'
+                                : '#B91C1C',
+                          }}
+                          className="px-2 py-0.5 rounded-full font-bold"
+                        >
+                          {slot.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {verseSlots.length === 0 && (
+                <p style={{ color: tokens.textSecondary }} className="text-[11px] py-2 text-center">
+                  No verse slots detected in loaded packs.
+                </p>
+              )}
+            </div>
+          </Card>
+
+          {/* Entity Descriptions Check Panel */}
+          {entityDescReport && (
+            <Card
+              variant="white"
+              elevation="card"
+              className="p-4 rounded-2xl border space-y-3"
+              data-testid="debug-entity-descriptions-check"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                    Entity descriptions check
+                  </h2>
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px]">
+                    Story &ldquo;يعرب بن قحطان&rdquo;: total entities, described, still empty (must be 0), and Arabic duplicate check.
+                  </p>
+                </div>
+                <span
+                  data-testid="debug-entity-desc-status"
+                  style={{
+                    backgroundColor: entityDescReport.passed ? '#D6F4E7' : '#FEE2E2',
+                    color: entityDescReport.passed ? '#0E5C4D' : '#B91C1C',
+                  }}
+                  className="px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono shrink-0"
+                >
+                  {entityDescReport.passed ? 'PASS' : 'FAIL'}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-[11px]">
+                <div
+                  style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                  className="p-2.5 rounded-xl border"
+                >
+                  <div style={{ color: tokens.textSecondary }} className="text-[10px]">Entities</div>
+                  <div data-testid="debug-entity-desc-total" style={{ color: tokens.textPrimary }} className="font-bold text-sm">
+                    {entityDescReport.totalEntities}
+                  </div>
+                </div>
+                <div
+                  style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                  className="p-2.5 rounded-xl border"
+                >
+                  <div style={{ color: tokens.textSecondary }} className="text-[10px]">With description</div>
+                  <div data-testid="debug-entity-desc-filled" style={{ color: '#0E5C4D' }} className="font-bold text-sm">
+                    {entityDescReport.withDescription}
+                  </div>
+                </div>
+                <div
+                  style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                  className="p-2.5 rounded-xl border"
+                >
+                  <div style={{ color: tokens.textSecondary }} className="text-[10px]">Still empty</div>
+                  <div
+                    data-testid="debug-entity-desc-empty"
+                    style={{ color: entityDescReport.emptyCount === 0 ? '#0E5C4D' : '#B91C1C' }}
+                    className="font-bold text-sm"
+                  >
+                    {entityDescReport.emptyCount}
+                  </div>
+                </div>
+                <div
+                  style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                  className="p-2.5 rounded-xl border"
+                >
+                  <div style={{ color: tokens.textSecondary }} className="text-[10px]">Added / Kept</div>
+                  <div style={{ color: tokens.textPrimary }} className="font-bold text-sm">
+                    {entityDescReport.addedFromPack} / {entityDescReport.reusedFromRegistry}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ color: tokens.textSecondary }} className="text-[10px] font-mono">
+                Duplicate Arabic names: {entityDescReport.duplicateNames.length} • Missing fictional prefix: {entityDescReport.missingFictionalPrefixIds.length}
+              </div>
+
+              {entityDescReport.emptyIds.length > 0 && (
+                <div className="p-2 rounded-lg bg-red-500/10 border border-red-400/40 text-red-600 text-[10px] font-mono">
+                  Empty: {entityDescReport.emptyIds.join(', ')}
+                </div>
+              )}
+              {entityDescReport.duplicateNames.length > 0 && (
+                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-400/40 text-amber-700 text-[10px] font-mono">
+                  Duplicates: {entityDescReport.duplicateNames.join(', ')}
+                </div>
+              )}
+              {entityDescReport.missingFictionalPrefixIds.length > 0 && (
+                <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-400/40 text-amber-700 text-[10px] font-mono">
+                  Missing fictional prefix: {entityDescReport.missingFictionalPrefixIds.join(', ')}
+                </div>
+              )}
+            </Card>
+          )}
+
+          {/* Pack v2 Check Panel */}
+          {packV2Reports.length > 0 && (
+            <Card
+              variant="white"
+              elevation="card"
+              className="p-4 rounded-2xl border space-y-3"
+              data-testid="debug-pack-v2-check-panel"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                    Pack v2 check
+                  </h2>
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px]">
+                    Manifest integrity, 6 book files, word/chapter counts, entity duplicate IDs, images, Quran & prophet rules.
+                  </p>
+                </div>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-emerald-100 text-emerald-800 shrink-0">
+                  {packV2Reports.length} v2
+                </span>
+              </div>
+
+              {packV2Reports.map((rep) => {
+                const ok =
+                  rep.manifestValid &&
+                  rep.missingBooks.length === 0 &&
+                  !rep.quranVerseTextFound &&
+                  rep.prophetFaceCount === 0;
+                return (
+                  <div
+                    key={rep.id}
+                    data-testid={`debug-pack-v2-row-${rep.id}`}
+                    style={{ borderColor: tokens.borderSubtle }}
+                    className="rounded-xl border p-3 space-y-2 text-[10px] font-mono"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span style={{ color: tokens.deepAccent }} className="font-bold text-[11px]">
+                        {rep.title} ({rep.id})
+                      </span>
+                      <span
+                        style={{
+                          backgroundColor: ok ? '#D6F4E7' : '#FEE2E2',
+                          color: ok ? '#0E5C4D' : '#B91C1C',
+                        }}
+                        className="px-2 py-0.5 rounded-full font-bold"
+                      >
+                        {ok ? 'VALID' : 'CHECK'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      <div>Books: {rep.booksPresent}/{rep.booksExpected}</div>
+                      <div>Chapters: {rep.chaptersLoaded}/{rep.chaptersDeclared}</div>
+                      <div>Words: {rep.wordsLoaded.toLocaleString()}/{rep.wordsDeclared.toLocaleString()}</div>
+                      <div>Pending ch: {rep.chaptersPending}</div>
+                      <div>Resolved entities: {rep.resolvedEntityIds}</div>
+                      <div>Images: {rep.uploadedImageCount}/{rep.imagePromptsDeclared} ({rep.missingImageCount} missing)</div>
+                      <div>Entities: {rep.entitiesDeclared}</div>
+                      <div>Quran markers: {rep.inlineQuranMarkers.length}</div>
+                      <div>Quran verse text: {rep.quranVerseTextFound ? 'YES!' : '0'}</div>
+                      <div>Prophet faces: {rep.prophetFaceCount}</div>
+                      <div>Unresolved refs: {rep.unresolvedEntityIds.length}</div>
+                      <div className={rep.duplicateEntityIds.length > 0 ? 'text-amber-600 font-bold' : ''}>
+                        Dup entity IDs: {rep.duplicateEntityIds.length}
+                      </div>
+                    </div>
+
+                    {Object.keys(rep.wordsByTypeLoaded || {}).length > 0 && (
+                      <div style={{ color: tokens.textSecondary }}>
+                        wordsByType: {Object.entries(rep.wordsByTypeLoaded).map(([k, v]) => `${k}=${v}`).join(' • ')}
+                      </div>
+                    )}
+
+                    {rep.duplicateEntityIds.length > 0 && (
+                      <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 space-y-0.5">
+                        <div className="font-bold">Flagged duplicate IDs in source manifest:</div>
+                        {rep.duplicateEntityIds.map((dup) => (
+                          <div key={dup.id}>
+                            • {dup.id}: {dup.firstName} / {dup.secondName}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {rep.inlineQuranMarkers.length > 0 && (
+                      <div style={{ color: tokens.textSecondary }}>
+                        Inline Quran markers (no verse text):{' '}
+                        {rep.inlineQuranMarkers.map((m) => `${m.chapterId} ${m.ref}`).join(', ')}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </Card>
+          )}
+
+          {/* Map Checks Panel (v2 regional atlas) */}
+          <Card
+            variant="white"
+            elevation="card"
+            className="p-4 rounded-2xl border space-y-3"
+            data-testid="debug-map-checks-panel"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h2 style={{ color: tokens.deepAccent }} className="text-sm font-bold truncate">
+                  Map checks
+                </h2>
+                {mapCheckReport ? (
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px]">
+                    v{mapCheckReport.version} • {mapCheckReport.totalRegions} regions •{' '}
+                    {mapCheckReport.totalCuratedPlaces} curated • {mapCheckReport.totalStoryPoints} story mapPoints •{' '}
+                    {mapCheckReport.insideBoundsCount} inside / {mapCheckReport.outsideBoundsCount} outside •{' '}
+                    {mapCheckReport.seaNonPortCount} sea-non-port •{' '}
+                    {mapCheckReport.duplicateCoordsCount} dup •{' '}
+                    {mapCheckReport.missingNamesCount} missing names
+                  </p>
+                ) : (
+                  <p style={{ color: tokens.textSecondary }} className="text-[10px]">
+                    Loading map-regions.json validation...
+                  </p>
+                )}
+              </div>
+              {mapCheckReport && (
+                <div className="flex flex-wrap gap-1.5 text-[10px] font-mono">
+                  {Object.entries(mapCheckReport.renderMsByRegion).map(([regId, ms]) => (
+                    <span
+                      key={regId}
+                      style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                      className="px-2 py-0.5 rounded-full border"
+                    >
+                      {regId}: {ms}ms ({mapCheckReport.perRegionCounts[regId]?.totalPins ?? 0})
+                    </span>
+                  ))}
+                  <span
+                    style={{ backgroundColor: tokens.surface, borderColor: tokens.borderSubtle }}
+                    className="px-2 py-0.5 rounded-full border"
+                  >
+                    other: {mapCheckReport.perRegionCounts.other?.totalPins ?? 0}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {mapCheckReport && (
+              <div className="overflow-x-auto max-h-60 overflow-y-auto">
+                <table className="w-full text-[10px] border-collapse">
+                  <thead>
+                    <tr style={{ borderColor: tokens.borderSubtle }} className="border-b text-start">
+                      <th className="py-1.5 px-2 text-start">Region / Source</th>
+                      <th className="py-1.5 px-2 text-start">Point</th>
+                      <th className="py-1.5 px-2 text-start">Bounds</th>
+                      <th className="py-1.5 px-2 text-end">Flags</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {mapCheckReport.flagged.slice(0, 60).map((p, idx) => (
+                      <tr key={`${p.id}-${idx}`} style={{ borderColor: tokens.borderSubtle }} className="border-b">
+                        <td className="py-1.5 px-2 font-mono">{p.regionId} ({p.source})</td>
+                        <td className="py-1.5 px-2">{p.nameAr}</td>
+                        <td className="py-1.5 px-2 font-bold">
+                          {p.insideBounds ? 'inside-bounds' : 'outside'}
+                        </td>
+                        <td className="py-1.5 px-2 text-end font-mono text-amber-600">
+                          {[
+                            !p.onLand && !p.isCoastalOrPort ? 'SEA' : '',
+                            p.duplicateWith.length > 0 ? 'dup' : '',
+                            p.missingUiNames.length > 0 ? `missing:${p.missingUiNames.join(',')}` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {mapCheckReport.flagged.length === 0 && (
+                  <p style={{ color: tokens.deepAccent }} className="text-[11px] font-bold py-2 text-center">
+                    All regional places & story mapPoints passed bounds, land/port, duplicate, and name checks.
+                  </p>
+                )}
+              </div>
+            )}
+          </Card>
+
           {/* Story Translation Progress & Structural Validation */}
           <Card
             variant="white"
@@ -1860,27 +2720,69 @@ export const DebugScreen: React.FC<DebugScreenProps> = ({ onBack }) => {
                   {previewSample.title} ({previewTypography.fontSizePx}px / {previewTypography.lineHeight})
                 </div>
                 <div className="story-reader-prose">
-                  {previewSample.blocks.map((blk, bIdx) => (
-                    <StoryBlockRenderer
-                      key={bIdx}
-                      block={blk}
-                      blockIndex={bIdx}
-                      textDir={previewTextDir}
-                      themeTokens={previewThemeTokens}
-                      typography={previewTypography}
-                      isFirstParagraph={bIdx === 0}
-                      labels={{
-                        noteToggle: t('readerSettings.noteToggle'),
-                        quranLabel: t('story.quranVerseLabel'),
-                        quranAudioSkipped: t('story.quranAudioSkipped'),
-                        quranTranslationNotIncluded: t('story.quranTranslationNotIncluded'),
-                        verseLabel: t('story.verseLabel'),
-                        showOriginalArabicVerse: t('story.showOriginalArabicVerse'),
-                        hideOriginalArabicVerse: t('story.hideOriginalArabicVerse'),
-                        savedSpot: t('story.saveReadingSpot'),
-                      }}
-                    />
-                  ))}
+                  {groupProseRuns(previewSample.blocks, (blk) => blk.type === 'p').map((group, gIdx) => {
+                    if (group.kind === 'prose') {
+                      return (
+                        <p
+                          key={`preview-prose-${gIdx}`}
+                          dir={previewTextDir}
+                          lang={previewTypography.contentLang}
+                          style={{
+                            color: previewThemeTokens.textPrimary,
+                            fontFamily: previewTypography.fontFamily,
+                          }}
+                          className={`prose-flow${gIdx === 0 ? ' prose-flow-first' : ''}`}
+                        >
+                          {group.items.map(({ item: blk, index: bIdx }, segIdx) => (
+                            <React.Fragment key={bIdx}>
+                              {segIdx > 0 && ' '}
+                              <StoryBlockRenderer
+                                block={blk}
+                                blockIndex={bIdx}
+                                textDir={previewTextDir}
+                                themeTokens={previewThemeTokens}
+                                typography={previewTypography}
+                                isFirstParagraph={bIdx === 0}
+                                inline
+                                labels={{
+                                  noteToggle: t('readerSettings.noteToggle'),
+                                  quranLabel: t('story.quranVerseLabel'),
+                                  quranAudioSkipped: t('story.quranAudioSkipped'),
+                                  quranTranslationNotIncluded: t('story.quranTranslationNotIncluded'),
+                                  verseLabel: t('story.verseLabel'),
+                                  showOriginalArabicVerse: t('story.showOriginalArabicVerse'),
+                                  hideOriginalArabicVerse: t('story.hideOriginalArabicVerse'),
+                                  savedSpot: t('story.saveReadingSpot'),
+                                }}
+                              />
+                            </React.Fragment>
+                          ))}
+                        </p>
+                      );
+                    }
+                    const { item: blk, index: bIdx } = group;
+                    return (
+                      <StoryBlockRenderer
+                        key={bIdx}
+                        block={blk}
+                        blockIndex={bIdx}
+                        textDir={previewTextDir}
+                        themeTokens={previewThemeTokens}
+                        typography={previewTypography}
+                        isFirstParagraph={bIdx === 0}
+                        labels={{
+                          noteToggle: t('readerSettings.noteToggle'),
+                          quranLabel: t('story.quranVerseLabel'),
+                          quranAudioSkipped: t('story.quranAudioSkipped'),
+                          quranTranslationNotIncluded: t('story.quranTranslationNotIncluded'),
+                          verseLabel: t('story.verseLabel'),
+                          showOriginalArabicVerse: t('story.showOriginalArabicVerse'),
+                          hideOriginalArabicVerse: t('story.hideOriginalArabicVerse'),
+                          savedSpot: t('story.saveReadingSpot'),
+                        }}
+                      />
+                    );
+                  })}
                 </div>
               </div>
             </div>

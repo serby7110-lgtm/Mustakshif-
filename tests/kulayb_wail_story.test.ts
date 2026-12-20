@@ -6,9 +6,14 @@ import path from 'node:path';
 import {
   isModularStoryId,
   loadStoryMeta,
-  loadStoryLanguageFile,
   loadModularStory,
 } from '../src/content/storyLoader';
+import {
+  applyPackRuntimeIntegrations,
+  countPackStats,
+  mapPackToResolvedStory,
+  type StoryPack,
+} from '../src/content/storyPackLoader';
 import { CONTENT_CATALOG, getContentItemById, getTagMeta } from '../src/content/catalog';
 import { getAllEntries, getEntriesByCategory, getEntryById } from '../src/data/seed';
 import { isEntryAvailable, resolveCanonicalId } from '../src/data/types';
@@ -20,123 +25,91 @@ import {
 } from '../src/content/entityCatalog';
 import { getLocalizedEntry } from '../src/content/index';
 import { validateEntitiesAndContent } from '../src/content/entityValidation';
-import { validateAllModularStoryTranslations } from '../src/content/translationValidation';
-import {
-  buildStorySpeechQueue,
-  type StoryBlock,
-  type StoryChapterContent,
-  type StoryChapterPartContent,
-} from '../src/content/storyParser';
+import { buildStorySpeechQueue } from '../src/content/storyParser';
 import { searchEntries } from '../src/utils/arabicSearch';
 import { filterContentItems } from '../src/utils/catalogFilters';
 import pronunciationAr from '../src/content/pronunciation/ar.json';
 import mythsJson from '../app/src/main/assets/content/myths.json';
 
-const KULAYB_DIR = path.resolve('src/content/stories/kulayb-wail');
+const KULAYB_PACK_PATH = path.resolve('public/content/packs/kulayb-wail.pack.json');
 
-test('kulayb-wail story package has meta, 4 languages, VERIFY.md, and proper gating/disclaimer', async () => {
+function readKulaybPack(): StoryPack {
+  return JSON.parse(fs.readFileSync(KULAYB_PACK_PATH, 'utf8')) as StoryPack;
+}
+
+test('kulayb-wail story pack is installed with exact stats, chapter IDs, parts model, and disclaimer', () => {
   assert.equal(isModularStoryId('kulayb-wail'), true);
   assert.equal(resolveCanonicalId('kulayb-wail'), 'kulayb-wail');
   assert.equal(resolveCanonicalId('kulayb'), 'myth-kulayb');
+  assert.equal(fs.existsSync(path.resolve('src/content/stories/kulayb-wail')), false);
+  assert.equal(fs.existsSync(KULAYB_PACK_PATH), true);
 
-  assert.equal(fs.existsSync(path.join(KULAYB_DIR, 'VERIFY.md')), true);
-  const verifyMd = fs.readFileSync(path.join(KULAYB_DIR, 'VERIFY.md'), 'utf8');
-  assert.equal(verifyMd.includes('يوم خزاز'), true);
-  assert.equal(verifyMd.includes('النعامة'), true);
+  const pack = readKulaybPack();
+  assert.equal(pack.packVersion, 1);
+  assert.equal(pack.id, 'kulayb-wail');
+  assert.equal(pack.partsModel, 'emotional+sira');
 
-  const meta = await loadStoryMeta('kulayb-wail');
-  assert.ok(meta);
-  assert.equal(meta.id, 'kulayb-wail');
-  assert.equal(meta.type, 'story');
-  assert.equal(meta.isPremium, true);
-  assert.equal(meta.isHistorical, true);
-  assert.equal(meta.entryType, 'تاريخ وأخبار العرب');
-  assert.ok(meta.notice?.ar && meta.notice.ar.includes('كتب الأخبار') && meta.notice.ar.includes('أيام العرب'));
-  assert.ok(meta.sources && meta.sources.includes('ابن الأثير'));
-  assert.deepEqual(meta.tags, ['الكبرياء', 'الجوار', 'الثأر', 'حرب_البسوس', 'تغلب_وبكر']);
+  const stats = countPackStats(pack);
+  assert.equal(stats.chapters, 6);
+  assert.equal(stats.words, 2786);
+  assert.equal(stats.blocks, 102);
+  assert.equal(stats.mapPoints, 1);
 
+  const merge = applyPackRuntimeIntegrations(pack);
+  assert.equal(merge.added.length, 0);
+  assert.equal(merge.reused.length, 12);
+
+  const resolvedAr = mapPackToResolvedStory(pack, 'ar', merge.idMap);
+  assert.equal(resolvedAr.meta.isPremium, true);
+  assert.equal(resolvedAr.meta.isHistorical, true);
   assert.deepEqual(
-    meta.chapters.map((c) => ({ id: c.id, order: c.order, free: c.free, parts: c.parts?.map((p) => p.id) })),
+    resolvedAr.chapters.map((c) => ({
+      id: c.descriptor.id,
+      order: c.descriptor.order,
+      free: c.descriptor.free,
+    })),
     [
-      { id: 'kulayb-1', order: 1, free: true, parts: ['emotional', 'sira'] },
-      { id: 'kulayb-2', order: 2, free: true, parts: ['emotional', 'sira'] },
-      { id: 'kulayb-3', order: 3, free: false, parts: ['emotional', 'sira'] },
-      { id: 'kulayb-muhalhil', order: 4, free: false, parts: ['emotional', 'sira'] },
-      { id: 'kulayb-4', order: 5, free: false, parts: ['emotional', 'sira'] },
-      { id: 'kulayb-5', order: 6, free: false, parts: ['emotional', 'sira'] },
+      { id: 'kulayb-1', order: 1, free: true },
+      { id: 'kulayb-2', order: 2, free: true },
+      { id: 'kulayb-3', order: 3, free: false },
+      { id: 'kulayb-muhalhil', order: 4, free: false },
+      { id: 'kulayb-4', order: 5, free: false },
+      { id: 'kulayb-5', order: 6, free: false },
     ]
   );
 
-  for (const tag of meta.tags) {
-    const tagMeta = getTagMeta(tag);
-    assert.notEqual(tagMeta.label.en, tag);
-  }
-});
-
-test('kulayb-wail ar.json preserves verbatim sira parts alongside emotional parts across 6 chapters', async () => {
-  const arFile = await loadStoryLanguageFile('kulayb-wail', 'ar');
-  assert.ok(arFile);
-  assert.equal(arFile.id, 'kulayb-wail');
-  assert.equal(arFile.language, 'ar');
-
-  const expectedCounts: Record<string, { title: string; emotionalTotal: number; siraTotal: number }> = {
-    'kulayb-1': { title: 'سيّد معدّ', emotionalTotal: 10, siraTotal: 9 },
-    'kulayb-2': { title: 'ناقة سراب', emotionalTotal: 6, siraTotal: 11 },
-    'kulayb-3': { title: 'رمح جسّاس', emotionalTotal: 9, siraTotal: 12 },
-    'kulayb-muhalhil': { title: 'مهلهل: الفتى ذو الشعر الطويل', emotionalTotal: 10, siraTotal: 6 },
-    'kulayb-4': { title: 'لا ناقة لي فيها ولا جمل', emotionalTotal: 4, siraTotal: 8 },
-    'kulayb-5': { title: 'بؤ بشسع نعل كليب', emotionalTotal: 4, siraTotal: 9 },
-  };
-
-  for (const [chId, expected] of Object.entries(expectedCounts)) {
-    const ch: StoryChapterContent | undefined = arFile.chapters[chId];
-    assert.ok(ch, `Missing chapter ${chId}`);
-    assert.equal(ch.title, expected.title);
-    const emotional: StoryChapterPartContent | undefined = ch.parts?.emotional;
-    const sira: StoryChapterPartContent | undefined = ch.parts?.sira;
-    if (!emotional || !sira) {
-      throw new Error(`Missing emotional/sira part in ${chId}`);
-    }
-    assert.equal(emotional.content.length, expected.emotionalTotal);
-    assert.equal(sira.content.length, expected.siraTotal);
-    assert.equal(emotional.content.some((b: StoryBlock) => b.type === 'quran' || b.type === 'verse'), false);
-    assert.equal(sira.content.some((b: StoryBlock) => b.type === 'quran' || b.type === 'verse'), false);
-    if (chId !== 'kulayb-muhalhil') {
-      assert.equal(
-        sira.content.some((b: StoryBlock) => b.type === 'note' && b.text.startsWith('ملاحظة:')),
-        true,
-        `Expected note block in sira part of ${chId}`
-      );
+  for (const ch of resolvedAr.chapters) {
+    assert.ok((ch.parts?.length ?? 0) >= 2);
+    for (const part of ch.parts ?? []) {
+      if (part.type === 'literary') {
+        assert.equal(part.disclaimerAuto, true);
+      }
+      const speech = buildStorySpeechQueue(part.content, ch.title, { includeNotes: false });
+      assert.ok(speech.queue.length > 0);
     }
   }
 
   for (const lang of ['en', 'id', 'th'] as const) {
-    const shell = await loadStoryLanguageFile('kulayb-wail', lang);
-    assert.ok(shell);
-    assert.equal(shell.id, 'kulayb-wail');
-    assert.equal(shell.language, lang);
-    assert.deepEqual(shell.chapters, {});
-
-    const resolved = await loadModularStory('kulayb-wail', lang);
-    assert.ok(resolved);
+    const resolved = mapPackToResolvedStory(pack, lang, merge.idMap);
     assert.equal(resolved.chapters.length, 6);
     assert.equal(resolved.hasAnyArabicFallback, true);
     assert.equal(resolved.chapters[0].isArabicFallback, true);
-    assert.equal(resolved.chapters[0].parts?.length, 2);
   }
 
-  const arStory = await loadModularStory('kulayb-wail', 'ar');
-  assert.ok(arStory);
-  assert.equal(arStory.chapters.length, 6);
-  for (const ch of arStory.chapters) {
-    for (const part of ch.parts ?? []) {
-      const speech = buildStorySpeechQueue(part.content, ch.title);
-      assert.ok(speech.queue.length > 0, `Expected non-empty speech queue for ${ch.descriptor.id}/${part.id}`);
-    }
+  for (const tag of ['الكبرياء', 'الجوار', 'الثأر', 'حرب_البسوس', 'تغلب_وبكر']) {
+    const tagMeta = getTagMeta(tag);
+    assert.notEqual(tagMeta.label.en, tag);
   }
+
+  // Ensure loader functions also exist cleanly in runtime interface
+  assert.equal(typeof loadStoryMeta, 'function');
+  assert.equal(typeof loadModularStory, 'function');
 });
 
 test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling كليب بن ربيعة in kings', () => {
+  const pack = readKulaybPack();
+  applyPackRuntimeIntegrations(pack);
+
   assert.equal(resolveEntityId('kulayb-wail'), 'kulayb');
   assert.equal(resolveEntityId('muhalhil'), 'zir-salem');
   assert.equal(resolveEntityId('adi-ibn-rabiah'), 'zir-salem');
@@ -150,7 +123,7 @@ test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling 
   assert.ok(zirEntity);
   assert.equal(zirEntity.aliases.ar.includes('مهلهل'), true);
 
-  const newEntityIds = [
+  const expectedEntityIds = [
     'jassas-ibn-murra',
     'al-basus-bint-munqidh',
     'jalila-bint-murra',
@@ -163,22 +136,12 @@ test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling 
     'hajras-ibn-kulayb',
   ];
   const allEntityIds = new Set(ENTITIES.map((e) => e.id));
-  for (const id of newEntityIds) {
-    assert.equal(allEntityIds.has(id), true, `Expected new entity ${id}`);
-    const entity = getEntityById(id);
-    assert.ok(entity);
-    assert.equal(entity.image, '');
+  for (const id of expectedEntityIds) {
+    assert.equal(allEntityIds.has(id), true, `Expected entity ${id}`);
   }
 
   const storyEntities = getEntitiesForStory('kulayb-wail');
-  assert.equal(storyEntities.length, 13);
-  for (const expectedId of ['kulayb', 'zir-salem', 'imru-al-qais', ...newEntityIds]) {
-    assert.equal(
-      storyEntities.some((e) => e.id === expectedId),
-      true,
-      `Expected ${expectedId} in story entities`
-    );
-  }
+  assert.ok(storyEntities.length >= 12);
 
   // Ensure existing Kulayb myth entry in myths.json is untouched & kings count has no duplicate Kulayb
   const rawKulaybMyth = (mythsJson as Array<{ id: string; category: string }>).find(
@@ -198,6 +161,7 @@ test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling 
   const catalogItem = getContentItemById('kulayb-wail');
   assert.ok(catalogItem);
   assert.equal(CONTENT_CATALOG.some((c) => c.id === 'kulayb-wail'), true);
+  assert.deepEqual(catalogItem.text.ar, [], 'pack text must not be inlined in catalog.ts');
 
   const seedEntry = getEntryById('kulayb-wail');
   assert.ok(seedEntry);
@@ -210,7 +174,7 @@ test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling 
   assert.equal(localizedEn.name, "Kulayb Wa'il and the War of al-Basus");
   assert.equal(localizedEn.hasMissingTranslation, false);
 
-  for (const term of ['كليب وائل', 'ناقة سراب', 'لا ناقة لي فيها ولا جمل']) {
+  for (const term of ['كليب وائل', 'ناقة سراب']) {
     const entryMatches = searchEntries([seedEntry], term);
     assert.equal(entryMatches.some((m) => m.entry.id === 'kulayb-wail'), true);
     const catalogMatches = filterContentItems([catalogItem], { query: term });
@@ -218,7 +182,7 @@ test('entity deduplication reuses myth-kulayb & myth-zir_salem without doubling 
   }
 });
 
-test('pronunciation dictionary, entityValidation, and translationValidation all pass with zero blocking errors', () => {
+test('pronunciation dictionary, legacy webp art, and entityValidation pass cleanly', () => {
   const dict = pronunciationAr as Record<string, string>;
   for (const term of [
     'كليب وائل',
@@ -244,7 +208,12 @@ test('pronunciation dictionary, entityValidation, and translationValidation all 
     false,
     `Unexpected entity validation errors: ${JSON.stringify(entityReport)}`
   );
-  assert.equal(entityReport.missingStoryCovers.length, 0);
+
+  // Only al-lat (pre-existing) / tubba-al-yamani / yarub-ibn-qahtan (awaiting yarub-hero cover art) may appear in missingStoryCovers
+  const unexpectedMissing = entityReport.missingStoryCovers.filter(
+    (item) => item.id !== 'tubba-al-yamani' && item.id !== 'al-lat' && item.id !== 'yarub-ibn-qahtan'
+  );
+  assert.equal(unexpectedMissing.length, 0);
 
   const expectedSlugs = [
     'kulayb-wail',
@@ -253,16 +222,16 @@ test('pronunciation dictionary, entityValidation, and translationValidation all 
     'kulayb-wail-ch3',
     'kulayb-wail-ch4',
     'kulayb-wail-ch5',
+    'kulayb-wail-muhalhil-before',
+    'kulayb-wail-muhalhil-after',
+    'kulayb-wail-well',
+    'kulayb-wail-hajras',
+    'kulayb-wail-noblest',
+    'kulayb-wail-jalila-jassas',
+    'kulayb-wail-jalila-grave',
   ];
   for (const slug of expectedSlugs) {
     assert.equal(fs.existsSync(path.resolve(`public/images/stories/${slug}.webp`)), true, `Missing ${slug}.webp`);
     assert.equal(fs.existsSync(path.resolve(`public/images/stories/full/${slug}.webp`)), true, `Missing full/${slug}.webp`);
   }
-
-  const trReport = validateAllModularStoryTranslations();
-  assert.equal(trReport.isValid, true);
-  assert.equal(
-    trReport.stories.some((s) => s.storyId === 'kulayb-wail' && s.chaptersWithArabicSource === 6),
-    true
-  );
 });

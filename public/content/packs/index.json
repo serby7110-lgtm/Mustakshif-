@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ibn-battuta-rihla",
+    "file": "ibn-battuta-rihla.pack.json",
+    "title": {
+      "ar": "رحلة ابن بطوطة",
+      "en": "The Journeys of Ibn Battuta",
+      "id": "Perjalanan Ibnu Battuta",
+      "th": "การเดินทางของอิบน์ บะฏูเฏาะฮ์"
+    },
+    "type": "story",
+    "culture": "Arab-Islamic world",
+    "region": "Afro-Eurasia (Morocco to China)",
+    "period": "1325-1355 CE",
+    "tags": ["#الرحلات", "#المشرق_والمغرب", "#طنجة", "#الهند", "#مالي"],
+    "partsModel": "single",
+    "chapters": 13,
+    "words": 24213,
+    "blocks": 335,
+    "isPremium": false,
+    "origin": { "lat": 35.7595, "lng": -5.834 }
+  },
+  {
+    "id": "kulayb-wail",
+    "file": "kulayb-wail.pack.json",
+    "title": {
+      "ar": "كليب وائل وحرب البسوس",
+      "en": "Kulayb Wa'il and the War of al-Basus",
+      "id": "Kulaib Wail dan Perang Al-Basus",
+      "th": "คุลัยบ์ วาอิล และสงครามอัลบะซูส"
+    },
+    "type": "story",
+    "culture": "Arab",
+    "region": "Najd and the Arabian Peninsula (approximate)",
+    "period": "late 5th century CE (approximate; sources differ)",
+    "tags": ["#الكبرياء", "#الجوار", "#الثأر", "#حرب_البسوس", "#تغلب_وبكر"],
+    "partsModel": "emotional+sira",
+    "chapters": 6,
+    "words": 2786,
+    "blocks": 102,
+    "isPremium": true,
+    "origin": { "lat": 26.2, "lng": 43.6 }
+  },
+  {
+    "id": "tubba-al-yamani",
+    "file": "tubba-al-yamani.pack.json",
+    "title": {
+      "ar": "التبّع اليماني",
+      "en": "Tubba' al-Yamani, the Himyarite King",
+      "id": "Tubba' dari Yaman",
+      "th": "ตุบบะอ์แห่งเยเมน"
+    },
+    "type": "story",
+    "culture": "Arab (South Arabia, Himyar)",
+    "region": "Yemen and the Arabian Peninsula (approximate)",
+    "period": "3rd-6th centuries CE (approximate; sources differ)",
+    "tags": ["#حمير", "#اليمن", "#التبابعة", "#يثرب", "#الكعبة"],
+    "partsModel": "single",
+    "chapters": 8,
+    "words": 9429,
+    "blocks": 142,
+    "isPremium": false,
+    "origin": { "lat": 14.2, "lng": 44.4 }
+  },
+  {
+    "id": "yarub-ibn-qahtan",
+    "file": "yarub-ibn-qahtan.pack.json",
+    "format": "muk-pack-v2",
+    "title": {
+      "ar": "يعرب بن قحطان",
+      "en": "Ya'rub ibn Qahtan",
+      "id": "Ya'rub bin Qahthan",
+      "th": "ยะอ์รุบ อิบน์ กอห์ฏอน"
+    },
+    "type": "story",
+    "culture": "arab",
+    "region": "Yemen, Hijaz, Levant & Mesopotamia (approximate)",
+    "period": "Ancient Arab genealogical tradition (approximate)",
+    "tags": ["#يعرب", "#قحطان", "#اليمن", "#العرب_العاربة", "#اللسان_العربي"],
+    "partsModel": "flow",
+    "chapters": 48,
+    "words": 106467,
+    "isPremium": true,
+    "origin": { "lat": 15.3694, "lng": 44.191 }
+  }
+]

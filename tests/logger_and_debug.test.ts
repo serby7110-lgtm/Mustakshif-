@@ -18,7 +18,14 @@ import {
 } from '../src/logger';
 import { createMissingKeyHandler } from '../src/i18n';
 import {
+  clearHookErrorReloadAttempt,
+  clearLazyReloadGuard,
+  hasAttemptedHookErrorReload,
+  HOOK_ERROR_RELOAD_GUARD_KEY,
   isHookOrDispatcherError,
+  LAZY_IMPORT_RELOAD_GUARD_KEY,
+  loadLazyModuleWithGuard,
+  markHookErrorReloadAttempted,
   unregisterServiceWorkersAndClearCaches,
 } from '../src/utils/cacheRecovery';
 
@@ -129,6 +136,20 @@ test('logger ignores @vite/client and WebSocket HMR noise', () => {
 
   try {
     assert.equal(shouldIgnoreError({ message: 'WebSocket closed without opened', file: '' }), true);
+    assert.equal(
+      shouldIgnoreError({
+        message: "WebSocket connection to 'ws://localhost:24678/?token=abc' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED",
+        file: '',
+      }),
+      true
+    );
+    assert.equal(
+      shouldIgnoreError({
+        message: 'failed to connect to websocket (Error: WebSocket closed without opened.)',
+        file: '',
+      }),
+      true
+    );
     assert.equal(
       shouldIgnoreError({
         message: 'Uncaught runtime error',
@@ -334,12 +355,15 @@ test('locales, ErrorBoundary recovery, and hidden debug UI contract exist across
     assert.ok(data.debug.empty, `debug.empty missing in ${code}.json`);
     assert.ok(data.debug.friendlyDesc, `debug.friendlyDesc missing in ${code}.json`);
     assert.ok(data.common?.reload, `common.reload missing in ${code}.json`);
+    assert.ok(data.common?.hookErrorTitle, `common.hookErrorTitle missing in ${code}.json`);
     assert.ok(data.common?.hookErrorDesc, `common.hookErrorDesc missing in ${code}.json`);
+    assert.ok(data.common?.hookErrorAlreadyReloaded, `common.hookErrorAlreadyReloaded missing in ${code}.json`);
   }
 
   const ar = JSON.parse(fs.readFileSync('src/locales/ar.json', 'utf8'));
   assert.equal(ar.debug.copyAll, 'نسخ الكل');
   assert.equal(ar.debug.clear, 'مسح');
+  assert.equal(ar.common.hookErrorTitle, 'تحديث التطبيق');
 
   const appCode = fs.readFileSync('src/App.tsx', 'utf8');
   assert.ok(appCode.includes('DebugScreen'));
@@ -352,7 +376,10 @@ test('locales, ErrorBoundary recovery, and hidden debug UI contract exist across
   assert.ok(ebCode.includes('Invalid hook call'));
   assert.ok(ebCode.includes('dispatcher'));
   assert.ok(ebCode.includes('unregisterServiceWorkersAndClearCaches'));
+  assert.ok(ebCode.includes('hasAttemptedHookErrorReload'));
+  assert.ok(ebCode.includes('markHookErrorReloadAttempted'));
   assert.ok(ebCode.includes('Probably duplicate React copies'));
+  assert.ok(ebCode.includes('تحديث التطبيق'));
 
   const debugCode = fs.readFileSync('src/screens/DebugScreen.tsx', 'utf8');
   assert.ok(debugCode.includes("reading 'useState'"));
@@ -416,3 +443,99 @@ test('unregisterServiceWorkersAndClearCaches unregisters all service workers and
     }
   }
 });
+
+test('hook error reload loop guard persists and clears in sessionStorage', () => {
+  const { mockWindow } = installMockWindow();
+  const sStore = new Map<string, string>();
+  (mockWindow as Record<string, unknown>).sessionStorage = {
+    getItem: (k: string) => (sStore.has(k) ? sStore.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      sStore.set(k, String(v));
+    },
+    removeItem: (k: string) => {
+      sStore.delete(k);
+    },
+  };
+
+  assert.equal(hasAttemptedHookErrorReload(), false);
+  markHookErrorReloadAttempted();
+  assert.equal(sStore.get(HOOK_ERROR_RELOAD_GUARD_KEY), '1');
+  assert.equal(hasAttemptedHookErrorReload(), true);
+  clearHookErrorReloadAttempt();
+  assert.equal(hasAttemptedHookErrorReload(), false);
+});
+
+test('loadLazyModuleWithGuard catches duplicate React copy pre-render, reloads once, and never loops', async () => {
+  const { mockWindow } = installMockWindow();
+  const sStore = new Map<string, string>();
+  (mockWindow as Record<string, unknown>).sessionStorage = {
+    getItem: (k: string) => (sStore.has(k) ? sStore.get(k)! : null),
+    setItem: (k: string, v: string) => {
+      sStore.set(k, String(v));
+    },
+    removeItem: (k: string) => {
+      sStore.delete(k);
+    },
+  };
+
+  const DummyComponent = (() => null) as unknown as import('react').ComponentType<unknown>;
+
+  // 1. Single React copy -> resolves immediately without reload
+  let reloadCount = 0;
+  let clearedCaches = false;
+  const okResult = await loadLazyModuleWithGuard(
+    async () => ({ default: DummyComponent }),
+    'DebugScreen',
+    {
+      getCopyCount: () => 1,
+      reload: () => {
+        reloadCount += 1;
+      },
+      clearCaches: async () => {
+        clearedCaches = true;
+      },
+    }
+  );
+  assert.equal(okResult.default, DummyComponent);
+  assert.equal(reloadCount, 0);
+  assert.equal(clearedCaches, false);
+
+  // 2. Duplicate React copy before guard is set -> clears caches, marks guard, reloads once
+  const raceResult = await Promise.race([
+    loadLazyModuleWithGuard(async () => ({ default: DummyComponent }), 'DebugScreen', {
+      getCopyCount: () => 2,
+      reload: () => {
+        reloadCount += 1;
+      },
+      clearCaches: async () => {
+        clearedCaches = true;
+      },
+    }).then(() => 'resolved'),
+    new Promise<string>((resolve) => setTimeout(() => resolve('pending_for_reload'), 40)),
+  ]);
+  assert.equal(raceResult, 'pending_for_reload');
+  assert.equal(reloadCount, 1);
+  assert.equal(clearedCaches, true);
+  assert.equal(sStore.get(LAZY_IMPORT_RELOAD_GUARD_KEY), '1');
+
+  // 3. Duplicate React copy when guard is ALREADY set -> throws cleanly instead of looping
+  await assert.rejects(
+    () =>
+      loadLazyModuleWithGuard(async () => ({ default: DummyComponent }), 'DebugScreen', {
+        getCopyCount: () => 2,
+        reload: () => {
+          reloadCount += 1;
+        },
+        clearCaches: async () => {},
+      }),
+    /Invalid hook call: duplicate React runtime instance detected/
+  );
+  assert.equal(reloadCount, 1);
+  clearLazyReloadGuard();
+
+  // 4. ErrorBoundary triggers automatic single-shot recovery in componentDidCatch
+  const ebCode = fs.readFileSync('src/components/common/ErrorBoundary.tsx', 'utf8');
+  assert.ok(ebCode.includes('markErrorBoundaryTriggered()'));
+  assert.ok(ebCode.includes('void this.handleReload(msg)'));
+});
+

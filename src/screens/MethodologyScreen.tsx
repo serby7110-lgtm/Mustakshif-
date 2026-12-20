@@ -7,6 +7,9 @@
  */
 
 import React from 'react';
+import { registerReactInstance } from '../utils/cacheRecovery';
+
+registerReactInstance(React);
 import {
   ArrowRight,
   Info,

@@ -321,12 +321,12 @@ export const CivilizationPage: React.FC<CivilizationPageProps> = ({
                   >
                     {chapter?.title ?? ''}
                   </h3>
-                  <div
+                  <p
                     style={{ color: tokens.textPrimary }}
-                    className="font-['Cairo',sans-serif] text-sm sm:text-base leading-relaxed text-start whitespace-pre-line"
+                    className="prose-flow prose-flow-first font-['Cairo',sans-serif]"
                   >
                     {chapter?.text ?? ''}
-                  </div>
+                  </p>
                 </Card>
 
                 {/* Ornamental divider between chapters */}

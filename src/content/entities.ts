@@ -14,7 +14,15 @@ import entitiesJson from './entities.json';
 import idRedirectsJson from './id-redirects.json';
 import imageHashesJson from './entityImageHashes.json';
 
-export type EntityType = 'creature' | 'deity' | 'hero' | 'place' | 'object' | 'concept';
+export type EntityType =
+  | 'creature'
+  | 'deity'
+  | 'hero'
+  | 'place'
+  | 'object'
+  | 'concept'
+  | 'tribe'
+  | 'character';
 export type EntityReliability = 'reported-in-sources' | 'popular-epic' | 'literary';
 
 export interface EntityRecord {
@@ -28,6 +36,12 @@ export interface EntityRecord {
   note?: Partial<Record<AppLang, string>>;
   reliability?: EntityReliability;
   sources?: Partial<Record<AppLang, string>>;
+  fictional?: boolean;
+  faceAllowed?: boolean;
+  prophet?: boolean;
+  heroPortrait?: string;
+  alwaysShow?: boolean;
+  images?: string[];
 }
 
 export const ID_REDIRECTS: Record<string, string> = idRedirectsJson as Record<string, string>;

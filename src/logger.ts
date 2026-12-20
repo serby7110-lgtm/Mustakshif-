@@ -88,6 +88,21 @@ export function shouldIgnoreError(input: {
     return true;
   }
 
+  if (/WebSocket connection to ['"]?wss?:\/\//i.test(message)) {
+    return true;
+  }
+
+  if (/failed to connect to websocket/i.test(message)) {
+    return true;
+  }
+
+  if (
+    /ERR_CONNECTION_REFUSED/i.test(message) &&
+    /websocket|wss?:\/\/|24678|@vite|hmr/i.test(`${message} ${file} ${stack}`)
+  ) {
+    return true;
+  }
+
   if (/\[vite\]\s*(?:failed to connect|connecting|server connection lost)/i.test(message)) {
     return true;
   }

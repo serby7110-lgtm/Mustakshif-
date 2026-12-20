@@ -12,11 +12,13 @@ import {
   loadStoryLanguageFile,
   loadModularStory,
 } from '../src/content/storyLoader';
-import { getContentItemById } from '../src/content/catalog';
+import { getContentItemById, getModularStoryChapterOutlines } from '../src/content/catalog';
 import { getEntriesByCategory, getEntryById } from '../src/data/seed';
 import { isEntryAvailable, resolveCanonicalId } from '../src/data/types';
 import { getEntityById } from '../src/content/entityCatalog';
 import { storage } from '../src/data/storage';
+import { getEstimatedReadingTime } from '../src/utils/readingTime';
+import { searchEntries } from '../src/utils/arabicSearch';
 
 const ANTARAH_DIR = path.resolve('src/content/stories/antarah');
 
@@ -112,22 +114,39 @@ test('antarah ar.json preserves verbatim Chapter 1 Arabic text and --- scene bre
     'وهي عندي أثقل من كل ما جاء بعدها.'
   );
 
-  // Translated Chapter 1 exists cleanly for en, id, th with exact 1-to-1 block structure
+  // Translated Chapters 1..7 exist cleanly for en, id, th with exact 1-to-1 block structure
+  const expectedIds = [
+    'son-of-the-slave',
+    'abla',
+    'abjar',
+    'ukaz',
+    'the-knights',
+    'the-dowry',
+    'the-arrow',
+  ];
+  assert.deepEqual(Object.keys(arFile.chapters), expectedIds);
+
   for (const lang of ['en', 'id', 'th'] as const) {
     const langFile = await loadStoryLanguageFile('antarah', lang);
     assert.ok(langFile);
     assert.equal(langFile.id, 'antarah');
     assert.equal(langFile.language, lang);
-    assert.deepEqual(Object.keys(langFile.chapters), ['son-of-the-slave']);
-    const translatedCh1 = langFile.chapters['son-of-the-slave'];
-    assert.ok(translatedCh1 && translatedCh1.content);
-    assert.equal(translatedCh1.content.length, 72);
-    assert.equal(translatedCh1.content.filter((b) => b.type === 'break').length, 9);
-    assert.equal(translatedCh1.content.filter((b) => b.type === 'p').length, 63);
+    assert.deepEqual(Object.keys(langFile.chapters), expectedIds);
+    for (const chId of expectedIds) {
+      const arCh: { content?: Array<{ type: string }> } | undefined = arFile.chapters[chId];
+      const trCh: { content?: Array<{ type: string }> } | undefined = langFile.chapters[chId];
+      assert.ok(arCh?.content && trCh?.content);
+      assert.equal(trCh.content.length, arCh.content.length, `${lang}:${chId} block length`);
+      assert.deepEqual(
+        trCh.content.map((b: { type: string }) => b.type),
+        arCh.content.map((b: { type: string }) => b.type),
+        `${lang}:${chId} 1-to-1 block types`
+      );
+    }
   }
 });
 
-test('loadModularStory resolves Chapter 1 in all languages and labels chapters 2..7 accurately with TTS queue', async () => {
+test('loadModularStory resolves all 7 Antarah chapters in all languages with real titles and TTS queue', async () => {
   const arStory = await loadModularStory('antarah', 'ar');
   assert.ok(arStory);
   assert.equal(arStory.chapters.length, 7);
@@ -135,28 +154,36 @@ test('loadModularStory resolves Chapter 1 in all languages and labels chapters 2
   assert.equal(arStory.chapters[0].descriptor.free, true);
   assert.equal(arStory.chapters[0].isMissingContent, false);
 
+  const expectedArTitles = [
+    'الفصل الأول: ابن الأَمة',
+    'الفصل الثاني: مهر عبلة',
+    'الفصل الثالث: الفرس الأبجر',
+    'الفصل الرابع: سوق عكاظ والمعلّقة',
+    'الفصل الخامس: أيام الفرسان',
+    'الفصل السادس: العودة بالمهر',
+    'الفصل السابع: السهم في الظلام',
+  ];
   for (let idx = 1; idx < 7; idx += 1) {
     assert.equal(arStory.chapters[idx].descriptor.free, false);
-    assert.equal(arStory.chapters[idx].title, `الفصل ${idx + 1}`);
-    assert.equal(arStory.chapters[idx].isMissingContent, true);
+    assert.equal(arStory.chapters[idx].title, expectedArTitles[idx]);
+    assert.equal(arStory.chapters[idx].isMissingContent, false);
   }
 
   for (const lang of ['en', 'id', 'th'] as const) {
     const story = await loadModularStory('antarah', lang);
     assert.ok(story);
-    assert.equal(story.chapters[0].isArabicFallback, false);
-    assert.equal(story.chapters[0].textDirection, 'ltr');
-    assert.equal(story.chapters[0].isMissingContent, false);
-    for (let idx = 1; idx < 7; idx += 1) {
-      assert.equal(story.chapters[idx].isMissingContent, true);
+    for (let idx = 0; idx < 7; idx += 1) {
+      assert.equal(story.chapters[idx].isArabicFallback, false);
+      assert.equal(story.chapters[idx].textDirection, 'ltr');
+      assert.equal(story.chapters[idx].isMissingContent, false);
     }
   }
 
   const enStory = await loadModularStory('antarah', 'en');
   assert.ok(enStory);
   assert.equal(enStory.chapters[0].title, 'Chapter 1: Son of the Bondwoman');
-  assert.equal(enStory.chapters[1].title, 'Chapter 2');
-  assert.equal(enStory.chapters[6].title, 'Chapter 7');
+  assert.equal(enStory.chapters[1].title, 'Chapter 2: The Dowry of Abla');
+  assert.equal(enStory.chapters[6].title, 'Chapter 7: The Arrow in the Dark');
 
   const speech = buildStorySpeechQueue(arStory.chapters[0].content, arStory.chapters[0].title);
   assert.equal(speech.queue.length, 90);
@@ -180,6 +207,22 @@ test('antarah catalog, seed entry, heroes category, and premium_monthly gating +
   assert.equal(seedEntry.targetWords, 15000);
   assert.deepEqual(seedEntry.evidenceLabels, ['شعر موثّق', 'سيرة شعبية', 'إعادة تخيل أدبي']);
   assert.equal(isEntryAvailable(seedEntry), true);
+
+  const outlines = getModularStoryChapterOutlines('antarah');
+  assert.equal(outlines.length, 7);
+  assert.equal(outlines[0].chapterIndex, 0);
+  assert.equal(outlines[1].title, 'الفصل الثاني: مهر عبلة');
+  assert.equal(outlines[6].chapterIndex, 6);
+  assert.equal(outlines[6].title, 'الفصل السابع: السهم في الظلام');
+
+  const sinbadOutlines = getModularStoryChapterOutlines('sinbad');
+  assert.equal(sinbadOutlines.length, 9);
+  assert.equal(sinbadOutlines[0].order, 0);
+  assert.equal(sinbadOutlines[0].chapterIndex, 0);
+
+  assert.ok(getEstimatedReadingTime(seedEntry) >= 15);
+  assert.equal(searchEntries([seedEntry], 'النوق العصافير').length, 1);
+  assert.equal(searchEntries([seedEntry], 'عمرو بن معد يكرب').length, 1);
 
   const heroEntries = getEntriesByCategory('heroes');
   assert.ok(heroEntries.some((e) => e.id === 'antarah'));

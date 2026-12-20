@@ -46,8 +46,8 @@ const STORAGE_KEYS = {
   HISTORY: 'mustakshif_history_ids_v1',
   THEME_MODE: 'mustakshif_theme_mode_v1',
   FONT_SIZE: 'mustakshif_font_size_v1',
-  ARABIC_FONT: 'mustakshif_ar_font_v1',
-  ENGLISH_FONT: 'mustakshif_en_font_v1',
+  ARABIC_FONT: 'mustakshif_ar_font_v2',
+  ENGLISH_FONT: 'mustakshif_en_font_v2',
   ONBOARDING: 'mustakshif_onboarding_v1',
   LAST_READ: 'mustakshif_last_read_v1',
   STUDIO_FAVORITES: 'mustakshif_studio_favorites_v1',
@@ -68,15 +68,16 @@ const STORAGE_KEYS = {
   STORY_PARAGRAPH_PROGRESS: 'mustakshif_story_paragraph_progress_v1',
   READER_THEME: 'mustakshif_reader_theme_v1',
   READER_LINE_HEIGHT: 'mustakshif_reader_line_height_v1',
-  READER_ARABIC_FONT: 'mustakshif_reader_arabic_font_v1',
+  READER_ARABIC_FONT: 'mustakshif_reader_arabic_font_v2',
   READER_KEEP_SCREEN_ON: 'mustakshif_reader_keep_screen_on_v1',
   READER_DISCLAIMER_COLLAPSED: 'mustakshif_reader_disclaimer_collapsed_v1',
   READER_READ_NOTES_IN_TTS: 'mustakshif_reader_read_notes_tts_v1',
+  READER_READ_VERSES_IN_TTS: 'mustakshif_reader_read_verses_tts_v1',
   STORY_ACTIVE_PART: 'mustakshif_story_active_part_v1',
 } as const;
 
 export type ThemeMode = 'light' | 'dark' | 'darkTeal';
-export type StoredStoryPartId = 'emotional' | 'sira';
+export type StoredStoryPartId = string;
 
 export interface LastReadChapter {
   mythId: string;
@@ -950,7 +951,7 @@ export const storage = {
             ? Math.max(0, Math.round(candidate.lastParagraphIndex))
             : 0,
         lastPartId:
-          candidate.lastPartId === 'emotional' || candidate.lastPartId === 'sira'
+          typeof candidate.lastPartId === 'string' && candidate.lastPartId.trim().length > 0
             ? candidate.lastPartId
             : undefined,
         updatedAt:
@@ -969,7 +970,7 @@ export const storage = {
       const map = parsePlainObject<Record<string, unknown>>(raw, {}, STORAGE_KEYS.STORY_ACTIVE_PART);
       const canonical = resolveCanonicalId(storyId) || storyId;
       const val = map[canonical] ?? map[storyId];
-      return val === 'emotional' || val === 'sira' ? val : null;
+      return typeof val === 'string' && val.trim().length > 0 ? val : null;
     } catch (err) {
       warnStorage('getStoryActivePart failed', err);
       return null;
@@ -998,6 +999,7 @@ export const storage = {
       const rawKeepOn = safeStorage.getItem(STORAGE_KEYS.READER_KEEP_SCREEN_ON);
       const rawDisclaimer = safeStorage.getItem(STORAGE_KEYS.READER_DISCLAIMER_COLLAPSED);
       const rawReadNotesTts = safeStorage.getItem(STORAGE_KEYS.READER_READ_NOTES_IN_TTS);
+      const rawReadVersesTts = safeStorage.getItem(STORAGE_KEYS.READER_READ_VERSES_IN_TTS);
 
       return {
         fontSize: storage.getFontSize(),
@@ -1007,6 +1009,7 @@ export const storage = {
         keepScreenOn: rawKeepOn === 'true',
         disclaimerCollapsed: rawDisclaimer === 'true',
         readNotesInTts: rawReadNotesTts === 'true',
+        readVersesInTts: rawReadVersesTts === null ? true : rawReadVersesTts !== 'false',
       };
     } catch (err) {
       warnStorage('getReaderSettings failed', err);
@@ -1037,6 +1040,10 @@ export const storage = {
         typeof partial.readNotesInTts === 'boolean'
           ? partial.readNotesInTts
           : current.readNotesInTts,
+      readVersesInTts:
+        typeof partial.readVersesInTts === 'boolean'
+          ? partial.readVersesInTts
+          : current.readVersesInTts,
     };
 
     try {
@@ -1054,6 +1061,10 @@ export const storage = {
       safeStorage.setItem(
         STORAGE_KEYS.READER_READ_NOTES_IN_TTS,
         next.readNotesInTts ? 'true' : 'false'
+      );
+      safeStorage.setItem(
+        STORAGE_KEYS.READER_READ_VERSES_IN_TTS,
+        next.readVersesInTts ? 'true' : 'false'
       );
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent(READER_SETTINGS_EVENT, { detail: next }));

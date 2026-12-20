@@ -464,10 +464,10 @@ export const AzamaScreen: React.FC<AzamaScreenProps> = ({
                         dir="rtl"
                         style={{
                           color: tokens.deepAccent,
-                          fontFamily: "'Amiri', serif",
+                          fontFamily: "var(--font-reader-ar, 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif)",
                           borderColor: catColors.border,
                         }}
-                        className="font-['Amiri',serif] text-sm leading-relaxed line-clamp-2 ps-2.5 border-s-2"
+                        className="font-['Cairo',sans-serif] text-sm leading-relaxed line-clamp-2 ps-2.5 border-s-2"
                       >
                         «{getAzamaCardSnippets(entry).quote}»
                       </p>

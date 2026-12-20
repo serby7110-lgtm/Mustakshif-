@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Compass, Crown, Gem, MapPin, Orbit, Sparkles } from 'lucide-react';
+import { Compass, Crown, Gem, MapPin, Orbit, Sparkles, User, Users } from 'lucide-react';
 import { resolveHeroImageUrl } from '../../utils/imageUrl';
 import type { EntityType } from '../../content/entityCatalog';
 import { useImageViewer, type ImageViewerItem } from './ImageViewer';
@@ -8,6 +8,18 @@ import {
   getRuntimeStoryCoverOverride,
   subscribeStoryCoverUpdates,
 } from '../../content/storyCovers';
+import { getEntityById } from '../../content/entityCatalog';
+import { isRecordApproved, resolveEntityFirstReadyImage } from '../../utils/yarubImageRules';
+import { useYarubImagesSnapshot } from '../../utils/yarubImageStore';
+import {
+  getCachedCloudFullUrl,
+  getCachedCloudThumbUrl,
+  isEntityEligibleForCloudImage,
+  isImageInCachedCatalog,
+  resolveCloudImageFull,
+  resolveCloudImageThumb,
+  subscribeCloudImagesUpdated,
+} from '../../lib/firestoreImages';
 
 export interface EntityMediaProps {
   src?: string | null;
@@ -56,6 +68,14 @@ const TYPE_PLACEHOLDER_STYLE: Record<
     gradient: 'linear-gradient(135deg, #1B2436 0%, #2E3D5C 55%, #182030 100%)',
     accent: '#A5C4F2',
   },
+  tribe: {
+    gradient: 'linear-gradient(135deg, #12302B 0%, #1F4D44 55%, #102824 100%)',
+    accent: '#7FD1AE',
+  },
+  character: {
+    gradient: 'linear-gradient(135deg, #1A2838 0%, #2B425B 55%, #14202D 100%)',
+    accent: '#9CC4EE',
+  },
 };
 
 function renderTypeIcon(entityType: EntityType, compact: boolean) {
@@ -72,6 +92,10 @@ function renderTypeIcon(entityType: EntityType, compact: boolean) {
       return <Gem size={size} strokeWidth={strokeWidth} />;
     case 'concept':
       return <Orbit size={size} strokeWidth={strokeWidth} />;
+    case 'tribe':
+      return <Users size={size} strokeWidth={strokeWidth} />;
+    case 'character':
+      return <User size={size} strokeWidth={strokeWidth} />;
     case 'creature':
     default:
       return <Sparkles size={size} strokeWidth={strokeWidth} />;
@@ -83,7 +107,7 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
   alt,
   entityId,
   entityType = 'creature',
-  className = 'w-full h-full object-cover',
+  className = 'w-full h-full object-cover object-top',
   placeholderClassName = 'w-full h-full flex items-center justify-center',
   compact = false,
   loading = 'lazy',
@@ -93,6 +117,7 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
   viewerCaption,
   galleryItems,
 }) => {
+  const { images: yarubImages } = useYarubImagesSnapshot();
   const [runtimeCoverOverride, setRuntimeCoverOverride] = useState<string>(() =>
     getRuntimeStoryCoverOverride(entityId)
   );
@@ -103,7 +128,48 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
     });
   }, [entityId]);
 
-  const resolvedSrc = resolveHeroImageUrl(runtimeCoverOverride || src);
+  const [cloudVersion, setCloudVersion] = useState(0);
+  useEffect(() => {
+    return subscribeCloudImagesUpdated(() => setCloudVersion((v) => v + 1));
+  }, []);
+
+  const cleanEntityId = (entityId || '').trim();
+  const entityRecord = React.useMemo(
+    () => (cleanEntityId ? getEntityById(cleanEntityId) : undefined),
+    [cleanEntityId]
+  );
+  const entityAllowedImage = isEntityEligibleForCloudImage(entityRecord);
+
+  const liveEntityImgSrc = React.useMemo(() => {
+    if (!cleanEntityId || !entityAllowedImage) return '';
+    if (entityRecord) {
+      const rec = resolveEntityFirstReadyImage(entityRecord, yarubImages);
+      if (rec?.dataUrl) return rec.dataUrl;
+    }
+    const directRec = yarubImages.get(cleanEntityId);
+    if (directRec && isRecordApproved(directRec)) {
+      return directRec.dataUrl;
+    }
+    return '';
+  }, [cleanEntityId, entityAllowedImage, entityRecord, yarubImages]);
+
+  const cloudThumbSrc = React.useMemo(() => {
+    void cloudVersion;
+    if (!cleanEntityId || !entityAllowedImage) return '';
+    return getCachedCloudThumbUrl(cleanEntityId);
+  }, [cleanEntityId, entityAllowedImage, cloudVersion]);
+
+  // Lazily fetch thumbnail from Firestore ONLY if no local image exists and index confirms presence
+  useEffect(() => {
+    if (!cleanEntityId || !entityAllowedImage) return;
+    if (runtimeCoverOverride || src || liveEntityImgSrc || cloudThumbSrc) return;
+    if (!isImageInCachedCatalog(cleanEntityId)) return;
+    void resolveCloudImageThumb(cleanEntityId);
+  }, [cleanEntityId, entityAllowedImage, runtimeCoverOverride, src, liveEntityImgSrc, cloudThumbSrc]);
+
+  const resolvedSrc = resolveHeroImageUrl(
+    runtimeCoverOverride || src || liveEntityImgSrc || cloudThumbSrc
+  );
   const [hasError, setHasError] = useState(false);
   const viewer = useImageViewer();
   const { t } = useI18n();
@@ -119,10 +185,17 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
     const handleOpenViewer = (e: React.SyntheticEvent) => {
       if (!canOpen || !viewer) return;
       e.stopPropagation();
+      const isCloudBacked =
+        !runtimeCoverOverride && !src && !liveEntityImgSrc && Boolean(cloudThumbSrc);
+      const cachedFull = isCloudBacked ? getCachedCloudFullUrl(cleanEntityId) : '';
+      if (isCloudBacked && !cachedFull && isImageInCachedCatalog(cleanEntityId)) {
+        void resolveCloudImageFull(cleanEntityId);
+      }
       viewer.openImage(
         {
           id: entityId,
           src: resolvedSrc,
+          fullSrc: cachedFull || resolvedSrc,
           caption,
           alt: (alt ?? caption) || '',
         },
@@ -135,7 +208,7 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
         src={resolvedSrc}
         alt={alt ?? ''}
         className={className}
-        style={style}
+        style={{ objectFit: 'cover', objectPosition: 'center top', ...style }}
         loading={loading}
         decoding="async"
         referrerPolicy="no-referrer"
@@ -158,7 +231,7 @@ export const EntityMedia: React.FC<EntityMediaProps> = ({
         data-testid={entityId ? `entity-media-trigger-${entityId}` : 'entity-media-trigger'}
         onClick={handleOpenViewer}
         aria-label={viewLabel}
-        className="w-full h-full block p-0 m-0 border-0 bg-transparent cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#7FD1AE]"
+        className="relative w-full h-full block p-0 m-0 border-0 bg-transparent overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#7FD1AE]"
       >
         {imgEl}
       </button>

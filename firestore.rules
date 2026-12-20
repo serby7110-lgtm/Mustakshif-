@@ -2,14 +2,28 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Global Safety Net: Default deny all unspecified access
-    match /{document=**} {
-      allow read, write: if false;
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
     }
 
-    // --- Helper Functions ---
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Admin allowlist: strictly governed by manually-created admins/{uid} docs.
+    // Never uses email strings or client-writable fields.
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     function isValidId(id) {
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-:.]+$');
+    }
+
+    function isValidImageId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-z0-9-]+$');
     }
 
     function incoming() {
@@ -20,56 +34,80 @@ service cloud.firestore {
       return resource.data;
     }
 
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isAdmin() {
-      return isSignedIn()
-        && request.auth.token.email == 'serby7110@gmail.com'
-        && request.auth.token.email_verified == true;
-    }
-
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
     // --- Validation Blueprints ---
 
-    function isValidAudioManifest(data) {
-      return data.keys().hasAll(['chapters'])
-        && data.keys().hasOnly(['chapters'])
-        && data.chapters is map;
+    function isValidSettingsMap(settings) {
+      return settings is map
+        && settings.keys().hasOnly(['language', 'fontSize', 'ttsVoice', 'filter', 'updatedAt'])
+        && (!('language' in settings) || (settings.language is string && settings.language.size() <= 16))
+        && (!('fontSize' in settings) || (settings.fontSize is string && settings.fontSize.size() <= 16))
+        && (!('ttsVoice' in settings) || (settings.ttsVoice is string && settings.ttsVoice.size() <= 32))
+        && (!('filter' in settings) || (settings.filter is string && settings.filter.size() <= 64))
+        && (!('updatedAt' in settings) || (settings.updatedAt is string && settings.updatedAt.size() <= 64));
     }
 
     function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'email', 'createdAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+      return data.keys().hasAll(['uid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'isAnonymous', 'settings', 'createdAt', 'updatedAt'])
         && data.uid == userId
         && data.uid == request.auth.uid
-        && data.email is string && data.email.size() <= 150
         && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64
         && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 100))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 150))
         && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('isAnonymous' in data) || data.isAnonymous is bool)
+        && (!('settings' in data) || isValidSettingsMap(data.settings));
+    }
+
+    function isValidReadingProgress(data) {
+      return data.keys().hasAll(['storyId', 'chapterId', 'scrollPos', 'updatedAt'])
+        && data.keys().hasOnly(['storyId', 'chapterId', 'scrollPos', 'chapterIndex', 'chapterTitle', 'progressPercent', 'updatedAt'])
+        && data.storyId is string && data.storyId.size() <= 64
+        && data.chapterId is string && data.chapterId.size() <= 128
+        && (data.scrollPos is int || data.scrollPos is float) && data.scrollPos >= 0
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && (!('chapterIndex' in data) || (data.chapterIndex is int && data.chapterIndex >= 0))
+        && (!('chapterTitle' in data) || (data.chapterTitle is string && data.chapterTitle.size() <= 160))
+        && (!('progressPercent' in data) || (data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100));
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['storyId', 'chapterId', 'blockIndex', 'createdAt'])
+        && data.keys().hasOnly(['id', 'storyId', 'chapterId', 'blockIndex', 'note', 'createdAt', 'updatedAt'])
+        && (!('id' in data) || (data.id is string && data.id.size() <= 128))
+        && data.storyId is string && data.storyId.size() <= 64
+        && data.chapterId is string && data.chapterId.size() <= 128
+        && data.blockIndex is int && data.blockIndex >= 0
+        && (!('note' in data) || (data.note is string && data.note.size() <= 1000))
+        && data.createdAt is string && data.createdAt.size() <= 64
         && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
     }
 
-    function isValidUserBookmark(data) {
-      return data.keys().hasAll(['mythId', 'savedAt'])
-        && data.keys().hasOnly(['mythId', 'savedAt', 'category'])
-        && data.mythId is string && data.mythId.size() <= 64
-        && data.savedAt is string && data.savedAt.size() <= 64
-        && (!('category' in data) || (data.category is string && data.category.size() <= 32));
+    function isValidFavorite(data) {
+      return data.keys().hasAll(['id', 'createdAt'])
+        && data.keys().hasOnly(['id', 'kind', 'createdAt', 'updatedAt'])
+        && data.id is string && data.id.size() <= 128
+        && (!('kind' in data) || data.kind in ['story', 'entity'])
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
     }
 
-    function isValidUserReadingProgress(data) {
-      return data.keys().hasAll(['mythId', 'chapterIndex', 'progressPercent', 'updatedAt'])
-        && data.keys().hasOnly(['mythId', 'chapterIndex', 'chapterTitle', 'progressPercent', 'updatedAt'])
-        && data.mythId is string && data.mythId.size() <= 64
-        && data.chapterIndex is int && data.chapterIndex >= 0
-        && data.progressPercent is int && data.progressPercent >= 0 && data.progressPercent <= 100
+    function isValidEntitlement(data) {
+      return data.keys().hasAll(['active', 'source', 'updatedAt'])
+        && data.keys().hasOnly(['active', 'plan', 'expiresAt', 'source', 'updatedAt'])
+        && data.active is bool
+        && data.source in ['play', 'manual']
         && data.updatedAt is string && data.updatedAt.size() <= 64
-        && (!('chapterTitle' in data) || (data.chapterTitle is string && data.chapterTitle.size() <= 100));
+        && (!('plan' in data) || (data.plan is string && data.plan.size() <= 64))
+        && (!('expiresAt' in data) || data.expiresAt == null || (data.expiresAt is string && data.expiresAt.size() <= 64));
+    }
+
+    function isValidSyncTest(data) {
+      return data.keys().hasAll(['value', 'updatedAt'])
+        && data.keys().hasOnly(['value', 'updatedAt'])
+        && data.value is string && data.value.size() <= 128
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
     }
 
     function isValidUserCreativeNote(data) {
@@ -82,56 +120,194 @@ service cloud.firestore {
         && (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64));
     }
 
+    function isValidCloudImage(data, maxSide, maxBytes, maxBase64) {
+      return data.keys().hasAll(['dataBase64', 'mime', 'width', 'height', 'version', 'updatedAt', 'size'])
+        && data.keys().hasOnly(['dataBase64', 'mime', 'width', 'height', 'entityId', 'chapterIds', 'version', 'updatedAt', 'size'])
+        && data.dataBase64 is string && data.dataBase64.size() >= 16 && data.dataBase64.size() <= maxBase64
+        && data.mime in ['image/webp', 'image/png']
+        && data.width is int && data.width >= 1 && data.width <= maxSide
+        && data.height is int && data.height >= 1 && data.height <= maxSide
+        && data.size is int && data.size >= 1 && data.size < maxBytes
+        && data.version is int && data.version >= 1
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && (!('entityId' in data) || data.entityId == null || (data.entityId is string && data.entityId.size() <= 128))
+        && (!('chapterIds' in data) || (data.chapterIds is list && data.chapterIds.size() <= 100 && (data.chapterIds.size() == 0 || data.chapterIds[0] is string)));
+    }
+
+    function isValidImageIndex(data) {
+      return data.keys().hasAll(['version', 'updatedAt', 'entries'])
+        && data.keys().hasOnly(['version', 'updatedAt', 'entries'])
+        && data.version is int && data.version >= 1
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && data.entries is map && data.entries.size() <= 500;
+    }
+
+    function isValidAudioManifest(data) {
+      return data.keys().hasAll(['chapters'])
+        && data.keys().hasOnly(['chapters'])
+        && data.chapters is map && data.chapters.size() <= 200;
+    }
+
+    function isValidContentIndex(data) {
+      return data.keys().hasAll(['version', 'packs', 'updatedAt'])
+        && data.keys().hasOnly(['version', 'packs', 'updatedAt'])
+        && data.version is string && data.version.size() <= 64
+        && data.packs is list && data.packs.size() <= 100
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
     // --- Collections ---
 
-    // 1. User Profiles: Isolated strictly to the profile owner
+    // 1. Admin allowlist: manually managed in Firebase Console only (clients can never write or enumerate)
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && request.auth.uid == adminUid;
+      allow list, write: if false;
+    }
+
+    // 2. Legacy admin doc locked down
+    match /config/{docId} {
+      allow read, write: if false;
+    }
+
+    // 3. User Profiles & Settings (strictly owner-only PII isolation)
     match /users/{userId} {
       allow get: if isOwner(userId);
-      allow list: if false; // Disallow querying users collection broadly
+      allow list: if false;
       allow create: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming(), userId);
       allow update: if isOwner(userId) && isValidId(userId) && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt;
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'isAnonymous', 'settings', 'updatedAt']);
       allow delete: if isOwner(userId) && isValidId(userId);
 
-      // 2. Bookmarks subcollection
+      // Reading progress per story or chapter
+      match /progress/{chapterId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(chapterId) && isValidReadingProgress(incoming());
+        allow update: if isOwner(userId) && isValidId(chapterId) && isValidReadingProgress(incoming())
+          && incoming().storyId == existing().storyId
+          && incoming().diff(existing()).affectedKeys().hasOnly(['chapterId', 'scrollPos', 'chapterIndex', 'chapterTitle', 'progressPercent', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(chapterId);
+      }
+
+      // Bookmarks
       match /bookmarks/{bookmarkId} {
         allow get, list: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidId(bookmarkId) && isValidUserBookmark(incoming());
-        allow update: if isOwner(userId) && isValidId(bookmarkId) && isValidUserBookmark(incoming())
-          && incoming().mythId == existing().mythId;
+        allow create: if isOwner(userId) && isValidId(bookmarkId) && isValidBookmark(incoming());
+        allow update: if isOwner(userId) && isValidId(bookmarkId) && isValidBookmark(incoming())
+          && incoming().storyId == existing().storyId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['chapterId', 'blockIndex', 'note', 'updatedAt']);
         allow delete: if isOwner(userId) && isValidId(bookmarkId);
       }
 
-      // 3. Reading progress subcollection
-      match /progress/{progressId} {
+      // Favorites
+      match /favorites/{itemId} {
         allow get, list: if isOwner(userId);
-        allow create: if isOwner(userId) && isValidId(progressId) && isValidUserReadingProgress(incoming());
-        allow update: if isOwner(userId) && isValidId(progressId) && isValidUserReadingProgress(incoming())
-          && incoming().mythId == existing().mythId;
-        allow delete: if isOwner(userId) && isValidId(progressId);
+        allow create: if isOwner(userId) && isValidId(itemId) && isValidFavorite(incoming());
+        allow update: if isOwner(userId) && isValidId(itemId) && isValidFavorite(incoming())
+          && incoming().id == existing().id
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['kind', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(itemId);
       }
 
-      // 4. Creative notes subcollection
+      // Subscription & Entitlement: READ-ONLY for the owner (admin/server writes only)
+      match /subscription/{docId} {
+        allow get, list: if isOwner(userId) || isAdmin();
+        allow create: if isAdmin() && isValidId(docId) && isValidEntitlement(incoming());
+        allow update: if isAdmin() && isValidId(docId) && isValidEntitlement(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'plan', 'expiresAt', 'source', 'updatedAt']);
+        allow delete: if isAdmin() && isValidId(docId);
+      }
+
+      match /entitlement/{docId} {
+        allow get, list: if isOwner(userId) || isAdmin();
+        allow create: if isAdmin() && isValidId(docId) && isValidEntitlement(incoming());
+        allow update: if isAdmin() && isValidId(docId) && isValidEntitlement(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['active', 'plan', 'expiresAt', 'source', 'updatedAt']);
+        allow delete: if isAdmin() && isValidId(docId);
+      }
+
+      // /debug read/write sync probe
+      match /_syncTest/{testId} {
+        allow get: if isOwner(userId) && isValidId(testId);
+        allow list: if false;
+        allow create: if isOwner(userId) && isValidId(testId) && isValidSyncTest(incoming());
+        allow update: if isOwner(userId) && isValidId(testId) && isValidSyncTest(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['value', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(testId);
+      }
+
+      // Creative notes subcollection
       match /notes/{noteId} {
         allow get, list: if isOwner(userId);
         allow create: if isOwner(userId) && isValidId(noteId) && isValidUserCreativeNote(incoming());
         allow update: if isOwner(userId) && isValidId(noteId) && isValidUserCreativeNote(incoming())
           && incoming().id == existing().id
-          && incoming().createdAt == existing().createdAt;
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'updatedAt']);
         allow delete: if isOwner(userId) && isValidId(noteId);
       }
     }
 
-    // 5. Public neural audio manifest metadata (admin writes only)
-    match /audioManifest/{storyId} {
-      allow get, list: if true;
-      allow create, update: if isAdmin() && isValidId(storyId) && isValidAudioManifest(incoming());
+    // 4. Cloud Story Images (public get, no non-admin list, admin write, <900KB, webp/png, ^[a-z0-9-]+$)
+    match /images/{imageId} {
+      allow get: if isValidImageId(imageId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidImageId(imageId) && isValidCloudImage(incoming(), 1200, 921600, 950000);
+      allow update: if isAdmin() && isValidImageId(imageId) && isValidCloudImage(incoming(), 1200, 921600, 950000)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['dataBase64', 'mime', 'width', 'height', 'entityId', 'chapterIds', 'version', 'updatedAt', 'size']);
+      allow delete: if isAdmin() && isValidImageId(imageId);
+    }
+
+    // 5. Cloud Story Image 320px Thumbnails (public get, no non-admin list, admin write, <200KB)
+    match /imageThumbs/{imageId} {
+      allow get: if isValidImageId(imageId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidImageId(imageId) && isValidCloudImage(incoming(), 320, 204800, 273068);
+      allow update: if isAdmin() && isValidImageId(imageId) && isValidCloudImage(incoming(), 320, 204800, 273068)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['dataBase64', 'mime', 'width', 'height', 'entityId', 'chapterIds', 'version', 'updatedAt', 'size']);
+      allow delete: if isAdmin() && isValidImageId(imageId);
+    }
+
+    // 6. Single compact catalog document (public get, no list, admin write)
+    match /imageIndex/catalog {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isAdmin() && isValidImageIndex(incoming());
+      allow update: if isAdmin() && isValidImageIndex(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['version', 'updatedAt', 'entries']);
       allow delete: if isAdmin();
     }
 
-    // 6. Server-only subscription entitlements
+    // 7. Content pack version index (public get, no list, admin write)
+    match /content/index {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isAdmin() && isValidContentIndex(incoming());
+      allow update: if isAdmin() && isValidContentIndex(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['version', 'packs', 'updatedAt']);
+      allow delete: if isAdmin();
+    }
+
+    // 8. Public neural audio manifest metadata (public get, no non-admin list, admin write)
+    match /audioManifest/{storyId} {
+      allow get: if isValidId(storyId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(storyId) && isValidAudioManifest(incoming());
+      allow update: if isAdmin() && isValidId(storyId) && isValidAudioManifest(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['chapters']);
+      allow delete: if isAdmin();
+    }
+
+    // 9. Server-only subscription entitlements
     match /subscriptions/{tokenId} {
+      allow read, write: if false;
+    }
+
+    // Global Safety Net (last rule): Default deny everything not explicitly allowed
+    match /{document=**} {
       allow read, write: if false;
     }
   }

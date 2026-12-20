@@ -390,61 +390,61 @@
         "abla": {
           "order": 2,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         },
         "abjar": {
           "order": 3,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         },
         "ukaz": {
           "order": 4,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         },
         "the-knights": {
           "order": 5,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         },
         "the-dowry": {
           "order": 6,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         },
         "the-arrow": {
           "order": 7,
           "free": false,
-          "hasArabicSource": false,
+          "hasArabicSource": true,
           "statuses": {
-            "en": "missing",
-            "id": "missing",
-            "th": "missing"
+            "en": "needs-review",
+            "id": "needs-review",
+            "th": "needs-review"
           }
         }
       }

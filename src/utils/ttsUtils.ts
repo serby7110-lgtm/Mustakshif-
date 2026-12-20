@@ -69,11 +69,35 @@ export const LANG_TO_BCP47: Record<AppLang, string> = {
 };
 
 const PRONUNCIATION_DICTS: Record<AppLang, Record<string, string>> = {
-  ar: arDict,
-  en: enDict,
-  id: idDict,
-  th: thDict,
+  ar: { ...arDict },
+  en: { ...enDict },
+  id: { ...idDict },
+  th: { ...thDict },
 };
+
+export function mergeRuntimePronunciationDict(
+  lang: AppLang,
+  entries: Record<string, string> | undefined | null
+): number {
+  if (!entries || typeof entries !== 'object') return 0;
+  const target = PRONUNCIATION_DICTS[lang];
+  if (!target) return 0;
+  let added = 0;
+  for (const [term, replacement] of Object.entries(entries)) {
+    const cleanTerm = term.trim();
+    const cleanVal = typeof replacement === 'string' ? replacement.trim() : '';
+    if (!cleanTerm || !cleanVal) continue;
+    if (!target[cleanTerm]) {
+      target[cleanTerm] = cleanVal;
+      added++;
+    }
+  }
+  return added;
+}
+
+export function getActivePronunciationDict(lang: AppLang): Record<string, string> {
+  return { ...(PRONUNCIATION_DICTS[lang] ?? {}) };
+}
 
 const STORAGE_KEY_PREFIX = 'mustakshif:narration:';
 const memoryNarrationStore = new Map<string, string>();

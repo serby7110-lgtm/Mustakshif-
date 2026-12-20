@@ -81,7 +81,7 @@ export const ARABIC_FONT_OPTIONS: readonly FontOptionMeta<ArabicFontId>[] = [
 export const ENGLISH_FONT_OPTIONS: readonly FontOptionMeta<EnglishFontId>[] = [
   {
     id: 'jakarta',
-    cssFamily: "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+    cssFamily: "'Plus Jakarta Sans', 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif",
     sampleText: 'Ancient desert legends preserved in timeless chronicles',
     isDefault: true,
   },
